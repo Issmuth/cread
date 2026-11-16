@@ -13,7 +13,7 @@ Notes for every task:
 
 ## Tasks
 
-- [ ] 1. Project foundation
+- [x] 1. Project foundation
   - [x] 1.1 Remove the Starter_Template and create the Cread folder layout
     - Delete the starter files and demo images listed in 1.1, and strip the retained files of template code (1.8)
     - Create `src/screens`, `src/components`, `src/theme`, `src/copy/entries`, `src/engines`, `src/domain`, `src/data`, `src/query`, `src/state`, `src/device`, `src/books`, `src/gallery` and `scripts/`
@@ -27,7 +27,7 @@ Notes for every task:
     - Add Jest setup that mocks Skia, camera, image picker, speech and clipboard, with the pinned clock and in-memory storage
     - _Requirements: 1.3, 1.4, 1.5, 1.6, 1.7, 1.9, 1.10, 81.1, 81.3, 81.4_
 
-  - [ ] 1.3 Configure `app.json` and branding
+  - [x] 1.3 Configure `app.json` and branding
     - Set the name "Cread", scheme `cread`, portrait orientation and `userInterfaceStyle: light`
     - Generate the wordmark icon, adaptive icon layers and favicon, and configure the paper-colour splash `#d8c8b2`
     - Enable the config plugins needed by the added modules
