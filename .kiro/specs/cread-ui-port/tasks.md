@@ -368,8 +368,8 @@ Notes for every task:
     - Wire Liquid_Elements into Button, ProgressBar, Track and Candle
     - _Requirements: 68.1, 68.2, 68.3, 68.4, 68.5, 68.6, 68.7, 68.8, 71.4, 14.8_
 
-- [ ] 9. Device services
-  - [ ] 9.1 Implement the Device_Services wrappers
+- [x] 9. Device services
+  - [x] 9.1 Implement the Device_Services wrappers
     - Photo pick and take, 192 px square and 240×360 cover crops, kept-photo save and delete, barcode scan, clipboard, speech and reminder scheduling
     - Add the Skia `PixelSource` adapter: decode the original uncropped JPEG, PNG or HEIC (downscaled where possible) and return the 64 × 96 sample for the Spine_Colourist; return the "no colours" result input when decoding fails
     - Ask permission at the moment of use and return a denied result
