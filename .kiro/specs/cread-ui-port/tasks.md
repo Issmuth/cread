@@ -107,7 +107,7 @@ Notes for every task:
     - **Property 16: Sort orders**
     - **Validates: Requirements 32.6**
 
-  - [ ] 2.18 Implement the text pipeline core, pagination and book search engines
+  - [x] 2.18 Implement the text pipeline core, pagination and book search engines
     - `stripGutenberg`, `splitParagraphs`, `findHeadings`
     - `canonicalise(text, P)` and `screenPages(text, fit)` with an injected `TextMeasurer`, `pageContaining`, and the 3-page prefetch window
     - `bookSearch.search(book, q, furthest)` with the locked count
