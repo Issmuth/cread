@@ -165,7 +165,7 @@ Notes for every task:
     - **Property 27: Notes are counted exactly once**
     - **Validates: Requirements 51.6, 51.7**
 
-  - [ ] 2.32 Implement the Exchange_Rules reducer
+  - [x] 2.32 Implement the Exchange_Rules reducer
     - Pure `apply(state, action, now)` for ask, withdraw, answer, handover and tick, plus the invariant checker
     - Emit lapse events for inbox items
     - _Requirements: 58.5, 58.7, 58.8, 58.9, 58.10, 58.11, 58.12, 58.13, 59.11, 59.12_
