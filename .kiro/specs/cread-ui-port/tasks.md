@@ -255,7 +255,7 @@ Notes for every task:
     - Pinned (Demo_Date) and live modes, random delay and failure share, in-memory graph persisted through the `KeyValueStore` (`expo-sqlite/kv-store`) after each change and loaded on launch
     - _Requirements: 76.1, 76.2, 76.3, 76.4, 76.5_
 
-  - [ ] 4.6 Write the seed modules
+  - [x] 4.6 Write the seed modules
     - One typed module per Prototype table with a header naming its source, seeds as offsets from the clock, and the year-on seed of 36 books
     - Seed the streak history, inbox, feed, races, league, clubs, notes, words, paper shelves, swap no. 0007 and chat
     - _Requirements: 77.1, 77.2, 77.3, 77.4, 77.5, 77.6, 28.18, 30.2, 30.8, 41.7_
