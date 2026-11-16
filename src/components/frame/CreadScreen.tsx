@@ -4,7 +4,8 @@
  * Layers, bottom to top, in the Prototype's stacking order:
  * 1. `PaperBackground`: `paper` under the `--tex` tile, or `coal` on the `.phone.dark` screens, plus
  *    the Spooky_Theme vignette; fixed, edge to edge behind both system bars (19.1, 2.7, 8.5).
- * 2. `webs`: the Spooky_Layer's `.webs` slot, behind the content, never taking touches.
+ * 2. `webs`: the Spooky_Layer's `.webs` slot, behind the content, never taking touches. A screen
+ *    that names itself in `spooky` gets its Spooky_Layer here and in `haunt` (Requirement 66).
  * 3. The content: a full-height scroll area with no scroll indicator, padded per `frameMetrics`
  *    (19.3, 19.4, 19.7, 19.8), or a fixed view on the Reader_Screen and Aids_Screen.
  * 4. `StatusFade` (`.status`, z 6) on every screen but the Reader_Screen and Aids_Screen (19.2).
@@ -19,7 +20,9 @@ import { memo, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useSpookyLayer } from '@/components/spooky';
 import { IconStyleProvider } from '@/components/vector';
+import type { SpookyScreenId } from '@/engines/spookyScene';
 import type { BarRequest } from '@/theme/systemBars';
 import { useTokens } from '@/theme/ThemeProvider';
 import { useSystemBars } from '@/theme/useSystemBars';
@@ -50,7 +53,9 @@ export interface CreadScreenProps {
   readonly paper?: FramePaper;
   /** Overrides the colours published for the system bars. */
   readonly bars?: Partial<BarRequest>;
-  /** The `.webs` layer, drawn behind the content. */
+  /** The Prototype screen id (`.shot` id) whose Spooky_Layer this frame draws in the Spooky_Theme. */
+  readonly spooky?: SpookyScreenId;
+  /** The `.webs` layer, drawn behind the content (overrides the Spooky_Layer's). */
   readonly webs?: ReactNode;
   /** The `.haunt` layer, drawn in front of everything. */
   readonly haunt?: ReactNode;
@@ -69,8 +74,9 @@ export const CreadScreen = memo(function CreadScreen({
   dark = false,
   paper,
   bars,
-  webs,
-  haunt,
+  spooky,
+  webs: websSlot,
+  haunt: hauntSlot,
   bar,
   contentStyle,
   scrollRef,
@@ -81,6 +87,9 @@ export const CreadScreen = memo(function CreadScreen({
   const tokens = useTokens();
   const insets = useSafeAreaInsets();
   const metrics = frameMetrics(layout, tokens.size, insets);
+  const spookyLayer = useSpookyLayer(spooky);
+  const webs = websSlot !== undefined ? websSlot : spookyLayer.webs;
+  const haunt = hauntSlot !== undefined ? hauntSlot : spookyLayer.haunt;
   const background = paper ?? {
     colour: dark ? tokens.colour.phoneDarkBackground : tokens.colour.phoneBackground,
     texture: !dark,
@@ -99,7 +108,7 @@ export const CreadScreen = memo(function CreadScreen({
   };
 
   return (
-    <View testID={testID} style={styles.root}>
+    <View testID={testID} style={styles.root} onTouchStart={spookyLayer.onTouchStart}>
       <PaperBackground colour={background.colour} texture={background.texture} />
       {webs !== undefined ? (
         <View testID="frame-webs" pointerEvents="none" style={styles.webs}>
