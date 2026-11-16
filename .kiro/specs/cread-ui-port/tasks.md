@@ -238,7 +238,7 @@ Notes for every task:
     - One RN-free module under `src/domain/` for the types in the design (sessions, cards, books, reading, streaks, checkpoints, notes, paper books, swaps, inbox and the rest)
     - _Requirements: 74.2_
 
-  - [ ] 4.2 Implement the KeyValueStore and persisted Zustand stores
+  - [x] 4.2 Implement the KeyValueStore and persisted Zustand stores
     - `KeyValueStore` interface with an `expo-sqlite/kv-store` implementation and an in-memory one for tests
     - Stores `session`, `onboarding`, `theme`, `aids`, `access` and `ui` with `{version, state}` envelopes, migrations, default fallback with a logged error, and hydration gating
     - _Requirements: 78.1, 78.2, 78.3, 78.4, 78.5_
