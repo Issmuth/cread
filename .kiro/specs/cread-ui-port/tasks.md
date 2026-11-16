@@ -51,7 +51,7 @@ Notes for every task:
     - **Property 10: Photo crop rectangles**
     - **Validates: Requirements 22.7, 57.8**
 
-  - [ ] 2.5 Implement the Spine_Colourist, Lab colour maths and Spine paint helpers
+  - [x] 2.5 Implement the Spine_Colourist, Lab colour maths and Spine paint helpers
     - `labColour.ts`: `toLab`, `fromLab`, `labDistance`, `contrast`, `toHex`
     - `spineColourist.ts`: takes the 64 × 96 RGBA sample (the 4%–96% by 3%–97% window of the uncropped image, produced by a `PixelSource`), then 5-bit bins, Colour_Groups at Lab_Distance < 16, cloth and title choice, fallback and lightness adjustment, the "no colours" result
     - Define the `PixelSource` interface (returns the 64 × 96 sample for an image URI) in `src/engines/`, with no React Native import
