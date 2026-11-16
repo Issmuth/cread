@@ -178,7 +178,7 @@ Notes for every task:
     - **Property 29: Swap handover and lapse**
     - **Validates: Requirements 59.11, 59.12**
 
-  - [ ] 2.35 Implement the Rarity_Gate and the Liquid_Sim
+  - [x] 2.35 Implement the Rarity_Gate and the Liquid_Sim
     - `createGate` and `ask(kind, p, quietMin, quietMax)` as one app-wide instance
     - Liquid_Sim ported from `liquid.js` SIM: constants, `stepDrip` phases, drops, wax runs, `hurry`, `restDrips`, sub-stepping at 0.034 s capped at 0.3 s, `'worklet'` directives
     - _Requirements: 67.9, 67.10, 69.1, 69.2, 69.3, 69.4, 69.5, 69.6, 69.7, 69.8, 69.9, 69.10_
