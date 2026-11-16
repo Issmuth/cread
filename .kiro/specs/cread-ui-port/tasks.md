@@ -34,7 +34,7 @@ Notes for every task:
     - _Requirements: 2.1, 2.2, 2.3, 2.5, 1.11_
 
 - [ ] 2. Pure engines and formatters
-  - [ ] 2.1 Implement `rng`, `format` and crop-rectangle helpers
+  - [x] 2.1 Implement `rng`, `format` and crop-rectangle helpers
     - Port the `rng()` of `spooky.js` and `liquid.js` exactly
     - Implement `ordinal`, `relativeTime`, `isValidEmail`, the shelf plate range labels, `squareCropRect(w,h)` and `coverCropRect(w,h)`
     - _Requirements: 21.12, 21.13, 22.7, 27.1, 30.1, 32.7, 57.8_
