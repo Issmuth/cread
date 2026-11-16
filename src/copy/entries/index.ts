@@ -10,6 +10,7 @@ import { errors } from './errors';
 import { library } from './library';
 import { navigation } from './navigation';
 import { nightWordings } from './nightWordings';
+import { reading } from './reading';
 import { shared } from './shared';
 import { start } from './start';
 
@@ -19,5 +20,6 @@ export const COPY = mergeCopy({
   start,
   errors,
   navigation,
+  reading,
   library,
 });

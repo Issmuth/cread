@@ -97,7 +97,7 @@ export function navigationHistory(state: NavState | undefined): HistoryEntry[] {
  * and moves it there.
  */
 export const POSITION_PARAMS: Partial<Readonly<Record<ScreenId, readonly string[]>>> = {
-  reader: ['page', 'chapter'],
+  reader: ['page', 'chapter', 'at', 'hunt'],
 };
 
 /** The subject of a screen as a comparable string: its params other than position params, sorted. */

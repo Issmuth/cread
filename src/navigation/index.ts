@@ -33,6 +33,7 @@ export {
     useRootNavigation,
     type RootNavigation
 } from './navigator';
+export { parseReaderParams, READER_POSITION_PARAMS, readerParams, type ReaderTarget } from './readerParams';
 export {
     SCREEN_IDS, screenPath, SCREENS, TAB_ROOT,
     tabOf,
