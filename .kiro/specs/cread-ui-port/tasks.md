@@ -234,7 +234,7 @@ Notes for every task:
     - _Requirements: 6.1, 6.2, 6.3, 6.7, 6.10_
 
 - [ ] 4. Data layer, local stores and Mock_Backend
-  - [ ] 4.1 Define the domain types
+  - [x] 4.1 Define the domain types
     - One RN-free module under `src/domain/` for the types in the design (sessions, cards, books, reading, streaks, checkpoints, notes, paper books, swaps, inbox and the rest)
     - _Requirements: 74.2_
 
