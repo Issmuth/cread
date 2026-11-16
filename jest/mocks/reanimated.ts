@@ -11,9 +11,78 @@ import type { ComponentType } from 'react';
 
 type Finished = ((finished: boolean) => void) | undefined;
 
+interface FrameInfo {
+  timestamp: number;
+  timeSincePreviousFrame: number | null;
+  timeSinceFirstFrame: number;
+}
+
+interface FrameEntry {
+  callback: (info: FrameInfo) => void;
+}
+
+interface Measured {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  pageX: number;
+  pageY: number;
+}
+
+/**
+ * Frame callbacks run only when a test calls `__runFrame(timestamp)`; `__activeFrameCallbacks()`
+ * counts the running ones. `measure()` returns `__setMeasure`'s rect (on view by default).
+ */
+const activeFrames = new Set<FrameEntry>();
+const ON_VIEW: Measured = { x: 0, y: 0, width: 100, height: 40, pageX: 0, pageY: 100 };
+let measured: Measured | null = ON_VIEW;
+
+function box<T>(initial: T) {
+  const b = {
+    value: initial,
+    get: () => b.value,
+    set: (next: T) => {
+      b.value = next;
+    },
+    modify: (modifier?: (value: T) => T) => {
+      if (modifier) b.value = modifier(b.value);
+    },
+  };
+  return b;
+}
+
 export function createReanimatedModule() {
   const { View, Text, ScrollView, Image } = jest.requireActual<typeof import('react-native')>('react-native');
-  const { useRef } = jest.requireActual<typeof import('react')>('react');
+  const { useEffect, useRef } = jest.requireActual<typeof import('react')>('react');
+
+  function useFrameCallback(callback: (info: FrameInfo) => void, autostart = true) {
+    const entry = useRef<FrameEntry>({ callback });
+    entry.current.callback = callback;
+    const handle = useRef({
+      isActive: false,
+      callbackId: 0,
+      setActive: (on: boolean) => {
+        handle.current.isActive = on;
+        if (on) activeFrames.add(entry.current);
+        else activeFrames.delete(entry.current);
+      },
+    });
+    useEffect(() => {
+      if (autostart) handle.current.setActive(true);
+      const current = entry.current;
+      return () => {
+        activeFrames.delete(current);
+      };
+    }, [autostart]);
+    return handle.current;
+  }
+
+  function useAnimatedReaction<T>(prepare: () => T, react: (value: T, previous: T | null) => void) {
+    useEffect(() => {
+      react(prepare(), null);
+    });
+  }
 
   const identity = (t: number) => t;
   const curve = () => identity;
@@ -74,5 +143,25 @@ export function createReanimatedModule() {
       <A extends unknown[], R>(fn: (...args: A) => R) =>
       (...args: A) =>
         fn(...args),
+    runOnUI:
+      <A extends unknown[], R>(fn: (...args: A) => R) =>
+      (...args: A) => {
+        fn(...args);
+      },
+    makeMutable: box,
+    useFrameCallback,
+    useAnimatedReaction,
+    useAnimatedRef: () => useRef(null),
+    measure: () => measured,
+    __runFrame: (timestamp: number) => {
+      for (const entry of [...activeFrames]) entry.callback({ timestamp, timeSincePreviousFrame: null, timeSinceFirstFrame: 0 });
+    },
+    __activeFrameCallbacks: () => activeFrames.size,
+    __setMeasure: (rect: Measured | null) => {
+      measured = rect;
+    },
+    __resetMeasure: () => {
+      measured = ON_VIEW;
+    },
   };
 }
