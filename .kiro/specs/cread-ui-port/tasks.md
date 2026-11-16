@@ -203,7 +203,7 @@ Notes for every task:
     - **Property 3: Spooky art generators are deterministic and well formed**
     - **Validates: Requirements 7.6, 66.4**
 
-- [ ] 3. Theme, copy and fonts
+- [x] 3. Theme, copy and fonts
   - [x] 3.1 Define the token sets and font resolver
     - `Tokens` type, `dayTokens` and `spookyTokens` (spooky spreads day plus overrides) covering colours, fonts, text styles, shadows, gradients, sizes and the 2.0 font scale
     - `resolveFont(family, weight, style)` with CSS matching over the bundled weights
@@ -228,7 +228,7 @@ Notes for every task:
     - **Property 1: Copy lookup chooses the right wording and fills placeholders**
     - **Validates: Requirements 5.2, 5.3, 5.4, 5.8, 5.9**
 
-  - [ ] 3.6 Implement the Font_Loader
+  - [x] 3.6 Implement the Font_Loader
     - Register the 18 Prototype Font_Faces, Literata Italic and the typewriter family, each under its own name
     - 5 s timeout, fallback to the platform font, one warning per failed face
     - _Requirements: 6.1, 6.2, 6.3, 6.7, 6.10_
