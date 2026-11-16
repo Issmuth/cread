@@ -1,0 +1,822 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Remove the Starter_Template and create the Cread folder layout": [
+      {
+        "executionId": "f278cf58-c5c5-4cba-98b7-9f8b1157d443",
+        "chatSessionId": "sess_250666bb-35c4-48a1-b256-aea21fc72a32",
+        "timestamp": 1794770479428
+      },
+      {
+        "executionId": "f278cf58-c5c5-4cba-98b7-9f8b1157d443",
+        "chatSessionId": "sess_250666bb-35c4-48a1-b256-aea21fc72a32",
+        "timestamp": 1794770828702
+      }
+    ],
+    "1.2 Install dependencies and configure tooling": [
+      {
+        "executionId": "f278cf58-c5c5-4cba-98b7-9f8b1157d443",
+        "chatSessionId": "sess_250666bb-35c4-48a1-b256-aea21fc72a32",
+        "timestamp": 1794770829445
+      },
+      {
+        "executionId": "f278cf58-c5c5-4cba-98b7-9f8b1157d443",
+        "chatSessionId": "sess_250666bb-35c4-48a1-b256-aea21fc72a32",
+        "timestamp": 1794771963496
+      }
+    ],
+    "1.3 Configure `app.json` and branding": [
+      {
+        "executionId": "f278cf58-c5c5-4cba-98b7-9f8b1157d443",
+        "chatSessionId": "sess_250666bb-35c4-48a1-b256-aea21fc72a32",
+        "timestamp": 1794771968941
+      },
+      {
+        "executionId": "f278cf58-c5c5-4cba-98b7-9f8b1157d443",
+        "chatSessionId": "sess_250666bb-35c4-48a1-b256-aea21fc72a32",
+        "timestamp": 1794772836956
+      }
+    ],
+    "1. Project foundation": [
+      {
+        "executionId": "f278cf58-c5c5-4cba-98b7-9f8b1157d443",
+        "chatSessionId": "sess_250666bb-35c4-48a1-b256-aea21fc72a32",
+        "timestamp": 1794772837027
+      }
+    ],
+    "2.1 Implement `rng`, `format` and crop-rectangle helpers": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774413550
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774425298
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774916307
+      }
+    ],
+    "2.5 Implement the Spine_Colourist, Lab colour maths and Spine paint helpers": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774413616
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774425779
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774916804
+      }
+    ],
+    "2.10 Implement the streak engine and Candle state": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774413672
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774426813
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774917607
+      }
+    ],
+    "2.15 Implement the Shelf_Layout engine": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774413732
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774427620
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774918639
+      }
+    ],
+    "2.18 Implement the text pipeline core, pagination and book search engines": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774413847
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774428628
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774919431
+      }
+    ],
+    "2.24 Implement the Checkpoint_Engine and race gating": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774413901
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794806734105
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794809355748
+      }
+    ],
+    "2.29 Implement the Word_Scheduler and note visibility engines": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774413955
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774927500
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794776386895
+      }
+    ],
+    "2.32 Implement the Exchange_Rules reducer": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414008
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774928698
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794776388700
+      }
+    ],
+    "2.35 Implement the Rarity_Gate and the Liquid_Sim": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414071
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774929664
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794776386749
+      }
+    ],
+    "2.39 Port the spooky art generators": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414133
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774930762
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794776389270
+      }
+    ],
+    "3.1 Define the token sets and font resolver": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414196
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774931389
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794776387651
+      }
+    ],
+    "3.3 Build the ThemeProvider, theme application and system bars": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414248
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794806734245
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794809356122
+      }
+    ],
+    "3.4 Build the Copy_Table and lookup": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414302
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794806735283
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794809356799
+      }
+    ],
+    "3.6 Implement the Font_Loader": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414354
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794810482353
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794812625287
+      }
+    ],
+    "4.1 Define the domain types": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414412
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794776399014
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794806463598
+      }
+    ],
+    "4.2 Implement the KeyValueStore and persisted Zustand stores": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414466
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794776399681
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794806463864
+      }
+    ],
+    "4.4 Define the repository interfaces and errors": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414547
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794806736085
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794809357563
+      }
+    ],
+    "4.5 Build the Mock_Clock, latency and persistence wrappers": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414621
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794806737023
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794809358390
+      }
+    ],
+    "4.6 Write the seed modules": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414673
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794810483316
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794812627123
+      }
+    ],
+    "4.7 Implement the Mock_Backend repositories and registry": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414734
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794812631265
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794817905474
+      }
+    ],
+    "4.8 Build the Query_Layer": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414786
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794817917920
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794821965667
+      }
+    ],
+    "5.1 Write the Texture_Baker script": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414846
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794776400716
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794806464406
+      }
+    ],
+    "5.2 Write the Text_Pipeline script and generate the bundled books": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774414921
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794809367456
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794810477491
+      }
+    ],
+    "5.3 Generate the Icon_Set and Vector_Art modules": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415020
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794776401652
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794806727082
+      }
+    ],
+    "5.4 Add fonts, cover images and portraits": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415072
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794776402436
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794806465045
+      }
+    ],
+    "6.1 Build the shared controls": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415148
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794812632213
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794814733846
+      }
+    ],
+    "6.2 Implement the Done_Control and Confirm_Control hook": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415222
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794817920394
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794821964277
+      }
+    ],
+    "6.3 Build the BottomSheet and sheet registry": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415281
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794817920720
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794821964495
+      }
+    ],
+    "6.4 Build the screen frame, Status_Fade and Tab_Bar": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415332
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794817921930
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794821966624
+      }
+    ],
+    "6.5 Build the shelf objects": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415386
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794817922100
+      },
+      {
+        "executionId": "7e11c194-8a06-4151-81fb-a3b58f25cd2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794822258878
+      },
+      {
+        "executionId": "7e11c194-8a06-4151-81fb-a3b58f25cd2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794824703220
+      }
+    ],
+    "6.6 Build the card and status objects": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415435
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794821967470
+      },
+      {
+        "executionId": "7e11c194-8a06-4151-81fb-a3b58f25cd2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794822259798
+      },
+      {
+        "executionId": "7e11c194-8a06-4151-81fb-a3b58f25cd2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794824704346
+      }
+    ],
+    "6.7 Build the Icon and Vector_Art components": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415507
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794810484119
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794812626320
+      }
+    ],
+    "7.1 Create the Expo Router tree": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415566
+      }
+    ],
+    "7.2 Implement history, back handling, launch and gating": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415623
+      }
+    ],
+    "8.1 Build the SpookyLayer": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415683
+      }
+    ],
+    "8.2 Build the Liquid_Renderer": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415735
+      }
+    ],
+    "8.3 Build the theme transition veils and bats": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415785
+      }
+    ],
+    "8.4 Build the spiders and occasional effects": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415839
+      }
+    ],
+    "8.5 Build the spooky objects": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415897
+      }
+    ],
+    "9.1 Implement the Device_Services wrappers": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415947
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794809367734
+      },
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794810477935
+      }
+    ],
+    "10.1 Build the Welcome, Sign_Up and Log_In screens": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774415998
+      }
+    ],
+    "10.2 Build the onboarding setup screens and Edit_Mode": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416051
+      }
+    ],
+    "10.3 Build Today, Streak, Lapsed, Quests and Inbox": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416115
+      }
+    ],
+    "10.4 Build Library, Shelf, Drawer and Book screens": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416206
+      }
+    ],
+    "10.5 Build the reading screens": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416306
+      }
+    ],
+    "10.6 Build Checkpoint, Write, Chapter_Done, Finished and Words screens": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416357
+      }
+    ],
+    "10.7 Build Races, New_Race, Race_End and League screens": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416405
+      }
+    ],
+    "10.8 Build the Club group screens": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416461
+      }
+    ],
+    "10.9 Build the Exchange group screens": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416518
+      }
+    ],
+    "10.10 Build Profile, Friends, Seals, Settings, Places and Account screens": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416570
+      }
+    ],
+    "11.1 Build the Screen_Gallery": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416631
+      }
+    ],
+    "11.2 Complete accessibility, text size and Larger buttons": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416686
+      }
+    ],
+    "11.3 Add the web fallbacks": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416740
+      }
+    ],
+    "12. Checkpoint - Engines and data layer": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416789
+      }
+    ],
+    "13. Checkpoint - Components and navigation": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416847
+      }
+    ],
+    "14. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794774416902
+      }
+    ],
+    "2. Pure engines and formatters": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794809355941
+      }
+    ],
+    "5. Build scripts and assets": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794810477747
+      }
+    ],
+    "9. Device services": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794810478057
+      }
+    ],
+    "3. Theme, copy and fonts": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794812625382
+      }
+    ],
+    "4. Data layer, local stores and Mock_Backend": [
+      {
+        "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794821965773
+      }
+    ],
+    "6. Shared components": [
+      {
+        "executionId": "7e11c194-8a06-4151-81fb-a3b58f25cd2f",
+        "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
+        "timestamp": 1794824704463
+      }
+    ]
+  }
+}
