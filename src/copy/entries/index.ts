@@ -1,0 +1,17 @@
+/**
+ * The Copy_Table: every entry file under `entries/`, merged into one table.
+ *
+ * To add a file: export its `defineCopy({...})` table and list it below. A key defined in two
+ * files is a type error here (and throws when the table is built).
+ */
+import { mergeCopy } from '../define';
+
+import { errors } from './errors';
+import { nightWordings } from './nightWordings';
+import { shared } from './shared';
+
+export const COPY = mergeCopy({
+  nightWordings,
+  shared,
+  errors,
+});

@@ -219,7 +219,7 @@ Notes for every task:
     - `applyTheme(name)` that sets Paper to Night or Aged and saves the theme, and a `useSystemBars` hook for status and Android navigation bar content colour
     - _Requirements: 2.5, 2.6, 2.10, 3.6, 3.7, 3.8, 4.3, 4.8, 4.9, 71.1, 73.2_
 
-  - [ ] 3.4 Build the Copy_Table and lookup
+  - [x] 3.4 Build the Copy_Table and lookup
     - Typed entry map merged from `src/copy/entries/*.ts`, `lookup(key, theme, params)`, placeholder checks
     - Add the entries for the 36 `data-spooky` pairs and the 3 `app.js` night wordings, and shared error lines with `errorCopy(code, context)`
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.8, 5.9, 10.11_
