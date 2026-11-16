@@ -296,7 +296,7 @@ Notes for every task:
     - Decode the 47 covers with a dev-only decoder and assert at least 43 are within Lab_Distance 10 of the `BOOKS` colours
     - _Requirements: 15.8, 82.1_
 
-- [ ] 6. Shared components
+- [x] 6. Shared components
   - [x] 6.1 Build the shared controls
     - Button variants and sizes, IconButton, TextLink, Field, PasswordField, SearchField, Segmented, Options, ToggleRow, Switch, PickChip, Stepper, SettingRow, ListRow, Stats, Pips, Eyebrow, BlockHead, OrDivider and StepBar
     - Press feedback by transform, 44 pt touch areas, disabled looks and Larger buttons sizes
@@ -323,7 +323,7 @@ Notes for every task:
     - LibraryCard, Stamp, Wax_Seal (lit and unpressed), Candle, Track with pins, GoalRing, Avatar and Face (colour or photo), and the stamp thump animation
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 12.1, 12.5, 12.6, 12.7, 22.10, 27.11_
 
-  - [ ] 6.7 Build the Icon and Vector_Art components
+  - [x] 6.7 Build the Icon and Vector_Art components
     - `Icon` with size from context and theme colour, hidden from screen readers, plus the Vector_Art components
     - _Requirements: 7.2, 7.4, 7.5_
 
