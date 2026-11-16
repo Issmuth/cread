@@ -260,7 +260,7 @@ Notes for every task:
     - Seed the streak history, inbox, feed, races, league, clubs, notes, words, paper shelves, swap no. 0007 and chat
     - _Requirements: 77.1, 77.2, 77.3, 77.4, 77.5, 77.6, 28.18, 30.2, 30.8, 41.7_
 
-  - [ ] 4.7 Implement the Mock_Backend repositories and registry
+  - [x] 4.7 Implement the Mock_Backend repositories and registry
     - Implement every interface using the engines, the Exchange_Rules, note visibility, Checkpoint gating, Freeze purchase, name check, credentials, simulated providers, chat simulation and place search
     - Create `registry.ts` choosing the mock implementations at start-up, with no mock import allowed from screens
     - _Requirements: 21.7, 21.14, 22.4, 28.7, 41.8, 41.9, 51.6, 58.13, 60.5, 60.12, 60.14, 62.5, 63.7, 74.4, 74.5, 76.6, 76.7, 76.8, 76.9, 80.5_
