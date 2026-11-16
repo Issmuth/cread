@@ -33,7 +33,7 @@ Notes for every task:
     - Enable the config plugins needed by the added modules
     - _Requirements: 2.1, 2.2, 2.3, 2.5, 1.11_
 
-- [ ] 2. Pure engines and formatters
+- [x] 2. Pure engines and formatters
   - [x] 2.1 Implement `rng`, `format` and crop-rectangle helpers
     - Port the `rng()` of `spooky.js` and `liquid.js` exactly
     - Implement `ordinal`, `relativeTime`, `isValidEmail`, the shelf plate range labels, `squareCropRect(w,h)` and `coverCropRect(w,h)`
@@ -195,7 +195,7 @@ Notes for every task:
     - **Property 32: Liquid_Sim wax invariants**
     - **Validates: Requirements 69.5**
 
-  - [ ] 2.39 Port the spooky art generators
+  - [x] 2.39 Port the spooky art generators
     - TypeScript ports of `cornerWeb()`, `drape()`, `spider()` and `moon()` using the exact `rng()` sequence
     - _Requirements: 7.6, 66.3, 66.4_
 
