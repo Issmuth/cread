@@ -153,7 +153,7 @@ Notes for every task:
     - **Property 25: Written question verification**
     - **Validates: Requirements 44.4**
 
-  - [ ] 2.29 Implement the Word_Scheduler and note visibility engines
+  - [x] 2.29 Implement the Word_Scheduler and note visibility engines
     - `nextDue(rating, today)` and `partitionNotes(notes, reader)`
     - _Requirements: 46.1, 46.2, 46.3, 51.6, 51.7_
 
