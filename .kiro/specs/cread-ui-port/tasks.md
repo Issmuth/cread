@@ -204,7 +204,7 @@ Notes for every task:
     - **Validates: Requirements 7.6, 66.4**
 
 - [ ] 3. Theme, copy and fonts
-  - [ ] 3.1 Define the token sets and font resolver
+  - [x] 3.1 Define the token sets and font resolver
     - `Tokens` type, `dayTokens` and `spookyTokens` (spooky spreads day plus overrides) covering colours, fonts, text styles, shadows, gradients, sizes and the 2.0 font scale
     - `resolveFont(family, weight, style)` with CSS matching over the bundled weights
     - Add the Spooky_Theme text overrides (Cinzel display, wordmark, size overrides)
