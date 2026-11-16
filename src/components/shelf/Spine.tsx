@@ -40,6 +40,11 @@ export interface SpineProps {
   readonly open?: boolean;
   /** A Room_Screen arch picture: no Binding, title or Ornament (14.7). */
   readonly bare?: boolean;
+  /**
+   * Lying in a Shelf_Screen pile (`.lay .spine`): the pile's `--curve` and outline, and a press slides
+   * it 7 pt along its own width instead of lifting it. The pile turns it on its side.
+   */
+  readonly lying?: boolean;
   readonly onPress?: () => void;
   /** Defaults to the spine title. */
   readonly accessibilityLabel?: string;
@@ -53,6 +58,7 @@ export const Spine = memo(function Spine({
   done = false,
   open = false,
   bare = false,
+  lying = false,
   onPress,
   accessibilityLabel,
   accessibilityRole = 'link',
@@ -89,14 +95,15 @@ export const Spine = memo(function Spine({
       deco,
       corners,
       ornaments: kind === null ? [] : ornamentLayers(deco).map((layer) => ({ kind, rect: placeLayer(layer, w, h) })),
-      curve: backgroundStyle(tokens.gradient[curveKey(binding)]),
+      curve: backgroundStyle(tokens.gradient[lying ? 'laySpineCurve' : curveKey(binding)]),
+      shadow: [...tokens.shadow[lying ? 'laySpine' : 'spine']],
       done: { ...backgroundStyle(tokens.gradient.spineDoneI), boxShadow: [...tokens.shadow.spineDoneI] },
       open: { ...backgroundStyle(tokens.gradient.spineOpenI), boxShadow: [...tokens.shadow.spineOpenI] },
     };
-  }, [book.cloth, book.titleColour, book.orn, binding, bare, tokens, s, w, h]);
+  }, [book.cloth, book.titleColour, book.orn, binding, bare, lying, tokens, s, w, h]);
 
   const leanRotate = s.spineLeanRotate;
-  const lift = s.aSpineActiveTranslateY;
+  const lift = lying ? s.layASpineActiveTranslateY : s.aSpineActiveTranslateY;
   const motion = useAnimatedStyle(() => ({
     transform: lean
       ? [{ rotate: `${leanRotate}deg` }, { translateY: lift * progress.value }]
@@ -112,7 +119,7 @@ export const Spine = memo(function Spine({
       style={[
         styles.spine,
         look.corners,
-        { width: w, height: h, boxShadow: [...tokens.shadow.spine] },
+        { width: w, height: h, boxShadow: look.shadow },
         lean ? styles.lean : null,
         lean && onPress === undefined ? { marginLeft: s.spineLeanMarginLeft } : null,
         motion,

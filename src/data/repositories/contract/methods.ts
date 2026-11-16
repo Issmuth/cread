@@ -3,7 +3,7 @@
  * the interface's keys, so `npx tsc --noEmit` fails when a method is added to or removed from an
  * interface without this list following.
  */
-import type { Repositories, RepoName } from '../index';
+import type { RepoName, Repositories } from '../index';
 
 type MethodTable<R> = Readonly<Record<keyof R, true>>;
 
@@ -29,7 +29,7 @@ export const REPO_METHODS: { readonly [K in RepoName]: MethodTable<Repositories[
     search: true,
     bestMatch: true,
   },
-  shelf: { getLibrary: true, addToReading: true, addToUpNext: true, markFinished: true },
+  shelf: { getLibrary: true, addToReading: true, addToUpNext: true, removeFromUpNext: true, markFinished: true },
   reading: {
     recordPageTurn: true,
     savePosition: true,

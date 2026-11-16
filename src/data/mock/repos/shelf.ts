@@ -44,6 +44,16 @@ export function createShelfRepo(ctx: MockContext): ShelfRepo {
       return libraryOf(ctx.store.get(), 'day');
     },
 
+    async removeFromUpNext(bookId: BookId): Promise<Library> {
+      await mutate(ctx, (g) => {
+        catalogueBook(g, bookId);
+        for (const variant of ['day', 'night'] as const) {
+          g.library.upNext[variant] = g.library.upNext[variant].filter((id) => id !== bookId);
+        }
+      });
+      return libraryOf(ctx.store.get(), 'day');
+    },
+
     async markFinished(bookId: BookId): Promise<FinishedBook> {
       const finishedOn = ctx.clock.today();
       return mutate(ctx, (g) => {

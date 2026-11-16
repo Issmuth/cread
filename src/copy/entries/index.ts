@@ -7,6 +7,7 @@
 import { mergeCopy } from '../define';
 
 import { errors } from './errors';
+import { library } from './library';
 import { navigation } from './navigation';
 import { nightWordings } from './nightWordings';
 import { shared } from './shared';
@@ -16,4 +17,5 @@ export const COPY = mergeCopy({
   shared,
   errors,
   navigation,
+  library,
 });

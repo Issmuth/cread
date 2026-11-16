@@ -8,6 +8,8 @@ export interface ShelfRepo {
   addToReading(bookId: BookId): Promise<Library>;
   /** "Add to shelf" from a drawer (33.4). */
   addToUpNext(bookId: BookId): Promise<Library>;
+  /** "Off Up next" on the Book_Screen (34.5): takes the book off Up next in both Content_Variants. */
+  removeFromUpNext(bookId: BookId): Promise<Library>;
   /** Moves the book to the Finished shelf with today's date on the Mock_Clock (45.9). */
   markFinished(bookId: BookId): Promise<FinishedBook>;
 }

@@ -66,6 +66,11 @@ export function isValidEmail(text: string): boolean {
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+/** A borrow-card Stamp date, "02 Mar 2026" for '2026-03-02' (design/index.html line 537). */
+export function stampDate(iso: string): string {
+  return iso.slice(8, 10) + ' ' + MONTHS[+iso.slice(5, 7) - 1] + ' ' + iso.slice(0, 4);
+}
+
 /** The Shelf_Screen orders, as `SORTS` in `app.js`. */
 export type ShelfSort = 'recent' | 'author' | 'title';
 

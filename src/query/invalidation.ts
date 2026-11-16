@@ -78,6 +78,7 @@ const table = {
   // shelf
   'shelf.addToReading': [k.shelf.all, k.reading.all, k.catalogue.all],
   'shelf.addToUpNext': [k.shelf.all, k.reading.all, k.catalogue.all],
+  'shelf.removeFromUpNext': [k.shelf.all, k.reading.all, k.catalogue.all],
   'shelf.markFinished': READING_PROGRESS,
   // reading (75.6)
   'reading.recordPageTurn': READING_PROGRESS,

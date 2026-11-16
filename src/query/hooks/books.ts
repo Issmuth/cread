@@ -1,23 +1,23 @@
 /** Catalogue and book metadata, shelves and reading progress, notes, saved words and the dictionary. */
 import type {
-  BookDetail,
-  BookId,
-  CatalogueBook,
-  ChapterDoneSummary,
-  ContentVariant,
-  DictionaryEntry,
-  DrawerId,
-  FinishedSummary,
-  IndexCard,
-  Library,
-  NewNote,
-  NoteId,
-  NotesForReader,
-  ReaderPosition,
-  ReadingState,
-  SavedWord,
-  TodaySummary,
-  WordRating,
+    BookDetail,
+    BookId,
+    CatalogueBook,
+    ChapterDoneSummary,
+    ContentVariant,
+    DictionaryEntry,
+    DrawerId,
+    FinishedSummary,
+    IndexCard,
+    Library,
+    NewNote,
+    NoteId,
+    NotesForReader,
+    ReaderPosition,
+    ReadingState,
+    SavedWord,
+    TodaySummary,
+    WordRating,
 } from '@/domain';
 
 import { keys } from '../keys';
@@ -65,6 +65,10 @@ export function useAddToReadingMutation() {
 
 export function useAddToUpNextMutation() {
   return useRepoMutation('shelf.addToUpNext', (r, bookId: BookId) => r.shelf.addToUpNext(bookId));
+}
+
+export function useRemoveFromUpNextMutation() {
+  return useRepoMutation('shelf.removeFromUpNext', (r, bookId: BookId) => r.shelf.removeFromUpNext(bookId));
 }
 
 export function useMarkFinishedMutation() {
