@@ -8,7 +8,8 @@
  *
  * The body is an SVG egg with the exact elliptical corners; the glow is the shadow token on a view of
  * the same box. The flick runs on the UI thread while the screen is focused and the Motion_Policy is
- * off; under the Motion_Policy the flame stands upright at scale 1.
+ * off; under the Motion_Policy the flame stands upright at scale 1. While its `CandleGutter` box
+ * gutters it (68.6), the flame plays `gutter` (0.18 s, alternating) in place of `flick`.
  */
 import { useIsFocused } from 'expo-router';
 import { memo, useEffect } from 'react';
@@ -18,8 +19,9 @@ import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, wi
 import { useTokens } from '@/theme/ThemeProvider';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
 
+import { useCandleGutter } from './CandleGutter';
 import { cornerRadii, roundRectPath, type RadiusPercents } from './cssShapes';
-import { CALM_FLAME, FLICK_MS, flickPose } from './flick';
+import { CALM_FLAME, FLICK_MS, flickPose, GUTTER_MS, gutterPose } from './flick';
 import { RadialPaint } from './RadialPaint';
 
 /** `border-radius:50%/62% 62% 38% 38%`. */
@@ -30,24 +32,29 @@ export const CandleFlame = memo(function CandleFlame({ bottom }: { readonly bott
   const { size, shadow, gradient } = useTokens();
   const calm = useMotionPolicy();
   const focused = useIsFocused();
+  const gutter = useCandleGutter() && !calm;
   const phase = useSharedValue(0);
   const w = size.candleFlameWidth;
   const h = size.candleFlameHeight;
   const corners = cornerRadii(w, h, FLAME_RADIUS_X, FLAME_RADIUS_Y);
 
   useEffect(() => {
-    if (calm || !focused) {
-      cancelAnimation(phase);
-      return;
-    }
+    cancelAnimation(phase);
+    if (calm || !focused) return;
     phase.value = 0;
-    phase.value = withRepeat(withTiming(1, { duration: FLICK_MS, easing: Easing.linear }), -1, false);
+    phase.value = gutter
+      ? withRepeat(withTiming(1, { duration: GUTTER_MS, easing: Easing.linear }), -1, true)
+      : withRepeat(withTiming(1, { duration: FLICK_MS, easing: Easing.linear }), -1, false);
     return () => cancelAnimation(phase);
-  }, [calm, focused, phase]);
+  }, [calm, focused, gutter, phase]);
 
   const flick = useAnimatedStyle(() => {
+    if (gutter && !calm) {
+      const g = gutterPose(phase.value);
+      return { opacity: g.opacity, transform: [{ scaleX: g.scaleX }, { scaleY: g.scaleY }, { rotate: `${g.rotate}deg` }] };
+    }
     const pose = calm ? CALM_FLAME : flickPose(phase.value);
-    return { transform: [{ scaleX: pose.scaleX }, { scaleY: pose.scaleY }, { rotate: `${pose.rotate}deg` }] };
+    return { opacity: 1, transform: [{ scaleX: pose.scaleX }, { scaleY: pose.scaleY }, { rotate: `${pose.rotate}deg` }] };
   });
 
   return (

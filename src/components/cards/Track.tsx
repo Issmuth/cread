@@ -10,18 +10,20 @@
  *
  * The fill is a share of the groove's width and each pin is centred at its share of the Track's
  * width (the `style="width:…%"` and `left:…%` of index.html). The User's pin draws last, over the
- * others. Under the Spooky_Theme the fill takes the blood tokens; a `GrooveFill` skin from
- * `CardSkinsProvider` (the Liquid_Renderer, task 8.2) replaces its background. `role="img"`.
+ * others. Under the Spooky_Theme the groove is a tube filled with blood with its wet glint (68.7), a
+ * Liquid_Element (`LiquidTube`) whose column runs in from empty when the screen first shows (68.8)
+ * and stands at its length under the Motion_Policy (71.4). `role="img"`.
  */
-import { memo, useState } from 'react';
-import { StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { memo, type ReactNode } from 'react';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { backgroundStyle } from '@/components/controls/background';
+import { useLiquidIndex } from '@/components/liquid/liquidIndex';
+import { LiquidTube } from '@/components/liquid/LiquidTube';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Tokens } from '@/theme/tokens';
 
-import { useCardSkins } from './CardSkins';
 import { TrackPin, type TrackPinSpec } from './TrackPin';
 
 /** Where the Track sits: on paper, in a `.well`, or in the Checkpoint_Screen's `.stakes`. */
@@ -60,14 +62,42 @@ export const Track = memo(function Track({
   testID,
 }: TrackProps) {
   const { name, tokens } = useTheme();
-  const { GrooveFill } = useCardSkins();
+  const index = useLiquidIndex('groove');
   const { size, colour, shadow, gradient } = tokens;
-  const spooky = name === 'spooky';
-  const [grooveWidth, setGrooveWidth] = useState(0);
-  const onLayout = (e: LayoutChangeEvent) => setGrooveWidth(e.nativeEvent.layout.width);
   const fill = Math.min(100, Math.max(0, fillPct));
   const fillHeight = size.grooveHeight - size.grooveFillTop - size.grooveFillBottom;
-  const useSkin = spooky && GrooveFill !== undefined;
+  const groove: ViewStyle[] = [
+    styles.abs,
+    {
+      left: size.grooveLeft,
+      right: size.grooveRight,
+      bottom: size.grooveBottom,
+      height: size.grooveHeight,
+      borderRadius: size.grooveBorderRadius,
+    },
+    grooveLook(tokens, setting),
+  ];
+
+  const markers: ReactNode = checkpoints.map((at) => (
+    <View
+      key={at}
+      testID="track-checkpoint"
+      style={[
+        styles.abs,
+        styles.marker,
+        {
+          left: `${at}%`,
+          width: size.grooveCpmWidth,
+          height: size.grooveCpmHeight,
+          marginLeft: -size.grooveCpmWidth / 2,
+          marginTop: -size.grooveCpmHeight / 2,
+          backgroundColor: colour.grooveCpmBackground,
+          boxShadow: [...shadow.grooveCpm],
+          transform: [{ rotate: `${size.grooveCpmRotate}deg` }],
+        },
+      ]}
+    />
+  ));
 
   return (
     <View
@@ -77,75 +107,43 @@ export const Track = memo(function Track({
       testID={testID}
       style={[{ height: setting === 'stakes' ? size.stakesTrackHeight : size.trackHeight }, styles.track, style]}
     >
-      <View
-        {...HIDDEN_FROM_SCREEN_READERS}
-        onLayout={onLayout}
-        style={[
-          styles.abs,
-          {
-            left: size.grooveLeft,
-            right: size.grooveRight,
-            bottom: size.grooveBottom,
-            height: size.grooveHeight,
-            borderRadius: size.grooveBorderRadius,
-          },
-          grooveLook(tokens, setting),
-        ]}
-      >
-        <View
-          testID="track-fill"
-          style={[
-            styles.abs,
-            {
-              left: size.grooveFillLeft,
-              top: size.grooveFillTop,
-              bottom: size.grooveFillBottom,
-              width: `${fill}%`,
-              borderRadius: size.grooveFillBorderRadius,
-              overflow: 'hidden',
-            },
-            !useSkin && backgroundStyle(gradient.grooveFill),
-            spooky && !useSkin && { boxShadow: [...shadow.grooveFill] },
-          ]}
-        >
-          {useSkin && (
-            <GrooveFill
-              width={(grooveWidth * fill) / 100}
-              height={fillHeight}
-              borderRadius={size.grooveFillBorderRadius}
-            />
-          )}
-          {spooky && !useSkin && fill > 0 && (
+      <View {...HIDDEN_FROM_SCREEN_READERS} style={StyleSheet.absoluteFill} pointerEvents="none">
+        {name === 'spooky' ? (
+          <LiquidTube
+            kind="groove"
+            index={index}
+            pct={fill}
+            style={groove}
+            column={{
+              height: fillHeight,
+              radius: size.grooveFillBorderRadius,
+              fill: gradient.grooveFill,
+              shadow: shadow.grooveFill,
+              glint: { token: gradient.grooveFillAfter, right: size.grooveFillAfterRight, width: size.grooveFillAfterWidth },
+              style: [styles.abs, { left: size.grooveFillLeft, top: size.grooveFillTop }],
+            }}
+          >
+            {markers}
+          </LiquidTube>
+        ) : (
+          <View style={groove}>
             <View
+              testID="track-fill"
               style={[
                 styles.abs,
-                styles.glint,
-                { right: size.grooveFillAfterRight, width: size.grooveFillAfterWidth },
-                backgroundStyle(gradient.grooveFillAfter),
+                {
+                  left: size.grooveFillLeft,
+                  top: size.grooveFillTop,
+                  bottom: size.grooveFillBottom,
+                  width: `${fill}%`,
+                  borderRadius: size.grooveFillBorderRadius,
+                },
+                backgroundStyle(gradient.grooveFill),
               ]}
             />
-          )}
-        </View>
-        {checkpoints.map((at) => (
-          <View
-            key={at}
-            testID="track-checkpoint"
-            style={[
-              styles.abs,
-              styles.marker,
-              {
-                left: `${at}%`,
-                width: size.grooveCpmWidth,
-                height: size.grooveCpmHeight,
-                marginLeft: -size.grooveCpmWidth / 2,
-                marginTop: -size.grooveCpmHeight / 2,
-                backgroundColor: colour.grooveCpmBackground,
-                boxShadow: [...shadow.grooveCpm],
-                transform: [{ rotate: `${size.grooveCpmRotate}deg` }],
-              },
-            ]}
-          />
-        ))}
+            {markers}
+          </View>
+        )}
       </View>
       {pinOrder(pins).map(({ key, ...pin }) => (
         <TrackPin key={key} {...pin} />
@@ -158,6 +156,4 @@ const styles = StyleSheet.create({
   track: { position: 'relative' },
   abs: { position: 'absolute' },
   marker: { top: '50%' },
-  // .spooky .groove .fill::after{top:16%;height:42%;border-radius:50%}
-  glint: { top: '16%', height: '42%', borderRadius: 999 },
 });

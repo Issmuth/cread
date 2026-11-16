@@ -31,6 +31,7 @@ import { useTokens } from '@/theme/ThemeProvider';
 import { useSystemBars } from '@/theme/useSystemBars';
 
 import { frameMetrics, type FrameLayout } from './frameLayout';
+import { FrameLiquidScope, useFrameLiquid } from './frameLiquid';
 import { PaperBackground } from './PaperBackground';
 import { StatusFade } from './StatusFade';
 
@@ -90,6 +91,8 @@ export const CreadScreen = memo(function CreadScreen({
   const tokens = useTokens();
   const insets = useSafeAreaInsets();
   const metrics = frameMetrics(layout, tokens.size, insets);
+  // Liquid_Element seeds and viewport, and the eyes' touch point (68.2, 70.5)
+  const liquid = useFrameLiquid(scrollProps);
   const spookyLayer = useSpookyLayer(spooky);
   const webs = websSlot !== undefined ? websSlot : spookyLayer.webs;
   const haunt = hauntSlot !== undefined ? hauntSlot : spookyLayer.haunt;
@@ -122,6 +125,7 @@ export const CreadScreen = memo(function CreadScreen({
         {metrics.scrolls ? (
           <ScrollView
             {...scrollProps}
+            {...liquid.scroll}
             ref={scrollRef}
             testID="frame-scroll"
             style={StyleSheet.absoluteFill}
@@ -131,11 +135,15 @@ export const CreadScreen = memo(function CreadScreen({
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
           >
-            {children}
+            <FrameLiquidScope viewport={liquid.viewport}>{children}</FrameLiquidScope>
           </ScrollView>
         ) : (
-          <View testID="frame-fixed" style={[StyleSheet.absoluteFill, padding, contentStyle]}>
-            {children}
+          <View
+            testID="frame-fixed"
+            onTouchStart={liquid.onTouchStart}
+            style={[StyleSheet.absoluteFill, padding, contentStyle]}
+          >
+            <FrameLiquidScope viewport={liquid.viewport}>{children}</FrameLiquidScope>
           </View>
         )}
         {metrics.statusFade ? <StatusFade dark={dark} /> : null}

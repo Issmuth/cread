@@ -80,6 +80,12 @@ export function cssLength(value: string, reference: number): number {
 function ellipseRadii(layer: RadialLayer, w: number, h: number, cx: number, cy: number): [number, number] {
   const sideX = [cx, w - cx];
   const sideY = [cy, h - cy];
+  // explicit radii: `130% 100%` (an ellipse, against the box's width and height) or `20px` (a circle)
+  const lengths = layer.extent?.trim().split(/\s+/) ?? [];
+  if (lengths.length > 0 && lengths.every((v) => /^-?[\d.]+(px|%)?$/.test(v))) {
+    const rx = cssLength(lengths[0], w);
+    return [rx, lengths.length > 1 ? cssLength(lengths[1], h) : rx];
+  }
   if (layer.extent === 'closest-side') {
     if (layer.shape === 'circle') {
       const r = Math.min(...sideX, ...sideY);

@@ -8,19 +8,22 @@
  * - `disabled` (`[disabled]`, after a Done_Control): sunk 3 pt; a small button also loses its ledge
  *   (9.8). Both ignore presses (9.9).
  * - "Larger buttons" raises the heights and the full button's text (73.1).
+ * - Under the Spooky_Theme a coal button is a blood button (68.3): its shadows and face are the plain
+ *   look of a Liquid_Element (`BloodButtonFace`), and a press sets its runs off (69.8).
  */
-import { memo, useEffect, useMemo } from 'react';
+import { memo, useEffect, useMemo, useRef } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { useLiquidIndex } from '@/components/liquid/liquidIndex';
 import { Icon, IconStyleProvider, type IconName } from '@/components/vector';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
 
 import { backgroundStyle, splitShadow } from './background';
+import { BloodButtonFace } from './BloodButtonFace';
 import { buttonFilter, buttonLook, type FullVariant, type SmallVariant } from './buttonLook';
-import { useControlSkins } from './ControlSkins';
 import { CrossFade, Dimmed } from './PressLayers';
 import { buttonTextStyle, controlSizes, useLargerButtons } from './useControlSizes';
 import { CSS_EASE, PRESS_MS, usePressFeedback } from './usePressFeedback';
@@ -50,10 +53,16 @@ export const Button = memo(function Button(props: ButtonProps) {
   const { name: theme, tokens } = useTheme();
   const larger = useLargerButtons();
   const calm = useMotionPolicy();
-  const { BloodFace } = useControlSkins();
   const look = buttonLook(size, props.variant);
   const inert = disabled || unavailable;
   const { progress, down, onPressIn, onPressOut } = usePressFeedback(!inert);
+  const liquidIndex = useLiquidIndex(size === 'small' ? 'small' : 'button');
+  const hurry = useRef<(() => void) | null>(null);
+  // `el.addEventListener('pointerdown', () => hurry(it.drips))`
+  const pressIn = () => {
+    hurry.current?.();
+    onPressIn();
+  };
 
   // `.btn[disabled]` keeps the `transition` of `.btn`: the button sinks over 120 ms.
   const sunk = useSharedValue(disabled ? 1 : 0);
@@ -91,7 +100,22 @@ export const Button = memo(function Button(props: ButtonProps) {
   // A small button loses its ledge when disabled (app.css:293); a full one keeps its resting shadow.
   const holdShadow = look.shadowSunk !== look.shadow ? sunk : undefined;
   const textStyle = size === 'small' ? 'btnSm' : buttonTextStyle(theme, larger, twin);
-  const blood = theme === 'spooky' && props.variant === 'coal' && BloodFace !== undefined;
+  const blood = theme === 'spooky' && props.variant === 'coal';
+  const round = { borderRadius: box.radius };
+
+  const shadows = (
+    <CrossFade
+      rest={{ boxShadow: rest.outer }}
+      active={{ boxShadow: active.outer }}
+      progress={progress}
+      hold={holdShadow}
+      borderRadius={box.radius}
+    />
+  );
+  const face =
+    look.face !== null ? (
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, round, backgroundStyle(tokens.gradient[look.face])]} />
+    ) : null;
 
   return (
     <Pressable
@@ -101,37 +125,41 @@ export const Button = memo(function Button(props: ButtonProps) {
       accessibilityState={{ disabled: inert }}
       disabled={inert}
       onPress={onPress}
-      onPressIn={onPressIn}
+      onPressIn={pressIn}
       onPressOut={onPressOut}
       style={[size === 'full' ? styles.full : styles.small, style]}
     >
       <Dimmed filter={buttonFilter(size, disabled, unavailable)}>
-        <Animated.View style={[{ borderRadius: box.radius }, move]}>
-          <CrossFade
-            rest={{ boxShadow: rest.outer }}
-            active={{ boxShadow: active.outer }}
-            progress={progress}
-            hold={holdShadow}
-            borderRadius={box.radius}
-          />
-          {look.fill !== null && look.fillActive !== null ? (
-            <CrossFade
-              rest={{ backgroundColor: tokens.colour[look.fill] }}
-              active={{ backgroundColor: tokens.colour[look.fillActive] }}
-              progress={down}
-              borderRadius={box.radius}
+        <Animated.View style={[round, move]}>
+          {blood ? (
+            <BloodButtonFace
+              kind={size === 'small' ? 'small' : 'button'}
+              index={liquidIndex}
+              radius={box.radius}
+              hurryRef={hurry}
+              plain={
+                <>
+                  {shadows}
+                  {face}
+                  <View style={[StyleSheet.absoluteFill, round, { boxShadow: rest.inner }]} />
+                </>
+              }
             />
-          ) : null}
-          {look.face !== null && !blood ? (
-            <View
-              pointerEvents="none"
-              style={[StyleSheet.absoluteFill, { borderRadius: box.radius }, backgroundStyle(tokens.gradient[look.face])]}
-            />
-          ) : null}
-          {blood && BloodFace !== undefined ? (
-            <BloodFace size={size} progress={progress} borderRadius={box.radius} />
-          ) : null}
-          <View style={[styles.face, box.face, { borderRadius: box.radius, boxShadow: rest.inner }]}>
+          ) : (
+            <>
+              {shadows}
+              {look.fill !== null && look.fillActive !== null ? (
+                <CrossFade
+                  rest={{ backgroundColor: tokens.colour[look.fill] }}
+                  active={{ backgroundColor: tokens.colour[look.fillActive] }}
+                  progress={down}
+                  borderRadius={box.radius}
+                />
+              ) : null}
+              {face}
+            </>
+          )}
+          <View style={[styles.face, box.face, round, blood ? null : { boxShadow: rest.inner }]}>
             <IconStyleProvider size={size === 'full' ? tokens.size.btnIconFontSize : undefined} colour={look.colour}>
               {props.icon !== undefined ? <Icon name={props.icon} /> : null}
               <ThemedText

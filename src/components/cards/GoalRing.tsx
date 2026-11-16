@@ -9,21 +9,21 @@
  *                      border-radius:10px;background:var(--well);box-shadow:0 0 0 1px #5a1711}
  *
  * The conic face is drawn as an SVG sector from 12 o'clock. Under the Spooky_Theme the ring's own
- * background goes and the label becomes a small tag at its lower right; the blood moon of spooky.js
- * comes from `CardSkinsProvider` (`MoonFace`, task 8.5). `role="img"` with the label of index.html:261.
+ * background goes, the blood moon of spooky.js takes its place (`MoonFace`, 68.1) and the label
+ * becomes a small tag at its lower right. `role="img"` with the label of index.html:261.
  */
 import { memo } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
-import { useTheme } from '@/theme/ThemeProvider';
 import { ThemedText } from '@/theme/ThemedText';
+import { useTheme } from '@/theme/ThemeProvider';
 import type { ColourKey } from '@/theme/tokens';
 import type { GradientToken } from '@/theme/types';
 
-import { useCardSkins } from './CardSkins';
 import { conicSectorPath } from './cssShapes';
+import { MoonFace } from './MoonFace';
 
 export interface GoalRingProps {
   /** `--p`: share of the goal read, 0 to 100. */
@@ -53,7 +53,6 @@ export const GoalRing = memo(function GoalRing({
   testID,
 }: GoalRingProps) {
   const { name, tokens } = useTheme();
-  const { MoonFace } = useCardSkins();
   const { size, colour, shadow, gradient } = tokens;
   const side = size.ringWidth;
   const r = side / 2;
@@ -94,7 +93,7 @@ export const GoalRing = memo(function GoalRing({
           {sector !== null && <Path d={sector} fill={colours.lit} testID="ring-sector" />}
         </Svg>
       )}
-      {spooky && MoonFace !== undefined && <MoonFace pct={pct} size={side} />}
+      {spooky && <MoonFace pct={pct} size={side} />}
       {shadow.ring.length > 0 && (
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: r, boxShadow: [...shadow.ring] }]} />
       )}

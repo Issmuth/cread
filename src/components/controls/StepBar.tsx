@@ -10,11 +10,16 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
-import { backgroundStyle } from './background';
+import { ProgressBar } from './ProgressBar';
+
+/** The Prototype's fill shares: 17, 33, 50, 67, 83, 100 % for steps 1 to 6 of 6. */
+export function stepPct(step: number, total: number): number {
+  return Math.round((100 * step) / total);
+}
 
 /** The Prototype's fill widths: 17%, 33%, 50%, 67%, 83%, 100% for steps 1 to 6 of 6. */
 export function stepFill(step: number, total: number): `${number}%` {
-  return `${Math.round((100 * step) / total)}%`;
+  return `${stepPct(step, total)}%`;
 }
 
 export interface StepBarProps {
@@ -59,31 +64,13 @@ export const StepBar = memo(function StepBar({
       ]}
     >
       <View style={column}>{back}</View>
-      <View
-        accessible={!editing}
-        accessibilityRole="image"
-        accessibilityLabel={accessibilityLabel}
-        accessibilityElementsHidden={editing}
-        importantForAccessibility={editing ? 'no-hide-descendants' : 'auto'}
-        style={[
-          styles.bar,
-          {
-            height: s.obTopBarHeight,
-            borderRadius: s.obTopBarBorderRadius,
-            boxShadow: tokens.shadow.obTopBar,
-          },
-          backgroundStyle(tokens.gradient.obTopBar),
-          hidden,
-        ]}
-      >
-        <View
-          style={[
-            styles.fill,
-            { width: stepFill(step, total), borderRadius: s.barIBorderRadius },
-            backgroundStyle(tokens.gradient.obTopBarI),
-          ]}
-        />
-      </View>
+      <ProgressBar
+        pct={stepPct(step, total)}
+        tone="obTop"
+        size="obTop"
+        accessibilityLabel={editing ? undefined : accessibilityLabel}
+        style={[styles.bar, hidden]}
+      />
       <View
         style={[column, hidden]}
         importantForAccessibility={editing ? 'no-hide-descendants' : 'auto'}
@@ -100,10 +87,8 @@ export const StepBar = memo(function StepBar({
 const styles = StyleSheet.create({
   // display: grid; grid-template-columns: 44px 1fr 44px; align-items: center
   top: { flexDirection: 'row', alignItems: 'center' },
-  // .bar { overflow: hidden }
-  bar: { flex: 1, overflow: 'hidden' },
-  // .bar i { display: block; height: 100% }
-  fill: { height: '100%' },
+  // the bar takes the middle column
+  bar: { flex: 1 },
   count: { textAlign: 'center' },
   // visibility: hidden
   hidden: { opacity: 0 },

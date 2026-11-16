@@ -18,6 +18,10 @@ import { ToggleRow } from './ToggleRow';
 import { buttonTextStyle, controlSizes } from './useControlSizes';
 import { hitSlopFor } from './useHitSlop';
 
+// A spooky coal button is a Liquid_Element, which runs only on a focused screen; outside a
+// navigator every screen counts as focused.
+jest.mock('expo-router', () => ({ useIsFocused: () => true }));
+
 interface Json {
   readonly props: Record<string, unknown>;
   readonly children: readonly (Json | string)[] | null;

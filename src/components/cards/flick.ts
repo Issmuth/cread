@@ -62,6 +62,34 @@ export function cubicBezier(x1: number, y1: number, x2: number, y2: number, t: n
   return ((ay * s + by) * s + cy) * s;
 }
 
+/**
+ * The Spooky_Theme flame guttering (68.6), spooky.css:
+ *
+ *   .gutter .flame { animation: gutter .18s linear infinite alternate }
+ *   @keyframes gutter { from { transform: scale(.78,.6) rotate(-7deg); opacity: .75 }
+ *                       to { transform: scale(.9,.72) rotate(6deg); opacity: .95 } }
+ */
+export const GUTTER_MS = 180;
+
+export interface GutterPose extends FlickPose {
+  readonly opacity: number;
+}
+
+const GUTTER_FROM: GutterPose = { scaleX: 0.78, scaleY: 0.6, rotate: -7, opacity: 0.75 };
+const GUTTER_TO: GutterPose = { scaleX: 0.9, scaleY: 0.72, rotate: 6, opacity: 0.95 };
+
+/** The guttering flame at `t` from 0 (`from`) to 1 (`to`); the alternation runs `t` back and forth. */
+export function gutterPose(t: number): GutterPose {
+  'worklet';
+  const e = Math.min(1, Math.max(0, t));
+  return {
+    scaleX: GUTTER_FROM.scaleX + (GUTTER_TO.scaleX - GUTTER_FROM.scaleX) * e,
+    scaleY: GUTTER_FROM.scaleY + (GUTTER_TO.scaleY - GUTTER_FROM.scaleY) * e,
+    rotate: GUTTER_FROM.rotate + (GUTTER_TO.rotate - GUTTER_FROM.rotate) * e,
+    opacity: GUTTER_FROM.opacity + (GUTTER_TO.opacity - GUTTER_FROM.opacity) * e,
+  };
+}
+
 /** The flame's pose at `phase` in [0, 1) of the cycle. */
 export function flickPose(phase: number): FlickPose {
   'worklet';

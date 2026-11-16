@@ -98,6 +98,8 @@ describe('Spine (Requirement 14)', () => {
   });
 
   test('in a Niche ended by the bookend a leaning Spine stands upright', async () => {
+    // the bookend ends a Niche after dark only (`.spooky .niche.ended .spine.lean`)
+    useThemeStore.getState().update({ name: 'spooky' });
     await draw(
       <Niche mode="fixed" ended>
         <Spine book={{ ...JEKYLL, lean: true }} testID="spine" />

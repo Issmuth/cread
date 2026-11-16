@@ -14,8 +14,11 @@
  * - `fixed`: a Shelf_Screen plank in Spines view, filled by the Shelf_Layout: no scroll, no shade.
  * - `covers`: a Shelf_Screen plank in Covers view (`.home` height, 6 pt padding, `space-around`).
  *
- * The Spooky_Theme plaster wall, oak plank and bookend (68.4, 68.5) are task 8.5: the token overrides
- * already apply here, and `ended` is the seam that straightens a leaning Spine beside the bookend.
+ * Under the Spooky_Theme the Niche is a bare plaster wall with the top of a pale oak plank along its
+ * foot, under a dark vignette (`.spooky .niche`, 68.4, 8.9). An `ended` Niche (a short Niche of
+ * finished Spines, or the Shelf_Screen's last plank with room, `lastPlankEnded`) ends its row with
+ * the bookend and the skull and stands a leaning Spine upright (`.niche.ended`, 68.5, 14.6), under
+ * the Spooky_Theme only.
  */
 import { memo, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
@@ -23,11 +26,13 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 
 import { backgroundStyle } from '@/components/controls/background';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
-import { useTokens } from '@/theme/ThemeProvider';
+import { useTheme } from '@/theme/ThemeProvider';
+import type { GradientToken } from '@/theme/types';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
 
-import { CssLayerSvg } from './CssLayerSvg';
+import { CssBackground } from './CssBackground';
 import { NicheContext, type NicheContextValue, type NicheVariant } from './nicheContext';
+import { NicheEnd } from './NicheEnd';
 import { scrollRowEnds } from './nicheGeometry';
 import { Surface } from './Surface';
 import { useNicheScroll } from './useNicheScroll';
@@ -39,7 +44,7 @@ export interface NicheProps {
   readonly mode?: NicheMode;
   /** Follows a Ledge in the same bookcase: square top corners. */
   readonly joined?: boolean;
-  /** Ended by the Spooky_Theme bookend (68.5, task 8.5). */
+  /** Ended by the Spooky_Theme bookend and skull (68.5). */
   readonly ended?: boolean;
   /** Announced as a group, as `role="group" aria-label` on the Their_Shelf Niches. */
   readonly accessibilityLabel?: string;
@@ -49,6 +54,8 @@ export interface NicheProps {
 
 /** `.niche::before` / `::after { transition: opacity .2s }`. */
 const SHADE_MS = 200;
+/** The Surface paints no background of its own: `CssBackground` paints every layer. */
+const NO_BACKGROUND: GradientToken = [];
 
 function Shade({ side, on, style }: { side: 'less' | 'more'; on: boolean; style: ViewStyle }) {
   const calm = useMotionPolicy();
@@ -71,17 +78,19 @@ export const Niche = memo(function Niche({
   variant: variantProp = 'tall',
   mode = 'scroll',
   joined = false,
-  ended = false,
+  ended: endedProp = false,
   accessibilityLabel,
   children,
   testID,
 }: NicheProps) {
-  const tokens = useTokens();
+  const { name: theme, tokens } = useTheme();
   const s = tokens.size;
   const variant: NicheVariant = mode === 'covers' ? 'home' : variantProp;
   const scrolls = mode === 'scroll';
   const scroll = useNicheScroll(s.nichePaddingHorizontal);
   const [width, setWidth] = useState(0);
+  // `spookyDress` ends only a plank of Spines; `.spooky .niche.ended` applies after dark only
+  const ended = endedProp && theme === 'spooky' && mode !== 'covers';
 
   const height = variant === 'home' ? s.nicheHomeHeight : variant === 'short' ? s.nicheShortHeight : s.nicheHeight;
   const innerHeight = height - s.nicheBorderTopWidth - s.nicheBorderBottomWidth;
@@ -97,8 +106,6 @@ export const Niche = memo(function Niche({
     return {
       radii: { tl: top, tr: joined ? 0 : s.nicheBorderTopRightRadius, br: s.nicheBorderBottomRightRadius, bl: s.nicheBorderBottomLeftRadius },
       border: { top: s.nicheBorderTopWidth, right: s.nicheBorderRightWidth, bottom: s.nicheBorderBottomWidth, left: s.nicheBorderLeftWidth },
-      // The layers `backgroundStyle` cannot place: stops at `calc()` positions.
-      floor: tokens.gradient.niche.filter((l) => l.kind === 'linear' && l.stops.some((st) => st.positions.some((p) => p.includes('calc(')))),
       ends: scrollRowEnds(s),
       shadeLess: { width: s.nicheBeforeWidth, ...backgroundStyle(tokens.gradient.nicheBefore) },
       shadeMore: { width: s.nicheAfterWidth, ...backgroundStyle(tokens.gradient.nicheAfter) },
@@ -106,6 +113,7 @@ export const Niche = memo(function Niche({
   }, [joined, s, tokens]);
 
   const row: ViewStyle[] = [styles.row, { gap: s.nicheGap, height: innerHeight }];
+  const end = ended ? <NicheEnd testID="niche-end" /> : null;
   let content: ReactNode;
   if (scrolls) {
     content = (
@@ -123,6 +131,7 @@ export const Niche = memo(function Niche({
           testID={testID === undefined ? undefined : `${testID}-scroll`}
         >
           {children}
+          {end}
         </ScrollView>
         <Shade side="less" on={scroll.shades.less} style={look.shadeLess} />
         <Shade side="more" on={scroll.shades.more} style={look.shadeMore} />
@@ -131,7 +140,12 @@ export const Niche = memo(function Niche({
   } else if (mode === 'covers') {
     content = <View style={[...row, styles.covers, { paddingHorizontal: s.bookcaseFullNicheCoversPaddingHorizontal }]}>{children}</View>;
   } else {
-    content = <View style={[...row, { paddingHorizontal: s.nichePaddingHorizontal }]}>{children}</View>;
+    content = (
+      <View style={[...row, { paddingHorizontal: s.nichePaddingHorizontal }]}>
+        {children}
+        {end}
+      </View>
+    );
   }
 
   return (
@@ -141,7 +155,7 @@ export const Niche = memo(function Niche({
         radii={look.radii}
         border={look.border}
         borderColour={tokens.colour.nicheBorderColor}
-        background={tokens.gradient.niche}
+        background={NO_BACKGROUND}
         shadow={tokens.shadow.niche}
         style={{ height }}
         viewProps={{
@@ -149,7 +163,7 @@ export const Niche = memo(function Niche({
           accessibilityLabel,
           role: accessibilityLabel === undefined ? undefined : 'group',
         }}
-        under={look.floor.length > 0 ? <CssLayerSvg layers={look.floor} width={innerWidth} height={innerHeight} /> : null}
+        under={<CssBackground layers={tokens.gradient.niche} width={innerWidth} height={innerHeight} testID="niche-wall" />}
       >
         {content}
       </Surface>

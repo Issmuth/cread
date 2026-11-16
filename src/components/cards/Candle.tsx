@@ -1,6 +1,6 @@
 /**
- * `Candle`: the streak candle (`.candle`, `.dish`), app.css:434-443, spooky.css:150-151 (12.1, 12.4,
- * 12.7, 12.8).
+ * `Candle`: the streak candle (`.candle`, `.dish`), app.css:434-443, spooky.css:150-161 (12.1, 12.4,
+ * 12.7, 12.8, 68.6).
  *
  *   .candle{width:46px;height:150px}                      .done-top .candle{height:112px}
  *   .candle::before{inset:0;border-radius:7px 7px 3px 3px;border:1.5px dashed rgba(234,223,202,.16)}
@@ -9,22 +9,29 @@
  *   .candle .flame{bottom:calc(var(--left,60)*1% + 6px)}
  *   .dish{width:92px;height:12px;margin:0 auto;border-radius:3px 3px 12px 12px}
  *   .spooky .candle .wax::after{left:3px;right:3px;top:-3px;height:7px;border-radius:50%;background:radial-gradient(...)}
+ *   .liquid .candle.liq .wax{background:none;box-shadow:none}  .liquid .candle.liq .flame{bottom:calc(var(--left,60)*1% + 2px)}
  *
  * The wax covers the dashed outline, so the outline shows only over the burned part. The state comes
  * from `useCandleState` (Streak, Chapter_Done), `LAPSED_CANDLE` (Lapsed) or the Welcome_Screen's
- * fixed 72 % lit candle. Under the Spooky_Theme a `CandleWax` skin (the Liquid_Renderer, task 8.2)
- * replaces the wax, outline and wick, and the flame then sits 2 pt above the wax (spooky.css:127).
+ * fixed 72 % lit candle. Under the Spooky_Theme the wax takes the spooky colours and its molten pool,
+ * three smoke puffs rise (`CandleSmoke`), and the column is a Liquid_Element that melts in runs: once
+ * the Liquid_Renderer draws, the wax, pool, wick and outline give way to its picture and the flame
+ * sits 2 pt above the wax, on the drawn wick (70.4). A `CandleGutter` box gutters the flame.
  */
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
-import type { CandleState } from '@/domain';
 import { backgroundStyle } from '@/components/controls/background';
+import { LiquidCanvas } from '@/components/liquid/LiquidCanvas';
+import { useLiquidIndex } from '@/components/liquid/liquidIndex';
+import { useLiquidElement } from '@/components/liquid/useLiquidElement';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
+import type { CandleState } from '@/domain';
 import { useTheme } from '@/theme/ThemeProvider';
 
 import { CandleFlame } from './CandleFlame';
-import { useCardSkins } from './CardSkins';
+import { CandleSmoke } from './CandleSmoke';
 import { RadialPaint } from './RadialPaint';
 
 /** `bottom: calc(var(--left)*1% + 6px)`; `+ 2px` while the Liquid_Renderer draws the wax. */
@@ -44,16 +51,47 @@ export interface CandleProps {
   readonly testID?: string;
 }
 
+interface ColumnProps {
+  readonly index: number;
+  readonly width: number;
+  readonly height: number;
+  readonly waxHeight: number;
+  readonly lit: boolean;
+  /** The plain wax, pool, wick and outline. */
+  readonly wax: ReactNode;
+}
+
+/** The Spooky_Theme column: the wax as a Liquid_Element, the flame on its wick, and the smoke. */
+const LiquidCandle = memo(function LiquidCandle({ index, width, height, waxHeight, lit, wax }: ColumnProps) {
+  const liquid = useLiquidElement({ kind: 'candle', index, waxHeight });
+  const plain = useAnimatedStyle(() => ({ opacity: 1 - liquid.live.get() }));
+  // the flame moves from 6 pt to 2 pt above the wax once the drawn wick is there
+  const onWick = useAnimatedStyle(() => ({ transform: [{ translateY: (FLAME_LIFT - LIQUID_FLAME_LIFT) * liquid.live.get() }] }));
+  return (
+    <Animated.View ref={liquid.ref} collapsable={false} onLayout={liquid.onLayout} style={{ width, height }}>
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, plain]}>
+        {wax}
+      </Animated.View>
+      <LiquidCanvas handle={liquid} />
+      {lit && (
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, onWick]}>
+          <CandleFlame bottom={waxHeight + FLAME_LIFT} />
+        </Animated.View>
+      )}
+      <CandleSmoke waxHeight={waxHeight} />
+    </Animated.View>
+  );
+});
+
 export const Candle = memo(function Candle({ state, short = false, dish = false, style, testID }: CandleProps) {
   const { name, tokens } = useTheme();
-  const { CandleWax } = useCardSkins();
+  const index = useLiquidIndex('candle');
   const { size, colour, shadow, gradient } = tokens;
   const spooky = name === 'spooky';
   const width = size.candleWidth;
   const height = short ? size.doneTopCandleHeight : size.candleHeight;
   const waxPct = Math.min(100, Math.max(0, state.waxPct));
   const waxHeight = (height * waxPct) / 100;
-  const liquid = spooky && CandleWax !== undefined;
   const radii = {
     borderTopLeftRadius: size.candleWaxBorderTopLeftRadius,
     borderTopRightRadius: size.candleWaxBorderTopRightRadius,
@@ -63,64 +101,61 @@ export const Candle = memo(function Candle({ state, short = false, dish = false,
   const poolWidth = width - size.candleWaxAfterLeft - size.candleWaxAfterRight;
   const poolHeight = size.candleWaxAfterHeight;
 
+  const wax = (
+    <>
+      <View
+        style={[
+          StyleSheet.absoluteFill,
+          radii,
+          {
+            borderStyle: 'dashed',
+            borderWidth: size.candleBeforeBorderWidth,
+            borderColor: colour.candleBeforeBorderColor,
+          },
+        ]}
+      />
+      <View
+        testID="candle-wax"
+        style={[styles.wax, radii, { height: waxHeight, boxShadow: [...shadow.candleWax] }, backgroundStyle(gradient.candleWax)]}
+      >
+        {spooky && (
+          <View style={[styles.abs, { left: size.candleWaxAfterLeft, top: size.candleWaxAfterTop, width: poolWidth, height: poolHeight }]}>
+            <RadialPaint
+              width={poolWidth}
+              height={poolHeight}
+              d={`M0 ${poolHeight / 2} A${poolWidth / 2} ${poolHeight / 2} 0 1 1 ${poolWidth} ${poolHeight / 2} A${poolWidth / 2} ${poolHeight / 2} 0 1 1 0 ${poolHeight / 2} Z`}
+              layers={gradient.candleWaxAfter}
+            />
+          </View>
+        )}
+        <View
+          testID="candle-wick"
+          style={[
+            styles.wick,
+            {
+              top: size.candleWaxBeforeTop,
+              width: size.candleWaxBeforeWidth,
+              height: size.candleWaxBeforeHeight,
+              marginLeft: size.candleWaxBeforeMarginLeft,
+              borderRadius: size.candleWaxBeforeBorderRadius,
+              backgroundColor: colour.candleWaxBeforeBackground,
+            },
+          ]}
+        />
+      </View>
+    </>
+  );
+
   return (
     <View {...HIDDEN_FROM_SCREEN_READERS} style={[styles.stand, style]} testID={testID}>
-      <View style={{ width, height }}>
-        {liquid ? (
-          <CandleWax state={state} width={width} height={height} />
-        ) : (
-          <>
-            <View
-              style={[
-                StyleSheet.absoluteFill,
-                radii,
-                {
-                  borderStyle: 'dashed',
-                  borderWidth: size.candleBeforeBorderWidth,
-                  borderColor: colour.candleBeforeBorderColor,
-                },
-              ]}
-            />
-            <View
-              testID="candle-wax"
-              style={[
-                styles.wax,
-                radii,
-                { height: waxHeight, boxShadow: [...shadow.candleWax] },
-                backgroundStyle(gradient.candleWax),
-              ]}
-            >
-              {spooky && (
-                <View
-                  style={[styles.abs, { left: size.candleWaxAfterLeft, top: size.candleWaxAfterTop, width: poolWidth, height: poolHeight }]}
-                >
-                  <RadialPaint
-                    width={poolWidth}
-                    height={poolHeight}
-                    d={`M0 ${poolHeight / 2} A${poolWidth / 2} ${poolHeight / 2} 0 1 1 ${poolWidth} ${poolHeight / 2} A${poolWidth / 2} ${poolHeight / 2} 0 1 1 0 ${poolHeight / 2} Z`}
-                    layers={gradient.candleWaxAfter}
-                  />
-                </View>
-              )}
-              <View
-                testID="candle-wick"
-                style={[
-                  styles.wick,
-                  {
-                    top: size.candleWaxBeforeTop,
-                    width: size.candleWaxBeforeWidth,
-                    height: size.candleWaxBeforeHeight,
-                    marginLeft: size.candleWaxBeforeMarginLeft,
-                    borderRadius: size.candleWaxBeforeBorderRadius,
-                    backgroundColor: colour.candleWaxBeforeBackground,
-                  },
-                ]}
-              />
-            </View>
-          </>
-        )}
-        {state.lit && <CandleFlame bottom={waxHeight + (liquid ? LIQUID_FLAME_LIFT : FLAME_LIFT)} />}
-      </View>
+      {spooky ? (
+        <LiquidCandle index={index} width={width} height={height} waxHeight={waxHeight} lit={state.lit} wax={wax} />
+      ) : (
+        <View style={{ width, height }}>
+          {wax}
+          {state.lit && <CandleFlame bottom={waxHeight + FLAME_LIFT} />}
+        </View>
+      )}
       {dish && (
         <View
           testID="candle-dish"

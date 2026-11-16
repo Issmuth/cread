@@ -1,14 +1,8 @@
 export { backgroundStyle, splitShadow, type BackgroundStyle, type SplitShadow } from './background';
 export { BlockHead, type BlockHeadAction, type BlockHeadProps } from './BlockHead';
+export { BloodButtonFace, type BloodButtonFaceProps } from './BloodButtonFace';
 export { Button, type ButtonProps } from './Button';
 export type { ButtonSize, FullVariant, SmallVariant } from './buttonLook';
-export {
-    ControlSkinsProvider,
-    useControlSkins,
-    type BloodFaceProps,
-    type ControlSkins,
-    type EyeThumbProps
-} from './ControlSkins';
 export {
     ConfirmButton,
     DoneButton,
@@ -27,6 +21,8 @@ export {
     type DoneStateKind
 } from './doneMachine';
 export { Eyebrow, type EyebrowProps } from './Eyebrow';
+export { eyeOffset, glanceTick, lookAt, lookPoint, noteTouch, resetEyeLook, useEyeGlances, type LookPoint } from './eyeLook';
+export { eyeReach, EyeThumb, type EyeThumbProps } from './EyeThumb';
 export { Field, FieldHint, type FieldHintProps, type FieldProps, type HintTone } from './Field';
 export { FieldInput, useNativeText, type FieldInputProps } from './FieldInput';
 export { IconButton, type IconButtonProps, type IconButtonVariant } from './IconButton';
@@ -36,11 +32,12 @@ export { OrDivider, type OrDividerProps } from './OrDivider';
 export { PasswordField, type PasswordFieldProps } from './PasswordField';
 export { PickChip, type PickChipProps } from './PickChip';
 export { Pips, type PipsProps } from './Pips';
+export { ProgressBar, type BarSize, type BarTone, type ProgressBarProps } from './ProgressBar';
 export { SearchField, type SearchFieldProps } from './SearchField';
 export { Segmented, type SegmentedProps, type SegmentOption } from './Segmented';
 export { SettingRow, type SettingRowProps, type SettingTone } from './SettingRow';
 export { Stat, Stats, type StatItem, type StatsProps } from './Stats';
-export { StepBar, stepFill, type StepBarProps } from './StepBar';
+export { StepBar, stepFill, stepPct, type StepBarProps } from './StepBar';
 export { Stepper, stepValue, type StepperProps } from './Stepper';
 export { Switch, type SwitchProps } from './Switch';
 export { TextLink, type TextLinkProps } from './TextLink';
