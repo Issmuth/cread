@@ -284,7 +284,7 @@ Notes for every task:
     - Fail on a page-length band or round-trip violation
     - _Requirements: 35.1, 35.2, 35.3, 35.4, 35.5, 35.6, 36.1_
 
-  - [ ] 5.3 Generate the Icon_Set and Vector_Art modules
+  - [x] 5.3 Generate the Icon_Set and Vector_Art modules
     - Generate the 43 typed icon components from the symbol sheet, with a union type of names, and the Vector_Art modules (skull, bookend, bat, room arch art, signatures, Ornaments)
     - _Requirements: 7.1, 7.3, 7.7_
 
