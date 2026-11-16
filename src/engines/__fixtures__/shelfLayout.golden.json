@@ -1,0 +1,2721 @@
+{
+ "books": [
+  {
+   "key": "sleepyhollow",
+   "t": "Sleepy Hollow",
+   "a": "Irving",
+   "w": 34,
+   "h": 140
+  },
+  {
+   "key": "timemachine",
+   "t": "Time Machine",
+   "a": "Wells",
+   "w": 28,
+   "h": 132
+  },
+  {
+   "key": "jekyll",
+   "t": "Jekyll & Hyde",
+   "a": "Stevenson",
+   "w": 30,
+   "h": 138
+  },
+  {
+   "key": "carol",
+   "t": "Christmas Carol",
+   "a": "Dickens",
+   "w": 32,
+   "h": 144
+  },
+  {
+   "key": "wallpaper",
+   "t": "Yellow Wallpaper",
+   "a": "Gilman",
+   "w": 28,
+   "h": 146
+  },
+  {
+   "key": "mummy",
+   "t": "Green Mummy",
+   "a": "Hume",
+   "w": 30,
+   "h": 134
+  },
+  {
+   "key": "amontillado",
+   "t": "Amontillado",
+   "a": "Poe",
+   "w": 24,
+   "h": 128
+  },
+  {
+   "key": "crime",
+   "t": "Crime and Punishment",
+   "a": "Dostoevsky",
+   "w": 38,
+   "h": 144
+  },
+  {
+   "key": "reddeath",
+   "t": "Red Death",
+   "a": "Poe",
+   "w": 24,
+   "h": 124
+  },
+  {
+   "key": "pride",
+   "t": "Pride and Prejudice",
+   "a": "Austen",
+   "w": 34,
+   "h": 140
+  },
+  {
+   "key": "callwild",
+   "t": "Call of the Wild",
+   "a": "London",
+   "w": 26,
+   "h": 132
+  },
+  {
+   "key": "treasure",
+   "t": "Treasure Island",
+   "a": "Stevenson",
+   "w": 30,
+   "h": 146
+  },
+  {
+   "key": "kidnapped",
+   "t": "Kidnapped",
+   "a": "Stevenson",
+   "w": 30,
+   "h": 132
+  },
+  {
+   "key": "peterpan",
+   "t": "Peter Pan",
+   "a": "Barrie",
+   "w": 28,
+   "h": 136
+  },
+  {
+   "key": "emma",
+   "t": "Emma",
+   "a": "Austen",
+   "w": 36,
+   "h": 136
+  },
+  {
+   "key": "sherlock",
+   "t": "Sherlock Holmes",
+   "a": "Doyle",
+   "w": 32,
+   "h": 144
+  },
+  {
+   "key": "frankenstein",
+   "t": "Frankenstein",
+   "a": "Shelley",
+   "w": 34,
+   "h": 136
+  },
+  {
+   "key": "usher",
+   "t": "House of Usher",
+   "a": "Poe",
+   "w": 30,
+   "h": 144
+  },
+  {
+   "key": "carmilla",
+   "t": "Carmilla",
+   "a": "Le Fanu",
+   "w": 24,
+   "h": 130
+  },
+  {
+   "key": "vampyre",
+   "t": "The Vampyre",
+   "a": "Polidori",
+   "w": 22,
+   "h": 122
+  },
+  {
+   "key": "dracula",
+   "t": "Dracula",
+   "a": "Stoker",
+   "w": 38,
+   "h": 142
+  },
+  {
+   "key": "hound",
+   "t": "Baskervilles",
+   "a": "Doyle",
+   "w": 30,
+   "h": 136
+  },
+  {
+   "key": "littlewomen",
+   "t": "Little Women",
+   "a": "Alcott",
+   "w": 36,
+   "h": 138
+  },
+  {
+   "key": "oz",
+   "t": "Wizard of Oz",
+   "a": "Baum",
+   "w": 30,
+   "h": 140
+  },
+  {
+   "key": "janeeyre",
+   "t": "Jane Eyre",
+   "a": "Brontë",
+   "w": 34,
+   "h": 130
+  },
+  {
+   "key": "moonstone",
+   "t": "The Moonstone",
+   "a": "Collins",
+   "w": 38,
+   "h": 144
+  },
+  {
+   "key": "womanwhite",
+   "t": "Woman in White",
+   "a": "Collins",
+   "w": 38,
+   "h": 142
+  },
+  {
+   "key": "annakarenina",
+   "t": "Anna Karenina",
+   "a": "Tolstoy",
+   "w": 40,
+   "h": 146
+  },
+  {
+   "key": "dubliners",
+   "t": "Dubliners",
+   "a": "Joyce",
+   "w": 28,
+   "h": 134
+  },
+  {
+   "key": "heartdark",
+   "t": "Heart of Darkness",
+   "a": "Conrad",
+   "w": 24,
+   "h": 140
+  },
+  {
+   "key": "moreau",
+   "t": "Dr Moreau",
+   "a": "Wells",
+   "w": 26,
+   "h": 128
+  },
+  {
+   "key": "invisible",
+   "t": "Invisible Man",
+   "a": "Wells",
+   "w": 28,
+   "h": 130
+  },
+  {
+   "key": "eightydays",
+   "t": "Eighty Days",
+   "a": "Verne",
+   "w": 30,
+   "h": 138
+  },
+  {
+   "key": "gatsby",
+   "t": "Great Gatsby",
+   "a": "Fitzgerald",
+   "w": 26,
+   "h": 138
+  },
+  {
+   "key": "northanger",
+   "t": "Northanger Abbey",
+   "a": "Austen",
+   "w": 30,
+   "h": 146
+  },
+  {
+   "key": "junglebook",
+   "t": "Jungle Book",
+   "a": "Kipling",
+   "w": 32,
+   "h": 142
+  }
+ ],
+ "layouts": {
+  "0:spines:353": {
+   "order": [
+    "junglebook",
+    "northanger",
+    "gatsby",
+    "eightydays",
+    "invisible",
+    "moreau",
+    "heartdark",
+    "dubliners",
+    "annakarenina",
+    "womanwhite",
+    "moonstone",
+    "janeeyre",
+    "oz",
+    "littlewomen",
+    "hound",
+    "dracula",
+    "vampyre",
+    "carmilla",
+    "usher",
+    "frankenstein",
+    "sherlock",
+    "emma",
+    "peterpan",
+    "kidnapped",
+    "treasure",
+    "callwild",
+    "pride",
+    "reddeath",
+    "crime",
+    "amontillado",
+    "mummy",
+    "wallpaper",
+    "carol",
+    "jekyll",
+    "timemachine",
+    "sleepyhollow"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "junglebook",
+      "northanger",
+      "gatsby",
+      "eightydays",
+      "invisible",
+      "moreau",
+      "heartdark",
+      "dubliners",
+      "annakarenina"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 22
+    },
+    {
+     "stand": [
+      "womanwhite",
+      "moonstone",
+      "janeeyre"
+     ],
+     "pile": [
+      "oz",
+      "littlewomen",
+      "hound"
+     ],
+     "lean": false,
+     "free": 30
+    },
+    {
+     "stand": [
+      "dracula",
+      "vampyre",
+      "carmilla",
+      "usher",
+      "frankenstein",
+      "sherlock",
+      "emma",
+      "peterpan"
+     ],
+     "pile": [],
+     "lean": true,
+     "free": 21
+    },
+    {
+     "stand": [
+      "kidnapped",
+      "treasure",
+      "callwild",
+      "pride",
+      "reddeath",
+      "crime",
+      "amontillado",
+      "mummy",
+      "wallpaper"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 22
+    },
+    {
+     "stand": [
+      "carol",
+      "jekyll",
+      "timemachine",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 177
+    }
+   ]
+  },
+  "0:spines:0": {
+   "order": [
+    "junglebook",
+    "northanger",
+    "gatsby",
+    "eightydays",
+    "invisible",
+    "moreau",
+    "heartdark",
+    "dubliners",
+    "annakarenina",
+    "womanwhite",
+    "moonstone",
+    "janeeyre",
+    "oz",
+    "littlewomen",
+    "hound",
+    "dracula",
+    "vampyre",
+    "carmilla",
+    "usher",
+    "frankenstein",
+    "sherlock",
+    "emma",
+    "peterpan",
+    "kidnapped",
+    "treasure",
+    "callwild",
+    "pride",
+    "reddeath",
+    "crime",
+    "amontillado",
+    "mummy",
+    "wallpaper",
+    "carol",
+    "jekyll",
+    "timemachine",
+    "sleepyhollow"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "junglebook",
+      "northanger",
+      "gatsby",
+      "eightydays",
+      "invisible",
+      "moreau",
+      "heartdark",
+      "dubliners",
+      "annakarenina"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 22
+    },
+    {
+     "stand": [
+      "womanwhite",
+      "moonstone",
+      "janeeyre"
+     ],
+     "pile": [
+      "oz",
+      "littlewomen",
+      "hound"
+     ],
+     "lean": false,
+     "free": 30
+    },
+    {
+     "stand": [
+      "dracula",
+      "vampyre",
+      "carmilla",
+      "usher",
+      "frankenstein",
+      "sherlock",
+      "emma",
+      "peterpan"
+     ],
+     "pile": [],
+     "lean": true,
+     "free": 21
+    },
+    {
+     "stand": [
+      "kidnapped",
+      "treasure",
+      "callwild",
+      "pride",
+      "reddeath",
+      "crime",
+      "amontillado",
+      "mummy",
+      "wallpaper"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 22
+    },
+    {
+     "stand": [
+      "carol",
+      "jekyll",
+      "timemachine",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 177
+    }
+   ]
+  },
+  "0:spines:390": {
+   "order": [
+    "junglebook",
+    "northanger",
+    "gatsby",
+    "eightydays",
+    "invisible",
+    "moreau",
+    "heartdark",
+    "dubliners",
+    "annakarenina",
+    "womanwhite",
+    "moonstone",
+    "janeeyre",
+    "oz",
+    "littlewomen",
+    "hound",
+    "dracula",
+    "vampyre",
+    "carmilla",
+    "usher",
+    "frankenstein",
+    "sherlock",
+    "emma",
+    "peterpan",
+    "kidnapped",
+    "treasure",
+    "callwild",
+    "pride",
+    "reddeath",
+    "crime",
+    "amontillado",
+    "mummy",
+    "wallpaper",
+    "carol",
+    "jekyll",
+    "timemachine",
+    "sleepyhollow"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "junglebook",
+      "northanger",
+      "gatsby",
+      "eightydays",
+      "invisible",
+      "moreau",
+      "heartdark",
+      "dubliners",
+      "annakarenina",
+      "womanwhite"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 18
+    },
+    {
+     "stand": [
+      "moonstone",
+      "janeeyre",
+      "oz",
+      "littlewomen",
+      "hound"
+     ],
+     "pile": [
+      "dracula",
+      "vampyre",
+      "carmilla"
+     ],
+     "lean": false,
+     "free": 3
+    },
+    {
+     "stand": [
+      "usher",
+      "frankenstein",
+      "sherlock",
+      "emma",
+      "peterpan",
+      "kidnapped",
+      "treasure",
+      "callwild",
+      "pride"
+     ],
+     "pile": [],
+     "lean": true,
+     "free": 19
+    },
+    {
+     "stand": [
+      "reddeath",
+      "crime",
+      "amontillado",
+      "mummy",
+      "wallpaper",
+      "carol",
+      "jekyll",
+      "timemachine",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 55
+    }
+   ]
+  },
+  "0:covers:353": {
+   "order": [
+    "junglebook",
+    "northanger",
+    "gatsby",
+    "eightydays",
+    "invisible",
+    "moreau",
+    "heartdark",
+    "dubliners",
+    "annakarenina",
+    "womanwhite",
+    "moonstone",
+    "janeeyre",
+    "oz",
+    "littlewomen",
+    "hound",
+    "dracula",
+    "vampyre",
+    "carmilla",
+    "usher",
+    "frankenstein",
+    "sherlock",
+    "emma",
+    "peterpan",
+    "kidnapped",
+    "treasure",
+    "callwild",
+    "pride",
+    "reddeath",
+    "crime",
+    "amontillado",
+    "mummy",
+    "wallpaper",
+    "carol",
+    "jekyll",
+    "timemachine",
+    "sleepyhollow"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "junglebook",
+      "northanger",
+      "gatsby"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "eightydays",
+      "invisible",
+      "moreau"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "heartdark",
+      "dubliners",
+      "annakarenina"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "womanwhite",
+      "moonstone",
+      "janeeyre"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "oz",
+      "littlewomen",
+      "hound"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dracula",
+      "vampyre",
+      "carmilla"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "usher",
+      "frankenstein",
+      "sherlock"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "emma",
+      "peterpan",
+      "kidnapped"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "treasure",
+      "callwild",
+      "pride"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "reddeath",
+      "crime",
+      "amontillado"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "mummy",
+      "wallpaper",
+      "carol"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "jekyll",
+      "timemachine",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    }
+   ]
+  },
+  "0:covers:0": {
+   "order": [
+    "junglebook",
+    "northanger",
+    "gatsby",
+    "eightydays",
+    "invisible",
+    "moreau",
+    "heartdark",
+    "dubliners",
+    "annakarenina",
+    "womanwhite",
+    "moonstone",
+    "janeeyre",
+    "oz",
+    "littlewomen",
+    "hound",
+    "dracula",
+    "vampyre",
+    "carmilla",
+    "usher",
+    "frankenstein",
+    "sherlock",
+    "emma",
+    "peterpan",
+    "kidnapped",
+    "treasure",
+    "callwild",
+    "pride",
+    "reddeath",
+    "crime",
+    "amontillado",
+    "mummy",
+    "wallpaper",
+    "carol",
+    "jekyll",
+    "timemachine",
+    "sleepyhollow"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "junglebook",
+      "northanger",
+      "gatsby"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "eightydays",
+      "invisible",
+      "moreau"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "heartdark",
+      "dubliners",
+      "annakarenina"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "womanwhite",
+      "moonstone",
+      "janeeyre"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "oz",
+      "littlewomen",
+      "hound"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dracula",
+      "vampyre",
+      "carmilla"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "usher",
+      "frankenstein",
+      "sherlock"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "emma",
+      "peterpan",
+      "kidnapped"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "treasure",
+      "callwild",
+      "pride"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "reddeath",
+      "crime",
+      "amontillado"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "mummy",
+      "wallpaper",
+      "carol"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "jekyll",
+      "timemachine",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    }
+   ]
+  },
+  "0:covers:390": {
+   "order": [
+    "junglebook",
+    "northanger",
+    "gatsby",
+    "eightydays",
+    "invisible",
+    "moreau",
+    "heartdark",
+    "dubliners",
+    "annakarenina",
+    "womanwhite",
+    "moonstone",
+    "janeeyre",
+    "oz",
+    "littlewomen",
+    "hound",
+    "dracula",
+    "vampyre",
+    "carmilla",
+    "usher",
+    "frankenstein",
+    "sherlock",
+    "emma",
+    "peterpan",
+    "kidnapped",
+    "treasure",
+    "callwild",
+    "pride",
+    "reddeath",
+    "crime",
+    "amontillado",
+    "mummy",
+    "wallpaper",
+    "carol",
+    "jekyll",
+    "timemachine",
+    "sleepyhollow"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "junglebook",
+      "northanger",
+      "gatsby"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "eightydays",
+      "invisible",
+      "moreau"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "heartdark",
+      "dubliners",
+      "annakarenina"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "womanwhite",
+      "moonstone",
+      "janeeyre"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "oz",
+      "littlewomen",
+      "hound"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dracula",
+      "vampyre",
+      "carmilla"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "usher",
+      "frankenstein",
+      "sherlock"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "emma",
+      "peterpan",
+      "kidnapped"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "treasure",
+      "callwild",
+      "pride"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "reddeath",
+      "crime",
+      "amontillado"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "mummy",
+      "wallpaper",
+      "carol"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "jekyll",
+      "timemachine",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    }
+   ]
+  },
+  "1:spines:353": {
+   "order": [
+    "littlewomen",
+    "emma",
+    "northanger",
+    "pride",
+    "peterpan",
+    "oz",
+    "janeeyre",
+    "moonstone",
+    "womanwhite",
+    "heartdark",
+    "carol",
+    "crime",
+    "hound",
+    "sherlock",
+    "gatsby",
+    "wallpaper",
+    "mummy",
+    "sleepyhollow",
+    "dubliners",
+    "junglebook",
+    "carmilla",
+    "callwild",
+    "amontillado",
+    "usher",
+    "reddeath",
+    "vampyre",
+    "frankenstein",
+    "jekyll",
+    "kidnapped",
+    "treasure",
+    "dracula",
+    "annakarenina",
+    "eightydays",
+    "moreau",
+    "invisible",
+    "timemachine"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "littlewomen",
+      "emma",
+      "northanger",
+      "pride",
+      "peterpan",
+      "oz",
+      "janeeyre",
+      "moonstone"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 23
+    },
+    {
+     "stand": [
+      "womanwhite",
+      "heartdark",
+      "carol",
+      "crime"
+     ],
+     "pile": [
+      "hound",
+      "sherlock",
+      "gatsby"
+     ],
+     "lean": false,
+     "free": 5
+    },
+    {
+     "stand": [
+      "wallpaper",
+      "mummy",
+      "sleepyhollow",
+      "dubliners",
+      "junglebook",
+      "carmilla",
+      "callwild",
+      "amontillado",
+      "usher"
+     ],
+     "pile": [],
+     "lean": true,
+     "free": 6
+    },
+    {
+     "stand": [
+      "reddeath",
+      "vampyre",
+      "frankenstein",
+      "jekyll",
+      "kidnapped",
+      "treasure",
+      "dracula",
+      "annakarenina",
+      "eightydays"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 8
+    },
+    {
+     "stand": [
+      "moreau",
+      "invisible",
+      "timemachine"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 222
+    }
+   ]
+  },
+  "1:spines:0": {
+   "order": [
+    "littlewomen",
+    "emma",
+    "northanger",
+    "pride",
+    "peterpan",
+    "oz",
+    "janeeyre",
+    "moonstone",
+    "womanwhite",
+    "heartdark",
+    "carol",
+    "crime",
+    "hound",
+    "sherlock",
+    "gatsby",
+    "wallpaper",
+    "mummy",
+    "sleepyhollow",
+    "dubliners",
+    "junglebook",
+    "carmilla",
+    "callwild",
+    "amontillado",
+    "usher",
+    "reddeath",
+    "vampyre",
+    "frankenstein",
+    "jekyll",
+    "kidnapped",
+    "treasure",
+    "dracula",
+    "annakarenina",
+    "eightydays",
+    "moreau",
+    "invisible",
+    "timemachine"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "littlewomen",
+      "emma",
+      "northanger",
+      "pride",
+      "peterpan",
+      "oz",
+      "janeeyre",
+      "moonstone"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 23
+    },
+    {
+     "stand": [
+      "womanwhite",
+      "heartdark",
+      "carol",
+      "crime"
+     ],
+     "pile": [
+      "hound",
+      "sherlock",
+      "gatsby"
+     ],
+     "lean": false,
+     "free": 5
+    },
+    {
+     "stand": [
+      "wallpaper",
+      "mummy",
+      "sleepyhollow",
+      "dubliners",
+      "junglebook",
+      "carmilla",
+      "callwild",
+      "amontillado",
+      "usher"
+     ],
+     "pile": [],
+     "lean": true,
+     "free": 6
+    },
+    {
+     "stand": [
+      "reddeath",
+      "vampyre",
+      "frankenstein",
+      "jekyll",
+      "kidnapped",
+      "treasure",
+      "dracula",
+      "annakarenina",
+      "eightydays"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 8
+    },
+    {
+     "stand": [
+      "moreau",
+      "invisible",
+      "timemachine"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 222
+    }
+   ]
+  },
+  "1:spines:390": {
+   "order": [
+    "littlewomen",
+    "emma",
+    "northanger",
+    "pride",
+    "peterpan",
+    "oz",
+    "janeeyre",
+    "moonstone",
+    "womanwhite",
+    "heartdark",
+    "carol",
+    "crime",
+    "hound",
+    "sherlock",
+    "gatsby",
+    "wallpaper",
+    "mummy",
+    "sleepyhollow",
+    "dubliners",
+    "junglebook",
+    "carmilla",
+    "callwild",
+    "amontillado",
+    "usher",
+    "reddeath",
+    "vampyre",
+    "frankenstein",
+    "jekyll",
+    "kidnapped",
+    "treasure",
+    "dracula",
+    "annakarenina",
+    "eightydays",
+    "moreau",
+    "invisible",
+    "timemachine"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "littlewomen",
+      "emma",
+      "northanger",
+      "pride",
+      "peterpan",
+      "oz",
+      "janeeyre",
+      "moonstone",
+      "womanwhite"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 19
+    },
+    {
+     "stand": [
+      "heartdark",
+      "carol",
+      "crime",
+      "hound",
+      "sherlock"
+     ],
+     "pile": [
+      "gatsby",
+      "wallpaper",
+      "mummy"
+     ],
+     "lean": false,
+     "free": 15
+    },
+    {
+     "stand": [
+      "sleepyhollow",
+      "dubliners",
+      "junglebook",
+      "carmilla",
+      "callwild",
+      "amontillado",
+      "usher",
+      "reddeath",
+      "vampyre",
+      "frankenstein"
+     ],
+     "pile": [],
+     "lean": true,
+     "free": 18
+    },
+    {
+     "stand": [
+      "jekyll",
+      "kidnapped",
+      "treasure",
+      "dracula",
+      "annakarenina",
+      "eightydays",
+      "moreau",
+      "invisible",
+      "timemachine"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 43
+    }
+   ]
+  },
+  "1:covers:353": {
+   "order": [
+    "littlewomen",
+    "emma",
+    "northanger",
+    "pride",
+    "peterpan",
+    "oz",
+    "janeeyre",
+    "moonstone",
+    "womanwhite",
+    "heartdark",
+    "carol",
+    "crime",
+    "hound",
+    "sherlock",
+    "gatsby",
+    "wallpaper",
+    "mummy",
+    "sleepyhollow",
+    "dubliners",
+    "junglebook",
+    "carmilla",
+    "callwild",
+    "amontillado",
+    "usher",
+    "reddeath",
+    "vampyre",
+    "frankenstein",
+    "jekyll",
+    "kidnapped",
+    "treasure",
+    "dracula",
+    "annakarenina",
+    "eightydays",
+    "moreau",
+    "invisible",
+    "timemachine"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "littlewomen",
+      "emma",
+      "northanger"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "pride",
+      "peterpan",
+      "oz"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "janeeyre",
+      "moonstone",
+      "womanwhite"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "heartdark",
+      "carol",
+      "crime"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "hound",
+      "sherlock",
+      "gatsby"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "wallpaper",
+      "mummy",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dubliners",
+      "junglebook",
+      "carmilla"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "callwild",
+      "amontillado",
+      "usher"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "reddeath",
+      "vampyre",
+      "frankenstein"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "jekyll",
+      "kidnapped",
+      "treasure"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dracula",
+      "annakarenina",
+      "eightydays"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "moreau",
+      "invisible",
+      "timemachine"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    }
+   ]
+  },
+  "1:covers:0": {
+   "order": [
+    "littlewomen",
+    "emma",
+    "northanger",
+    "pride",
+    "peterpan",
+    "oz",
+    "janeeyre",
+    "moonstone",
+    "womanwhite",
+    "heartdark",
+    "carol",
+    "crime",
+    "hound",
+    "sherlock",
+    "gatsby",
+    "wallpaper",
+    "mummy",
+    "sleepyhollow",
+    "dubliners",
+    "junglebook",
+    "carmilla",
+    "callwild",
+    "amontillado",
+    "usher",
+    "reddeath",
+    "vampyre",
+    "frankenstein",
+    "jekyll",
+    "kidnapped",
+    "treasure",
+    "dracula",
+    "annakarenina",
+    "eightydays",
+    "moreau",
+    "invisible",
+    "timemachine"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "littlewomen",
+      "emma",
+      "northanger"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "pride",
+      "peterpan",
+      "oz"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "janeeyre",
+      "moonstone",
+      "womanwhite"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "heartdark",
+      "carol",
+      "crime"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "hound",
+      "sherlock",
+      "gatsby"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "wallpaper",
+      "mummy",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dubliners",
+      "junglebook",
+      "carmilla"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "callwild",
+      "amontillado",
+      "usher"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "reddeath",
+      "vampyre",
+      "frankenstein"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "jekyll",
+      "kidnapped",
+      "treasure"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dracula",
+      "annakarenina",
+      "eightydays"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "moreau",
+      "invisible",
+      "timemachine"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    }
+   ]
+  },
+  "1:covers:390": {
+   "order": [
+    "littlewomen",
+    "emma",
+    "northanger",
+    "pride",
+    "peterpan",
+    "oz",
+    "janeeyre",
+    "moonstone",
+    "womanwhite",
+    "heartdark",
+    "carol",
+    "crime",
+    "hound",
+    "sherlock",
+    "gatsby",
+    "wallpaper",
+    "mummy",
+    "sleepyhollow",
+    "dubliners",
+    "junglebook",
+    "carmilla",
+    "callwild",
+    "amontillado",
+    "usher",
+    "reddeath",
+    "vampyre",
+    "frankenstein",
+    "jekyll",
+    "kidnapped",
+    "treasure",
+    "dracula",
+    "annakarenina",
+    "eightydays",
+    "moreau",
+    "invisible",
+    "timemachine"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "littlewomen",
+      "emma",
+      "northanger"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "pride",
+      "peterpan",
+      "oz"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "janeeyre",
+      "moonstone",
+      "womanwhite"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "heartdark",
+      "carol",
+      "crime"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "hound",
+      "sherlock",
+      "gatsby"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "wallpaper",
+      "mummy",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dubliners",
+      "junglebook",
+      "carmilla"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "callwild",
+      "amontillado",
+      "usher"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "reddeath",
+      "vampyre",
+      "frankenstein"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "jekyll",
+      "kidnapped",
+      "treasure"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dracula",
+      "annakarenina",
+      "eightydays"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "moreau",
+      "invisible",
+      "timemachine"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    }
+   ]
+  },
+  "2:spines:353": {
+   "order": [
+    "amontillado",
+    "annakarenina",
+    "hound",
+    "callwild",
+    "carmilla",
+    "carol",
+    "crime",
+    "moreau",
+    "dracula",
+    "dubliners",
+    "eightydays",
+    "emma",
+    "frankenstein",
+    "gatsby",
+    "mummy",
+    "heartdark",
+    "usher",
+    "invisible",
+    "janeeyre",
+    "jekyll",
+    "junglebook",
+    "kidnapped",
+    "littlewomen",
+    "moonstone",
+    "northanger",
+    "peterpan",
+    "pride",
+    "reddeath",
+    "sherlock",
+    "sleepyhollow",
+    "timemachine",
+    "treasure",
+    "vampyre",
+    "oz",
+    "womanwhite",
+    "wallpaper"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "amontillado",
+      "annakarenina",
+      "hound",
+      "callwild",
+      "carmilla",
+      "carol",
+      "crime",
+      "moreau",
+      "dracula"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 8
+    },
+    {
+     "stand": [
+      "dubliners",
+      "eightydays",
+      "emma",
+      "frankenstein"
+     ],
+     "pile": [
+      "gatsby",
+      "mummy",
+      "heartdark"
+     ],
+     "lean": false,
+     "free": 9
+    },
+    {
+     "stand": [
+      "usher",
+      "invisible",
+      "janeeyre",
+      "jekyll",
+      "junglebook",
+      "kidnapped",
+      "littlewomen",
+      "moonstone"
+     ],
+     "pile": [],
+     "lean": true,
+     "free": 7
+    },
+    {
+     "stand": [
+      "northanger",
+      "peterpan",
+      "pride",
+      "reddeath",
+      "sherlock",
+      "sleepyhollow",
+      "timemachine",
+      "treasure",
+      "vampyre"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 24
+    },
+    {
+     "stand": [
+      "oz",
+      "womanwhite",
+      "wallpaper"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 208
+    }
+   ]
+  },
+  "2:spines:0": {
+   "order": [
+    "amontillado",
+    "annakarenina",
+    "hound",
+    "callwild",
+    "carmilla",
+    "carol",
+    "crime",
+    "moreau",
+    "dracula",
+    "dubliners",
+    "eightydays",
+    "emma",
+    "frankenstein",
+    "gatsby",
+    "mummy",
+    "heartdark",
+    "usher",
+    "invisible",
+    "janeeyre",
+    "jekyll",
+    "junglebook",
+    "kidnapped",
+    "littlewomen",
+    "moonstone",
+    "northanger",
+    "peterpan",
+    "pride",
+    "reddeath",
+    "sherlock",
+    "sleepyhollow",
+    "timemachine",
+    "treasure",
+    "vampyre",
+    "oz",
+    "womanwhite",
+    "wallpaper"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "amontillado",
+      "annakarenina",
+      "hound",
+      "callwild",
+      "carmilla",
+      "carol",
+      "crime",
+      "moreau",
+      "dracula"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 8
+    },
+    {
+     "stand": [
+      "dubliners",
+      "eightydays",
+      "emma",
+      "frankenstein"
+     ],
+     "pile": [
+      "gatsby",
+      "mummy",
+      "heartdark"
+     ],
+     "lean": false,
+     "free": 9
+    },
+    {
+     "stand": [
+      "usher",
+      "invisible",
+      "janeeyre",
+      "jekyll",
+      "junglebook",
+      "kidnapped",
+      "littlewomen",
+      "moonstone"
+     ],
+     "pile": [],
+     "lean": true,
+     "free": 7
+    },
+    {
+     "stand": [
+      "northanger",
+      "peterpan",
+      "pride",
+      "reddeath",
+      "sherlock",
+      "sleepyhollow",
+      "timemachine",
+      "treasure",
+      "vampyre"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 24
+    },
+    {
+     "stand": [
+      "oz",
+      "womanwhite",
+      "wallpaper"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 208
+    }
+   ]
+  },
+  "2:spines:390": {
+   "order": [
+    "amontillado",
+    "annakarenina",
+    "hound",
+    "callwild",
+    "carmilla",
+    "carol",
+    "crime",
+    "moreau",
+    "dracula",
+    "dubliners",
+    "eightydays",
+    "emma",
+    "frankenstein",
+    "gatsby",
+    "mummy",
+    "heartdark",
+    "usher",
+    "invisible",
+    "janeeyre",
+    "jekyll",
+    "junglebook",
+    "kidnapped",
+    "littlewomen",
+    "moonstone",
+    "northanger",
+    "peterpan",
+    "pride",
+    "reddeath",
+    "sherlock",
+    "sleepyhollow",
+    "timemachine",
+    "treasure",
+    "vampyre",
+    "oz",
+    "womanwhite",
+    "wallpaper"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "amontillado",
+      "annakarenina",
+      "hound",
+      "callwild",
+      "carmilla",
+      "carol",
+      "crime",
+      "moreau",
+      "dracula",
+      "dubliners"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 14
+    },
+    {
+     "stand": [
+      "eightydays",
+      "emma",
+      "frankenstein",
+      "gatsby",
+      "mummy"
+     ],
+     "pile": [
+      "heartdark",
+      "usher",
+      "invisible"
+     ],
+     "lean": false,
+     "free": 15
+    },
+    {
+     "stand": [
+      "janeeyre",
+      "jekyll",
+      "junglebook",
+      "kidnapped",
+      "littlewomen",
+      "moonstone",
+      "northanger",
+      "peterpan",
+      "pride"
+     ],
+     "pile": [],
+     "lean": true,
+     "free": 7
+    },
+    {
+     "stand": [
+      "reddeath",
+      "sherlock",
+      "sleepyhollow",
+      "timemachine",
+      "treasure",
+      "vampyre",
+      "oz",
+      "womanwhite",
+      "wallpaper"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 57
+    }
+   ]
+  },
+  "2:covers:353": {
+   "order": [
+    "amontillado",
+    "annakarenina",
+    "hound",
+    "callwild",
+    "carmilla",
+    "carol",
+    "crime",
+    "moreau",
+    "dracula",
+    "dubliners",
+    "eightydays",
+    "emma",
+    "frankenstein",
+    "gatsby",
+    "mummy",
+    "heartdark",
+    "usher",
+    "invisible",
+    "janeeyre",
+    "jekyll",
+    "junglebook",
+    "kidnapped",
+    "littlewomen",
+    "moonstone",
+    "northanger",
+    "peterpan",
+    "pride",
+    "reddeath",
+    "sherlock",
+    "sleepyhollow",
+    "timemachine",
+    "treasure",
+    "vampyre",
+    "oz",
+    "womanwhite",
+    "wallpaper"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "amontillado",
+      "annakarenina",
+      "hound"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "callwild",
+      "carmilla",
+      "carol"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "crime",
+      "moreau",
+      "dracula"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dubliners",
+      "eightydays",
+      "emma"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "frankenstein",
+      "gatsby",
+      "mummy"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "heartdark",
+      "usher",
+      "invisible"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "janeeyre",
+      "jekyll",
+      "junglebook"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "kidnapped",
+      "littlewomen",
+      "moonstone"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "northanger",
+      "peterpan",
+      "pride"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "reddeath",
+      "sherlock",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "timemachine",
+      "treasure",
+      "vampyre"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "oz",
+      "womanwhite",
+      "wallpaper"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    }
+   ]
+  },
+  "2:covers:0": {
+   "order": [
+    "amontillado",
+    "annakarenina",
+    "hound",
+    "callwild",
+    "carmilla",
+    "carol",
+    "crime",
+    "moreau",
+    "dracula",
+    "dubliners",
+    "eightydays",
+    "emma",
+    "frankenstein",
+    "gatsby",
+    "mummy",
+    "heartdark",
+    "usher",
+    "invisible",
+    "janeeyre",
+    "jekyll",
+    "junglebook",
+    "kidnapped",
+    "littlewomen",
+    "moonstone",
+    "northanger",
+    "peterpan",
+    "pride",
+    "reddeath",
+    "sherlock",
+    "sleepyhollow",
+    "timemachine",
+    "treasure",
+    "vampyre",
+    "oz",
+    "womanwhite",
+    "wallpaper"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "amontillado",
+      "annakarenina",
+      "hound"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "callwild",
+      "carmilla",
+      "carol"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "crime",
+      "moreau",
+      "dracula"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dubliners",
+      "eightydays",
+      "emma"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "frankenstein",
+      "gatsby",
+      "mummy"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "heartdark",
+      "usher",
+      "invisible"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "janeeyre",
+      "jekyll",
+      "junglebook"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "kidnapped",
+      "littlewomen",
+      "moonstone"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "northanger",
+      "peterpan",
+      "pride"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "reddeath",
+      "sherlock",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "timemachine",
+      "treasure",
+      "vampyre"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "oz",
+      "womanwhite",
+      "wallpaper"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    }
+   ]
+  },
+  "2:covers:390": {
+   "order": [
+    "amontillado",
+    "annakarenina",
+    "hound",
+    "callwild",
+    "carmilla",
+    "carol",
+    "crime",
+    "moreau",
+    "dracula",
+    "dubliners",
+    "eightydays",
+    "emma",
+    "frankenstein",
+    "gatsby",
+    "mummy",
+    "heartdark",
+    "usher",
+    "invisible",
+    "janeeyre",
+    "jekyll",
+    "junglebook",
+    "kidnapped",
+    "littlewomen",
+    "moonstone",
+    "northanger",
+    "peterpan",
+    "pride",
+    "reddeath",
+    "sherlock",
+    "sleepyhollow",
+    "timemachine",
+    "treasure",
+    "vampyre",
+    "oz",
+    "womanwhite",
+    "wallpaper"
+   ],
+   "rows": [
+    {
+     "stand": [
+      "amontillado",
+      "annakarenina",
+      "hound"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "callwild",
+      "carmilla",
+      "carol"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "crime",
+      "moreau",
+      "dracula"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "dubliners",
+      "eightydays",
+      "emma"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "frankenstein",
+      "gatsby",
+      "mummy"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "heartdark",
+      "usher",
+      "invisible"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "janeeyre",
+      "jekyll",
+      "junglebook"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "kidnapped",
+      "littlewomen",
+      "moonstone"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "northanger",
+      "peterpan",
+      "pride"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "reddeath",
+      "sherlock",
+      "sleepyhollow"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "timemachine",
+      "treasure",
+      "vampyre"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    },
+    {
+     "stand": [
+      "oz",
+      "womanwhite",
+      "wallpaper"
+     ],
+     "pile": [],
+     "lean": false,
+     "free": 0
+    }
+   ]
+  }
+ }
+}

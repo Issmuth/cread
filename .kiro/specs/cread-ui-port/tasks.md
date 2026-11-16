@@ -95,7 +95,7 @@ Notes for every task:
     - **Property 14: Candle wax percentage**
     - **Validates: Requirements 12.2**
 
-  - [ ] 2.15 Implement the Shelf_Layout engine
+  - [x] 2.15 Implement the Shelf_Layout engine
     - `deal(books, plankWidth, view)` with the pile and lean rules, Covers view and the three sort orders
     - _Requirements: 32.2, 32.3, 32.4, 32.5, 32.6_
 
