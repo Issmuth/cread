@@ -314,7 +314,7 @@ Notes for every task:
     - Frame backgrounds and `--tex` tiling, dark-screen variants, Status_Fade, scroll area with safe-area padding rules, Tab_Bar and message-composer positioning, system bar publishing
     - _Requirements: 2.6, 2.7, 2.10, 8.5, 16.3, 16.4, 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9_
 
-  - [ ] 6.5 Build the shelf objects
+  - [x] 6.5 Build the shelf objects
     - Niche (scroll, snap, edge shades), Ledge, BrassPlate, Spine (bindings, ornaments, lean, finished and open markers), Faceout with bookmark tab, AddSlot, WelcomeAlcove and the catalogue Cabinet and Drawer
     - Use `useDoneAction`-free presses and the baked texture tiles
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 13.11, 14.1, 14.2, 14.3, 14.6, 14.7, 14.9, 14.10_
