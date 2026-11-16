@@ -12,8 +12,8 @@ import type { TabId } from '@/components/frame/TabBar';
 import { useTabSelect } from './useTabSelect';
 
 /** A screen of `tab` with one press target per tab, drawn only while the screen is focused. */
-function TabScreen({ name, tab }: { name: string; tab: TabId }) {
-  const select = useTabSelect(tab);
+function TabScreen({ name }: { name: string; tab: TabId }) {
+  const select = useTabSelect();
   const focused = useIsFocused();
   if (!focused) return null;
   return (
@@ -77,6 +77,18 @@ describe('useTabSelect', () => {
     expect(view.getPathname()).toBe('/book');
     await press('library');
     expect(view.getPathname()).toBe('/library');
+  });
+
+  it('returns to a tab root already in the history, removing every entry after it (16.14)', async () => {
+    const view = await renderRouter(tree, { initialUrl: '/today' });
+    await press('library');
+    await act(async () => router.push('/book'));
+    await press('races');
+    expect(view.getPathname()).toBe('/race');
+    await press('library');
+    expect(view.getPathname()).toBe('/library');
+    await act(async () => router.back());
+    expect(view.getPathname()).toBe('/today');
   });
 
   it('opens the current tab root from a screen entered without it', async () => {

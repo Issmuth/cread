@@ -18,6 +18,6 @@ export interface RouteTabBarProps {
 
 export const RouteTabBar = memo(function RouteTabBar({ current }: RouteTabBarProps) {
   const t = useCopy();
-  const onSelect = useTabSelect(current);
+  const onSelect = useTabSelect();
   return <TabBar current={current} onSelect={onSelect} accessibilityLabel={t('tabs.label')} />;
 });

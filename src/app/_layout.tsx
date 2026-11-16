@@ -1,12 +1,18 @@
 import { QueryClientProvider } from '@tanstack/react-query';
+import { StyleSheet, View } from 'react-native';
 
 import { ThemedStack } from '@/components/navigation';
+import { ThemeTransitionOverlay } from '@/components/transition';
 import { initRepositories } from '@/data/registry';
+import { LaunchEffects } from '@/navigation/LaunchEffects';
+import { holdSplash, useSplashCap } from '@/navigation/splash';
 import { appQueryClient } from '@/query/client';
 import { useStoresHydrated } from '@/state/hydration';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { startFontLoading, useFontsReady } from '@/theme/useFontsReady';
 
+// The splash screen stays up from here, and the 5 s cap counts from here (2.4, 2.8).
+holdSplash();
 // The 5 s font budget counts from app start (6.7), so loading begins when this module loads.
 void startFontLoading();
 // The registry chooses the repositories once at start-up (74.4); every Query_Layer call awaits it.
@@ -16,18 +22,29 @@ void initRepositories();
 // screens without the Tab_Bar, both directly in this root stack; `(tabs)/` holds the four tab
 // stacks, `(today)`, `(library)`, `(races)` and `(club)`, with the 19 screens that show the Tab_Bar.
 // Groups add no path segment, so each screen's route is `/<id>` (`src/navigation/screens.ts`).
+// `index` opens the first screen by session (16.11).
 
 export default function RootLayout() {
   // Every Local_Store store loads (78.5) and every bundled font has loaded, failed or timed out
-  // (6.7) before the first screen renders.
+  // (6.7) before the first screen renders, under the splash screen; at the 5 s cap an unfinished
+  // load counts as failed (2.8). `LaunchEffects` then hides the splash screen (2.4, 2.9).
   const hydrated = useStoresHydrated();
   const fontsReady = useFontsReady();
-  if (!hydrated || !fontsReady) return null;
+  const capReached = useSplashCap();
+  if (!(hydrated && fontsReady) && !capReached) return null;
   return (
     <QueryClientProvider client={appQueryClient}>
       <ThemeProvider>
-        <ThemedStack />
+        <View style={styles.root}>
+          <ThemedStack />
+          <LaunchEffects />
+          <ThemeTransitionOverlay />
+        </View>
       </ThemeProvider>
     </QueryClientProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+});

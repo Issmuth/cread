@@ -9,7 +9,7 @@
  *
  * The 12 screens with no "Back" row (Welcome, Today, Lapsed, Library, Reader, Reader_Menu, Aids,
  * Checkpoint, Chapter_Done, Finished, Races and Club) are absent; their Android back fallbacks
- * (16.13) are a separate table.
+ * (16.13) are the `ANDROID_FALLBACK` table below.
  */
 import type { ScreenId } from './screens';
 
@@ -62,4 +62,44 @@ export type BackScreenId = keyof typeof BACK_TARGET;
 /** The Flow_Map Back target of `id`, or `null` when its Flow_Map entry has no "Back" row. */
 export function backTargetOf(id: ScreenId): ScreenId | null {
   return (BACK_TARGET as Partial<Readonly<Record<ScreenId, ScreenId>>>)[id] ?? null;
+}
+
+/**
+ * Android back fallbacks (16.13) for the screens with no "Back" row, used when the screen has no
+ * previous screen in the Navigation_History. `null` leaves the press to the system, which shows the
+ * Android home screen and keeps the Cread_App running in the background (Expo's `MainActivity`
+ * moves the task to the back instead of finishing it).
+ */
+export const ANDROID_FALLBACK = {
+  library: 'today',
+  lapsed: 'today',
+  reader: 'today',
+  menu: 'today',
+  aids: 'today',
+  checkpoint: 'today',
+  done: 'today',
+  finished: 'today',
+  race: 'today',
+  club: 'today',
+  today: null,
+  welcome: null,
+} as const satisfies Readonly<Record<Exclude<ScreenId, BackScreenId>, 'today' | null>>;
+
+/** What a back press does on a screen. */
+export type BackAction =
+  | { readonly kind: 'back' }
+  | { readonly kind: 'open'; readonly screen: ScreenId }
+  | { readonly kind: 'system' };
+
+/**
+ * A back press on `screen` (16.8, 16.9, 16.13): the previous screen when there is one, else the
+ * Flow_Map Back target, else the Android fallback. `screen` is `null` on a route that is not one of
+ * the 52 screens (the launch route), where the press is left to the system.
+ */
+export function backAction(screen: ScreenId | null, canGoBack: boolean): BackAction {
+  if (canGoBack) return { kind: 'back' };
+  if (screen === null) return { kind: 'system' };
+  const fallbacks: Partial<Readonly<Record<ScreenId, ScreenId | null>>> = ANDROID_FALLBACK;
+  const target = backTargetOf(screen) ?? fallbacks[screen] ?? null;
+  return target === null ? { kind: 'system' } : { kind: 'open', screen: target };
 }

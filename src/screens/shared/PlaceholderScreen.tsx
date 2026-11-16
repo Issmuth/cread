@@ -25,6 +25,7 @@ export const PlaceholderScreen = memo(function PlaceholderScreen({ id }: Placeho
     <CreadScreen
       testID={`screen-${id}`}
       layout={layout}
+      spooky={id}
       bar={tab !== null ? <RouteTabBar current={tab} /> : undefined}
     >
       <ThemedText textStyle="title" accessibilityRole="header">
