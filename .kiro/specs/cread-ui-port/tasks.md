@@ -273,7 +273,7 @@ Notes for every task:
     - Run `describeRepoContract` for each interface against the Mock_Backend with 0 ms latency
     - _Requirements: 83.6, 76.2_
 
-- [ ] 5. Build scripts and assets
+- [x] 5. Build scripts and assets
   - [x] 5.1 Write the Texture_Baker script
     - Headless Chrome renders the 12 textures and 1,152 seal images at CSS size times scale, with fog masks, a verify mode for tolerance and seam checks, temp-folder output and a named-error failure mode
     - Add one package script to run it and commit the output
@@ -288,7 +288,7 @@ Notes for every task:
     - Generate the 43 typed icon components from the symbol sheet, with a union type of names, and the Vector_Art modules (skull, bookend, bat, room arch art, signatures, Ornaments)
     - _Requirements: 7.1, 7.3, 7.7_
 
-  - [ ] 5.4 Add fonts, cover images and portraits
+  - [x] 5.4 Add fonts, cover images and portraits
     - Copy the font files and the cover images from `design/img/`, excluding `shelf skull.jpg` and `kafka.png`, and add author portraits (`dostoevsky.png`)
     - _Requirements: 6.1, 6.2, 8.7, 35.7, 35.8_
 
