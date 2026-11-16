@@ -11,12 +11,19 @@ import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 import type { ColourKey } from '@/theme/tokens';
 
+import { buttonFilter } from './buttonLook';
+
 export interface TextLinkProps {
   readonly label: string;
   readonly onPress?: () => void;
   readonly align?: 'center' | 'start';
   readonly colour?: ColourKey;
   readonly disabled?: boolean;
+  /**
+   * Not available yet (`aria-disabled`, e.g. "Reset my password" without a Valid_Email_Address,
+   * 21.12): drawn at saturation 0.5 and brightness 0.85 as an unavailable button (9.3), ignoring presses.
+   */
+  readonly unavailable?: boolean;
   readonly accessibilityLabel?: string;
   readonly accessibilityRole?: 'link' | 'button';
   readonly style?: StyleProp<ViewStyle>;
@@ -29,24 +36,28 @@ export const TextLink = memo(function TextLink({
   align = 'center',
   colour = 'ink',
   disabled = false,
+  unavailable = false,
   accessibilityLabel,
   accessibilityRole = 'button',
   style,
   testID,
 }: TextLinkProps) {
   const tokens = useTokens();
+  const inert = disabled || unavailable;
+  const filter = !disabled && unavailable ? buttonFilter('full', false, true) : undefined;
   return (
     <Pressable
       testID={testID}
       accessibilityRole={accessibilityRole}
       accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ disabled }}
-      disabled={disabled}
+      accessibilityState={{ disabled: inert }}
+      disabled={inert}
       onPress={onPress}
       style={[
         styles.link,
         { minHeight: tokens.size.textlinkMinHeight },
         align === 'start' && styles.start,
+        filter !== undefined && { filter },
         style,
       ]}
     >

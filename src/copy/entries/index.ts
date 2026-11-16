@@ -11,10 +11,12 @@ import { library } from './library';
 import { navigation } from './navigation';
 import { nightWordings } from './nightWordings';
 import { shared } from './shared';
+import { start } from './start';
 
 export const COPY = mergeCopy({
   nightWordings,
   shared,
+  start,
   errors,
   navigation,
   library,
