@@ -74,7 +74,7 @@ Notes for every task:
     - **Property 7: Spine_Colourist contrast bound and determinism**
     - **Validates: Requirements 15.5, 15.6, 15.7**
 
-  - [ ] 2.10 Implement the streak engine and Candle state
+  - [x] 2.10 Implement the streak engine and Candle state
     - `computeStreak`, `openMissedDay`, `spendFreeze`, `buyFreeze`, longest-streak tracking and `friendStreak`
     - `candleState(streakInfo, now)` giving wax percentage and lit state
     - _Requirements: 12.2, 12.3, 12.4, 12.9, 28.1, 28.2, 28.3, 28.4, 28.5, 28.6, 28.7, 28.8_
