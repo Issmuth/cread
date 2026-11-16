@@ -247,7 +247,7 @@ Notes for every task:
     - **Property 33: Local_Store round trip and migration**
     - **Validates: Requirements 78.3, 78.4, 78.6**
 
-  - [ ] 4.4 Define the repository interfaces and errors
+  - [x] 4.4 Define the repository interfaces and errors
     - One interface per area listed in the design, `RepoError` with codes, and the contract-suite helper `describeRepoContract`
     - _Requirements: 74.1, 74.3, 83.6_
 
