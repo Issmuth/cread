@@ -306,7 +306,7 @@ Notes for every task:
     - `useDoneAction` state machine (Idle, Armed, Pending, Done, Failed), ignore presses while pending or done, reset on close, error line and Armed announcement
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.7, 10.8, 10.9, 10.10, 10.11, 72.7_
 
-  - [ ] 6.3 Build the BottomSheet and sheet registry
+  - [x] 6.3 Build the BottomSheet and sheet registry
     - Slide animation with the Prototype curve, outside-tap close, keyboard avoidance, focus handling, accessibility labels, Android back integration through a registry
     - _Requirements: 16.10, 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 18.7, 18.8, 18.9_
 
