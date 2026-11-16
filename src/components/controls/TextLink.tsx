@@ -1,0 +1,66 @@
+/**
+ * `TextLink`: `.textlink` (app.css:377), an underlined text control at least 44 pt high and the full
+ * width, its text centred, or at the start where the Prototype sets `justify-items: start`
+ * ("Reset my password"). React Native has no `text-underline-offset`; the underline sits at the font's
+ * default offset.
+ */
+import { memo } from 'react';
+import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+
+import { ThemedText } from '@/theme/ThemedText';
+import { useTokens } from '@/theme/ThemeProvider';
+import type { ColourKey } from '@/theme/tokens';
+
+export interface TextLinkProps {
+  readonly label: string;
+  readonly onPress?: () => void;
+  readonly align?: 'center' | 'start';
+  readonly colour?: ColourKey;
+  readonly disabled?: boolean;
+  readonly accessibilityLabel?: string;
+  readonly accessibilityRole?: 'link' | 'button';
+  readonly style?: StyleProp<ViewStyle>;
+  readonly testID?: string;
+}
+
+export const TextLink = memo(function TextLink({
+  label,
+  onPress,
+  align = 'center',
+  colour = 'ink',
+  disabled = false,
+  accessibilityLabel,
+  accessibilityRole = 'button',
+  style,
+  testID,
+}: TextLinkProps) {
+  const tokens = useTokens();
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole={accessibilityRole}
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[
+        styles.link,
+        { minHeight: tokens.size.textlinkMinHeight },
+        align === 'start' && styles.start,
+        style,
+      ]}
+    >
+      <ThemedText textStyle="textlink" colour={colour} style={[styles.text, align === 'start' && styles.textStart]}>
+        {label}
+      </ThemedText>
+    </Pressable>
+  );
+});
+
+const styles = StyleSheet.create({
+  // width: 100%; display: grid; place-items: center
+  link: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  start: { alignItems: 'flex-start' },
+  text: { textAlign: 'center', textDecorationLine: 'underline' },
+  textStart: { textAlign: 'left' },
+});

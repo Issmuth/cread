@@ -297,7 +297,7 @@ Notes for every task:
     - _Requirements: 15.8, 82.1_
 
 - [ ] 6. Shared components
-  - [ ] 6.1 Build the shared controls
+  - [x] 6.1 Build the shared controls
     - Button variants and sizes, IconButton, TextLink, Field, PasswordField, SearchField, Segmented, Options, ToggleRow, Switch, PickChip, Stepper, SettingRow, ListRow, Stats, Pips, Eyebrow, BlockHead, OrDivider and StepBar
     - Press feedback by transform, 44 pt touch areas, disabled looks and Larger buttons sizes
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 73.1_

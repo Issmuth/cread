@@ -1,0 +1,160 @@
+/**
+ * `Button`: `.btn-coal`, `.btn-cream`, `.btn-ghost`, `.btn-bad` (size `full`) and `.btn-sm`,
+ * `.btn-sm.coal` (size `small`) (9.1).
+ *
+ * - Press: the button moves down by its `:active` offset and its outer shadow fades to the `:active`
+ *   shadow over 120 ms; nothing else on the screen moves (9.2, 9.12).
+ * - `unavailable` (`aria-disabled`): resting position, saturation 0.5 and brightness 0.85 (9.3).
+ * - `disabled` (`[disabled]`, after a Done_Control): sunk 3 pt; a small button also loses its ledge
+ *   (9.8). Both ignore presses (9.9).
+ * - "Larger buttons" raises the heights and the full button's text (73.1).
+ */
+import { memo, useEffect, useMemo } from 'react';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+
+import { Icon, IconStyleProvider, type IconName } from '@/components/vector';
+import { ThemedText } from '@/theme/ThemedText';
+import { useTheme } from '@/theme/ThemeProvider';
+import { useMotionPolicy } from '@/theme/useMotionPolicy';
+
+import { backgroundStyle, splitShadow } from './background';
+import { buttonFilter, buttonLook, type FullVariant, type SmallVariant } from './buttonLook';
+import { useControlSkins } from './ControlSkins';
+import { CrossFade, Dimmed } from './PressLayers';
+import { buttonTextStyle, controlSizes, useLargerButtons } from './useControlSizes';
+import { CSS_EASE, PRESS_MS, usePressFeedback } from './usePressFeedback';
+
+interface CommonProps {
+  readonly label: string;
+  readonly onPress?: () => void;
+  /** Disabled after its Done_Control action (`[disabled]`). */
+  readonly disabled?: boolean;
+  /** Not available yet (`aria-disabled`), e.g. "Stamp my card" while the name is taken. */
+  readonly unavailable?: boolean;
+  readonly accessibilityLabel?: string;
+  readonly style?: StyleProp<ViewStyle>;
+  readonly testID?: string;
+}
+
+export type ButtonProps = CommonProps &
+  (
+    | { readonly size?: 'full'; readonly variant: FullVariant; readonly icon?: IconName; readonly twin?: boolean }
+    | { readonly size: 'small'; readonly variant: SmallVariant; readonly icon?: never; readonly twin?: never }
+  );
+
+export const Button = memo(function Button(props: ButtonProps) {
+  const { label, onPress, disabled = false, unavailable = false, accessibilityLabel, style, testID } = props;
+  const size = props.size ?? 'full';
+  const twin = props.twin === true;
+  const { name: theme, tokens } = useTheme();
+  const larger = useLargerButtons();
+  const calm = useMotionPolicy();
+  const { BloodFace } = useControlSkins();
+  const look = buttonLook(size, props.variant);
+  const inert = disabled || unavailable;
+  const { progress, down, onPressIn, onPressOut } = usePressFeedback(!inert);
+
+  // `.btn[disabled]` keeps the `transition` of `.btn`: the button sinks over 120 ms.
+  const sunk = useSharedValue(disabled ? 1 : 0);
+  useEffect(() => {
+    sunk.set(withTiming(disabled ? 1 : 0, { duration: calm ? 0 : PRESS_MS, easing: CSS_EASE }));
+  }, [disabled, calm, sunk]);
+
+  const pressY = tokens.size[look.pressY];
+  const sunkY = tokens.size[look.sunkY];
+  const move = useAnimatedStyle(() => ({
+    transform: [{ translateY: Math.max(progress.value * pressY, sunk.value * sunkY) }],
+  }));
+
+  const box = useMemo(() => {
+    const sizes = controlSizes(tokens, larger);
+    const s = tokens.size;
+    const full = size === 'full';
+    return {
+      radius: full ? s.btnBorderRadius : s.btnSmBorderRadius,
+      face: {
+        minHeight: full ? sizes.btnMinHeight : sizes.btnSmMinHeight,
+        paddingHorizontal: full
+          ? twin
+            ? s.twin2BtnPaddingHorizontal
+            : s.btnPaddingHorizontal
+          : sizes.btnSmPaddingHorizontal,
+        gap: full ? s.btnGap : 0,
+      },
+    };
+  }, [tokens, larger, size, twin]);
+
+  const rest = splitShadow(tokens.shadow[look.shadow]);
+  // A disabled button takes no press, so the active layer shows its `[disabled]` shadow instead.
+  const active = splitShadow(tokens.shadow[disabled ? look.shadowSunk : look.shadowActive]);
+  // A small button loses its ledge when disabled (app.css:293); a full one keeps its resting shadow.
+  const holdShadow = look.shadowSunk !== look.shadow ? sunk : undefined;
+  const textStyle = size === 'small' ? 'btnSm' : buttonTextStyle(theme, larger, twin);
+  const blood = theme === 'spooky' && props.variant === 'coal' && BloodFace !== undefined;
+
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ disabled: inert }}
+      disabled={inert}
+      onPress={onPress}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
+      style={[size === 'full' ? styles.full : styles.small, style]}
+    >
+      <Dimmed filter={buttonFilter(size, disabled, unavailable)}>
+        <Animated.View style={[{ borderRadius: box.radius }, move]}>
+          <CrossFade
+            rest={{ boxShadow: rest.outer }}
+            active={{ boxShadow: active.outer }}
+            progress={progress}
+            hold={holdShadow}
+            borderRadius={box.radius}
+          />
+          {look.fill !== null && look.fillActive !== null ? (
+            <CrossFade
+              rest={{ backgroundColor: tokens.colour[look.fill] }}
+              active={{ backgroundColor: tokens.colour[look.fillActive] }}
+              progress={down}
+              borderRadius={box.radius}
+            />
+          ) : null}
+          {look.face !== null && !blood ? (
+            <View
+              pointerEvents="none"
+              style={[StyleSheet.absoluteFill, { borderRadius: box.radius }, backgroundStyle(tokens.gradient[look.face])]}
+            />
+          ) : null}
+          {blood && BloodFace !== undefined ? (
+            <BloodFace size={size} progress={progress} borderRadius={box.radius} />
+          ) : null}
+          <View style={[styles.face, box.face, { borderRadius: box.radius, boxShadow: rest.inner }]}>
+            <IconStyleProvider size={size === 'full' ? tokens.size.btnIconFontSize : undefined} colour={look.colour}>
+              {props.icon !== undefined ? <Icon name={props.icon} /> : null}
+              <ThemedText
+                textStyle={textStyle}
+                colour={look.colour}
+                numberOfLines={size === 'small' ? 1 : undefined}
+                style={styles.label}
+              >
+                {label}
+              </ThemedText>
+            </IconStyleProvider>
+          </View>
+        </Animated.View>
+      </Dimmed>
+    </Pressable>
+  );
+});
+
+const styles = StyleSheet.create({
+  // .btn { width: 100% }
+  full: { alignSelf: 'stretch' },
+  // .btn-sm { display: inline-grid }
+  small: {},
+  face: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  label: { textAlign: 'center' },
+});
