@@ -274,7 +274,7 @@ Notes for every task:
     - _Requirements: 83.6, 76.2_
 
 - [ ] 5. Build scripts and assets
-  - [ ] 5.1 Write the Texture_Baker script
+  - [x] 5.1 Write the Texture_Baker script
     - Headless Chrome renders the 12 textures and 1,152 seal images at CSS size times scale, with fog masks, a verify mode for tolerance and seam checks, temp-folder output and a named-error failure mode
     - Add one package script to run it and commit the output
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.6, 8.8, 8.9, 8.10_
