@@ -1,0 +1,157 @@
+/** Catalogue and book metadata, shelves and reading progress, notes, saved words and the dictionary. */
+import type {
+  BookDetail,
+  BookId,
+  CatalogueBook,
+  ChapterDoneSummary,
+  ContentVariant,
+  DictionaryEntry,
+  DrawerId,
+  FinishedSummary,
+  IndexCard,
+  Library,
+  NewNote,
+  NoteId,
+  NotesForReader,
+  ReaderPosition,
+  ReadingState,
+  SavedWord,
+  TodaySummary,
+  WordRating,
+} from '@/domain';
+
+import { keys } from '../keys';
+import { useRepoMutation, useRepoQuery, type RepoQueryOptions as Opts } from '../repoHooks';
+
+// catalogue
+
+export function useBook(id: BookId, options?: Opts<CatalogueBook>) {
+  return useRepoQuery(keys.catalogue.book(id), (r) => r.catalogue.getBook(id), options);
+}
+
+export function useBooks(ids: readonly BookId[], options?: Opts<CatalogueBook[]>) {
+  return useRepoQuery(keys.catalogue.books(ids), (r) => r.catalogue.getBooks(ids), options);
+}
+
+export function useBookDetail(id: BookId, options?: Opts<BookDetail>) {
+  return useRepoQuery(keys.catalogue.detail(id), (r) => r.catalogue.getBookDetail(id), options);
+}
+
+export function useFirstBookOptions(variant: ContentVariant, options?: Opts<CatalogueBook[]>) {
+  return useRepoQuery(keys.catalogue.firstBookOptions(variant), (r) => r.catalogue.firstBookOptions(variant), options);
+}
+
+export function useDrawer(id: DrawerId, variant: ContentVariant, options?: Opts<IndexCard[]>) {
+  return useRepoQuery(keys.catalogue.drawer(id, variant), (r) => r.catalogue.drawer(id, variant), options);
+}
+
+export function useCatalogueSearch(query: string, options?: Opts<IndexCard[]>) {
+  return useRepoQuery(keys.catalogue.search(query), (r) => r.catalogue.search(query), options);
+}
+
+export function useBestMatch(query: string, options?: Opts<CatalogueBook | null>) {
+  return useRepoQuery(keys.catalogue.bestMatch(query), (r) => r.catalogue.bestMatch(query), options);
+}
+
+// shelves
+
+export function useLibrary(variant: ContentVariant, options?: Opts<Library>) {
+  return useRepoQuery(keys.shelf.library(variant), (r) => r.shelf.getLibrary(variant), options);
+}
+
+export function useAddToReadingMutation() {
+  return useRepoMutation('shelf.addToReading', (r, bookId: BookId) => r.shelf.addToReading(bookId));
+}
+
+export function useAddToUpNextMutation() {
+  return useRepoMutation('shelf.addToUpNext', (r, bookId: BookId) => r.shelf.addToUpNext(bookId));
+}
+
+export function useMarkFinishedMutation() {
+  return useRepoMutation('shelf.markFinished', (r, bookId: BookId) => r.shelf.markFinished(bookId));
+}
+
+// reading progress
+
+export function useReadingState(bookId: BookId, options?: Opts<ReadingState>) {
+  return useRepoQuery(keys.reading.state(bookId), (r) => r.reading.getState(bookId), options);
+}
+
+export function useReadingStates(options?: Opts<ReadingState[]>) {
+  return useRepoQuery(keys.reading.states(), (r) => r.reading.listStates(), options);
+}
+
+export function useTodaySummary(options?: Opts<TodaySummary>) {
+  return useRepoQuery(keys.reading.today(), (r) => r.reading.todaySummary(), options);
+}
+
+export function useFriendsInBook(bookId: BookId, options?: Opts<ReaderPosition[]>) {
+  return useRepoQuery(keys.reading.friendsInBook(bookId), (r) => r.reading.friendsInBook(bookId), options);
+}
+
+export function useChapterDone(bookId: BookId, chapter: number, options?: Opts<ChapterDoneSummary>) {
+  return useRepoQuery(keys.reading.chapterDone(bookId, chapter), (r) => r.reading.chapterDone(bookId, chapter), options);
+}
+
+export function useFinishedSummary(bookId: BookId, options?: Opts<FinishedSummary>) {
+  return useRepoQuery(keys.reading.finished(bookId), (r) => r.reading.finishedSummary(bookId), options);
+}
+
+export function useRecordPageTurnMutation() {
+  return useRepoMutation('reading.recordPageTurn', (r, v: { readonly bookId: BookId; readonly canonicalPage: number }) =>
+    r.reading.recordPageTurn(v.bookId, v.canonicalPage),
+  );
+}
+
+export function useSavePositionMutation() {
+  return useRepoMutation('reading.savePosition', (r, v: { readonly bookId: BookId; readonly positionOffset: number }) =>
+    r.reading.savePosition(v.bookId, v.positionOffset),
+  );
+}
+
+// notes
+
+export function useNotesForBook(bookId: BookId, options?: Opts<NotesForReader>) {
+  return useRepoQuery(keys.note.forBook(bookId), (r) => r.note.forBook(bookId), options);
+}
+
+export function useAddNoteMutation() {
+  return useRepoMutation('note.add', (r, note: NewNote) => r.note.add(note));
+}
+
+export function useNoteKudosMutation() {
+  return useRepoMutation('note.setKudos', (r, v: { readonly id: NoteId; readonly given: boolean }) =>
+    r.note.setKudos(v.id, v.given),
+  );
+}
+
+// words
+
+export function useDictionary(options?: Opts<DictionaryEntry[]>) {
+  return useRepoQuery(keys.word.dictionary(), (r) => r.word.dictionary(), options);
+}
+
+export function useWordLookup(word: string, options?: Opts<DictionaryEntry>) {
+  return useRepoQuery(keys.word.lookup(word), (r) => r.word.lookup(word), options);
+}
+
+export function useSavedWords(options?: Opts<SavedWord[]>) {
+  return useRepoQuery(keys.word.saved(), (r) => r.word.listSaved(), options);
+}
+
+export function useSaveWordMutation() {
+  return useRepoMutation('word.save', (r, v: { readonly word: string; readonly bookId: BookId; readonly page: number }) =>
+    r.word.save(v.word, v.bookId, v.page),
+  );
+}
+
+export function useRemoveWordMutation() {
+  return useRepoMutation('word.remove', (r, word: string) => r.word.remove(word));
+}
+
+export function useRateWordMutation() {
+  return useRepoMutation(
+    'word.rate',
+    (r, v: { readonly word: string; readonly rating: Exclude<WordRating, 'saved'> }) => r.word.rate(v.word, v.rating),
+  );
+}

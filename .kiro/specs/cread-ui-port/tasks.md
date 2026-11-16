@@ -233,7 +233,7 @@ Notes for every task:
     - 5 s timeout, fallback to the platform font, one warning per failed face
     - _Requirements: 6.1, 6.2, 6.3, 6.7, 6.10_
 
-- [ ] 4. Data layer, local stores and Mock_Backend
+- [x] 4. Data layer, local stores and Mock_Backend
   - [x] 4.1 Define the domain types
     - One RN-free module under `src/domain/` for the types in the design (sessions, cards, books, reading, streaks, checkpoints, notes, paper books, swaps, inbox and the rest)
     - _Requirements: 74.2_
@@ -265,7 +265,7 @@ Notes for every task:
     - Create `registry.ts` choosing the mock implementations at start-up, with no mock import allowed from screens
     - _Requirements: 21.7, 21.14, 22.4, 28.7, 41.8, 41.9, 51.6, 58.13, 60.5, 60.12, 60.14, 62.5, 63.7, 74.4, 74.5, 76.6, 76.7, 76.8, 76.9, 80.5_
 
-  - [ ] 4.8 Build the Query_Layer
+  - [x] 4.8 Build the Query_Layer
     - Typed query-key module, query and mutation hooks, the mutation-to-keys invalidation table, optimistic kudos, and the `QuerySection` loading and failure states
     - _Requirements: 74.5, 74.6, 74.7, 74.8, 74.9, 75.1, 75.2, 75.3, 75.4, 75.5, 75.6, 75.7_
 
