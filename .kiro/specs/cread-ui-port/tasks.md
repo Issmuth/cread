@@ -251,7 +251,7 @@ Notes for every task:
     - One interface per area listed in the design, `RepoError` with codes, and the contract-suite helper `describeRepoContract`
     - _Requirements: 74.1, 74.3, 83.6_
 
-  - [ ] 4.5 Build the Mock_Clock, latency and persistence wrappers
+  - [x] 4.5 Build the Mock_Clock, latency and persistence wrappers
     - Pinned (Demo_Date) and live modes, random delay and failure share, in-memory graph persisted through the `KeyValueStore` (`expo-sqlite/kv-store`) after each change and loaded on launch
     - _Requirements: 76.1, 76.2, 76.3, 76.4, 76.5_
 
