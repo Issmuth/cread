@@ -319,7 +319,7 @@ Notes for every task:
     - Use `useDoneAction`-free presses and the baked texture tiles
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 13.11, 14.1, 14.2, 14.3, 14.6, 14.7, 14.9, 14.10_
 
-  - [ ] 6.6 Build the card and status objects
+  - [x] 6.6 Build the card and status objects
     - LibraryCard, Stamp, Wax_Seal (lit and unpressed), Candle, Track with pins, GoalRing, Avatar and Face (colour or photo), and the stamp thump animation
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 12.1, 12.5, 12.6, 12.7, 22.10, 27.11_
 
