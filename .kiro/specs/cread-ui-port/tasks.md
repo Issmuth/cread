@@ -302,7 +302,7 @@ Notes for every task:
     - Press feedback by transform, 44 pt touch areas, disabled looks and Larger buttons sizes
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 73.1_
 
-  - [ ] 6.2 Implement the Done_Control and Confirm_Control hook
+  - [x] 6.2 Implement the Done_Control and Confirm_Control hook
     - `useDoneAction` state machine (Idle, Armed, Pending, Done, Failed), ignore presses while pending or done, reset on close, error line and Armed announcement
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.7, 10.8, 10.9, 10.10, 10.11, 72.7_
 
