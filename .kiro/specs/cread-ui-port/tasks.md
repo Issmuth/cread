@@ -20,7 +20,7 @@ Notes for every task:
     - Keep only route and layout files in `src/app/`
     - _Requirements: 1.1, 1.2, 1.8_
 
-  - [ ] 1.2 Install dependencies and configure tooling
+  - [x] 1.2 Install dependencies and configure tooling
     - Install Skia, `react-native-svg`, TanStack Query, Zustand and `expo-sqlite` (run `npx expo install expo-sqlite`; its `expo-sqlite/kv-store` is the app's key-value storage), plus the Expo device modules (`expo-image-picker`, `expo-image-manipulator`, `expo-file-system`, `expo-camera`, `expo-clipboard`, `expo-speech`, optional `expo-notifications`)
     - Install `jest-expo`, `@testing-library/react-native` and `fast-check` as dev dependencies, and add a single-run `test` script
     - Set `strict` in `tsconfig.json`, commit an ESLint config (with a rule against JSX string literals in screens and components), and list `ios/` and `android/` in `.gitignore`
