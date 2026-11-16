@@ -279,7 +279,7 @@ Notes for every task:
     - Add one package script to run it and commit the output
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.6, 8.8, 8.9, 8.10_
 
-  - [ ] 5.2 Write the Text_Pipeline script and generate the bundled books
+  - [x] 5.2 Write the Text_Pipeline script and generate the bundled books
     - Add the Gutenberg source files, write `scripts/build-books.ts`, and emit per-book JSON under `src/books/generated/` for the 10 required books
     - Fail on a page-length band or round-trip violation
     - _Requirements: 35.1, 35.2, 35.3, 35.4, 35.5, 35.6, 36.1_
