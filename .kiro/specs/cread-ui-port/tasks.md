@@ -14,7 +14,7 @@ Notes for every task:
 ## Tasks
 
 - [ ] 1. Project foundation
-  - [ ] 1.1 Remove the Starter_Template and create the Cread folder layout
+  - [x] 1.1 Remove the Starter_Template and create the Cread folder layout
     - Delete the starter files and demo images listed in 1.1, and strip the retained files of template code (1.8)
     - Create `src/screens`, `src/components`, `src/theme`, `src/copy/entries`, `src/engines`, `src/domain`, `src/data`, `src/query`, `src/state`, `src/device`, `src/books`, `src/gallery` and `scripts/`
     - Keep only route and layout files in `src/app/`
