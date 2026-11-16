@@ -214,7 +214,7 @@ Notes for every task:
     - **Property 2: Font weight matching follows CSS rules**
     - **Validates: Requirements 6.9**
 
-  - [ ] 3.3 Build the ThemeProvider, theme application and system bars
+  - [x] 3.3 Build the ThemeProvider, theme application and system bars
     - ThemeProvider reading the persisted theme store, `useTokens`, `ThemedText` with scale cap, `useMotionPolicy` (in-app setting or OS reduce-motion)
     - `applyTheme(name)` that sets Paper to Night or Aged and saves the theme, and a `useSystemBars` hook for status and Android navigation bar content colour
     - _Requirements: 2.5, 2.6, 2.10, 3.6, 3.7, 3.8, 4.3, 4.8, 4.9, 71.1, 73.2_
