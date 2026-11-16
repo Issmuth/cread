@@ -133,7 +133,7 @@ Notes for every task:
     - **Property 21: Book search split**
     - **Validates: Requirements 39.5, 39.6, 39.7**
 
-  - [ ] 2.24 Implement the Checkpoint_Engine and race gating
+  - [x] 2.24 Implement the Checkpoint_Engine and race gating
     - `placeCheckpoints(P)`, deterministic `makeQuestion`, `verifyQuestion`, `racePosition`
     - _Requirements: 41.1, 41.2, 41.3, 41.4, 41.5, 41.8, 41.9, 44.4_
 
