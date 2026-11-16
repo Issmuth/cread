@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "typescript-check-on-save",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "command",
+        "command": "npx tsc --noEmit"
+      },
+      "description": "Run TypeScript compiler check whenever the agent saves a TS/TSX file",
+      "matcher": "\\\\.(ts|tsx)$",
+      "enabled": true
+    }
+  ]
+}

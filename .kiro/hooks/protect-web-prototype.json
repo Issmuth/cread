@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "protect-web-prototype",
+      "trigger": "PreToolUse",
+      "description": "Ask for confirmation before any agent edit, move, rename, or delete that targets the reference web prototype (the design/ workspace or a web-prototype/ folder)",
+      "matcher": "(write|replace|pwsh|shell|bash|relocate|rename|delete|edit)",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\ismae\\Desktop\\Projects\\cread\\cread\\.kiro\\hooks\\scripts\\protect-web-prototype.ps1\"",
+        "timeout": 15
+      }
+    }
+  ]
+}

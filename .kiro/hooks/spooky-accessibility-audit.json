@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "spooky-and-calm-parity-check",
+      "description": "Audit saved screens/components for Spooky Mode tokens, copy swaps, and Reduced Motion support",
+      "trigger": "PostFileSave",
+      "matcher": "^src/(app|components)/.*\\.tsx$",
+      "action": {
+        "type": "agent",
+        "prompt": "Verify this component against web-prototype/index.html, app.css, and spooky.css: (1) Ensure all colors come from Day/Spooky theme tokens, (2) confirm any data-spooky text swaps or .only-day/.only-night variants are implemented, (3) verify animations pause or switch to static rest states when calm (Reduced Motion) is enabled, and (4) check accessibility labels and 44x44dp minimum hit targets."
+      },
+      "enabled": true
+    }
+  ]
+}
