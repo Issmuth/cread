@@ -48,6 +48,8 @@ export interface SpiderLeg {
   origin: Point;
   /** Hip, knee, foot. */
   d: string;
+  /** The three points of `d`, as written there: the leg steps by turning about the hip. */
+  joints: readonly [hip: Point, knee: Point, foot: Point];
   stroke: string;
   strokeWidth: number;
   /** The orb weaver's pale bands, drawn as a dashed stroke over the leg. */
@@ -105,6 +107,11 @@ export function spider(kind: SpiderKind, zoom = 1, id = 'sp'): SpiderArt {
         gait: (i + (side > 0 ? 0 : 1)) % 2 ? 'b' : 'a',
         origin: [f(bx - Math.min(bx, kx, fx)), f(by - Math.min(by, ky, fy))],
         d,
+        joints: [
+          [f(bx), f(by)],
+          [f(kx), f(ky)],
+          [f(fx), f(fy)],
+        ],
         stroke: legColour,
         strokeWidth: K.lw,
         band: K.band ? { stroke: K.band, strokeWidth: K.lw, dashArray: `${f(K.lw * 1.5)} ${f(K.lw * 2.6)}` } : undefined,

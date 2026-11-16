@@ -12,29 +12,9 @@ import { CreadScreen } from './CreadScreen';
 import { floatingBarPlacement, frameMetrics, statusFadeHeight } from './frameLayout';
 import { TabBar } from './TabBar';
 
-// Reanimated 4.7.1 cannot be imported under Jest; the animation runtime is replaced at the module
-// boundary (as in controls.test.tsx): shared values are plain boxes, timings land at once.
-jest.mock('react-native-reanimated', () => {
-  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
-  return {
-    __esModule: true,
-    default: { View },
-    Easing: { bezier: () => (t: number) => t },
-    useSharedValue: <T,>(initial: T) => {
-      const { useRef } = jest.requireActual<typeof import('react')>('react');
-      const box = useRef({
-        value: initial,
-        get: () => box.current.value,
-        set: (next: T) => {
-          box.current.value = next;
-        },
-      });
-      return box.current;
-    },
-    useAnimatedStyle: (worklet: () => object) => worklet(),
-    withTiming: <T,>(target: T) => target,
-  };
-});
+// Reanimated 4.7.1 cannot be imported under Jest: jest.setup.ts replaces it with the shared stand-in
+// (jest/mocks/reanimated.ts): shared values are plain boxes, timings land at once. The frame's
+// Gesture Handler touch observer needs that stand-in's `isSharedValue`.
 
 // The frame reads the device's Safe_Area_Insets; tests set them per case.
 let mockInsets = { top: 0, bottom: 0, left: 0, right: 0 };

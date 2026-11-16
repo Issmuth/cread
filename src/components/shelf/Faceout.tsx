@@ -12,11 +12,12 @@
  * only) and React Native has no drop-shadow filter on iOS: the same shadow is cast by the cover, the
  * page block and the tab, the three shapes the filter outlines.
  */
-import { memo, useMemo } from 'react';
+import { memo, useMemo, type ComponentRef } from 'react';
 import { Image, Pressable, StyleSheet, View, type BoxShadowValue, type ImageSourcePropType } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { backgroundStyle } from '@/components/controls/background';
+import { useSpookyTouch } from '@/components/spooky/spookyEffects';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 import type { GradientToken } from '@/theme/types';
@@ -60,6 +61,8 @@ export const Faceout = memo(function Faceout({ source, aspect, progress, onPress
   const w = h * (aspect ?? aspectOf(source) ?? 2 / 3);
   const covers = niche?.covers === true;
   const rise = s.faceoutActiveTranslateY;
+  // After dark a touched book may raise dust or let out hatchlings (67.12).
+  const spooky = useSpookyTouch<ComponentRef<typeof View>>('book');
   const motion = useAnimatedStyle(() => ({ transform: [{ translateY: rise * lift.value }] }));
 
   const look = useMemo(() => {
@@ -94,6 +97,8 @@ export const Faceout = memo(function Faceout({ source, aspect, progress, onPress
 
   return (
     <Pressable
+      ref={spooky.ref}
+      onTouchStart={spooky.onTouchStart}
       testID={testID}
       onLayout={onLayout}
       disabled={onPress === undefined}

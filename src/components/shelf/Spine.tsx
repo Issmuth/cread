@@ -12,12 +12,13 @@
  * left, except in a Niche ended by the Spooky_Theme bookend (14.6). A Spine with `onPress` is a link
  * that lifts 5 pt while pressed (`a.spine:active`).
  */
-import { memo, useMemo } from 'react';
+import { memo, useMemo, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, View, type AccessibilityRole, type AccessibilityState, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { backgroundStyle } from '@/components/controls/background';
 import { useHitSlop } from '@/components/controls/useHitSlop';
+import { useSpookyTouch } from '@/components/spooky/spookyEffects';
 import { Ornament } from '@/components/vector';
 import type { SpineSpec } from '@/domain';
 import { deriveSpinePaint } from '@/engines/spineText';
@@ -67,6 +68,8 @@ export const Spine = memo(function Spine({
   const lean = book.lean === true && niche?.ended !== true;
   const hitSlop = useHitSlop(w, h);
   const { progress, onPressIn, onPressOut } = usePressTween(LIFT_MS, LIFT_EASE, onPress !== undefined);
+  // After dark a touched book may raise dust or let out hatchlings (67.12).
+  const spooky = useSpookyTouch<ComponentRef<typeof View>>('book');
 
   const look = useMemo(() => {
     const paint = deriveSpinePaint(book.cloth, book.titleColour);
@@ -102,6 +105,8 @@ export const Spine = memo(function Spine({
 
   const box = (
     <Animated.View
+      ref={spooky.ref}
+      onTouchStart={spooky.onTouchStart}
       testID={onPress === undefined ? testID : undefined}
       onLayout={onPress === undefined ? onLayout : undefined}
       style={[

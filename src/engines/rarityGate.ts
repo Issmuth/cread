@@ -49,4 +49,4 @@ export function createGate({ rng, now }: GateDeps): RarityGate {
 }
 
 /** The one app-wide gate (67.9): a quiet spell holds on every screen at once. */
-export const rarityGate: RarityGate = createGate({ rng: Math.random, now: Date.now });
+export const rarityGate: RarityGate = createGate({ rng: () => Math.random(), now: () => Date.now() });

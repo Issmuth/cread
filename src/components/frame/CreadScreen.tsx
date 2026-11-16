@@ -12,6 +12,9 @@
  * 5. `bar`: the Tab_Bar or the message composer (`.tabs`, `.composer`, z 7) (19.9).
  * 6. `haunt`: the Spooky_Layer's `.haunt` slot (z 9), in front of everything, never taking touches.
  *
+ * The root view reports touches to the Spooky_Layer through a Gesture Handler observer that never
+ * claims them, so every press still reaches its control (67.16).
+ *
  * The screen publishes the colours under the status bar and the navigation bar (2.6, 2.10): its
  * background colour unless `bars` names another (the Aids_Screen's page preview); the
  * Reader_Screen hides the status bar (37.1). Icons inherit `.phone { color }`.
@@ -20,7 +23,7 @@ import { memo, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useSpookyLayer } from '@/components/spooky';
+import { SpookyTouchObserver, useSpookyLayer } from '@/components/spooky';
 import { IconStyleProvider } from '@/components/vector';
 import type { SpookyScreenId } from '@/engines/spookyScene';
 import type { BarRequest } from '@/theme/systemBars';
@@ -108,7 +111,7 @@ export const CreadScreen = memo(function CreadScreen({
   };
 
   return (
-    <View testID={testID} style={styles.root} onTouchStart={spookyLayer.onTouchStart}>
+    <SpookyTouchObserver testID={testID} style={styles.root} onTouch={spookyLayer.onTouch}>
       <PaperBackground colour={background.colour} texture={background.texture} />
       {webs !== undefined ? (
         <View testID="frame-webs" pointerEvents="none" style={styles.webs}>
@@ -143,7 +146,7 @@ export const CreadScreen = memo(function CreadScreen({
           {haunt}
         </View>
       ) : null}
-    </View>
+    </SpookyTouchObserver>
   );
 });
 

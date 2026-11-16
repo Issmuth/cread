@@ -8,21 +8,22 @@
  *   before `.webs`), then the corner web, the second web and the drape, recorded once as Skia
  *   pictures per screen visit (66.10).
  * - Haunt layer, in front of the content: the corner light (`.haunt::before`), the dust under its
- *   fixed beam mask (66.11), then the spiders of Requirement 67, which mount inside
- *   `SpookyLayerContext` after the dust.
+ *   fixed beam mask (66.11), then the spiders of Requirement 67 (`SpiderLayer`) and the hatchlings
+ *   and dust puffs that touches pour out (`EffectsLayer`).
  * - The Reader_Screen and Aids_Screen keep one small corner web and the dust: no fog and no light
  *   (spooky.css line 226).
  * - The vignette (66.9) is the `.spooky .phone` inset shadow, drawn by the frame's PaperBackground.
  *
  * Both layers ignore touches and are hidden from screen readers (66.1); by day nothing is drawn
  * (66.2). Everything moves only while the screen is focused, the app is in the foreground and the
- * Motion_Policy is off (66.5, 66.8); otherwise it holds its CSS rest look. A touch within 42 % of a
- * web's width of its centre shakes it, at most once every 1.4 s (66.7). Skia is native only, so on
+ * Motion_Policy is off (66.5, 66.8); otherwise it holds its CSS rest look. The frame's Gesture
+ * Handler observer reports each touch (67.16): one within 42 % of a web's width of its centre shakes
+ * it, at most once every 1.4 s (66.7), then the spiders hear it. Skia is native only, so on
  * web the webs and dust are left out and the fog and light remain (85.2).
  */
 import { useIsFocused } from 'expo-router';
 import { memo, useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Platform, StyleSheet, useWindowDimensions, View, type GestureResponderEvent } from 'react-native';
+import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { useAppActive } from '@/device/appActive';
@@ -31,9 +32,12 @@ import { useTheme, useTokens } from '@/theme/ThemeProvider';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
 
 import { DustBeam } from './DustBeam';
+import { EffectsLayer } from './EffectsLayer';
 import { FloorFog } from './FloorFog';
 import { GutterLight } from './GutterLight';
-import { SpookyLayerContext, type SpookyLayerState } from './spookyContext';
+import { SpiderLayer } from './SpiderLayer';
+import { SpookyLayerContext, type SpookyLayerState, type SpookyTouchListener } from './spookyContext';
+import type { SpookyTouch } from './SpookyTouchObserver';
 import { SpookyWeb } from './SpookyWeb';
 import { cornerWebPictures, drapePictures } from './webPictures';
 
@@ -44,8 +48,8 @@ export interface SpookyLayerParts {
   readonly webs: ReactNode | undefined;
   /** The haunt layer for `CreadScreen`'s `.haunt` slot; undefined by day. */
   readonly haunt: ReactNode | undefined;
-  /** For the frame's root view: a touch that bubbles up, never claiming the responder. */
-  readonly onTouchStart: ((event: GestureResponderEvent) => void) | undefined;
+  /** For the frame's `SpookyTouchObserver`: a touch at (`x`, `y`) in the frame; undefined by day. */
+  readonly onTouch: SpookyTouch | undefined;
 }
 
 type Trembles = readonly [main: number, second: number];
@@ -112,7 +116,8 @@ const HauntLayer = memo(function HauntLayer({ state, height }: { state: SpookyLa
       <View {...HIDDEN_FROM_SCREEN_READERS} testID="spooky-haunt" pointerEvents="none" style={StyleSheet.absoluteFill}>
         {scene.quiet ? null : <GutterLight live={live} />}
         {SKIA ? <DustBeam width={scene.width} height={height} live={live} /> : null}
-        {/* Requirement 67: the spiders mount here, over the dust, reading SpookyLayerContext. */}
+        <SpiderLayer state={state} height={height} />
+        <EffectsLayer live={live} />
       </View>
     </SpookyLayerContext.Provider>
   );
@@ -136,26 +141,41 @@ export function useSpookyLayer(screen: SpookyScreenId | undefined): SpookyLayerP
     setTrembles(([main, second]) => (index === 0 ? [main + 1, second] : [main, second + 1]));
   }, []);
 
-  const onTouchStart = useCallback(
-    (event: GestureResponderEvent) => {
+  const [listeners] = useState(() => new Set<SpookyTouchListener>());
+  const subscribeTouch = useCallback(
+    (listener: SpookyTouchListener) => {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    [listeners],
+  );
+
+  // `loop()`: the webs first, then the spiders, in the order `build()` added them.
+  const onTouch = useCallback(
+    (x: number, y: number) => {
       if (scene === null || !live) return;
-      const { pageX, pageY } = event.nativeEvent;
       const now = Date.now();
       sceneWebs(scene).forEach((web, i) => {
-        if (!touchReachesWeb(web, scene.width, pageX, pageY) || now - lastTremble.current[i] <= WEB_TREMBLE_GAP_MS) return;
+        if (!touchReachesWeb(web, scene.width, x, y) || now - lastTremble.current[i] <= WEB_TREMBLE_GAP_MS) return;
         lastTremble.current[i] = now;
         trembleWeb(i);
       });
+      for (const listener of listeners) listener(x, y, now);
     },
-    [scene, live, trembleWeb],
+    [scene, live, trembleWeb, listeners],
   );
 
-  const state = useMemo<SpookyLayerState | null>(() => (scene === null ? null : { scene, live, trembleWeb }), [scene, live, trembleWeb]);
+  const state = useMemo<SpookyLayerState | null>(
+    () => (scene === null ? null : { scene, live, trembleWeb, subscribeTouch }),
+    [scene, live, trembleWeb, subscribeTouch],
+  );
 
-  if (scene === null || state === null) return { webs: undefined, haunt: undefined, onTouchStart: undefined };
+  if (scene === null || state === null) return { webs: undefined, haunt: undefined, onTouch: undefined };
   return {
     webs: <WebsLayer scene={scene} live={live} trembles={trembles} />,
     haunt: <HauntLayer state={state} height={height} />,
-    onTouchStart,
+    onTouch,
   };
 }

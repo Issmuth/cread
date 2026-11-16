@@ -126,6 +126,13 @@ export function createReanimatedModule() {
     Easing,
     ReduceMotion: { System: 'system', Always: 'always', Never: 'never' },
     useSharedValue,
+    // Gesture Handler asks it of every config value.
+    isSharedValue: (value: unknown) =>
+      typeof value === 'object' &&
+      value !== null &&
+      'value' in value &&
+      typeof (value as { get?: unknown }).get === 'function' &&
+      typeof (value as { set?: unknown }).set === 'function',
     useAnimatedStyle: (worklet: () => object) => worklet(),
     useAnimatedProps: (worklet: () => object) => worklet(),
     useDerivedValue: <T,>(worklet: () => T) => {

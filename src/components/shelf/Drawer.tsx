@@ -13,11 +13,12 @@
  * edge does), and the pull's elliptical top corners (`23px / 15px`) are a round 15 pt corner on a box
  * scaled 23⁄15 sideways, with the gradient angle corrected for the scale.
  */
-import { memo, useMemo } from 'react';
+import { memo, useMemo, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { backgroundStyle, splitShadow } from '@/components/controls/background';
+import { useSpookyTouch } from '@/components/spooky/spookyEffects';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -46,6 +47,8 @@ export const Drawer = memo(function Drawer({ label, onPress, accessibilityLabel,
   const { progress, onPressIn, onPressOut } = usePressTween(DRAWER_MS, DRAWER_EASE);
   const scaleTo = s.drawerActiveScale;
   const press = useAnimatedStyle(() => ({ transform: [{ scale: 1 + (scaleTo - 1) * progress.value }] }));
+  // After dark a touched drawer may pour out hatchlings (67.11).
+  const spooky = useSpookyTouch<ComponentRef<typeof View>>('drawer');
 
   const look = useMemo(() => {
     const lab = splitShadow(tokens.shadow.drawerLab);
@@ -85,6 +88,8 @@ export const Drawer = memo(function Drawer({ label, onPress, accessibilityLabel,
 
   return (
     <Pressable
+      ref={spooky.ref}
+      onTouchStart={spooky.onTouchStart}
       testID={testID}
       accessibilityRole="link"
       accessibilityLabel={accessibilityLabel ?? label}

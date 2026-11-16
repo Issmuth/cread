@@ -1,6 +1,6 @@
 import { act, render, renderHook, screen } from '@testing-library/react-native';
 import type { ReactElement, ReactNode } from 'react';
-import { Dimensions, StyleSheet, type GestureResponderEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { Dimensions, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { CreadScreen } from '@/components/frame';
 import { isForeground } from '@/device/appActive';
@@ -27,8 +27,6 @@ const wrapper = ({ children }: { children: ReactNode }) => <ThemeProvider>{child
 async function draw(ui: ReactElement) {
   await render(<ThemeProvider>{ui}</ThemeProvider>);
 }
-
-const touch = (pageX: number, pageY: number) => ({ nativeEvent: { pageX, pageY } }) as unknown as GestureResponderEvent;
 
 beforeEach(() => {
   useThemeStore.getState().reset();
@@ -109,15 +107,15 @@ describe('Spooky_Layer touches and motion (66.5, 66.7, 66.8)', () => {
     const { scene } = (result.current.webs as ReactElement<{ scene: ReturnType<typeof spookyScene> }>).props;
     const S = scene.main.size;
     const [cx, cy] = [scene.main.left ? S / 2 : scene.width - S / 2, S / 2];
-    await act(async () => result.current.onTouchStart?.(touch(cx, cy)));
+    await act(async () => result.current.onTouch?.(cx, cy));
     expect(tremblesOf(result.current.webs)[0]).toBe(1);
-    await act(async () => result.current.onTouchStart?.(touch(cx, cy)));
+    await act(async () => result.current.onTouch?.(cx, cy));
     expect(tremblesOf(result.current.webs)[0]).toBe(1);
     jest.setSystemTime(Date.now() + 1401);
-    await act(async () => result.current.onTouchStart?.(touch(cx, cy)));
+    await act(async () => result.current.onTouch?.(cx, cy));
     expect(tremblesOf(result.current.webs)[0]).toBe(2);
     jest.setSystemTime(Date.now() + 1401);
-    await act(async () => result.current.onTouchStart?.(touch(cx, cy + 0.43 * S)));
+    await act(async () => result.current.onTouch?.(cx, cy + 0.43 * S));
     expect(tremblesOf(result.current.webs)[0]).toBe(2);
   });
 
@@ -128,7 +126,7 @@ describe('Spooky_Layer touches and motion (66.5, 66.7, 66.8)', () => {
     const webs = result.current.webs as ReactElement<{ live: boolean; scene: ReturnType<typeof spookyScene> }>;
     expect(webs.props.live).toBe(false);
     const S = webs.props.scene.main.size;
-    await act(async () => result.current.onTouchStart?.(touch(S / 2, S / 2)));
+    await act(async () => result.current.onTouch?.(S / 2, S / 2));
     expect(tremblesOf(result.current.webs)).toEqual([0, 0]);
   });
 

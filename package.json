@@ -73,7 +73,8 @@
     "preset": "jest-expo",
     "testEnvironment": "<rootDir>/jest/environment.js",
     "setupFiles": [
-      "@shopify/react-native-skia/jestSetup.js"
+      "@shopify/react-native-skia/jestSetup.js",
+      "react-native-gesture-handler/jestSetup.js"
     ],
     "setupFilesAfterEnv": [
       "<rootDir>/jest.setup.ts"
