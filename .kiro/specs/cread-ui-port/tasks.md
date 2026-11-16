@@ -310,7 +310,7 @@ Notes for every task:
     - Slide animation with the Prototype curve, outside-tap close, keyboard avoidance, focus handling, accessibility labels, Android back integration through a registry
     - _Requirements: 16.10, 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 18.7, 18.8, 18.9_
 
-  - [ ] 6.4 Build the screen frame, Status_Fade and Tab_Bar
+  - [x] 6.4 Build the screen frame, Status_Fade and Tab_Bar
     - Frame backgrounds and `--tex` tiling, dark-screen variants, Status_Fade, scroll area with safe-area padding rules, Tab_Bar and message-composer positioning, system bar publishing
     - _Requirements: 2.6, 2.7, 2.10, 8.5, 16.3, 16.4, 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9_
 

@@ -1,0 +1,151 @@
+/**
+ * `CreadScreen`: the `.phone` / `.screen` frame every screen draws in (Requirement 19).
+ *
+ * Layers, bottom to top, in the Prototype's stacking order:
+ * 1. `PaperBackground`: `paper` under the `--tex` tile, or `coal` on the `.phone.dark` screens, plus
+ *    the Spooky_Theme vignette; fixed, edge to edge behind both system bars (19.1, 2.7, 8.5).
+ * 2. `webs`: the Spooky_Layer's `.webs` slot, behind the content, never taking touches.
+ * 3. The content: a full-height scroll area with no scroll indicator, padded per `frameMetrics`
+ *    (19.3, 19.4, 19.7, 19.8), or a fixed view on the Reader_Screen and Aids_Screen.
+ * 4. `StatusFade` (`.status`, z 6) on every screen but the Reader_Screen and Aids_Screen (19.2).
+ * 5. `bar`: the Tab_Bar or the message composer (`.tabs`, `.composer`, z 7) (19.9).
+ * 6. `haunt`: the Spooky_Layer's `.haunt` slot (z 9), in front of everything, never taking touches.
+ *
+ * The screen publishes the colours under the status bar and the navigation bar (2.6, 2.10): its
+ * background colour unless `bars` names another (the Aids_Screen's page preview); the
+ * Reader_Screen hides the status bar (37.1). Icons inherit `.phone { color }`.
+ */
+import { memo, type ComponentRef, type ReactNode, type Ref } from 'react';
+import { ScrollView, StyleSheet, View, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { IconStyleProvider } from '@/components/vector';
+import type { BarRequest } from '@/theme/systemBars';
+import { useTokens } from '@/theme/ThemeProvider';
+import { useSystemBars } from '@/theme/useSystemBars';
+
+import { frameMetrics, type FrameLayout } from './frameLayout';
+import { PaperBackground } from './PaperBackground';
+import { StatusFade } from './StatusFade';
+
+/** `.haunt { z-index: 9 }` in spooky.css. */
+export const HAUNT_Z = 9;
+
+/** The Reader_Screen's paper, which follows the reading aids (37.1). */
+export interface FramePaper {
+  readonly colour: string;
+  readonly texture: boolean;
+}
+
+export type FrameScrollProps = Omit<
+  ScrollViewProps,
+  'style' | 'contentContainerStyle' | 'showsVerticalScrollIndicator' | 'showsHorizontalScrollIndicator' | 'children'
+>;
+
+export interface CreadScreenProps {
+  readonly layout?: FrameLayout;
+  /** One of the `.phone.dark` screens: Lapsed, Reader_Menu, Checkpoint and Chapter_Done (19.1). */
+  readonly dark?: boolean;
+  /** Overrides the background (the Reader_Screen's reading-aid paper). */
+  readonly paper?: FramePaper;
+  /** Overrides the colours published for the system bars. */
+  readonly bars?: Partial<BarRequest>;
+  /** The `.webs` layer, drawn behind the content. */
+  readonly webs?: ReactNode;
+  /** The `.haunt` layer, drawn in front of everything. */
+  readonly haunt?: ReactNode;
+  /** The `<TabBar />` or the message composer. */
+  readonly bar?: ReactNode;
+  /** Extra style for the scroll content (or the fixed content view). */
+  readonly contentStyle?: StyleProp<ViewStyle>;
+  readonly scrollRef?: Ref<ComponentRef<typeof ScrollView>>;
+  readonly scrollProps?: FrameScrollProps;
+  readonly testID?: string;
+  readonly children?: ReactNode;
+}
+
+export const CreadScreen = memo(function CreadScreen({
+  layout = 'screen',
+  dark = false,
+  paper,
+  bars,
+  webs,
+  haunt,
+  bar,
+  contentStyle,
+  scrollRef,
+  scrollProps,
+  testID,
+  children,
+}: CreadScreenProps) {
+  const tokens = useTokens();
+  const insets = useSafeAreaInsets();
+  const metrics = frameMetrics(layout, tokens.size, insets);
+  const background = paper ?? {
+    colour: dark ? tokens.colour.phoneDarkBackground : tokens.colour.phoneBackground,
+    texture: !dark,
+  };
+
+  useSystemBars({
+    top: bars?.top ?? background.colour,
+    bottom: bars?.bottom ?? background.colour,
+    statusHidden: bars?.statusHidden ?? layout === 'reader',
+  });
+
+  const padding = {
+    paddingTop: metrics.padding.top,
+    paddingBottom: metrics.padding.bottom,
+    paddingHorizontal: metrics.padding.horizontal,
+  };
+
+  return (
+    <View testID={testID} style={styles.root}>
+      <PaperBackground colour={background.colour} texture={background.texture} />
+      {webs !== undefined ? (
+        <View testID="frame-webs" pointerEvents="none" style={styles.webs}>
+          {webs}
+        </View>
+      ) : null}
+      <IconStyleProvider colour={dark ? 'phoneDarkColor' : 'phoneColor'}>
+        {metrics.scrolls ? (
+          <ScrollView
+            {...scrollProps}
+            ref={scrollRef}
+            testID="frame-scroll"
+            style={StyleSheet.absoluteFill}
+            contentContainerStyle={[styles.content, padding, contentStyle]}
+            contentInsetAdjustmentBehavior="never"
+            automaticallyAdjustContentInsets={false}
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
+          >
+            {children}
+          </ScrollView>
+        ) : (
+          <View testID="frame-fixed" style={[StyleSheet.absoluteFill, padding, contentStyle]}>
+            {children}
+          </View>
+        )}
+        {metrics.statusFade ? <StatusFade dark={dark} /> : null}
+        {bar}
+      </IconStyleProvider>
+      {haunt !== undefined ? (
+        <View testID="frame-haunt" pointerEvents="none" style={styles.haunt}>
+          {haunt}
+        </View>
+      ) : null}
+    </View>
+  );
+});
+
+const styles = StyleSheet.create({
+  // .phone { overflow: clip }
+  root: { flex: 1, overflow: 'hidden' },
+  // .webs { position: absolute; inset: 0; overflow: hidden }
+  webs: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, overflow: 'hidden', zIndex: 0 },
+  // .screen { position: absolute; inset: 0 }: the content is at least the frame's height, so a
+  // `margin-top: auto` footer (`.ob`, `.rm`, `.cp` are flex columns) reaches the bottom padding.
+  content: { flexGrow: 1 },
+  // .haunt { position: absolute; inset: 0; z-index: 9; overflow: hidden }
+  haunt: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, overflow: 'hidden', zIndex: HAUNT_Z },
+});
