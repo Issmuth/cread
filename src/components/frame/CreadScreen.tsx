@@ -8,13 +8,14 @@
  *    that names itself in `spooky` gets its Spooky_Layer here and in `haunt` (Requirement 66). The
  *    Reader_Screen, whose pages are cards over a dark backdrop, draws it over the content instead
  *    (`websAbove`), as it lay over the bare page.
- * 3. The content: a scroll area with no scroll indicator between the status bar and the navigation
- *    bar, so content never scrolls under either, padded per `frameMetrics` (19.3, 19.4, 19.7, 19.8),
- *    or a fixed view on the Reader_Screen and Aids_Screen.
- * 4. `StatusFade` (`.status`, z 6) on every screen but the Reader_Screen and Aids_Screen (19.2).
+ * 3. The content: a scroll area with no scroll indicator over the whole screen, padded per
+ *    `frameMetrics` so it starts and ends clear of the status bar and the navigation bar (19.3, 19.4,
+ *    19.7, 19.8), or a fixed view on the Reader_Screen and Aids_Screen.
+ * 4. `StatusFade` (`.status`, z 6) on every screen but the Reader_Screen and Aids_Screen (19.2); in the
+ *    Spooky_Theme it shows as the content scrolls under it.
  * 5. `bar`: the Tab_Bar or the message composer (`.tabs`, `.composer`, z 7) (19.9).
  * 6. `haunt`: the Spooky_Layer's `.haunt` slot (z 9), in front of everything, never taking touches.
- * The webs and the haunt are drawn in the same area as the content, clear of the system bars.
+ * The paper, the webs and the haunt run edge to edge, under both system bars, as the content does.
  *
  * The root view reports touches to the Spooky_Layer through a Gesture Handler observer that never
  * claims them, so every press still reaches its control (67.16).
@@ -168,7 +169,7 @@ export const CreadScreen = memo(function CreadScreen({
             {webs}
           </View>
         ) : null}
-        {metrics.statusFade ? <StatusFade dark={dark} /> : null}
+        {metrics.statusFade ? <StatusFade dark={dark} scrolled={liquid.viewport} /> : null}
         {bar !== undefined ? (
           <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, { transform: [{ translateY: -barLift }] }]}>
             {bar}

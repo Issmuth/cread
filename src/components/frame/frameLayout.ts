@@ -3,13 +3,13 @@
  *
  * The Prototype's `.screen` scrolls inside a fixed `.phone` with these paddings (app.css):
  * `.screen` 58 / 20 / 112, `.screen.chat` bottom 104, `.ob` 54 / 24 / 26, `.rm` 54 / 20 / 22,
- * `.cp` 54 / 20 / 24 and `.reader` 0. On a phone the content also has to clear the system bars, and
- * never scrolls under the status bar or the navigation bar: the scroll area (`area`) runs from the
- * top Safe_Area_Inset to the bottom one, and the paddings are measured inside it:
+ * `.cp` 54 / 20 / 24 and `.reader` 0. On a phone the screen is drawn edge to edge, under the status
+ * bar and the navigation bar, so the paper, the fog and the spooky layers run unbroken behind both;
+ * the scroll area (`area`) is the whole screen, and the paddings keep the content clear of the bars:
  * - top: the content starts where the larger of the top inset and the Prototype's top padding puts it
- *   (19.7), so the padding inside the area is that less the inset;
+ *   (19.7); scrolled up, it passes under the status bar behind the Status_Fade;
  * - bottom without a floating bar: the larger of the bottom inset and the Prototype's bottom padding
- *   (19.8), less the inset;
+ *   (19.8);
  * - bottom with the Tab_Bar or the composer: the bar floats 14 pt above the navigation bar, and the
  *   content ends the Prototype's gap above it, 32 pt (112 - 14 - 66) or 24 pt (104 - 14 - 66) (19.4).
  * The Reader_Screen turns pages and the Aids_Screen is a fixed preview, so neither scrolls nor shows
@@ -51,7 +51,7 @@ export interface FramePadding {
 }
 
 export interface FrameMetrics {
-  /** The scroll area's distance from the screen's top and bottom edges: clear of the system bars. */
+  /** The scroll area's distance from the screen's top and bottom edges: 0, edge to edge. */
   readonly area: FrameInsets;
   /** Whether the content sits in a full-height vertical scroll area (19.3). */
   readonly scrolls: boolean;
@@ -95,7 +95,7 @@ export function gapAboveBar(kind: FloatingBarKind, size: Sizes): number {
     : size.screenChatPaddingBottom - size.composerBottom - size.composerHeight;
 }
 
-/** Bottom padding inside the area that ends the scroll range the bar's gap above its top edge (19.4). */
+/** Bottom padding, above the bottom inset, that ends the scroll range the bar's gap above its top edge (19.4). */
 function aboveBar(kind: FloatingBarKind, size: Sizes): number {
   const bar = floatingBarPlacement(kind, size, 0);
   return bar.bottom + bar.height + gapAboveBar(kind, size);
@@ -132,15 +132,15 @@ export function frameMetrics(layout: FrameLayout, size: Sizes, insets: FrameInse
   }
   const bottom =
     layout === 'tabs'
-      ? aboveBar('tabs', size)
+      ? insets.bottom + aboveBar('tabs', size)
       : layout === 'chat'
-        ? aboveBar('composer', size)
-        : Math.max(insets.bottom, base.bottom) - insets.bottom;
+        ? insets.bottom + aboveBar('composer', size)
+        : Math.max(insets.bottom, base.bottom);
   return {
-    area: { top: insets.top, bottom: insets.bottom },
+    area: { top: 0, bottom: 0 },
     scrolls: true,
     statusFade: true,
-    padding: { top: Math.max(insets.top, base.top) - insets.top, bottom, horizontal: base.horizontal },
+    padding: { top: Math.max(insets.top, base.top), bottom, horizontal: base.horizontal },
   };
 }
 

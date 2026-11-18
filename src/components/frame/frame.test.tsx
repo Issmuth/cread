@@ -57,27 +57,27 @@ describe('frameMetrics (19.4, 19.7, 19.8, 19.9)', () => {
     expect(frameMetrics('checkpoint', size, none).padding).toEqual({ top: 54, bottom: 24, horizontal: 20 });
   });
 
-  test('the scroll area runs between the status bar and the navigation bar', () => {
-    expect(frameMetrics('screen', size, notch).area).toEqual({ top: 59, bottom: 34 });
+  test('the scroll area runs edge to edge, under the status bar and the navigation bar', () => {
+    expect(frameMetrics('screen', size, notch).area).toEqual({ top: 0, bottom: 0 });
     expect(frameMetrics('tabs', size, none).area).toEqual({ top: 0, bottom: 0 });
   });
 
   test('the content starts at the larger of the inset and the Prototype padding', () => {
-    // from the screen's top: max(59, 58) = 59, which is the area's own top
-    expect(frameMetrics('screen', size, notch).padding.top).toBe(0);
-    // max(47, 54) = 54 from the screen's top, 7 inside the area
-    expect(frameMetrics('onboarding', size, { top: 47, bottom: 0 }).padding.top).toBe(7);
+    // from the screen's top: max(59, 58) = 59
+    expect(frameMetrics('screen', size, notch).padding.top).toBe(59);
+    // max(47, 54) = 54
+    expect(frameMetrics('onboarding', size, { top: 47, bottom: 0 }).padding.top).toBe(54);
   });
 
   test('without a bar the content ends at the larger of the inset and the Prototype padding', () => {
-    expect(frameMetrics('screen', size, notch).padding.bottom).toBe(112 - 34);
-    expect(frameMetrics('onboarding', size, notch).padding.bottom).toBe(0);
-    expect(frameMetrics('checkpoint', size, { top: 0, bottom: 20 }).padding.bottom).toBe(4);
+    expect(frameMetrics('screen', size, notch).padding.bottom).toBe(112);
+    expect(frameMetrics('onboarding', size, notch).padding.bottom).toBe(34);
+    expect(frameMetrics('checkpoint', size, { top: 0, bottom: 20 }).padding.bottom).toBe(24);
   });
 
   test('a bar floats 14 pt above the navigation bar, with the content 32 or 24 pt above it', () => {
-    expect(frameMetrics('tabs', size, notch).padding.bottom).toBe(14 + 66 + 32);
-    expect(frameMetrics('chat', size, notch).padding.bottom).toBe(14 + 66 + 24);
+    expect(frameMetrics('tabs', size, notch).padding.bottom).toBe(34 + 14 + 66 + 32);
+    expect(frameMetrics('chat', size, notch).padding.bottom).toBe(34 + 14 + 66 + 24);
     expect(floatingBarPlacement('tabs', size, 34)).toEqual({ left: 12, right: 12, bottom: 34 + 14, height: 66 });
     expect(floatingBarPlacement('composer', size, 0)).toEqual({ left: 12, right: 12, bottom: 14, height: 66 });
   });
@@ -104,10 +104,10 @@ describe('CreadScreen (19.1, 19.2, 19.3, 2.6)', () => {
     mockInsets = { top: 59, bottom: 34, left: 0, right: 0 };
     await draw(<CreadScreen layout="tabs" />);
     const scroll = screen.getByTestId('frame-scroll');
-    expect(flat(scroll.props.style)).toMatchObject({ top: 59, bottom: 34 });
+    expect(flat(scroll.props.style)).toMatchObject({ top: 0, bottom: 0 });
     expect(flat(scroll.props.contentContainerStyle)).toMatchObject({
-      paddingTop: 0,
-      paddingBottom: 112,
+      paddingTop: 59,
+      paddingBottom: 34 + 112,
       paddingHorizontal: 20,
     });
     expect(scroll.props.showsVerticalScrollIndicator).toBe(false);
@@ -118,8 +118,8 @@ describe('CreadScreen (19.1, 19.2, 19.3, 2.6)', () => {
     mockInsets = { top: 24, bottom: 16, left: 0, right: 0 };
     await draw(<CreadScreen layout="onboarding" />);
     expect(flat(screen.getByTestId('frame-scroll').props.contentContainerStyle)).toMatchObject({
-      paddingTop: 54 - 24,
-      paddingBottom: 26 - 16,
+      paddingTop: 54,
+      paddingBottom: 26,
       paddingHorizontal: 24,
     });
     expect(flat(screen.getByTestId('status-fade', HIDDEN).props.style).height).toBe(48);

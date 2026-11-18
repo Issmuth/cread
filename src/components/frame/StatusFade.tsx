@@ -8,14 +8,20 @@
  * screens (app.css `.status`, `.phone.dark .status`; spooky.css). It sits above the content
  * (`z-index: 6`) and lets touches through (`pointer-events: none`). The Prototype's fake clock and
  * battery are left out: the operating system draws the real status bar over the band.
+ *
+ * The screen is drawn edge to edge, so in the Spooky_Theme a band at rest would lie over the fog and
+ * the vignette as a strip of flat paper. There the band shows only as far as the content has scrolled
+ * under it (`scrolled`, the scroll offset), so the status bar stays readable over the content and the
+ * room runs unbroken to the top edge while nothing is under it. By day the band is the paper itself.
  */
 import { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { backgroundStyle } from '@/components/controls/background';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
-import { useTokens } from '@/theme/ThemeProvider';
+import { useTheme } from '@/theme/ThemeProvider';
 
 import { statusFadeHeight } from './frameLayout';
 
@@ -25,18 +31,23 @@ export const STATUS_FADE_Z = 6;
 export interface StatusFadeProps {
   /** The `.phone.dark` screens fade from `coal` instead of `paper`. */
   readonly dark?: boolean;
+  /** How far the content has scrolled, which the Spooky_Theme's band follows. */
+  readonly scrolled: SharedValue<number>;
 }
 
-export const StatusFade = memo(function StatusFade({ dark = false }: StatusFadeProps) {
-  const tokens = useTokens();
+export const StatusFade = memo(function StatusFade({ dark = false, scrolled }: StatusFadeProps) {
+  const { name, tokens } = useTheme();
   const insets = useSafeAreaInsets();
   const height = statusFadeHeight(tokens.size, insets.top);
+  const spooky = name === 'spooky';
+  // fully drawn once the content has scrolled the band's height under it
+  const shown = useAnimatedStyle(() => ({ opacity: spooky ? Math.min(1, Math.max(0, scrolled.get() / height)) : 1 }));
   return (
-    <View
+    <Animated.View
       {...HIDDEN_FROM_SCREEN_READERS}
       testID="status-fade"
       pointerEvents="none"
-      style={[styles.fade, { height }, backgroundStyle(tokens.gradient[dark ? 'phoneDarkStatus' : 'status'])]}
+      style={[styles.fade, { height }, backgroundStyle(tokens.gradient[dark ? 'phoneDarkStatus' : 'status']), shown]}
     />
   );
 });
