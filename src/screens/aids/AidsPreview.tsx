@@ -48,7 +48,7 @@ export const AidsPreview = memo(function AidsPreview({ aids, paper, say }: AidsP
   const marks = useMemo(() => ({ say }), [say]);
 
   return (
-    <View style={[styles.wrap, { height: size.aidsWrapHeight }]}>
+    <View style={styles.wrap}>
       <PaperTile colour={paper.background} texture={paper.texture} />
       <View style={[styles.area, { top: fit.top, left: fit.left, width: fit.width, height: fit.height }]}>
         {lines.map((line) => (
@@ -74,7 +74,8 @@ export const AidsPreview = memo(function AidsPreview({ aids, paper, say }: AidsP
 });
 
 const styles = StyleSheet.create({
-  // .aids-wrap { position: absolute; inset: 0 0 auto 0; overflow: hidden }
-  wrap: { position: 'absolute', top: 0, left: 0, right: 0, overflow: 'hidden' },
+  // .aids-wrap { position: absolute; inset: 0 0 auto 0; overflow: hidden }: its text keeps the 478 pt
+  // page, while its paper runs down behind the panel, so no other ground shows round the panel's corners
+  wrap: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, overflow: 'hidden' },
   area: { position: 'absolute' },
 });

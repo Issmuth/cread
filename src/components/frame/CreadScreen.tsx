@@ -15,6 +15,7 @@
  *    Spooky_Theme it shows as the content scrolls under it.
  * 5. `bar`: the Tab_Bar or the message composer (`.tabs`, `.composer`, z 7) (19.9).
  * 6. `haunt`: the Spooky_Layer's `.haunt` slot (z 9), in front of everything, never taking touches.
+ * 7. The sheet layer: every Bottom_Sheet declared in the screen, over all of it (`sheetPortal`).
  * The paper, the webs and the haunt run edge to edge, under both system bars, as the content does.
  *
  * The root view reports touches to the Spooky_Layer through a Gesture Handler observer that never
@@ -24,10 +25,11 @@
  * background colour unless `bars` names another (the Aids_Screen's page preview); the
  * Reader_Screen hides the status bar (37.1). Icons inherit `.phone { color }`.
  */
-import { memo, type ComponentRef, type ReactNode, type RefObject } from 'react';
+import { memo, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { createSheetLayerStore, SheetLayer, SheetLayerProvider } from '@/components/sheets/sheetPortal';
 import { SpookyTouchObserver, useSpookyLayer } from '@/components/spooky';
 import { IconStyleProvider } from '@/components/vector';
 import type { SpookyScreenId } from '@/engines/spookyScene';
@@ -101,6 +103,7 @@ export const CreadScreen = memo(function CreadScreen({
   const tokens = useTokens();
   const insets = useSafeAreaInsets();
   const metrics = frameMetrics(layout, tokens.size, insets);
+  const [sheets] = useState(createSheetLayerStore);
   // Liquid_Element seeds and viewport, and the eyes' touch point (68.2, 70.5)
   const liquid = useFrameLiquid(scrollProps);
   const spookyLayer = useSpookyLayer(spooky);
@@ -129,59 +132,58 @@ export const CreadScreen = memo(function CreadScreen({
   };
 
   return (
-    <SpookyTouchObserver testID={testID} style={styles.root} onTouch={spookyLayer.onTouch}>
-      <PaperBackground colour={background.colour} texture={background.texture} />
-      {webs !== undefined && !websAbove ? (
-        <View testID="frame-webs" pointerEvents="none" style={[styles.webs, area]}>
-          {webs}
-        </View>
-      ) : null}
-      <IconStyleProvider colour={dark ? 'phoneDarkColor' : 'phoneColor'}>
-        {metrics.scrolls ? (
-          <ScrollView
-            {...scrollProps}
-            {...liquid.scroll}
-            ref={keyboard.ref}
-            onLayout={keyboard.onLayout}
-            testID="frame-scroll"
-            style={[styles.area, scrollArea]}
-            contentContainerStyle={[styles.content, padding, contentStyle]}
-            // a tap on a search result or button with the keyboard up acts at once, not only closes it
-            keyboardShouldPersistTaps="handled"
-            contentInsetAdjustmentBehavior="never"
-            automaticallyAdjustContentInsets={false}
-            showsVerticalScrollIndicator={false}
-            showsHorizontalScrollIndicator={false}
-          >
-            <FrameLiquidScope viewport={liquid.viewport}>{children}</FrameLiquidScope>
-          </ScrollView>
-        ) : (
-          <View
-            testID="frame-fixed"
-            onTouchStart={liquid.onTouchStart}
-            style={[StyleSheet.absoluteFill, padding, contentStyle]}
-          >
-            <FrameLiquidScope viewport={liquid.viewport}>{children}</FrameLiquidScope>
-          </View>
-        )}
-        {webs !== undefined && websAbove ? (
+    <SheetLayerProvider value={sheets}>
+      <SpookyTouchObserver testID={testID} style={styles.root} onTouch={spookyLayer.onTouch}>
+        <PaperBackground colour={background.colour} texture={background.texture} />
+        {webs !== undefined && !websAbove ? (
           <View testID="frame-webs" pointerEvents="none" style={[styles.webs, area]}>
             {webs}
           </View>
         ) : null}
-        {metrics.statusFade ? <StatusFade dark={dark} scrolled={liquid.viewport} /> : null}
-        {bar !== undefined ? (
-          <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, { transform: [{ translateY: -barLift }] }]}>
-            {bar}
+        <IconStyleProvider colour={dark ? 'phoneDarkColor' : 'phoneColor'}>
+          {metrics.scrolls ? (
+            <ScrollView
+              {...scrollProps}
+              {...liquid.scroll}
+              ref={keyboard.ref}
+              onLayout={keyboard.onLayout}
+              testID="frame-scroll"
+              style={[styles.area, scrollArea]}
+              contentContainerStyle={[styles.content, padding, contentStyle]}
+              // a tap on a search result or button with the keyboard up acts at once, not only closes it
+              keyboardShouldPersistTaps="handled"
+              contentInsetAdjustmentBehavior="never"
+              automaticallyAdjustContentInsets={false}
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+            >
+              <FrameLiquidScope viewport={liquid.viewport}>{children}</FrameLiquidScope>
+            </ScrollView>
+          ) : (
+            <View testID="frame-fixed" onTouchStart={liquid.onTouchStart} style={[StyleSheet.absoluteFill, padding, contentStyle]}>
+              <FrameLiquidScope viewport={liquid.viewport}>{children}</FrameLiquidScope>
+            </View>
+          )}
+          {webs !== undefined && websAbove ? (
+            <View testID="frame-webs" pointerEvents="none" style={[styles.webs, area]}>
+              {webs}
+            </View>
+          ) : null}
+          {metrics.statusFade ? <StatusFade dark={dark} scrolled={liquid.viewport} /> : null}
+          {bar !== undefined ? (
+            <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, { transform: [{ translateY: -barLift }] }]}>
+              {bar}
+            </View>
+          ) : null}
+        </IconStyleProvider>
+        {haunt !== undefined ? (
+          <View testID="frame-haunt" pointerEvents="none" style={[styles.haunt, area]}>
+            {haunt}
           </View>
         ) : null}
-      </IconStyleProvider>
-      {haunt !== undefined ? (
-        <View testID="frame-haunt" pointerEvents="none" style={[styles.haunt, area]}>
-          {haunt}
-        </View>
-      ) : null}
-    </SpookyTouchObserver>
+        <SheetLayer store={sheets} />
+      </SpookyTouchObserver>
+    </SheetLayerProvider>
   );
 });
 

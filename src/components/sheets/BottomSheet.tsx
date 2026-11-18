@@ -26,6 +26,7 @@ import { useTokens } from '@/theme/ThemeProvider';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
 
 import { SHEET_Z, TOP_GAP } from './sheetLayout';
+import { useSheetLayer } from './sheetPortal';
 import { useSheetEntry } from './sheetRegistry';
 import { useSheetFocus, type FocusRef } from './useSheetFocus';
 import { useFieldReveal, useKeyboardHeight } from './useSheetKeyboard';
@@ -124,7 +125,8 @@ export const BottomSheet = memo(function BottomSheet({
     paddingBottom: look.padBottom + (keyboard > 0 ? 0 : insets.bottom),
   };
 
-  return (
+  // drawn in the screen's sheet layer, over its content and Tab_Bar, wherever it is declared
+  return useSheetLayer(
     <View
       ref={sheetRef}
       testID={testID}
@@ -162,7 +164,7 @@ export const BottomSheet = memo(function BottomSheet({
           </ScrollView>
         </AnimatedShadowView>
       </View>
-    </View>
+    </View>,
   );
 });
 
