@@ -152,6 +152,7 @@ export const Niche = memo(function Niche({
     <NicheContext.Provider value={context}>
       <Surface
         testID={testID}
+        cached
         radii={look.radii}
         border={look.border}
         borderColour={tokens.colour.nicheBorderColor}

@@ -141,8 +141,12 @@ describe('WaxSeal (11.4, 11.5)', () => {
     expect(flat(seal.props.style)).toMatchObject({
       width: 60,
       backgroundColor: dayTokens.colour.sealOffBackground,
-      boxShadow: dayTokens.shadow.sealOff,
+      boxShadow: dayTokens.shadow.sealOff.filter((layer) => !layer.inset),
     });
+    // the blurred inset layers lie on a layer of their own (InsetShadow.tsx)
+    expect(flat(screen.getByTestId('seal-inset', HIDDEN).props.style).boxShadow).toEqual(
+      dayTokens.shadow.sealOff.filter((layer) => layer.inset),
+    );
   });
 });
 
@@ -228,7 +232,9 @@ describe('GoalRing', () => {
     await act(async () => useThemeStore.getState().update({ name: 'spooky' }));
     await draw(<GoalRing pct={40} label="8/20" accessibilityLabel="8 of 20" />);
     expect(screen.queryByTestId('ring-sector', HIDDEN)).toBeNull();
-    expect(flat(screen.getByTestId('ring-label', HIDDEN).props.style)).toMatchObject({ position: 'absolute', right: -12, bottom: -7, height: 19 });
+    expect(flat(screen.getByTestId('ring-tag', HIDDEN).props.style)).toMatchObject({ position: 'absolute', right: -12, bottom: -7 });
+    // grows with the text size from the 19 pt of spooky.css:131 (73.2)
+    expect(flat(screen.getByTestId('ring-label', HIDDEN).props.style)).toMatchObject({ minHeight: 19 });
   });
 });
 

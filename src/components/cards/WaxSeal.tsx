@@ -14,6 +14,7 @@
 import { memo } from 'react';
 import { Image, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { ShadowView } from '@/components/controls/InsetShadow';
 import type { IconRef, SealTone } from '@/domain';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { Icon } from '@/components/vector/Icon';
@@ -90,9 +91,9 @@ export const WaxSeal = memo(function WaxSeal({
     boxShadow: [...tokens.shadow.sealOff],
   };
   return (
-    <View {...a11y} style={[styles.box, styles.centre, box, off, style]} testID={testID}>
+    <ShadowView {...a11y} style={[styles.box, styles.centre, box, off, style]} testID={testID}>
       {isSealEmblem(emblem) && <Icon name={emblem} size={emblemSize} colour="sealOffColor" />}
-    </View>
+    </ShadowView>
   );
 });
 

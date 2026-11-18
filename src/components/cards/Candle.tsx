@@ -23,6 +23,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { backgroundStyle } from '@/components/controls/background';
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { LiquidCanvas } from '@/components/liquid/LiquidCanvas';
 import { useLiquidIndex } from '@/components/liquid/liquidIndex';
 import { useLiquidElement } from '@/components/liquid/useLiquidElement';
@@ -47,6 +48,11 @@ export interface CandleProps {
   readonly short?: boolean;
   /** The 92 × 12 pt dish under the column; not on the Welcome_Screen (12.7). */
   readonly dish?: boolean;
+  /**
+   * Room above the column for a flame that rises past its top (wax over 80 %), for a candle in a box
+   * that clips: the Streak_Screen's `.candle-box` cut a full candle's flame off at its top edge.
+   */
+  readonly flameRoom?: boolean;
   readonly style?: StyleProp<ViewStyle>;
   readonly testID?: string;
 }
@@ -83,7 +89,7 @@ const LiquidCandle = memo(function LiquidCandle({ index, width, height, waxHeigh
   );
 });
 
-export const Candle = memo(function Candle({ state, short = false, dish = false, style, testID }: CandleProps) {
+export const Candle = memo(function Candle({ state, short = false, dish = false, flameRoom = false, style, testID }: CandleProps) {
   const { name, tokens } = useTheme();
   const index = useLiquidIndex('candle');
   const { size, colour, shadow, gradient } = tokens;
@@ -98,6 +104,7 @@ export const Candle = memo(function Candle({ state, short = false, dish = false,
     borderBottomRightRadius: size.candleWaxBorderBottomRightRadius,
     borderBottomLeftRadius: size.candleWaxBorderBottomLeftRadius,
   };
+  const above = flameRoom && state.lit ? Math.max(0, waxHeight + FLAME_LIFT + size.candleFlameHeight - height) : 0;
   const poolWidth = width - size.candleWaxAfterLeft - size.candleWaxAfterRight;
   const poolHeight = size.candleWaxAfterHeight;
 
@@ -114,7 +121,7 @@ export const Candle = memo(function Candle({ state, short = false, dish = false,
           },
         ]}
       />
-      <View
+      <ShadowView
         testID="candle-wax"
         style={[styles.wax, radii, { height: waxHeight, boxShadow: [...shadow.candleWax] }, backgroundStyle(gradient.candleWax)]}
       >
@@ -142,12 +149,12 @@ export const Candle = memo(function Candle({ state, short = false, dish = false,
             },
           ]}
         />
-      </View>
+      </ShadowView>
     </>
   );
 
   return (
-    <View {...HIDDEN_FROM_SCREEN_READERS} style={[styles.stand, style]} testID={testID}>
+    <View {...HIDDEN_FROM_SCREEN_READERS} style={[styles.stand, above > 0 && { paddingTop: above }, style]} testID={testID}>
       {spooky ? (
         <LiquidCandle index={index} width={width} height={height} waxHeight={waxHeight} lit={state.lit} wax={wax} />
       ) : (

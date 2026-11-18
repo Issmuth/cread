@@ -11,8 +11,9 @@
  */
 import { memo } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
-import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import { useAnimatedStyle } from 'react-native-reanimated';
 
+import { AnimatedShadowView } from '@/components/controls/InsetShadow';
 import { usePressFeedback } from '@/components/controls/usePressFeedback';
 import { Icon, IconStyleProvider, type IconName } from '@/components/vector';
 import { useCopy } from '@/copy';
@@ -82,7 +83,7 @@ const Tab = memo(function Tab({ spec, on, onSelect }: TabProps) {
       onPressIn={onPressIn}
       onPressOut={onPressOut}
     >
-      <Animated.View
+      <AnimatedShadowView
         style={[
           styles.tab,
           {
@@ -110,7 +111,7 @@ const Tab = memo(function Tab({ spec, on, onSelect }: TabProps) {
             {label}
           </ThemedText>
         ) : null}
-      </Animated.View>
+      </AnimatedShadowView>
     </Pressable>
   );
 });

@@ -18,6 +18,7 @@ import { memo, type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { backgroundStyle } from '@/components/controls/background';
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { useLiquidIndex } from '@/components/liquid/liquidIndex';
 import { LiquidTube } from '@/components/liquid/LiquidTube';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
@@ -78,9 +79,10 @@ export const Track = memo(function Track({
     grooveLook(tokens, setting),
   ];
 
-  const markers: ReactNode = checkpoints.map((at) => (
+  // two checkpoints can fall on the same percentage of the track
+  const markers: ReactNode = checkpoints.map((at, i) => (
     <View
-      key={at}
+      key={`${at}-${i}`}
       testID="track-checkpoint"
       style={[
         styles.abs,
@@ -126,7 +128,7 @@ export const Track = memo(function Track({
             {markers}
           </LiquidTube>
         ) : (
-          <View style={groove}>
+          <ShadowView style={groove}>
             <View
               testID="track-fill"
               style={[
@@ -142,7 +144,7 @@ export const Track = memo(function Track({
               ]}
             />
             {markers}
-          </View>
+          </ShadowView>
         )}
       </View>
       {pinOrder(pins).map(({ key, ...pin }) => (

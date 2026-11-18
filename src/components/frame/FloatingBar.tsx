@@ -9,9 +9,10 @@
  * Safe_Area_Inset. Children are laid out in a centred row.
  */
 import { memo } from 'react';
-import { StyleSheet, View, type ViewProps } from 'react-native';
+import { StyleSheet, type ViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { floatingBarPlacement, type FloatingBarKind } from './frameLayout';
@@ -60,9 +61,9 @@ export const FloatingBar = memo(function FloatingBar({ kind, style, children, ..
           gap: s.composerGap,
         };
   return (
-    <View {...rest} style={[styles.bar, placement, look, style]}>
+    <ShadowView {...rest} style={[styles.bar, placement, look, style]}>
       {children}
-    </View>
+    </ShadowView>
   );
 });
 

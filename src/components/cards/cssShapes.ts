@@ -109,6 +109,18 @@ function ellipseRadii(layer: RadialLayer, w: number, h: number, cx: number, cy: 
  * earlier one is raised to it. `transparent` takes its neighbour's colour at zero opacity, as CSS's
  * premultiplied interpolation looks.
  */
+const RGBA = /^rgba\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\)$/;
+
+/**
+ * An SVG stop's colour and opacity: an `rgba()` colour's alpha moves into the stop opacity, since
+ * react-native-svg on Android drops the alpha of a `stopColor` (a 13 % glow painted fully opaque).
+ */
+export function splitAlpha(colour: string, opacity: number): { colour: string; opacity: number } {
+  const m = RGBA.exec(colour.trim());
+  if (m === null) return { colour, opacity };
+  return { colour: `rgb(${m[1]},${m[2]},${m[3]})`, opacity: opacity * Number(m[4]) };
+}
+
 export function gradientStops(stops: readonly GradientStop[], ray: number): SvgStop[] {
   const flat: { colour: string; at: number | null }[] = [];
   for (const stop of stops) {
@@ -137,9 +149,9 @@ export function gradientStops(stops: readonly GradientStop[], ray: number): SvgS
     flat[i].at = max;
   }
   return flat.map((s, i) => {
-    if (s.colour !== 'transparent') return { offset: s.at as number, colour: s.colour, opacity: 1 };
+    if (s.colour !== 'transparent') return { offset: s.at as number, ...splitAlpha(s.colour, 1) };
     const near = flat[i - 1]?.colour !== 'transparent' && i > 0 ? flat[i - 1] : flat[i + 1];
-    return { offset: s.at as number, colour: near?.colour ?? s.colour, opacity: 0 };
+    return { offset: s.at as number, ...splitAlpha(near?.colour ?? s.colour, 0) };
   });
 }
 

@@ -63,6 +63,11 @@ export interface CatalogueBook {
   spine: SpineSpec;
   bundled: boolean;
   description: string;
+  /**
+   * Chapters, where Seed_Data knows them for a book with no bundled text (the New_Club_Screen's
+   * "Done in {ch} days", 53.4). A bundled book's chapters are its chapter headings.
+   */
+  chapters?: number;
 }
 
 export type ShelfName = 'reading' | 'finished' | 'upNext';

@@ -146,6 +146,11 @@ export function createReanimatedModule() {
     withSequence: <T,>(...animations: T[]) => animations[animations.length - 1],
     withRepeat: <T,>(animation: T) => animation,
     cancelAnimation: () => {},
+    startMapper: (worklet: () => void) => {
+      worklet();
+      return 0;
+    },
+    stopMapper: () => {},
     runOnJS:
       <A extends unknown[], R>(fn: (...args: A) => R) =>
       (...args: A) =>

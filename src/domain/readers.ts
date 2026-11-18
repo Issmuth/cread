@@ -56,6 +56,10 @@ export interface FriendRequest {
   id: FriendRequestId;
   from: ReaderSummary;
   at: Instant;
+  /** The reader's league XP ("322 XP", index.html:1508). */
+  xp: number;
+  /** A friend of the User's they are also friends with ("Friend of Irisftw"). */
+  friendOf?: ReaderSummary;
   answer?: 'accepted' | 'declined';
 }
 

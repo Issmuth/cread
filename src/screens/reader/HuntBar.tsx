@@ -8,6 +8,7 @@ import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, Eyebrow } from '@/components/controls';
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { useCopy } from '@/copy';
 import { resolveFont } from '@/theme/fonts';
 import { ThemedText } from '@/theme/ThemedText';
@@ -26,7 +27,7 @@ export const HuntBar = memo(function HuntBar({ clue, message, onBack }: HuntBarP
   const t = useCopy();
   const { size, colour, shadow, text } = useTokens();
   return (
-    <View
+    <ShadowView
       style={[
         styles.bar,
         {
@@ -63,7 +64,7 @@ export const HuntBar = memo(function HuntBar({ clue, message, onBack }: HuntBarP
         </View>
         <Button size="small" variant="cream" label={t('reader.hunt.back')} onPress={onBack} />
       </View>
-    </View>
+    </ShadowView>
   );
 });
 

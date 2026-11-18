@@ -18,6 +18,7 @@ export {
   type FrameMetrics,
   type FramePadding,
 } from './frameLayout';
+export { Deferred, type DeferredProps } from './Deferred';
 export { PaperBackground, type PaperBackgroundProps } from './PaperBackground';
 export { STATUS_FADE_Z, StatusFade, type StatusFadeProps } from './StatusFade';
 export { TABS, TabBar, type TabBarProps, type TabId } from './TabBar';

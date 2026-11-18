@@ -3,6 +3,7 @@
  * implementation of every Repository_Layer interface on it and wraps each with the latency and
  * failure share (76.1, 76.2). Only the registry (`src/data/registry.ts`) and tests call this.
  */
+import type { Instant } from '@/domain/time';
 import type { KeyValueStore } from '@/data/keyValueStore';
 import type { Rng } from '@/engines/rng';
 
@@ -12,7 +13,7 @@ import { createMockClock, type MockClock } from './clock';
 import type { MockContext } from './context';
 import type { MockGraph } from './graph';
 import { mockGraphSchema } from './graphSchema';
-import { createLatency, defaultLatencyConfig, type LatencyConfig } from './latency';
+import { assertLatencyConfig, createLatency, defaultLatencyConfig, type LatencyConfig } from './latency';
 import { loadGraphStore, type GraphErrorLogger, type GraphStore } from './persistence';
 import { createAuthRepo } from './repos/auth';
 import { createCatalogueRepo } from './repos/catalogue';
@@ -51,25 +52,36 @@ export interface MockBackendOptions {
   readonly rng?: Rng;
   /** The daily goal from the Local_Store (23.4). */
   readonly dailyGoal?: () => number;
+  /** The device clock a pending chat answer also waits on; defaults to `Date.now`. */
+  readonly deviceNow?: () => Instant;
   /** Waits between calls; tests may pass their own. */
   readonly sleep?: (ms: number) => Promise<void>;
   readonly log?: GraphErrorLogger;
+  /** Seeds the "year-on" graph: the Finished shelf holds the 36 books of the case (77.5). */
+  readonly yearOn?: boolean;
 }
 
 export interface MockBackend {
   readonly repositories: Repositories;
   readonly store: GraphStore<MockGraph>;
   readonly clock: MockClock;
+  /** The Screen_Gallery's switches (84.3): the share of calls that fail, and back to Seed_Data. */
+  readonly dev: {
+    setFailureShare(share: number): void;
+    reset(): Promise<void>;
+  };
 }
 
 export async function createMockBackend(options: MockBackendOptions): Promise<MockBackend> {
   const clock = options.clock ?? createMockClock();
   const rng = options.rng ?? Math.random;
-  const seed = () => buildSeedGraph(clock);
+  const seed = () => buildSeedGraph(clock, { yearOn: options.yearOn === true });
   const store = await loadGraphStore(mockGraphSchema, { kv: options.kv, seed, log: options.log });
-  const ctx: MockContext = { store, clock, rng, seed, dailyGoal: options.dailyGoal ?? (() => SEED_DAILY_GOAL) };
+  const ctx: MockContext = { store, clock, deviceNow: options.deviceNow ?? Date.now, rng, seed, dailyGoal: options.dailyGoal ?? (() => SEED_DAILY_GOAL) };
 
-  const latency = createLatency(options.latency ?? defaultLatencyConfig(), {
+  // a copy, so the Screen_Gallery can change the failure share of this backend alone
+  const config: { -readonly [K in keyof LatencyConfig]: LatencyConfig[K] } = { ...(options.latency ?? defaultLatencyConfig()) };
+  const latency = createLatency(config, {
     rng,
     sleep: options.sleep,
     makeError: () => new RepoError('unavailable'),
@@ -101,5 +113,15 @@ export async function createMockBackend(options: MockBackendOptions): Promise<Mo
     settings: w(createSettingsRepo(ctx)),
   };
 
-  return { repositories, store, clock };
+  const dev = {
+    setFailureShare(share: number) {
+      assertLatencyConfig({ ...config, failureShare: share });
+      config.failureShare = share;
+    },
+    reset: async () => {
+      await store.update(() => seed());
+    },
+  };
+
+  return { repositories, store, clock, dev };
 }

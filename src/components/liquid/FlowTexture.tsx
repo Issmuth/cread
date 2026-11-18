@@ -8,11 +8,12 @@
  * The 140 pt tile is stretched to the column's height and repeated across it. The flow is a
  * translation of the row of tiles by one tile (71.6), run only while `moving`.
  */
-import { memo, useEffect } from 'react';
+import { memo } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { tileSource } from '@/components/shelf/TextureFill';
+import { useLoop } from '@/components/spooky/useLoop';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 
 /** `140px` of `background-size`. */
@@ -28,13 +29,7 @@ export interface FlowTextureProps {
 }
 
 export const FlowTexture = memo(function FlowTexture({ width, moving }: FlowTextureProps) {
-  const shift = useSharedValue(0);
-  useEffect(() => {
-    cancelAnimation(shift);
-    shift.set(0);
-    if (moving) shift.set(withRepeat(withTiming(1, { duration: FLOW_MS, easing: Easing.linear }), -1, false));
-    return () => cancelAnimation(shift);
-  }, [moving, shift]);
+  const shift = useLoop({ active: moving, duration: FLOW_MS });
   // one tile to the left of the column's start, so the row covers the column through the whole slide
   const slide = useAnimatedStyle(() => ({ transform: [{ translateX: (shift.get() - 1) * FLOW_TILE }] }));
   const tiles = Math.max(0, Math.ceil(width / FLOW_TILE)) + 1;

@@ -55,6 +55,8 @@ export function useFieldReveal(calm: boolean) {
   const viewport = useRef(0);
 
   const reveal = useCallback(() => {
+    // the web has no on-screen keyboard to reveal a field past, and no focused-input lookup (85.2)
+    if (Platform.OS === 'web') return;
     const scroll = scrollRef.current;
     const inner = scroll?.getInnerViewRef();
     const input = TextInput.State.currentlyFocusedInput();

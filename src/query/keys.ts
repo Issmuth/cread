@@ -105,6 +105,7 @@ export const keys = {
     detail: (id: CheckpointId) => ['checkpoint', 'detail', id],
     forBook: (bookId: BookId) => ['checkpoint', 'forBook', bookId],
     passages: (raceId: RaceId) => ['checkpoint', 'passages', raceId],
+    draft: (raceId: RaceId) => ['checkpoint', 'draft', raceId],
   },
   league: {
     all: ['league'],

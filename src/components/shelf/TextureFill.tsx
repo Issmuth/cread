@@ -2,35 +2,59 @@
  * `TextureFill`: a baked texture tile (Requirement 8) repeated over its parent at the tile's CSS size.
  *
  * The Texture_Baker writes `--wood` (320 × 160 pt), `--grain` and `--grain-soft` (160 × 160 pt) and
- * `--flow` (140 × 14 pt) at @2x and @3x, and `--plaster` (300 × 300 pt) at 1x; the tile matching the
- * screen density is drawn (8.1). Metro reads the scale from the
- * file name, so the tile repeats at its CSS size in pt. Hidden from screen readers and from touches.
+ * `--flow` (140 × 14 pt) at @2x and @3x, and `--plaster` (300 × 300 pt) and `--tex` (420 × 420 pt)
+ * at 1x (8.1). Each is required by its base name (`wood.png`): Metro bundles the `@2x` and `@3x`
+ * files under it and loads the one matching the screen density.
+ *
+ * The tiles are laid out as images of the tile's size in pt, from the parent's top-left corner as a
+ * CSS background starts, rather than with `resizeMode="repeat"`. On Android that mode tiles at the
+ * bitmap's own pixel size, which depends on the density the asset was loaded for, and shrinks the
+ * whole tile when it is larger than the view, so a spine's grain came out at the spine's width; it
+ * also draws a full-size copy of every textured view, which used hundreds of MB of memory. Every
+ * tile shares the one decoded image. Hidden from screen readers and from touches.
  */
-import { memo } from 'react';
-import { Image, PixelRatio, StyleSheet, type ImageSourcePropType } from 'react-native';
+import { memo, useState } from 'react';
+import { Image, PixelRatio, StyleSheet, View, type ImageSourcePropType, type LayoutChangeEvent } from 'react-native';
 
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 
-export type TileName = 'wood' | 'grain' | 'grainSoft' | 'flow' | 'plaster';
+export type TileName = 'wood' | 'grain' | 'grainSoft' | 'flow' | 'plaster' | 'tex';
 
-/** `--plaster` (300 × 300 pt) ships at 1x only (8.1): the same file serves every density. */
-const PLASTER: ImageSourcePropType = require('../../../assets/textures/plaster.png');
-
-const TILES: Readonly<Record<TileName, readonly [x2: ImageSourcePropType, x3: ImageSourcePropType]>> = {
-  wood: [require('../../../assets/textures/wood@2x.png'), require('../../../assets/textures/wood@3x.png')],
-  grain: [require('../../../assets/textures/grain@2x.png'), require('../../../assets/textures/grain@3x.png')],
-  grainSoft: [
-    require('../../../assets/textures/grain-soft@2x.png'),
-    require('../../../assets/textures/grain-soft@3x.png'),
-  ],
-  // `--flow` (140 × 14 pt), the blood's streaks (spooky.css)
-  flow: [require('../../../assets/textures/flow@2x.png'), require('../../../assets/textures/flow@3x.png')],
-  plaster: [PLASTER, PLASTER],
+const TILES: Readonly<Record<TileName, ImageSourcePropType>> = {
+  wood: require('../../../assets/textures/wood.png'),
+  grain: require('../../../assets/textures/grain.png'),
+  grainSoft: require('../../../assets/textures/grain-soft.png'),
+  // `--flow`, the blood's streaks (spooky.css)
+  flow: require('../../../assets/textures/flow.png'),
+  // `--plaster` and `--tex` ship at 1x only: the same file serves every density
+  plaster: require('../../../assets/textures/plaster.png'),
+  tex: require('../../../assets/textures/tex.png'),
 };
 
-/** The @3x tile on screens of 2.5 device pixels per pt or more, the @2x tile otherwise. */
-export function tileSource(name: TileName, pixelRatio: number = PixelRatio.get()): ImageSourcePropType {
-  return TILES[name][pixelRatio >= 2.5 ? 1 : 0];
+/** Each tile's CSS `background-size` in pt. */
+export const TILE_SIZES: Readonly<Record<TileName, { readonly width: number; readonly height: number }>> = {
+  wood: { width: 320, height: 160 },
+  grain: { width: 160, height: 160 },
+  grainSoft: { width: 160, height: 160 },
+  flow: { width: 140, height: 14 },
+  plaster: { width: 300, height: 300 },
+  tex: { width: 420, height: 420 },
+};
+
+/** The tile's image; Metro picks its @2x or @3x file for the screen. */
+export function tileSource(name: TileName): ImageSourcePropType {
+  return TILES[name];
+}
+
+/** The tiles' places over a box of `width` × `height` pt, whole device pixels apart so no seam shows. */
+export function tilePlaces(name: TileName, width: number, height: number, round = PixelRatio.roundToNearestPixel) {
+  const w = round(TILE_SIZES[name].width);
+  const h = round(TILE_SIZES[name].height);
+  const places: { left: number; top: number; width: number; height: number }[] = [];
+  for (let top = 0; top < height; top += h) {
+    for (let left = 0; left < width; left += w) places.push({ left, top, width: w, height: h });
+  }
+  return places;
 }
 
 export interface TextureFillProps {
@@ -39,14 +63,28 @@ export interface TextureFillProps {
 }
 
 export const TextureFill = memo(function TextureFill({ name, testID }: TextureFillProps) {
+  const [box, setBox] = useState({ width: 0, height: 0 });
+  const onLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    setBox((b) => (b.width === width && b.height === height ? b : { width, height }));
+  };
+  const source = TILES[name];
   return (
-    <Image
-      {...HIDDEN_FROM_SCREEN_READERS}
-      testID={testID}
-      source={tileSource(name)}
-      resizeMode="repeat"
-      pointerEvents="none"
-      style={StyleSheet.absoluteFill}
-    />
+    <View {...HIDDEN_FROM_SCREEN_READERS} testID={testID} pointerEvents="none" onLayout={onLayout} style={styles.fill}>
+      {tilePlaces(name, box.width, box.height).map((place) => (
+        <Image
+          key={`${place.left}|${place.top}`}
+          source={source}
+          resizeMode="stretch"
+          fadeDuration={0}
+          style={[styles.tile, place]}
+        />
+      ))}
+    </View>
   );
+});
+
+const styles = StyleSheet.create({
+  fill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, overflow: 'hidden' },
+  tile: { position: 'absolute' },
 });

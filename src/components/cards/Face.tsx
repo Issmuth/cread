@@ -15,6 +15,7 @@
 import { memo } from 'react';
 import { Image, StyleSheet, View, type FilterFunction, type StyleProp, type ViewStyle } from 'react-native';
 
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import type { FaceChoice, FaceColourName } from '@/domain';
 import { useUiStore } from '@/state/ui';
@@ -64,7 +65,7 @@ export const Face = memo(function Face({ choice, size, photoUri, style, testID }
         <Image source={{ uri }} resizeMode="cover" style={StyleSheet.absoluteFill} testID="face-photo" />
         {/* app.css:1084 sets this inset shadow for `.spooky .faces .up.has` in the same rule: that token. */}
         {spooky && (
-          <View pointerEvents="none" style={[StyleSheet.absoluteFill, circle, { boxShadow: [...tokens.shadow.facesUpHas] }]} />
+          <ShadowView pointerEvents="none" style={[StyleSheet.absoluteFill, circle, { boxShadow: [...tokens.shadow.facesUpHas] }]} />
         )}
       </View>
     );

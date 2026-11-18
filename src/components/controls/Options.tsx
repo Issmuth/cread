@@ -6,11 +6,11 @@
  */
 import { memo, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
 
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
+import { AnimatedShadowView } from './InsetShadow';
 import { usePressFeedback, usePressScale } from './usePressFeedback';
 
 export interface OptionItem<T extends string> {
@@ -76,7 +76,7 @@ function OptionInner<T extends string>({ item, selected, onSelect }: OptionProps
       onPressIn={onPressIn}
       onPressOut={onPressOut}
     >
-      <Animated.View
+      <AnimatedShadowView
         style={[
           styles.opt,
           {
@@ -108,7 +108,7 @@ function OptionInner<T extends string>({ item, selected, onSelect }: OptionProps
             {item.tag}
           </ThemedText>
         ) : null}
-      </Animated.View>
+      </AnimatedShadowView>
     </Pressable>
   );
 }

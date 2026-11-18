@@ -38,9 +38,14 @@ function rejectionResult(error: unknown): ScanResult {
   return failed(error);
 }
 
+/** Whether this device has the scanner; where it has none (the web, 85.2) the control is hidden. */
+export function scannerAvailable(): boolean {
+  return isNativePlatform() && CameraView.isModernBarcodeScannerAvailable;
+}
+
 /** Opens the scanner and resolves with the first 13-digit EAN code it reads. */
 export async function scanBarcode(): Promise<ScanResult> {
-  if (!isNativePlatform() || !CameraView.isModernBarcodeScannerAvailable) return UNAVAILABLE;
+  if (!scannerAvailable()) return UNAVAILABLE;
   if (!(await askPermission(Camera.requestCameraPermissionsAsync))) return DENIED;
   settlePending?.(CANCELLED);
 

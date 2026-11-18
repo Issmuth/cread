@@ -76,22 +76,23 @@ export function recordEvents(g: MockGraph, events: readonly ExchangeEvent[]): vo
     if (item && !g.inbox.some((i) => i.id === item.id)) g.inbox.push(item);
   }
 }
-/** The clock step on the graph at `now`. */
-export function settle(g: MockGraph, now: Instant): void {
+/** The clock step on the graph at `now` (`device` on the device clock, for the chats). */
+export function settle(g: MockGraph, now: Instant, device: Instant): void {
   const { state, events } = tick(rulesState(g), now);
   if (events.length > 0) {
     writeBack(g, state);
     recordEvents(g, events);
   }
-  settleChats(g, now);
+  settleChats(g, now, device);
 }
-export function isDue(g: MockGraph, now: Instant): boolean {
-  return tick(rulesState(g), now).events.length > 0 || chatsDue(g, now);
+export function isDue(g: MockGraph, now: Instant, device: Instant): boolean {
+  return tick(rulesState(g), now).events.length > 0 || chatsDue(g, now, device);
 }
 /** Runs the clock step when anything is due and returns the graph. */
 export async function settled(ctx: MockContext): Promise<MockGraph> {
   const now = ctx.clock.now();
-  if (isDue(ctx.store.get(), now)) await mutate(ctx, (g) => settle(g, now));
+  const device = ctx.deviceNow();
+  if (isDue(ctx.store.get(), now, device)) await mutate(ctx, (g) => settle(g, now, device));
   return ctx.store.get();
 }
 /** The RepoError code of each refusal of the Exchange_Rules. */

@@ -58,7 +58,8 @@ describe('Spooky_Layer in the screen frame (66.1, 66.2, 66.3, 66.6, 66.9)', () =
     expect(screen.getByTestId('spooky-light', HIDDEN)).toBeTruthy();
     expect(screen.getByTestId('spooky-dust', HIDDEN)).toBeTruthy();
     expect(screen.getByTestId('spooky-web-main', HIDDEN)).toBeTruthy();
-    expect(flat(screen.getByTestId('frame-vignette', HIDDEN).props.style).boxShadow).toEqual(spookyTokens.shadow.phone);
+    // the vignette is all inset layers, drawn on a layer of their own (InsetShadow.tsx)
+    expect(flat(screen.getByTestId('frame-vignette-inset', HIDDEN).props.style).boxShadow).toEqual(spookyTokens.shadow.phone);
   });
 
   test('the near fog only: one layer, one tile wider than the screen, at 0.42 over the bottom 48 %', async () => {

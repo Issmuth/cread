@@ -6,6 +6,7 @@
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { Icon } from '@/components/vector';
 import { useCopy } from '@/copy';
 import type { SearchHit } from '@/engines/bookSearch';
@@ -45,7 +46,7 @@ export const SearchHitRow = memo(function SearchHitRow({ hit, divider, onPress }
         divider && { borderTopWidth: size.rowNextRowBorderTopWidth, borderTopColor: colour.rowNextRowBorderTopColor },
       ]}
     >
-      <View
+      <ShadowView
         style={[
           styles.tile,
           {
@@ -60,7 +61,7 @@ export const SearchHitRow = memo(function SearchHitRow({ hit, divider, onPress }
         <ThemedText textStyle="pgn" colour="rowicColor">
           {String(hit.page)}
         </ThemedText>
-      </View>
+      </ShadowView>
       <View style={styles.text}>
         <ThemedText textStyle="srchP">
           {before}

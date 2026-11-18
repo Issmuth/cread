@@ -5,9 +5,9 @@
  */
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated from 'react-native-reanimated';
 
 import { Segmented, type SegmentOption } from '@/components/controls';
+import { AnimatedShadowView } from '@/components/controls/InsetShadow';
 import { usePressFeedback, usePressScale } from '@/components/controls/usePressFeedback';
 import { Icon } from '@/components/vector';
 import { useCopy } from '@/copy';
@@ -57,7 +57,7 @@ export const ShelfTools = memo(function ShelfTools({ view, sort, onView, onSort 
         onPressOut={onPressOut}
         testID="shelf-sort"
       >
-        <Animated.View
+        <AnimatedShadowView
           style={[
             styles.sort,
             {
@@ -76,7 +76,7 @@ export const ShelfTools = memo(function ShelfTools({ view, sort, onView, onSort 
           <ThemedText textStyle="sortbtn" colour="sortbtnColor" numberOfLines={1}>
             {t(SORT_NAME[sort])}
           </ThemedText>
-        </Animated.View>
+        </AnimatedShadowView>
       </Pressable>
     </View>
   );

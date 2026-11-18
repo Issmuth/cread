@@ -16,6 +16,7 @@ import { useMotionPolicy } from '@/theme/useMotionPolicy';
 
 import { backgroundStyle } from './background';
 import { EyeThumb } from './EyeThumb';
+import { AnimatedShadowView } from './InsetShadow';
 import { trackLook, type TrackKind } from './trackLook';
 import { CSS_EASE } from './usePressFeedback';
 
@@ -69,8 +70,8 @@ export const ToggleTrack = memo(function ToggleTrack({ kind, checked }: ToggleTr
 
   return (
     <Animated.View ref={trackRef} collapsable={false} style={[styles.track, { width: look.width, height: look.height }, round]}>
-      <Animated.View style={[StyleSheet.absoluteFill, round, look.off.track, offLayer]} />
-      <Animated.View style={[StyleSheet.absoluteFill, round, look.on.track, onLayer]} />
+      <AnimatedShadowView style={[StyleSheet.absoluteFill, round, look.off.track, offLayer]} />
+      <AnimatedShadowView style={[StyleSheet.absoluteFill, round, look.on.track, onLayer]} />
       {/* .spooky :is(.tog,.switch,.spook) i { overflow: hidden }, clipping the thumb but not the track's own glow */}
       {eye ? <View style={[StyleSheet.absoluteFill, round, styles.clip]}>{thumb}</View> : thumb}
     </Animated.View>

@@ -12,11 +12,12 @@
  * and the Motion_Policy is off.
  */
 import { useIsFocused } from 'expo-router';
-import { memo, useEffect, useId, useMemo } from 'react';
+import { memo, useId, useMemo } from 'react';
 import { StyleSheet, View, type BoxShadowValue } from 'react-native';
-import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, ClipPath, Defs, G, Path, RadialGradient, Stop } from 'react-native-svg';
 
+import { useLoop } from '@/components/spooky/useLoop';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { moon } from '@/engines/spookyArt';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -63,13 +64,7 @@ export const MoonFace = memo(function MoonFace({ pct, size }: MoonFaceProps) {
   const disc = (side * art.radius * 2) / vb;
   const glowing = focused && !calm;
 
-  const swell = useSharedValue(0);
-  useEffect(() => {
-    cancelAnimation(swell);
-    swell.set(0);
-    if (glowing) swell.set(withRepeat(withTiming(1, { duration: MOONGLOW_MS, easing: moonglowStep }), -1, true));
-    return () => cancelAnimation(swell);
-  }, [glowing, swell]);
+  const swell = useLoop({ active: glowing, duration: MOONGLOW_MS, reverse: true, easing: moonglowStep });
   const rest = useAnimatedStyle(() => ({ opacity: 1 - swell.get() }));
   const full = useAnimatedStyle(() => ({ opacity: swell.get() }));
 

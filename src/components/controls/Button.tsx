@@ -24,6 +24,7 @@ import { useMotionPolicy } from '@/theme/useMotionPolicy';
 import { backgroundStyle, splitShadow } from './background';
 import { BloodButtonFace } from './BloodButtonFace';
 import { buttonFilter, buttonLook, type FullVariant, type SmallVariant } from './buttonLook';
+import { ShadowView } from './InsetShadow';
 import { CrossFade, Dimmed } from './PressLayers';
 import { buttonTextStyle, controlSizes, useLargerButtons } from './useControlSizes';
 import { CSS_EASE, PRESS_MS, usePressFeedback } from './usePressFeedback';
@@ -141,7 +142,7 @@ export const Button = memo(function Button(props: ButtonProps) {
                 <>
                   {shadows}
                   {face}
-                  <View style={[StyleSheet.absoluteFill, round, { boxShadow: rest.inner }]} />
+                  <ShadowView style={[StyleSheet.absoluteFill, round, { boxShadow: rest.inner }]} />
                 </>
               }
             />
@@ -159,7 +160,7 @@ export const Button = memo(function Button(props: ButtonProps) {
               {face}
             </>
           )}
-          <View style={[styles.face, box.face, round, blood ? null : { boxShadow: rest.inner }]}>
+          <ShadowView style={[styles.face, box.face, round, blood ? null : { boxShadow: rest.inner }]}>
             <IconStyleProvider size={size === 'full' ? tokens.size.btnIconFontSize : undefined} colour={look.colour}>
               {props.icon !== undefined ? <Icon name={props.icon} /> : null}
               <ThemedText
@@ -171,7 +172,7 @@ export const Button = memo(function Button(props: ButtonProps) {
                 {label}
               </ThemedText>
             </IconStyleProvider>
-          </View>
+          </ShadowView>
         </Animated.View>
       </Dimmed>
     </Pressable>

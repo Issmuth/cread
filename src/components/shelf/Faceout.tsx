@@ -22,6 +22,7 @@ import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 import type { GradientToken } from '@/theme/types';
 
+import { bundledImageSize } from './bundledImageSize';
 import { CssLayerSvg } from './CssLayerSvg';
 import { useNiche, useNicheItem } from './nicheContext';
 import { bookmarkPercent } from './nicheGeometry';
@@ -45,10 +46,8 @@ export interface FaceoutProps {
 }
 
 function aspectOf(source: ImageSourcePropType): number | undefined {
-  const asset = Image.resolveAssetSource(source) as { width?: number; height?: number } | null | undefined;
-  const width = asset?.width ?? 0;
-  const height = asset?.height ?? 0;
-  return width > 0 && height > 0 ? width / height : undefined;
+  const px = bundledImageSize(source);
+  return px === undefined ? undefined : px.width / px.height;
 }
 
 export const Faceout = memo(function Faceout({ source, aspect, progress, onPress, accessibilityLabel, testID }: FaceoutProps) {
@@ -124,7 +123,8 @@ export const Faceout = memo(function Faceout({ source, aspect, progress, onPress
             </ThemedText>
           </View>
         )}
-        <Image source={source} style={[StyleSheet.absoluteFill, look.radius, { boxShadow: [...DROP] }]} />
+        {/* a bundled cover brings the file's width and height, which outrank absoluteFill: sized outright */}
+        <Image source={source} style={[styles.abs, { left: 0, top: 0, width: w, height: h }, look.radius, { boxShadow: [...DROP] }]} />
         <Surface
           radii={look.corners}
           background={NO_BACKGROUND}

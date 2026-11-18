@@ -1,12 +1,13 @@
 /**
  * Library_Screen (15, `#library`, Requirement 31): the title, the catalogue search, the bookcase of
- * Reading, Finished and Up next, the paper bookcase and the catalogue cabinet, over the Tab_Bar.
+ * Reading, Finished and Up next, the paper bookcase and the catalogue cabinet (mounted just after
+ * the rest, `Deferred`), over the Tab_Bar.
  * A non-empty search opens the Drawer_Screen on what was typed (31.8, app.js:549-553).
  */
 import { useState } from 'react';
 
 import { SearchField } from '@/components/controls';
-import { CreadScreen } from '@/components/frame';
+import { CreadScreen, Deferred } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { useCopy } from '@/copy';
 import { useOpen } from '@/navigation';
@@ -44,8 +45,11 @@ export function LibraryScreen() {
         testID="library-search"
       />
       <LibraryBookcase />
-      <PaperBookcase />
-      <CatalogueBlock />
+      {/* below the fold: mounted once the bookcase is on view */}
+      <Deferred placeholderHeight={s.nicheShortHeight + s.nicheNextLedgeHeight}>
+        <PaperBookcase />
+        <CatalogueBlock />
+      </Deferred>
     </CreadScreen>
   );
 }

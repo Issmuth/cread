@@ -17,8 +17,11 @@ import type { SizeKey } from '@/theme/tokens';
 import { Surface } from './Surface';
 
 export interface LedgeProps {
-  /** What the board stands under. */
-  readonly under?: 'niche' | 'alcove';
+  /**
+   * What the board stands under: a Niche, the welcome alcove, or a Room_Screen arch (a plain `.ledge`
+   * reaching 4 pt beyond the arch on each side, `.room .ledge`).
+   */
+  readonly under?: 'niche' | 'alcove' | 'room';
   /** Not the last board of a bookcase: no long drop shadow below it. */
   readonly last?: boolean;
   /** The Brass_Plate. */
@@ -29,13 +32,21 @@ export interface LedgeProps {
 export const Ledge = memo(function Ledge({ under = 'niche', last = true, children, testID }: LedgeProps) {
   const { name: theme, tokens } = useTheme();
   const s = tokens.size;
-  const p = under === 'alcove' ? 'alcoveNextLedge' : 'nicheNextLedge';
+  const p = under === 'alcove' ? 'alcoveNextLedge' : under === 'room' ? 'ledge' : 'nicheNextLedge';
   const size = (k: string): number => s[`${p}${k}` as SizeKey];
   const shadow =
     under === 'niche' && !last ? tokens.shadow.bookcaseNicheNextLedgeNotLastChild : tokens.shadow[p];
+  const marginHorizontal =
+    under === 'room'
+      ? s.roomLedgeMarginHorizontal
+      : // `.wel .ledge { margin: 0 4px }` outranks `.ledge`; `.spooky .alcove+.ledge` outranks both.
+        under === 'alcove' && theme === 'day'
+        ? s.welLedgeMarginHorizontal
+        : size('MarginHorizontal');
   return (
     <Surface
       testID={testID}
+      cached
       radii={{
         tl: size('BorderTopLeftRadius'),
         tr: size('BorderTopRightRadius'),
@@ -47,11 +58,7 @@ export const Ledge = memo(function Ledge({ under = 'niche', last = true, childre
       shadow={shadow}
       style={[
         styles.ledge,
-        {
-          height: size('Height'),
-          // `.wel .ledge { margin: 0 4px }` outranks `.ledge`; `.spooky .alcove+.ledge` outranks both.
-          marginHorizontal: under === 'alcove' && theme === 'day' ? s.welLedgeMarginHorizontal : size('MarginHorizontal'),
-        },
+        { height: size('Height'), marginHorizontal },
       ]}
       contentStyle={styles.centre}
     >

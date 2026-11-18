@@ -18,6 +18,7 @@ jest.mock('react-native-reanimated', () => {
   return {
     __esModule: true,
     default: { View: MockView },
+    createAnimatedComponent: <P,>(component: P) => component,
     Easing: { bezier: jest.fn(() => (t: number) => t) },
     useSharedValue: <T,>(initial: T) => {
       const { useRef: useMockRef } = jest.requireActual<typeof import('react')>('react');

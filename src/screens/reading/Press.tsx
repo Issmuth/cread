@@ -5,7 +5,8 @@
 import { memo, type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { Icon } from '@/components/vector';
+import { ShadowView } from '@/components/controls/InsetShadow';
+import { Icon, type IconName } from '@/components/vector';
 import { resolveFont } from '@/theme/fonts';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -13,7 +14,7 @@ import { useTokens } from '@/theme/ThemeProvider';
 export const Press = memo(function Press({ children, style }: { readonly children: ReactNode; readonly style?: StyleProp<ViewStyle> }) {
   const { size, colour, shadow } = useTokens();
   return (
-    <View
+    <ShadowView
       style={[
         {
           borderRadius: size.pressBorderRadius,
@@ -26,18 +27,28 @@ export const Press = memo(function Press({ children, style }: { readonly childre
       ]}
     >
       {children}
-    </View>
+    </ShadowView>
   );
 });
 
 /** `<b>` inside `.locked`: the bold weight. */
 const BOLD = 700;
 
-export const LockedPanel = memo(function LockedPanel({ title, line, style }: { readonly title: string; readonly line: string; readonly style?: StyleProp<ViewStyle> }) {
+export interface LockedPanelProps {
+  readonly title: string;
+  readonly line: string;
+  /** The lock, or another icon (the Club_Screen's "No notes yet" shows `note-pencil`, app.js:818). */
+  readonly icon?: IconName;
+  readonly style?: StyleProp<ViewStyle>;
+  readonly testID?: string;
+}
+
+export const LockedPanel = memo(function LockedPanel({ title, line, icon = 'lock-simple', style, testID }: LockedPanelProps) {
   const { size, colour, shadow, text } = useTokens();
   return (
-    <View
+    <ShadowView
       accessible
+      testID={testID}
       style={[
         styles.locked,
         {
@@ -51,7 +62,7 @@ export const LockedPanel = memo(function LockedPanel({ title, line, style }: { r
         style,
       ]}
     >
-      <Icon name="lock-simple" size={size.lockedIconFontSize} colour="lockedIconColor" />
+      <Icon name={icon} size={size.lockedIconFontSize} colour="lockedIconColor" />
       <View style={styles.text}>
         <ThemedText textStyle="locked" colour="lockedBColor" style={{ fontFamily: resolveFont(text.locked.family, BOLD) }}>
           {title}
@@ -60,7 +71,7 @@ export const LockedPanel = memo(function LockedPanel({ title, line, style }: { r
           {line}
         </ThemedText>
       </View>
-    </View>
+    </ShadowView>
   );
 });
 

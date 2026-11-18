@@ -18,6 +18,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { backgroundStyle, splitShadow } from '@/components/controls/background';
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { useSpookyTouch } from '@/components/spooky/spookyEffects';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { ThemedText } from '@/theme/ThemedText';
@@ -109,15 +110,15 @@ export const Drawer = memo(function Drawer({ label, onPress, accessibilityLabel,
         >
           <View {...HIDDEN_FROM_SCREEN_READERS} pointerEvents="none" style={[styles.abs, look.bevel]} />
           <View style={look.frame}>
-            <View style={look.lab}>
+            <ShadowView style={look.lab}>
               <View style={[styles.abs, styles.rivetY, look.rivetL]} />
               <ThemedText textStyle="drawerLab" colour="drawerLabColor" numberOfLines={1}>
                 {label}
               </ThemedText>
               <View style={[styles.abs, styles.rivetY, look.rivetR]} />
-            </View>
+            </ShadowView>
           </View>
-          <View testID="drawer-pull" style={look.pull} />
+          <ShadowView testID="drawer-pull" style={look.pull} />
         </Surface>
       </Animated.View>
     </Pressable>

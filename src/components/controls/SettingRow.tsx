@@ -62,6 +62,8 @@ export const SettingRow = memo(function SettingRow({
   const tokens = useTokens();
   const s = tokens.size;
   const end = spanColour(tone, inSheet);
+  // a link's caret follows its value ("20 pages ›", index.html:1573); other icons lead ("🔒 Always on")
+  const caret = icon === 'caret-right';
   const rowStyle = [
     styles.row,
     { gap: s.setGap, minHeight: s.setMinHeight, paddingVertical: s.setPaddingVertical, paddingHorizontal: s.setPaddingHorizontal },
@@ -79,12 +81,13 @@ export const SettingRow = memo(function SettingRow({
       {value !== undefined || icon !== undefined ? (
         <View style={[styles.end, { gap: s.setSpanGap }]}>
           <IconStyleProvider size={tokens.text.setSpan.fontSize} colour={end}>
-            {icon !== undefined ? <Icon name={icon} /> : null}
+            {icon !== undefined && !caret ? <Icon name={icon} /> : null}
             {value !== undefined ? (
-              <ThemedText textStyle="setSpan" colour={end}>
+              <ThemedText textStyle="setSpan" colour={end} style={styles.value}>
                 {value}
               </ThemedText>
             ) : null}
+            {caret ? <Icon name={icon} /> : null}
           </IconStyleProvider>
         </View>
       ) : null}
@@ -112,10 +115,16 @@ export const SettingRow = memo(function SettingRow({
   );
 });
 
+/** How much more the label shrinks than the value, so the value ("corvid@mail.example") stays whole while it can. */
+const LABEL_GIVES_WAY = 1000;
+
 const styles = StyleSheet.create({
   // display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'stretch' },
-  label: { flexShrink: 1 },
+  // When the two do not fit, the label wraps first (its shrink outweighs the value's), down to 40% of the
+  // row so it breaks between words rather than inside one ("Rea/ding aids"); then the value wraps (73.2)
+  label: { flexShrink: LABEL_GIVES_WAY, minWidth: '40%' },
   // .set>span { display: flex; align-items: center }
-  end: { flexDirection: 'row', alignItems: 'center' },
+  end: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
+  value: { flexShrink: 1, textAlign: 'right' },
 });

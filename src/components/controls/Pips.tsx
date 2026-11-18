@@ -8,6 +8,8 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
+import { ShadowView } from './InsetShadow';
+
 export interface PipsProps {
   readonly count: number;
   readonly filled: number;
@@ -30,7 +32,7 @@ export const Pips = memo(function Pips({ count, filled, label, style, testID }: 
       style={[styles.pips, { gap: s.pipsGap, marginBottom: s.pipsMarginBottom }, style]}
     >
       {Array.from({ length: count }, (_, i) => (
-        <View
+        <ShadowView
           key={i}
           style={[
             pip,

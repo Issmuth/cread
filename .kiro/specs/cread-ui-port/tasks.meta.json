@@ -603,6 +603,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774415566
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848035542
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848046523
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794849875008
       }
     ],
     "7.2 Implement history, back handling, launch and gating": [
@@ -610,6 +625,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774415623
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848035666
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794849886846
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794852542691
       }
     ],
     "8.1 Build the SpookyLayer": [
@@ -617,6 +647,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774415683
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848035781
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848047424
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794849875513
       }
     ],
     "8.2 Build the Liquid_Renderer": [
@@ -624,6 +669,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774415735
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848035929
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848048908
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794849876477
       }
     ],
     "8.3 Build the theme transition veils and bats": [
@@ -631,6 +691,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774415785
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848036184
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848049291
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794849876718
       }
     ],
     "8.4 Build the spiders and occasional effects": [
@@ -638,6 +713,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774415839
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848036446
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794849888081
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794852543411
       }
     ],
     "8.5 Build the spooky objects": [
@@ -645,6 +735,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774415897
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848036607
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794849888631
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794852545205
       }
     ],
     "9.1 Implement the Device_Services wrappers": [
@@ -669,6 +774,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774415998
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848036717
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794852558534
+      },
+      {
+        "executionId": "c6e3912f-9c41-4039-99a6-83c22d51c6e7",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794857367985
       }
     ],
     "10.2 Build the onboarding setup screens and Edit_Mode": [
@@ -676,6 +796,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416051
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848036832
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794852559093
+      },
+      {
+        "executionId": "c6e3912f-9c41-4039-99a6-83c22d51c6e7",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794857379734
       }
     ],
     "10.3 Build Today, Streak, Lapsed, Quests and Inbox": [
@@ -683,6 +818,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416115
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848037286
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794852560547
+      },
+      {
+        "executionId": "c6e3912f-9c41-4039-99a6-83c22d51c6e7",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794857380167
       }
     ],
     "10.4 Build Library, Shelf, Drawer and Book screens": [
@@ -690,6 +840,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416206
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848037421
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794852560796
+      },
+      {
+        "executionId": "c6e3912f-9c41-4039-99a6-83c22d51c6e7",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794857368413
       }
     ],
     "10.5 Build the reading screens": [
@@ -697,6 +862,21 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416306
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848037534
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794852561447
+      },
+      {
+        "executionId": "c6e3912f-9c41-4039-99a6-83c22d51c6e7",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794857380370
       }
     ],
     "10.6 Build Checkpoint, Write, Chapter_Done, Finished and Words screens": [
@@ -704,6 +884,16 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416357
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848037650
+      },
+      {
+        "executionId": "c6e3912f-9c41-4039-99a6-83c22d51c6e7",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794857387962
       }
     ],
     "10.7 Build Races, New_Race, Race_End and League screens": [
@@ -711,6 +901,16 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416405
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848037783
+      },
+      {
+        "executionId": "c6e3912f-9c41-4039-99a6-83c22d51c6e7",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794857388346
       }
     ],
     "10.8 Build the Club group screens": [
@@ -718,6 +918,11 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416461
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848037945
       }
     ],
     "10.9 Build the Exchange group screens": [
@@ -725,6 +930,11 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416518
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848038311
       }
     ],
     "10.10 Build Profile, Friends, Seals, Settings, Places and Account screens": [
@@ -732,6 +942,11 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416570
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848038446
       }
     ],
     "11.1 Build the Screen_Gallery": [
@@ -739,6 +954,11 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416631
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848038576
       }
     ],
     "11.2 Complete accessibility, text size and Larger buttons": [
@@ -746,6 +966,11 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416686
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848038697
       }
     ],
     "11.3 Add the web fallbacks": [
@@ -753,6 +978,11 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416740
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848038814
       }
     ],
     "12. Checkpoint - Engines and data layer": [
@@ -760,6 +990,11 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416789
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848038925
       }
     ],
     "13. Checkpoint - Components and navigation": [
@@ -767,6 +1002,11 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416847
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848039078
       }
     ],
     "14. Final checkpoint - Ensure all tests pass": [
@@ -774,6 +1014,11 @@
         "executionId": "43b9ce2d-4512-4ccc-affd-6b4f6dac1d2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794774416902
+      },
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794848039358
       }
     ],
     "2. Pure engines and formatters": [
@@ -816,6 +1061,20 @@
         "executionId": "7e11c194-8a06-4151-81fb-a3b58f25cd2f",
         "chatSessionId": "sess_b5fb8ead-e0b1-43a3-8ad2-cf0f14b98a6f",
         "timestamp": 1794824704463
+      }
+    ],
+    "7. Navigation": [
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794852542953
+      }
+    ],
+    "8. Spooky layer and Liquid_Renderer": [
+      {
+        "executionId": "0215d365-0d49-41d2-8a0e-5c2c5e9de627",
+        "chatSessionId": "sess_fc37c2cc-5223-466e-b54b-aacb975cb6db",
+        "timestamp": 1794852545359
       }
     ]
   }

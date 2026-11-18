@@ -37,7 +37,7 @@ export interface SpiderActorConfig<M> {
 }
 
 export function useSpiderActor<M>({ index, register, live, brain, senses, apply }: SpiderActorConfig<M>): SpiderGait {
-  const gait = useSpiderGait();
+  const gait = useSpiderGait(live);
 
   const actor = useMemo<SpiderActor>(
     () => ({

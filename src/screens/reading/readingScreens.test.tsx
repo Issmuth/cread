@@ -15,6 +15,7 @@ import { Stack } from 'expo-router';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { Text } from 'react-native';
 
+import type { Repositories } from '@/data/repositories';
 import { installTestRepositories, testQueryClient } from '@/query/testing';
 import { useAccessStore } from '@/state/access';
 import { useAidsStore } from '@/state/aids';
@@ -24,6 +25,7 @@ import { ThemeProvider } from '@/theme/ThemeProvider';
 jest.setTimeout(60_000);
 
 let client = testQueryClient();
+let repos: Repositories;
 
 function RootLayout() {
   return (
@@ -74,7 +76,7 @@ async function open(url: string) {
 
 beforeEach(async () => {
   client = testQueryClient();
-  await installTestRepositories();
+  repos = await installTestRepositories();
   useThemeStore.getState().reset();
   useAidsStore.getState().reset();
   useAccessStore.getState().reset();
@@ -87,6 +89,34 @@ describe('Reader_Screen (37)', () => {
     expect(await screen.findByText('Checkpoint in 8 pages', ALL)).toBeTruthy();
     expect(screen.getByText('26%', ALL)).toBeTruthy();
     expect(screen.getByLabelText(/^You are at 26 percent\. One reader is ahead, two are behind\.$/)).toBeTruthy();
+  });
+});
+
+describe('turning on from the last page (17.5, 17.6, 37.8)', () => {
+  /** The screen-reader "Next page" action on the page's first line (37.3). */
+  async function nextPage() {
+    const hasTurns = (node: { props: { accessibilityActions?: readonly { name: string }[] } }) =>
+      node.props.accessibilityActions?.some((a) => a.name === 'next') === true;
+    const line = screen.container.queryAll(hasTurns)[0];
+    if (line === undefined) throw new Error('No line with the page turns');
+    await fireEvent(line, 'accessibilityAction', { nativeEvent: { actionName: 'next' } });
+    await settle();
+  }
+
+  it('opens the Finished_Screen from the last page of a book once its checkpoint is passed', async () => {
+    const [mark] = await repos.checkpoint.forBook('reddeath');
+    await repos.checkpoint.answer(mark.checkpoint.id, mark.checkpoint.rightIndex);
+    const view = await open('/reader?book=reddeath&at=13700');
+    await settle(5);
+    await nextPage();
+    expect(view.getPathnameWithParams()).toBe('/finished?book=reddeath');
+  });
+
+  it('opens the Checkpoint_Screen the first time a page with one is turned past', async () => {
+    const view = await open('/reader?book=crime&page=120');
+    await settle(5);
+    await nextPage();
+    expect(view.getPathnameWithParams()).toMatch(/^\/checkpoint\?book=crime&checkpoint=/);
   });
 });
 

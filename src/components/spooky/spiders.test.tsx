@@ -127,8 +127,8 @@ describe('spiders run from a touch (67.4, 67.6, 67.8)', () => {
     const { out, scene } = await haunt('streak');
     const brain = castSpiders(scene, H).brains[0] as DanglerBrain;
     const size = spider(brain.spec.kind, SPIDER_ZOOM.dangler).size;
-    // the stand-in Reanimated lands the pendulum at the end of its swing
-    const [cx, cy] = danglerCentre(brain.spec.x, brain.spec.drop, size, pendulumSwing(true, 1));
+    // the shared loop has not stepped yet, so the pendulum is at the start of its swing
+    const [cx, cy] = danglerCentre(brain.spec.x, brain.spec.drop, size, pendulumSwing(true, 0));
     const timing = jest.spyOn(Reanimated, 'withTiming');
     await act(async () => out.current?.onTouch?.(cx + 79, cy));
     expect(timing).not.toHaveBeenCalledWith(4, expect.anything());

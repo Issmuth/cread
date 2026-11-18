@@ -72,6 +72,10 @@
   "jest": {
     "preset": "jest-expo",
     "testEnvironment": "<rootDir>/jest/environment.js",
+    "moduleNameMapper": {
+      "^(?:\\.\\./)+assets/seals/([^@]+)\\.png$": "<rootDir>/assets/seals/$1@2x.png",
+      "^(?:\\.\\./)+assets/textures/(wood|grain|grain-soft|flow)\\.png$": "<rootDir>/assets/textures/$1@2x.png"
+    },
     "setupFiles": [
       "@shopify/react-native-skia/jestSetup.js",
       "react-native-gesture-handler/jestSetup.js"
@@ -89,6 +93,12 @@
       "/node_modules/react-native-reanimated/plugin/",
       "/node_modules/@react-native/babel-preset/"
     ]
+  },
+  "reanimated": {
+    "staticFeatureFlags": {
+      "ANDROID_SYNCHRONOUSLY_UPDATE_UI_PROPS": true,
+      "IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS": true
+    }
   },
   "private": true
 }

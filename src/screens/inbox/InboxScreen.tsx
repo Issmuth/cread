@@ -1,6 +1,112 @@
-/** Placeholder for the Inbox_Screen until task 10.3 builds it. */
-import { PlaceholderScreen } from '@/screens/shared/PlaceholderScreen';
+/**
+ * Inbox_Screen (14, `#inbox`, index.html:404-423, app.css:382-391, Requirement 30): the header and one
+ * `.row` per Inbox_Item, newest first: the sender's avatar or the news item's row icon, the message
+ * with its bold reader, place or title, the time line and the item's one action. Showing the list
+ * marks every listed item read (30.6).
+ */
+import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { Avatar } from '@/components/cards';
+import { RowIcon } from '@/components/controls';
+import { CreadScreen } from '@/components/frame';
+import { QuerySection } from '@/components/QuerySection';
+import type { IconName } from '@/components/vector';
+import { useCopy } from '@/copy';
+import type { InboxItem, InboxKind } from '@/domain';
+import { relativeTime } from '@/engines/format';
+import { lowerFirst } from '@/engines/progressViews';
+import { useInbox, useMarkInboxReadMutation } from '@/query';
+import { useNow } from '@/query/clock';
+import { ThemedText } from '@/theme/ThemedText';
+import { useTokens } from '@/theme/ThemeProvider';
+
+import { Nav2 } from '../library/parts/Nav2';
+import { useAvatarPicture } from '../today/parts/readerPicture';
+import { InboxAction } from './InboxAction';
+
+/** The row icons of the news items (index.html:417-419). */
+const NEWS_ICONS: Partial<Readonly<Record<InboxKind, IconName>>> = {
+  league_move: 'ranking',
+  streak_claps: 'hands-clapping',
+  club_notes: 'lock-simple',
+};
+
+function InboxRow({ item, first }: { readonly item: InboxItem; readonly first: boolean }) {
+  const t = useCopy();
+  const tokens = useTokens();
+  const s = tokens.size;
+  const picture = useAvatarPicture();
+  const now = useNow();
+  const ago = relativeTime(item.createdAt, now);
+  const icon = NEWS_ICONS[item.kind];
+  return (
+    <View
+      testID={`inbox-${item.id}`}
+      style={[
+        styles.row,
+        { gap: s.rowGap, minHeight: s.rowMinHeight, paddingVertical: s.rowPaddingVertical },
+        !first && { borderTopWidth: s.rowNextRowBorderTopWidth, borderTopColor: tokens.colour.rowNextRowBorderTopColor },
+      ]}
+    >
+      <View style={{ width: s.rowicWidth }}>
+        {icon !== undefined ? (
+          <RowIcon icon={icon} />
+        ) : item.from !== undefined ? (
+          <Avatar picture={picture(item.from.avatar)} />
+        ) : null}
+      </View>
+      <View style={styles.text}>
+        <ThemedText textStyle="rowP">
+          {item.message.map((part, i) => (
+            <ThemedText key={i} textStyle={part.bold === true ? 'rowPB' : 'rowP'}>
+              {part.text}
+            </ThemedText>
+          ))}
+        </ThemedText>
+        <ThemedText textStyle="rowSmall" colour="rowSmallColor" style={{ marginTop: s.rowSmallMarginTop }}>
+          {item.detail === undefined ? ago : t('inbox.time', { detail: item.detail, ago: lowerFirst(ago) })}
+        </ThemedText>
+      </View>
+      <InboxAction action={item.action} testID={`inbox-${item.id}-action`} />
+    </View>
+  );
+}
+
+function InboxList({ items }: { readonly items: readonly InboxItem[] }) {
+  const markRead = useMarkInboxReadMutation();
+  const { mutate } = markRead;
+  const unread = items.filter((i) => !i.read).length;
+  useEffect(() => {
+    if (unread > 0) mutate(items.map((i) => i.id));
+  }, [unread, items, mutate]);
+  // newest first; `sort` is stable, so items made at the same moment keep the repository's order
+  const rows = [...items].sort((a, b) => b.createdAt - a.createdAt);
+  return (
+    <View testID="inbox-rows">
+      {rows.map((item, i) => (
+        <InboxRow key={item.id} item={item} first={i === 0} />
+      ))}
+    </View>
+  );
+}
 
 export function InboxScreen() {
-  return <PlaceholderScreen id="inbox" />;
+  const t = useCopy();
+  const s = useTokens().size;
+  const inbox = useInbox();
+  return (
+    <CreadScreen testID="screen-inbox" spooky="inbox">
+      <Nav2 screen="inbox" title={t('inbox.title')} />
+      <QuerySection query={inbox} placeholderHeight={3 * s.rowMinHeight}>
+        {(items) => <InboxList items={items} />}
+      </QuerySection>
+    </CreadScreen>
+  );
 }
+
+const styles = StyleSheet.create({
+  // grid-template-columns: 36px 1fr auto; align-items: center
+  row: { flexDirection: 'row', alignItems: 'center' },
+  text: { flex: 1, minWidth: 0 },
+});

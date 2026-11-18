@@ -3,7 +3,8 @@
  *
  * The other member's answers wait in `chat.pending` with the moment they arrive: until then the
  * chat shows the typing indicator, and the first read at or after that moment adds the answer
- * (`settleChats`). A reply is the next of the seeded `REPLIES`, in turn; an agreement sets the
+ * (`settleChats`). An answer also arrives once the device clock passes its `releaseAt`, so a
+ * pinned Mock_Clock, which never reaches the moment, still answers after 1.5 s (76.4). A reply is the next of the seeded `REPLIES`, in turn; an agreement sets the
  * Meet_Up. A chat is open while its Swap is under way and for 7 days after both handovers, and
  * closes for good when the Swap is called off or lapses or the other member is blocked (60.17,
  * 60.18). Every function here changes the graph it is given, so call it inside `mutate`.
@@ -85,36 +86,43 @@ export function setMeetUp(g: MockGraph, chat: SwapChat, swap: Swap, proposal: Pr
   swap.meetUp = { ...proposal.meetUp, place: { ...proposal.meetUp.place } };
   addEntry(chat, { kind: 'system', event: { kind: 'meetUpSet', meetUp: swap.meetUp }, at });
 }
-/** Whether a read at `now` would change any chat. */
-export function chatsDue(g: MockGraph, now: Instant): boolean {
-  if (g.chat.pending.some((p) => p.dueAt <= now)) return true;
+type Pending = MockGraph['chat']['pending'][number];
+/** Whether an answer has arrived at `now` on the Mock_Clock, `device` on the device clock. */
+function arrived(p: Pending, now: Instant, device: Instant): boolean {
+  return p.dueAt <= now || (p.releaseAt !== undefined && p.releaseAt <= device);
+}
+/** Whether a read at `now` (`device` on the device clock) would change any chat. */
+export function chatsDue(g: MockGraph, now: Instant, device: Instant): boolean {
+  if (g.chat.pending.some((p) => arrived(p, now, device))) return true;
   return g.chat.chats.some((c) => {
     const swap = swapOf(g, c.swapId);
     return c.open && (!swap || !shouldBeOpen(g, swap, now));
   });
 }
-function deliver(g: MockGraph, chat: SwapChat, swap: Swap, answer: MockGraph['chat']['pending'][number]): void {
+function deliver(g: MockGraph, chat: SwapChat, swap: Swap, answer: Pending, at: Instant): void {
   const from = otherMember(g, swap);
   if (answer.kind === 'reply') {
     const { replies } = g.chat;
     if (replies.length === 0) return;
-    addEntry(chat, { kind: 'message', from, text: replies[g.chat.repliesSent % replies.length], at: answer.dueAt });
+    addEntry(chat, { kind: 'message', from, text: replies[g.chat.repliesSent % replies.length], at });
     g.chat.repliesSent += 1;
     return;
   }
   const proposal = findProposal(chat, answer.proposalId);
   if (!proposal || proposal.state !== 'open') return;
-  addEntry(chat, { kind: 'message', from, text: AGREE_REPLY, at: answer.dueAt });
-  setMeetUp(g, chat, swap, proposal, answer.dueAt);
+  addEntry(chat, { kind: 'message', from, text: AGREE_REPLY, at });
+  setMeetUp(g, chat, swap, proposal, at);
 }
 /** Adds the answers due by `now`, closes the chats that may no longer stay open and sets the typing indicators. */
-export function settleChats(g: MockGraph, now: Instant): void {
-  const due = g.chat.pending.filter((p) => p.dueAt <= now).sort((a, b) => a.dueAt - b.dueAt);
-  g.chat.pending = g.chat.pending.filter((p) => p.dueAt > now);
+export function settleChats(g: MockGraph, now: Instant, device: Instant): void {
+  const due = g.chat.pending.filter((p) => arrived(p, now, device)).sort((a, b) => a.dueAt - b.dueAt);
+  g.chat.pending = g.chat.pending.filter((p) => !arrived(p, now, device));
   for (const answer of due) {
     const chat = chatOf(g, answer.swapId);
     const swap = swapOf(g, answer.swapId);
-    if (chat?.open && swap && shouldBeOpen(g, swap, answer.dueAt)) deliver(g, chat, swap, answer);
+    // an answer released by the device clock arrives now on a Mock_Clock short of its moment
+    const at = Math.min(answer.dueAt, now);
+    if (chat?.open && swap && shouldBeOpen(g, swap, at)) deliver(g, chat, swap, answer, at);
   }
   for (const chat of g.chat.chats) {
     const swap = swapOf(g, chat.swapId);

@@ -18,6 +18,7 @@ import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { backgroundStyle } from '@/components/controls/background';
+import { AnimatedShadowView } from '@/components/controls/InsetShadow';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { useTokens } from '@/theme/ThemeProvider';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
@@ -51,7 +52,7 @@ export const LiquidTube = memo(function LiquidTube({ kind, index, pct, style, co
   const drawn = useAnimatedStyle(() => ({ opacity: liquid.live.get() }));
 
   return (
-    <Animated.View ref={liquid.ref} collapsable={false} onLayout={liquid.onLayout} style={style} testID={testID}>
+    <AnimatedShadowView ref={liquid.ref} collapsable={false} onLayout={liquid.onLayout} style={style} testID={testID}>
       <Animated.View {...HIDDEN_FROM_SCREEN_READERS} pointerEvents="none" style={[StyleSheet.absoluteFill, plain]}>
         <BloodColumn {...column} pct={fill} animate={!calm} flowing={focused && liquid.canvas === null} testID={`${kind}-blood`} />
       </Animated.View>
@@ -75,7 +76,7 @@ export const LiquidTube = memo(function LiquidTube({ kind, index, pct, style, co
         />
       ) : null}
       {children}
-    </Animated.View>
+    </AnimatedShadowView>
   );
 });
 

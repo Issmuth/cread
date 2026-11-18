@@ -14,6 +14,7 @@ import type {
     FinishedSummary,
     ReaderPosition,
     ReadingState,
+    SealBadge,
     TodaySummary,
 } from '@/domain';
 import { daysBetween, nextLocalMidnight, startOfLocalDay } from '@/engines/calendarDay';
@@ -34,6 +35,17 @@ import {
     xpBetween
 } from '../derive';
 import type { MockGraph } from '../graph';
+import { SEAL } from '../seed/seals';
+
+/** The seals pressed by a number of finished books (45.7): "5 books", "10 books", "25 books". */
+const FINISHED_COUNT_SEALS: readonly string[] = [SEAL.books5, SEAL.books10, SEAL.books25];
+
+/** The seal this book's finish pressed: the count seal whose target is the finish's place on the Finished shelf. */
+function sealOfFinish(g: MockGraph, bookId: BookId): SealBadge | undefined {
+  const place = g.library.finished.findIndex((f) => f.bookId === bookId) + 1;
+  const seal = g.seals.find((x) => FINISHED_COUNT_SEALS.includes(x.id) && x.target === place);
+  return seal === undefined ? undefined : { id: seal.id, emblem: seal.emblem, tone: seal.tone, pressed: true };
+}
 
 const blankState = (bookId: BookId): ReadingState => ({ bookId, furthestPage: 0, positionOffset: 0 });
 
@@ -203,6 +215,7 @@ export function createReadingRepo(ctx: MockContext): ReadingRepo {
       const checkpoints = bookCheckpoints(g, bookId);
       const race = g.races.find((r) => r.bookId === bookId && r.readers.some((x) => x.reader.id === g.userId));
       const me = race?.readers.find((x) => x.reader.id === g.userId);
+      const seal = sealOfFinish(g, bookId);
       return {
         bookId,
         borrowedOn,
@@ -212,6 +225,7 @@ export function createReadingRepo(ctx: MockContext): ReadingRepo {
         checkpointsPassed: checkpoints.filter((c) => c.passed).length,
         checkpoints: checkpoints.length,
         ...(race && me ? { racePlace: 1 + race.readers.filter((x) => x.racePosition > me.racePosition).length } : {}),
+        ...(seal ? { seal } : {}),
         lastPageNoteLeft: g.notes.some((n) => n.bookId === bookId && n.author === g.userId && n.lastPage === true),
       };
     },

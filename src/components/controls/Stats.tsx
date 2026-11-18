@@ -4,23 +4,29 @@
  * coal well (cream value, cream-2 label).
  */
 import { memo } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
+import { ShadowView } from './InsetShadow';
+
 export interface StatItem {
   readonly value: string;
   readonly label: string;
+  /** `a.stat`: the cell is a link (the Profile_Screen's Friends, 61.1). */
+  readonly onPress?: () => void;
+  readonly testID?: string;
 }
 
-export const Stat = memo(function Stat({ value, label, dark = false }: StatItem & { readonly dark?: boolean }) {
+export const Stat = memo(function Stat({ value, label, onPress, testID, dark = false }: StatItem & { readonly dark?: boolean }) {
   const tokens = useTokens();
   const s = tokens.size;
-  return (
-    <View
-      accessible
+  const cell = (
+    <ShadowView
+      accessible={onPress === undefined}
       accessibilityLabel={`${value} ${label}`}
+      testID={onPress === undefined ? testID : undefined}
       style={[
         styles.stat,
         {
@@ -38,7 +44,13 @@ export const Stat = memo(function Stat({ value, label, dark = false }: StatItem 
       <ThemedText textStyle="statSpan" colour={dark ? 'darkStatSpanColor' : 'statSpanColor'}>
         {label}
       </ThemedText>
-    </View>
+    </ShadowView>
+  );
+  if (onPress === undefined) return cell;
+  return (
+    <Pressable accessibilityRole="link" accessibilityLabel={`${value} ${label}`} onPress={onPress} testID={testID}>
+      {cell}
+    </Pressable>
   );
 });
 
@@ -65,7 +77,7 @@ export const Stats = memo(function Stats({ items, dark = false, style, testID }:
         <View key={r} style={[styles.row, { gap }]}>
           {row.map((item, i) => (
             <View key={i} style={styles.cell}>
-              <Stat value={item.value} label={item.label} dark={dark} />
+              <Stat value={item.value} label={item.label} onPress={item.onPress} testID={item.testID} dark={dark} />
             </View>
           ))}
           {row.length === 1 ? <View style={styles.cell} /> : null}

@@ -45,6 +45,11 @@ export interface SpineProps {
    * it 7 pt along its own width instead of lifting it. The pile turns it on its side.
    */
   readonly lying?: boolean;
+  /**
+   * Pulled out of someone else's shelf, the one chosen (`button.spine[aria-pressed=true]`, app.css:687):
+   * raised 12 pt in an ember ring, and reported to screen readers as selected.
+   */
+  readonly pulled?: boolean;
   readonly onPress?: () => void;
   /** Defaults to the spine title. */
   readonly accessibilityLabel?: string;
@@ -59,6 +64,7 @@ export const Spine = memo(function Spine({
   open = false,
   bare = false,
   lying = false,
+  pulled = false,
   onPress,
   accessibilityLabel,
   accessibilityRole = 'link',
@@ -104,10 +110,11 @@ export const Spine = memo(function Spine({
 
   const leanRotate = s.spineLeanRotate;
   const lift = lying ? s.layASpineActiveTranslateY : s.aSpineActiveTranslateY;
+  const out = pulled ? s.buttonSpinePressedTranslateY : 0;
   const motion = useAnimatedStyle(() => ({
     transform: lean
-      ? [{ rotate: `${leanRotate}deg` }, { translateY: lift * progress.value }]
-      : [{ translateY: lift * progress.value }],
+      ? [{ rotate: `${leanRotate}deg` }, { translateY: out + lift * progress.value }]
+      : [{ translateY: out + lift * progress.value }],
   }));
 
   const box = (
@@ -119,7 +126,7 @@ export const Spine = memo(function Spine({
       style={[
         styles.spine,
         look.corners,
-        { width: w, height: h, boxShadow: look.shadow },
+        { width: w, height: h, boxShadow: pulled ? [...tokens.shadow.buttonSpinePressed] : look.shadow },
         lean ? styles.lean : null,
         lean && onPress === undefined ? { marginLeft: s.spineLeanMarginLeft } : null,
         motion,
@@ -165,7 +172,7 @@ export const Spine = memo(function Spine({
       onLayout={onLayout}
       accessibilityRole={accessibilityRole}
       accessibilityLabel={accessibilityLabel ?? book.title}
-      accessibilityState={accessibilityState}
+      accessibilityState={pulled ? { ...accessibilityState, selected: true } : accessibilityState}
       hitSlop={hitSlop}
       onPress={onPress}
       onPressIn={onPressIn}

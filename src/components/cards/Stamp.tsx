@@ -90,13 +90,13 @@ function ThumpingStamp({ thump, children }: { readonly thump: StampThump; readon
 export const Stamp = memo(function Stamp({ text, ink = 'red', big = false, inRow = false, thump, style, testID }: StampProps) {
   if (thump === undefined) {
     return (
-      <View style={[styles.inline, style]} testID={testID}>
+      <View style={[styles.inline, inRow && styles.inRow, style]} testID={testID}>
         <StampFace text={text} ink={ink} big={big} inRow={inRow} opacity={STAMP_OPACITY} />
       </View>
     );
   }
   return (
-    <View style={[styles.inline, style]} testID={testID}>
+    <View style={[styles.inline, inRow && styles.inRow, style]} testID={testID}>
       <ThumpingStamp thump={thump}>
         <StampFace text={text} ink={ink} big={big} inRow={inRow} opacity={1} />
       </ThumpingStamp>
@@ -107,5 +107,7 @@ export const Stamp = memo(function Stamp({ text, ink = 'red', big = false, inRow
 const styles = StyleSheet.create({
   // display: inline-block; white-space: nowrap
   inline: { alignSelf: 'flex-start', flexShrink: 0 },
+  // `.row{align-items:center}`: a Stamp at the end of a list row sits on the row's middle
+  inRow: { alignSelf: 'center' },
   face: { flexShrink: 0 },
 });

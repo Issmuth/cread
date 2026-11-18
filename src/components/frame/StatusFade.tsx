@@ -2,7 +2,8 @@
  * `StatusFade`: the `.status` band fixed at the top of the frame (19.2).
  *
  * As tall as the larger of 48 pt and the top Safe_Area_Inset, in the screen's background colour with
- * no texture: by day `linear-gradient(var(--paper) 55%, transparent)`, in the Spooky_Theme
+ * no texture (the content's scroll area starts below the status bar, so the band's lower part fades
+ * the content where it scrolls out of sight): by day `linear-gradient(var(--paper) 55%, transparent)`, in the Spooky_Theme
  * `linear-gradient(rgba(paper,.82) 18%, transparent)`, and the `coal` versions on the `.phone.dark`
  * screens (app.css `.status`, `.phone.dark .status`; spooky.css). It sits above the content
  * (`z-index: 6`) and lets touches through (`pointer-events: none`). The Prototype's fake clock and

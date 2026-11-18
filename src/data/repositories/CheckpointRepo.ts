@@ -6,6 +6,7 @@ import type {
   CheckpointDraft,
   CheckpointId,
   CheckpointOutcome,
+  DraftQuestion,
   Passage,
   RaceId,
   VerifyResult,
@@ -24,6 +25,8 @@ export interface CheckpointRepo {
   answer(id: CheckpointId, answer: AnswerIndex): Promise<CheckpointOutcome>;
   /** Passages of up to 5 pages the User has read and every race reader behind has not reached (44.2). */
   passages(raceId: RaceId): Promise<Passage[]>;
+  /** The question the Write_Screen opens with for the race, or null when there is none to resume (44.1). */
+  draft(raceId: RaceId): Promise<DraftQuestion | null>;
   /** Checks a draft question against its passage (44.4, 44.5). */
   verify(draft: CheckpointDraft): Promise<VerifyResult>;
   /** "Set the checkpoint at page {b}" (44.8). Rejects `invalid_input` when the draft does not verify. */

@@ -58,9 +58,12 @@ export const ReadFoot = memo(function ReadFoot(props: ReadFootProps) {
           styles.foot,
           {
             bottom: bottomInset,
-            height: size.readFootHeight,
+            // grows up from the bottom when the link wraps at a large text size (73.2)
+            minHeight: size.readFootHeight,
             paddingTop: size.readFootPaddingTop,
             paddingHorizontal: size.readFootPaddingHorizontal,
+            // space-between leaves none once the two meet; the side padding keeps them apart
+            columnGap: size.readFootPaddingHorizontal,
             backgroundImage: footFade(paper),
           },
         ]}
@@ -72,7 +75,9 @@ export const ReadFoot = memo(function ReadFoot(props: ReadFootProps) {
             accessibilityState={{ disabled }}
             disabled={disabled}
             onPress={onCheckpoint}
-            style={{ minHeight: size.readFootAMinHeight }}
+            // the pace strip's 4 pt stays clear below a wrapped link; the 50 pt foot and 40 pt touch area are kept
+            hitSlop={{ bottom: size.paceHeight }}
+            style={[styles.link, { minHeight: size.readFootAMinHeight - size.paceHeight, marginBottom: size.paceHeight }]}
           >
             <ThemedText textStyle="readFoot" colour="readFootColor">
               {t('reader.footCheckpoint', { k: pagesTo })}
@@ -81,7 +86,7 @@ export const ReadFoot = memo(function ReadFoot(props: ReadFootProps) {
         ) : (
           <View />
         )}
-        <ThemedText textStyle="readFoot" colour="readFootColor">
+        <ThemedText textStyle="readFoot" colour="readFootColor" style={styles.percent}>
           {t('reader.percent', { p: percent })}
         </ThemedText>
       </View>
@@ -121,6 +126,9 @@ const styles = StyleSheet.create({
   // .read-foot { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; z-index: 2 }
   foot: { position: 'absolute', left: 0, right: 0, flexDirection: 'row', justifyContent: 'space-between', zIndex: 2 },
   // .pace { position: absolute; inset: auto 0 0 0; z-index: 3 }
+  // the link gives way and wraps; the percentage stays whole
+  link: { flexShrink: 1 },
+  percent: { flexShrink: 0 },
   pace: { position: 'absolute', left: 0, right: 0, zIndex: 3 },
   fill: { position: 'absolute', top: 0, bottom: 0, left: 0 },
   marker: { position: 'absolute' },

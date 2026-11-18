@@ -12,9 +12,11 @@
  * gutters it (68.6), the flame plays `gutter` (0.18 s, alternating) in place of `flick`.
  */
 import { useIsFocused } from 'expo-router';
-import { memo, useEffect } from 'react';
+import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+
+import { useLoop } from '@/components/spooky/useLoop';
 
 import { useTokens } from '@/theme/ThemeProvider';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
@@ -33,20 +35,11 @@ export const CandleFlame = memo(function CandleFlame({ bottom }: { readonly bott
   const calm = useMotionPolicy();
   const focused = useIsFocused();
   const gutter = useCandleGutter() && !calm;
-  const phase = useSharedValue(0);
+  // gutter: `gutter .18s linear infinite alternate`; flick: `flick 3.2s ease-in-out infinite`
+  const phase = useLoop({ active: !calm && focused, duration: gutter ? GUTTER_MS : FLICK_MS, reverse: gutter });
   const w = size.candleFlameWidth;
   const h = size.candleFlameHeight;
   const corners = cornerRadii(w, h, FLAME_RADIUS_X, FLAME_RADIUS_Y);
-
-  useEffect(() => {
-    cancelAnimation(phase);
-    if (calm || !focused) return;
-    phase.value = 0;
-    phase.value = gutter
-      ? withRepeat(withTiming(1, { duration: GUTTER_MS, easing: Easing.linear }), -1, true)
-      : withRepeat(withTiming(1, { duration: FLICK_MS, easing: Easing.linear }), -1, false);
-    return () => cancelAnimation(phase);
-  }, [calm, focused, gutter, phase]);
 
   const flick = useAnimatedStyle(() => {
     if (gutter && !calm) {

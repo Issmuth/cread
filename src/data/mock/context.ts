@@ -6,6 +6,7 @@
  * the change to a copy of the graph and saves it (76.5). A change that throws leaves the graph as it
  * was, so a refused call never changes data.
  */
+import type { Instant } from '@/domain/time';
 import type { Rng } from '@/engines/rng';
 
 import { RepoError, type RepoErrorCode } from '../repositories/errors';
@@ -16,6 +17,8 @@ import type { GraphStore } from './persistence';
 export interface MockContext {
   readonly store: GraphStore<MockGraph>;
   readonly clock: MockClock;
+  /** The device clock, which a pending chat answer also waits on (60.5 under a pinned clock). */
+  readonly deviceNow: () => Instant;
   /** Numbers in [0, 1). */
   readonly rng: Rng;
   /** The daily goal in pages (23.4). */

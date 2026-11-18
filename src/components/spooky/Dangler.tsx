@@ -11,9 +11,9 @@
  * The drop is one shared value: the thread, drawn at the longest drop, is scaled down to it from its
  * top and the spider is moved to its end, both as transforms (71.6).
  */
-import { memo, useCallback, useEffect, useMemo } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import { StyleSheet } from 'react-native';
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { backgroundStyle } from '@/components/controls/background';
 import {
@@ -29,16 +29,22 @@ import {
     type SpiderMove,
 } from '@/engines/spiders';
 import { spider } from '@/engines/spookyArt';
+import { cubicBezier } from '@/components/cards/flick';
 import { SWAY_EASING } from '@/engines/spookyMotion';
 import { SPIDER_SHADOWS } from '@/theme/spookyFilters';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { SpiderSvg } from './SpiderSvg';
+import { useLoop } from './useLoop';
 import { useSpiderActor, type RegisterActor } from './useSpiderActor';
 import type { SpiderGait } from './useSpiderGait';
 
 const dangleEasing = Easing.bezier(...DANGLE_EASING);
-const pendulumEasing = Easing.bezier(...SWAY_EASING);
+/** `ease-in-out`, as a worklet for the shared loop. */
+function pendulumEasing(t: number): number {
+  'worklet';
+  return cubicBezier(...SWAY_EASING, t);
+}
 
 export interface DanglerProps {
   readonly brain: DanglerBrain;
@@ -54,17 +60,7 @@ export const Dangler = memo(function Dangler({ brain, index, register, live }: D
   const art = useMemo(() => spider(kind, zoom), [kind, zoom]);
   const size = art.size;
   const drop = useSharedValue(brain.state.drop);
-  const swing = useSharedValue(0);
-
-  useEffect(() => {
-    swing.value = 0;
-    if (!live) {
-      cancelAnimation(swing);
-      return;
-    }
-    swing.value = withRepeat(withTiming(1, { duration: PENDULUM_MS, easing: pendulumEasing }), -1, true);
-    return () => cancelAnimation(swing);
-  }, [live, swing]);
+  const swing = useLoop({ active: live, duration: PENDULUM_MS, reverse: true, easing: pendulumEasing });
 
   const senses = useCallback(
     (tx: number, ty: number) => {
@@ -102,7 +98,7 @@ export const Dangler = memo(function Dangler({ brain, index, register, live }: D
         ]}
       />
       <Animated.View style={[styles.spider, { width: size, height: size }, body]}>
-        <SpiderSvg art={art} zoom={zoom} shadow={SPIDER_SHADOWS.dangle} walk={gait.walk} gait={gait.gait} />
+        <SpiderSvg art={art} shadow={SPIDER_SHADOWS.dangle} walk={gait.walk} gait={gait.gait} />
       </Animated.View>
     </Animated.View>
   );

@@ -13,6 +13,7 @@ import { memo, useMemo, type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 
 import { backgroundStyle, splitShadow } from '@/components/controls/background';
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import type { BoxShadowLayer, GradientToken } from '@/theme/types';
 
@@ -50,6 +51,13 @@ export interface SurfaceProps {
   readonly testID?: string;
   /** Layout and accessibility props of the outer view. */
   readonly viewProps?: Omit<ViewProps, 'style' | 'children' | 'testID'>;
+  /**
+   * The inside is drawn once into a texture the GPU keeps, for a box whose content moves only when
+   * touched (a shelf of books): scrolling then moves one picture instead of drawing every book's
+   * views again on each frame. Content that moves on its own (a candle's flame) would redraw the
+   * texture each time, so it is off by default.
+   */
+  readonly cached?: boolean;
 }
 
 const radiusStyle = (c: Corners): ViewStyle => ({
@@ -82,6 +90,7 @@ export const Surface = memo(function Surface({
   children,
   testID,
   viewProps,
+  cached = false,
 }: SurfaceProps) {
   const { inner, outer } = splitShadow(shadow);
   const layout = useMemo(() => {
@@ -102,11 +111,11 @@ export const Surface = memo(function Surface({
   }, [radii, border, borderColour, outer, inner, background]);
   return (
     <View {...viewProps} testID={testID} style={[layout.outer, style]}>
-      <View style={[styles.inner, layout.inner, contentStyle]}>
+      <View renderToHardwareTextureAndroid={cached} style={[styles.inner, layout.inner, contentStyle]}>
         {texture === undefined ? null : <TextureFill name={texture} />}
         {under}
         {inner.length > 0 ? (
-          <View {...HIDDEN_FROM_SCREEN_READERS} pointerEvents="none" style={[StyleSheet.absoluteFill, layout.inset]} />
+          <ShadowView {...HIDDEN_FROM_SCREEN_READERS} pointerEvents="none" style={[StyleSheet.absoluteFill, layout.inset]} />
         ) : null}
         {children}
       </View>

@@ -3,10 +3,11 @@
  *
  * `.spine span { writing-mode: vertical-rl }`: one line reading top to bottom with its letters turned
  * 90° clockwise, drawn here as a horizontal run rotated by 90° inside the label box. The run's length is
- * read from the laid-out line (`onTextLayout`) and the size is chosen by the engine's
- * `fitTitleSize` (the stepping of `fitTitles()`); a run's length scales with its font size, so one
- * measurement at the size drawn gives the length at every size. Laying out again after a font loads
- * or the title changes measures again. A title still too long at 7.5 pt starts at the label's top
+ * read from a hidden copy laid out at the binding's start size (`onTextLayout`), and the size is chosen
+ * by the engine's `fitTitleSize` (the stepping of `fitTitles()`) from that one length scaled by size.
+ * The drawn run is never measured: its length does not scale exactly with its size, so measuring it
+ * picked a new size on each layout and the title grew and shrank without end. Laying out again after
+ * a font loads or the title changes measures again. A title still too long at 7.5 pt starts at the label's top
  * and is cut off at its lower end, without an ellipsis.
  *
  * Spine titles are set at their CSS size and do not follow the system text size: they have to fit
@@ -57,22 +58,20 @@ export const SpineTitle = memo(function SpineTitle({ title, binding, w, h, paint
   const key = `${binding ?? ''}|${h}|${title}`;
   const [fit, setFit] = useState<Fit | null>(null);
   const current = fit?.key === key ? fit : null;
-  const size = current?.size ?? titleStartSize(binding);
+  const start = titleStartSize(binding);
+  const size = current?.size ?? start;
   const box = labelBox(look, tokens, binding, w, h, current === null ? Infinity : current.perPt * size, size);
 
+  // measured at the start size only, so the size drawn never feeds back into the measure
   const onTextLayout = useCallback(
     (e: TextLayoutEvent) => {
       const width = e.nativeEvent.lines[0]?.width;
       if (width === undefined || width <= 0) return;
-      const perPt = width / size;
+      const perPt = width / start;
       const next = fitTitleSize((pt) => perPt * pt, titleLabelMax(h, binding), binding);
-      setFit((prev) =>
-        prev?.key === key && prev.size === next && Math.abs(prev.perPt - perPt) <= prev.perPt * 1e-3
-          ? prev
-          : { key, size: next, perPt },
-      );
+      setFit((prev) => (prev?.key === key && prev.size === next && prev.perPt === perPt ? prev : { key, size: next, perPt }));
     },
-    [size, h, binding, key],
+    [start, h, binding, key],
   );
 
   const frame = useMemo(() => {
@@ -92,14 +91,8 @@ export const SpineTitle = memo(function SpineTitle({ title, binding, w, h, paint
   }, [look, paint, recolour, tokens]);
 
   const text: TextStyle = { fontSize: size, lineHeight: box.thickness, color: paint.title };
-  const run = (extra: TextStyle, measure: boolean) => (
-    <ThemedText
-      textStyle={look.text}
-      allowFontScaling={false}
-      numberOfLines={1}
-      onTextLayout={measure ? onTextLayout : undefined}
-      style={[styles.text, text, extra]}
-    >
+  const run = (extra: TextStyle) => (
+    <ThemedText textStyle={look.text} allowFontScaling={false} numberOfLines={1} style={[styles.text, text, extra]}>
       {title}
     </ThemedText>
   );
@@ -119,10 +112,21 @@ export const SpineTitle = memo(function SpineTitle({ title, binding, w, h, paint
           ]}
         >
           {frame.back === null ? null : (
-            <View style={[styles.run, { left: box.pad, height: box.thickness }]}>{run(frame.back, false)}</View>
+            <View style={[styles.run, { left: box.pad, height: box.thickness }]}>{run(frame.back)}</View>
           )}
           <View testID="spine-title" style={[styles.run, { left: box.pad, height: box.thickness }]}>
-            {run(frame.front, true)}
+            {run(frame.front)}
+          </View>
+          <View testID="spine-title-measure" style={[styles.run, styles.measure, { height: box.thickness }]}>
+            <ThemedText
+              textStyle={look.text}
+              allowFontScaling={false}
+              numberOfLines={1}
+              onTextLayout={onTextLayout}
+              style={[styles.text, { fontSize: start, lineHeight: box.thickness }]}
+            >
+              {title}
+            </ThemedText>
           </View>
         </View>
       </View>
@@ -136,4 +140,5 @@ const styles = StyleSheet.create({
   rotor: { position: 'absolute', transform: [{ rotate: '90deg' }] },
   run: { position: 'absolute', top: 0, width: RUN },
   text: { includeFontPadding: false, textAlignVertical: 'center' },
+  measure: { left: 0, opacity: 0 },
 });

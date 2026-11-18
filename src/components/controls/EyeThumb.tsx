@@ -110,19 +110,23 @@ export const EyeThumb = memo(function EyeThumb({ look, checked, fade, trackRef }
     return () => cancelAnimation(blink);
   }, [awake, blink]);
 
-  // only open eyes look; each measures its track, then turns
+  // only open eyes on the screen in view look (one behind it in the stack cannot be measured);
+  // each measures its track, then turns
   const point = lookPoint();
+  const looking = useSharedValue(awake);
+  useEffect(() => {
+    looking.set(awake);
+  }, [looking, awake]);
   useAnimatedReaction(
     () => point.get(),
     (p, previous) => {
-      if (previous === null || p.n === previous.n || !open.get()) return;
+      if (previous === null || p.n === previous.n || !looking.get()) return;
       const m = measure(trackRef);
       if (m === null) return;
       const [x, y] = eyeOffset(p.x - (m.pageX + m.width / 2), p.y - (m.pageY + m.height / 2));
       ex.set(withTiming(x, LOOK));
       ey.set(withTiming(y, LOOK));
     },
-    [point, trackRef],
   );
 
   const shut = useAnimatedStyle(() => ({ opacity: 1 - fade.get() }));

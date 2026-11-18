@@ -13,6 +13,7 @@
  * Native, Skia or DOM import.
  */
 import { BLOOD_COLOURS, type LiquidShaderName } from './liquidShaders';
+import { motionStep } from './spookyMotion';
 import {
     BLOOD,
     LUMPS,
@@ -306,7 +307,9 @@ const SKIP: LiquidFrameResult = { draw: false, gap: 0 };
 export function runFrame(it: LiquidItem, input: LiquidFrameInput): LiquidFrameResult {
   'worklet';
   const { now, calm, target, quality, layout } = input;
-  if (it.last >= 0 && now - it.last < LIQUID_FRAME_MS) return SKIP;
+  // at most one picture per step of the shared motion clock (about every 33 ms), on the step's first
+  // frame, so every Liquid_Element and looping effect changes on the same frames
+  if (it.last >= 0 && motionStep(now) === motionStep(it.last)) return SKIP;
   const gap = it.last >= 0 ? now - it.last : 0;
   it.last = now;
   const dt = Math.min(0.3, gap / 1000 || 0);

@@ -44,7 +44,7 @@ export const REPO_METHODS: { readonly [K in RepoName]: MethodTable<Repositories[
   quest: { getBoard: true, markHuntLineFound: true },
   inbox: { list: true, unreadCount: true, markRead: true },
   race: { list: true, get: true, create: true, join: true, result: true },
-  checkpoint: { get: true, forBook: true, answer: true, passages: true, verify: true, set: true },
+  checkpoint: { get: true, forBook: true, answer: true, passages: true, draft: true, verify: true, set: true },
   league: { getStanding: true, getLeague: true },
   note: { forBook: true, add: true, setKudos: true },
   word: { dictionary: true, lookup: true, listSaved: true, save: true, remove: true, rate: true },

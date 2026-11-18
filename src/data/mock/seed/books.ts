@@ -165,6 +165,12 @@ export function coverOf(key: CatalogueKey): CoverRef {
 
 const BUNDLED = new Set<string>(BUNDLED_BOOKS.map((b) => b.id));
 
+/**
+ * Chapter counts of books with no bundled text, where the Prototype states one: Frankenstein's
+ * 24 chapters behind "A chapter a day · Done in 24 days" (design/index.html line 1131).
+ */
+const CHAPTERS: Readonly<Partial<Record<CatalogueKey, number>>> = { frankenstein: 24 };
+
 /** Every Catalogue_Book, from `BOOKS` and `META`. */
 export function catalogue(): CatalogueBook[] {
   return CATALOGUE_KEYS.map((key) => {
@@ -182,6 +188,7 @@ export function catalogue(): CatalogueBook[] {
       spine: spineOf(key),
       bundled: BUNDLED.has(key),
       description,
+      ...(CHAPTERS[key] !== undefined ? { chapters: CHAPTERS[key] } : {}),
     };
   });
 }

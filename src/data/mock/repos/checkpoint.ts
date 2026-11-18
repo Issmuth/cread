@@ -20,6 +20,7 @@ import {
   type CheckpointDraft,
   type CheckpointId,
   type CheckpointOutcome,
+  type DraftQuestion,
   type Passage,
   type RaceId,
   type VerifyResult,
@@ -119,6 +120,13 @@ export function createCheckpointRepo(ctx: MockContext): CheckpointRepo {
       raceIn(g, raceId);
       const seeded = g.checkpoints.passages[raceId];
       return seeded ? seeded.map(({ from, to }) => ({ from, to })) : computedPassages(g, raceId);
+    },
+
+    async draft(raceId: RaceId): Promise<DraftQuestion | null> {
+      const g = ctx.store.get();
+      raceIn(g, raceId);
+      const draft = g.checkpoints.drafts[raceId];
+      return draft ? { ...draft, wrongAnswers: [draft.wrongAnswers[0], draft.wrongAnswers[1]] } : null;
     },
 
     async verify(draft: CheckpointDraft): Promise<VerifyResult> {

@@ -6,12 +6,12 @@
  */
 import { memo } from 'react';
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
 
 import { Icon, type IconName } from '@/components/vector';
 import { useTokens } from '@/theme/ThemeProvider';
 import type { ColourKey } from '@/theme/tokens';
 
+import { AnimatedShadowView } from './InsetShadow';
 import { useControlSizes } from './useControlSizes';
 import { useHitSlop } from './useHitSlop';
 import { usePressFeedback, usePressScale } from './usePressFeedback';
@@ -72,7 +72,7 @@ export const IconButton = memo(function IconButton({
       onPressOut={onPressOut}
       style={[variant === 'search' && { marginRight: tokens.size.searchIconBtnMarginRight }, style]}
     >
-      <Animated.View
+      <AnimatedShadowView
         style={[
           styles.box,
           { width: iconBtn, height: iconBtn, borderRadius: tokens.size.iconBtnBorderRadius },
@@ -84,7 +84,7 @@ export const IconButton = memo(function IconButton({
         ]}
       >
         <Icon name={icon} size={side} colour={colour ?? COLOUR[variant]} />
-      </Animated.View>
+      </AnimatedShadowView>
     </Pressable>
   );
 });

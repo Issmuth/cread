@@ -1,6 +1,7 @@
 import { dayTokens, spookyTokens } from '@/theme/tokens';
 
 import { gradientLine, placeLayer, premultipliedStops, resolveStops } from './cssLayers';
+import { gradientImage } from './CssLayerSvg';
 import { preScaleAngle } from './Drawer';
 import { planLayers } from './layerPlan';
 import { bookmarkPercent, nicheShades, nicheSnapOffsets, scrollRowEnds } from './nicheGeometry';
@@ -77,6 +78,37 @@ describe('planLayers', () => {
       [121, 1],
       [15, 1],
     ]);
+  });
+});
+
+describe('gradientImage (a gradient layer drawn as a view)', () => {
+  test('the line and stops of the plan become a CSS linear-gradient on the layer box', () => {
+    const line = gradientLine(90, 30, 10);
+    const image = gradientImage({
+      kind: 'gradient',
+      rect: { x: 0, y: 0, w: 30, h: 10 },
+      x1: line.x1,
+      y1: line.y1,
+      x2: line.x2,
+      y2: line.y2,
+      stops: [
+        { offset: 0, colour: 'rgb(0,0,0)', opacity: 0.5 },
+        { offset: 0.25, colour: 'rgb(255,255,255)', opacity: 1 },
+      ],
+    });
+    expect(image).toBe('linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(255,255,255,1) 25%)');
+  });
+
+  test('a line running down a placed layer is 180deg', () => {
+    const line = gradientLine(180, 30, 10);
+    const stops = [
+      { offset: 0, colour: 'rgb(10,20,30)', opacity: 0 },
+      { offset: 1, colour: 'rgb(10,20,30)', opacity: 0.2 },
+    ];
+    const at = { x1: line.x1 + 5, y1: line.y1 + 5, x2: line.x2 + 5, y2: line.y2 + 5 };
+    expect(gradientImage({ kind: 'gradient', rect: { x: 5, y: 5, w: 30, h: 10 }, ...at, stops })).toBe(
+      'linear-gradient(180deg, rgba(10,20,30,0) 0%, rgba(10,20,30,0.2) 100%)',
+    );
   });
 });
 

@@ -6,11 +6,13 @@
  *    the Spooky_Theme vignette; fixed, edge to edge behind both system bars (19.1, 2.7, 8.5).
  * 2. `webs`: the Spooky_Layer's `.webs` slot, behind the content, never taking touches. A screen
  *    that names itself in `spooky` gets its Spooky_Layer here and in `haunt` (Requirement 66).
- * 3. The content: a full-height scroll area with no scroll indicator, padded per `frameMetrics`
- *    (19.3, 19.4, 19.7, 19.8), or a fixed view on the Reader_Screen and Aids_Screen.
+ * 3. The content: a scroll area with no scroll indicator between the status bar and the navigation
+ *    bar, so content never scrolls under either, padded per `frameMetrics` (19.3, 19.4, 19.7, 19.8),
+ *    or a fixed view on the Reader_Screen and Aids_Screen.
  * 4. `StatusFade` (`.status`, z 6) on every screen but the Reader_Screen and Aids_Screen (19.2).
  * 5. `bar`: the Tab_Bar or the message composer (`.tabs`, `.composer`, z 7) (19.9).
  * 6. `haunt`: the Spooky_Layer's `.haunt` slot (z 9), in front of everything, never taking touches.
+ * The webs and the haunt are drawn in the same area as the content, clear of the system bars.
  *
  * The root view reports touches to the Spooky_Layer through a Gesture Handler observer that never
  * claims them, so every press still reaches its control (67.16).
@@ -19,7 +21,7 @@
  * background colour unless `bars` names another (the Aids_Screen's page preview); the
  * Reader_Screen hides the status bar (37.1). Icons inherit `.phone { color }`.
  */
-import { memo, type ComponentRef, type ReactNode, type Ref } from 'react';
+import { memo, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -28,12 +30,14 @@ import { IconStyleProvider } from '@/components/vector';
 import type { SpookyScreenId } from '@/engines/spookyScene';
 import type { BarRequest } from '@/theme/systemBars';
 import { useTokens } from '@/theme/ThemeProvider';
+import { useMotionPolicy } from '@/theme/useMotionPolicy';
 import { useSystemBars } from '@/theme/useSystemBars';
 
 import { frameMetrics, type FrameLayout } from './frameLayout';
 import { FrameLiquidScope, useFrameLiquid } from './frameLiquid';
 import { PaperBackground } from './PaperBackground';
 import { StatusFade } from './StatusFade';
+import { useFrameKeyboard } from './useFrameKeyboard';
 
 /** `.haunt { z-index: 9 }` in spooky.css. */
 export const HAUNT_Z = 9;
@@ -67,7 +71,7 @@ export interface CreadScreenProps {
   readonly bar?: ReactNode;
   /** Extra style for the scroll content (or the fixed content view). */
   readonly contentStyle?: StyleProp<ViewStyle>;
-  readonly scrollRef?: Ref<ComponentRef<typeof ScrollView>>;
+  readonly scrollRef?: RefObject<ComponentRef<typeof ScrollView> | null>;
   readonly scrollProps?: FrameScrollProps;
   readonly testID?: string;
   readonly children?: ReactNode;
@@ -107,6 +111,11 @@ export const CreadScreen = memo(function CreadScreen({
     statusHidden: bars?.statusHidden ?? layout === 'reader',
   });
 
+  const area = { top: metrics.area.top, bottom: metrics.area.bottom };
+  // the scroll area ends above the keyboard, and the chat's composer rises with it
+  const keyboard = useFrameKeyboard(useMotionPolicy(), insets.bottom, area.top, { ref: scrollRef, onLayout: scrollProps?.onLayout });
+  const scrollArea = { top: area.top, bottom: area.bottom + keyboard.lift };
+  const barLift = layout === 'chat' ? keyboard.lift : 0;
   const padding = {
     paddingTop: metrics.padding.top,
     paddingBottom: metrics.padding.bottom,
@@ -117,7 +126,7 @@ export const CreadScreen = memo(function CreadScreen({
     <SpookyTouchObserver testID={testID} style={styles.root} onTouch={spookyLayer.onTouch}>
       <PaperBackground colour={background.colour} texture={background.texture} />
       {webs !== undefined ? (
-        <View testID="frame-webs" pointerEvents="none" style={styles.webs}>
+        <View testID="frame-webs" pointerEvents="none" style={[styles.webs, area]}>
           {webs}
         </View>
       ) : null}
@@ -126,10 +135,13 @@ export const CreadScreen = memo(function CreadScreen({
           <ScrollView
             {...scrollProps}
             {...liquid.scroll}
-            ref={scrollRef}
+            ref={keyboard.ref}
+            onLayout={keyboard.onLayout}
             testID="frame-scroll"
-            style={StyleSheet.absoluteFill}
+            style={[styles.area, scrollArea]}
             contentContainerStyle={[styles.content, padding, contentStyle]}
+            // a tap on a search result or button with the keyboard up acts at once, not only closes it
+            keyboardShouldPersistTaps="handled"
             contentInsetAdjustmentBehavior="never"
             automaticallyAdjustContentInsets={false}
             showsVerticalScrollIndicator={false}
@@ -147,10 +159,14 @@ export const CreadScreen = memo(function CreadScreen({
           </View>
         )}
         {metrics.statusFade ? <StatusFade dark={dark} /> : null}
-        {bar}
+        {bar !== undefined ? (
+          <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, { transform: [{ translateY: -barLift }] }]}>
+            {bar}
+          </View>
+        ) : null}
       </IconStyleProvider>
       {haunt !== undefined ? (
-        <View testID="frame-haunt" pointerEvents="none" style={styles.haunt}>
+        <View testID="frame-haunt" pointerEvents="none" style={[styles.haunt, area]}>
           {haunt}
         </View>
       ) : null}
@@ -166,6 +182,7 @@ const styles = StyleSheet.create({
   // .screen { position: absolute; inset: 0 }: the content is at least the frame's height, so a
   // `margin-top: auto` footer (`.ob`, `.rm`, `.cp` are flex columns) reaches the bottom padding.
   content: { flexGrow: 1 },
+  area: { position: 'absolute', left: 0, right: 0 },
   // .haunt { position: absolute; inset: 0; z-index: 9; overflow: hidden }
   haunt: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, overflow: 'hidden', zIndex: HAUNT_Z },
 });

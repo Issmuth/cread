@@ -11,6 +11,7 @@
 import { Children, memo, type ReactNode } from 'react';
 import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
 
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -46,7 +47,7 @@ export const IndexCards = memo(function IndexCards({ children, testID }: IndexCa
           style={{ transform: [{ rotate: `${i % 2 === 0 ? s.icardNthOddRotate : s.icardNthEvenRotate}deg` }] }}
         >
           {card}
-          <View {...HIDDEN_FROM_SCREEN_READERS} pointerEvents="none" style={[styles.hole, hole]} />
+          <ShadowView {...HIDDEN_FROM_SCREEN_READERS} pointerEvents="none" style={[styles.hole, hole]} />
         </View>
       ))}
     </View>

@@ -7,33 +7,26 @@
  *
  * The gradient is drawn once; while `live` only the view's opacity gutters (66.5).
  */
-import { memo, useEffect } from 'react';
+import { memo } from 'react';
 import { StyleSheet } from 'react-native';
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { cornerRadii, roundRectPath } from '@/components/cards/cssShapes';
 import { RadialPaint } from '@/components/cards/RadialPaint';
 import { GUTTER_LIGHT_MS, GUTTER_LIGHT_REST, gutterLightOpacity } from '@/engines/spookyMotion';
 import { useTokens } from '@/theme/ThemeProvider';
 
+import { useLoop } from './useLoop';
+
 /** `border-radius: 50%`. */
 const ROUND = [50, 50, 50, 50] as const;
 
 export const GutterLight = memo(function GutterLight({ live }: { readonly live: boolean }) {
   const { size, gradient } = useTokens();
-  const phase = useSharedValue(0);
+  const phase = useLoop({ active: live, duration: GUTTER_LIGHT_MS });
   const w = size.hauntBeforeWidth;
   const h = size.hauntBeforeHeight;
 
-  useEffect(() => {
-    phase.value = 0;
-    if (!live) {
-      cancelAnimation(phase);
-      return;
-    }
-    phase.value = withRepeat(withTiming(1, { duration: GUTTER_LIGHT_MS, easing: Easing.linear }), -1, false);
-    return () => cancelAnimation(phase);
-  }, [live, phase]);
 
   const gutter = useAnimatedStyle(() => ({ opacity: live ? gutterLightOpacity(phase.value) : GUTTER_LIGHT_REST }));
 

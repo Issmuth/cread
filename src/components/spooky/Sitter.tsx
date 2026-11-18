@@ -70,7 +70,7 @@ export const Sitter = memo(function Sitter({ brain, index, register, live, width
 
   return (
     <Animated.View testID="spooky-sitter" pointerEvents="none" style={[styles.sit, { width: art.size, height: art.size }, seat]}>
-      <SpiderSvg art={art} zoom={zoom} shadow={SPIDER_SHADOWS.sit} walk={gait.walk} gait={gait.gait} />
+      <SpiderSvg art={art} shadow={SPIDER_SHADOWS.sit} walk={gait.walk} gait={gait.gait} />
     </Animated.View>
   );
 });

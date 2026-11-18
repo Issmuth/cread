@@ -31,6 +31,7 @@ export const Cabinet = memo(function Cabinet({ children, testID }: CabinetProps)
   return (
     <Surface
       testID={testID}
+      cached
       radii={{ tl: r, tr: r, br: r, bl: r }}
       background={background}
       texture="wood"

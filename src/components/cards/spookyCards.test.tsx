@@ -99,7 +99,8 @@ describe('the Spooky_Theme Candle (68.6, 70.4)', () => {
     const flame = () => flat(screen.getByTestId('candle-flame', HIDDEN).props.style);
     expect(flame().opacity).toBe(1);
     await fireEvent(screen.getByTestId('box', HIDDEN), 'touchStart');
-    expect(flame().opacity).toBe(gutterPose(1).opacity);
+    // the gutter's loop starts at its first pose
+    expect(flame().opacity).toBe(gutterPose(0).opacity);
     expect(flat(screen.getByTestId('box', HIDDEN).props.style).filter).toEqual([{ brightness: 0.8 }]);
     await act(async () => new Promise((done) => setTimeout(done, GUTTER_HOLD_MS + 50)));
     expect(flame().opacity).toBe(1);

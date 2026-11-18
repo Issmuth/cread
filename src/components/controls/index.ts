@@ -1,4 +1,5 @@
 export { backgroundStyle, splitShadow, type BackgroundStyle, type SplitShadow } from './background';
+export { AnimatedShadowView, InsetShadow, outerShadow, ShadowView, type InsetShadowProps, type ShadowViewProps } from './InsetShadow';
 export { BlockHead, type BlockHeadAction, type BlockHeadProps } from './BlockHead';
 export { BloodButtonFace, type BloodButtonFaceProps } from './BloodButtonFace';
 export { Button, type ButtonProps } from './Button';
@@ -35,6 +36,7 @@ export { Pips, type PipsProps } from './Pips';
 export { ProgressBar, type BarSize, type BarTone, type ProgressBarProps } from './ProgressBar';
 export { SearchField, type SearchFieldProps } from './SearchField';
 export { Segmented, type SegmentedProps, type SegmentOption } from './Segmented';
+export { SettingDoneRow, type SettingDoneRowProps } from './SettingDoneRow';
 export { SettingRow, type SettingRowProps, type SettingTone } from './SettingRow';
 export { Stat, Stats, type StatItem, type StatsProps } from './Stats';
 export { StepBar, stepFill, stepPct, type StepBarProps } from './StepBar';

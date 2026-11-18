@@ -17,6 +17,7 @@ import { StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyl
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { backgroundStyle, splitShadow } from '@/components/controls/background';
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import type { BoxShadowLayer, GradientToken } from '@/theme/types';
 
@@ -115,7 +116,7 @@ export const BloodColumn = memo(function BloodColumn({
       <View style={[StyleSheet.absoluteFill, round, styles.clip]}>
         <Animated.View style={[StyleSheet.absoluteFill, round, styles.clip, backgroundStyle(fill), slide]}>
           {flow ? <FlowTexture width={width} moving={animate && flowing} /> : null}
-          {inner.length > 0 ? <View style={[StyleSheet.absoluteFill, round, { boxShadow: [...inner] }]} /> : null}
+          {inner.length > 0 ? <ShadowView style={[StyleSheet.absoluteFill, round, { boxShadow: [...inner] }]} /> : null}
           <View
             testID="blood-glint"
             style={[

@@ -18,6 +18,7 @@ import Animated, {
 
 import { Avatar, type AvatarPicture } from '@/components/cards';
 import { hitSlopFor } from '@/components/controls';
+import { AnimatedShadowView } from '@/components/controls/InsetShadow';
 import { useCopy } from '@/copy';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -97,7 +98,7 @@ export const MarginNote = memo(function MarginNote({ top, writer, text, picture,
         </Animated.View>
       </Pressable>
       {open ? (
-        <Animated.View
+        <AnimatedShadowView
           style={[
             styles.note,
             {
@@ -123,7 +124,7 @@ export const MarginNote = memo(function MarginNote({ top, writer, text, picture,
               {text}
             </ThemedText>
           </View>
-        </Animated.View>
+        </AnimatedShadowView>
       ) : null}
     </>
   );

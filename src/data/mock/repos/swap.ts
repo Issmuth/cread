@@ -53,7 +53,7 @@ export function createSwapRepo(ctx: MockContext): SwapRepo {
       const now = ctx.clock.now();
       return mutate(ctx, (g) => {
         const swap = callOffIn(g, id);
-        settleChats(g, now);
+        settleChats(g, now, ctx.deviceNow());
         return swap;
       });
     },

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
@@ -73,17 +73,23 @@ describe('Spine (Requirement 14)', () => {
 
   test('a gilt title is stamped with two shadows; others carry the tinted shadow', async () => {
     await draw(<Spine book={TIME} />);
-    expect(screen.getAllByText('Time Machine', HIDDEN)).toHaveLength(2);
+    // the front and the stamped back run, and the hidden copy the title is measured in
+    expect(screen.getAllByText('Time Machine', HIDDEN)).toHaveLength(3);
   });
 
   test('the title steps down by 0.5 pt to 7.5 pt while it is too long for its label (14.5, 14.11)', async () => {
     await draw(<Spine book={CAROL} />);
-    const title = () => screen.getByText('Christmas Carol', HIDDEN);
+    const title = () => within(screen.getByTestId('spine-title', HIDDEN)).getByText('Christmas Carol', HIDDEN);
+    const measured = () => within(screen.getByTestId('spine-title-measure', HIDDEN)).getByText('Christmas Carol', HIDDEN);
     expect(title()).toHaveStyle({ fontSize: 9.5 });
-    // 9.5 pt run of 90 pt: 90 + 10 > 104 + 1, so 9 pt (85.3 + 10 ≤ 105).
-    await fireEvent(title(), 'textLayout', { nativeEvent: { lines: [{ width: 96 }] } });
+    // measured at 9.5 pt, 96 pt long: 96 + 10 > 104 + 1, so 9 pt (90.9 + 10 ≤ 105).
+    await fireEvent(measured(), 'textLayout', { nativeEvent: { lines: [{ width: 96 }] } });
     expect(title()).toHaveStyle({ fontSize: 9 });
-    await fireEvent(title(), 'textLayout', { nativeEvent: { lines: [{ width: 400 }] } });
+    // the copy stays at 9.5 pt, so laying the title out again does not change the size
+    expect(measured()).toHaveStyle({ fontSize: 9.5 });
+    await fireEvent(measured(), 'textLayout', { nativeEvent: { lines: [{ width: 96 }] } });
+    expect(title()).toHaveStyle({ fontSize: 9 });
+    await fireEvent(measured(), 'textLayout', { nativeEvent: { lines: [{ width: 400 }] } });
     expect(title()).toHaveStyle({ fontSize: 7.5 });
     expect(flat(screen.getByTestId('spine-label', HIDDEN).props.style).height).toBe(104);
   });

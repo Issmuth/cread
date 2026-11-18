@@ -331,13 +331,13 @@ Notes for every task:
     - Done_State, double press, failure return, Armed reset on close, and the six Confirm_Controls by id
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.8, 10.9, 83.3_
 
-- [ ] 7. Navigation
-  - [ ] 7.1 Create the Expo Router tree
+- [x] 7. Navigation
+  - [x] 7.1 Create the Expo Router tree
     - Root layout, onboarding group, tabs group with four nested stacks, full-screen group and one route file per screen rendering a component from `src/screens/`
     - Typed routes and the `BACK_TARGET` table from the Flow_Map
     - _Requirements: 16.1, 16.2, 16.5, 16.6, 16.7_
 
-  - [ ] 7.2 Implement history, back handling, launch and gating
+  - [x] 7.2 Implement history, back handling, launch and gating
     - `useOpen` history mirror with same-subject `dismissTo`, `useBack`, Android back fallbacks, history clear on session change
     - Root layout gating (fonts, stores, first queries, 5 s splash cap), first-screen choice, the Lapsed_Screen launch check, and mount of the theme transition veil
     - _Requirements: 2.4, 2.8, 2.9, 16.8, 16.9, 16.10, 16.11, 16.12, 16.13, 16.14, 17.9, 28.15_
@@ -346,24 +346,24 @@ Notes for every task:
     - History dedupe, history clear, launch screen choice, back fallbacks, Tab_Bar on exactly 19 screens
     - _Requirements: 16.3, 16.5, 16.8, 16.9, 16.11, 16.12, 16.13, 16.14_
 
-- [ ] 8. Spooky layer and Liquid_Renderer
-  - [ ] 8.1 Build the SpookyLayer
+- [x] 8. Spooky layer and Liquid_Renderer
+  - [x] 8.1 Build the SpookyLayer
     - Webs layer drawn once as a Skia picture, haunt layer with fog image, dust under one Skia mask, vignette, seeded per screen, focus and app-state gating, and mount it in the screen frame
     - _Requirements: 66.1, 66.2, 66.3, 66.4, 66.5, 66.6, 66.7, 66.8, 66.9, 66.10, 66.11, 66.12, 8.9_
 
-  - [ ] 8.2 Build the Liquid_Renderer
+  - [x] 8.2 Build the Liquid_Renderer
     - Ported `BLOOD_FS` and `WAX_FS` RuntimeEffect shaders, frame callback stepping the sim on the UI thread through shared values, visibility and focus gating, rest-pose caching, quality lowering, plain-look fallback, web fallback
     - _Requirements: 70.1, 70.2, 70.3, 70.4, 70.5, 70.6, 70.7, 70.8, 70.9, 70.10, 70.11, 70.12, 70.13, 70.14, 70.15, 71.5_
 
-  - [ ] 8.3 Build the theme transition veils and bats
+  - [x] 8.3 Build the theme transition veils and bats
     - Nightfall and dawn veils with their timings, six bats, 640 and 330 ms apply points, input lock during transition, and Motion_Policy bypass
     - _Requirements: 4.4, 4.5, 4.6, 4.7, 4.10, 4.11_
 
-  - [ ] 8.4 Build the spiders and occasional effects
+  - [x] 8.4 Build the spiders and occasional effects
     - Four spider kinds, dangler, crawler and sitter behaviour, `WANTS` placement, hatchlings and dust puffs, Rarity_Gate triggers, Gesture Handler touch observer that never claims touches, hidden under Motion_Policy
     - _Requirements: 67.1, 67.2, 67.3, 67.4, 67.5, 67.6, 67.7, 67.8, 67.11, 67.12, 67.13, 67.14, 67.15, 67.16, 71.2, 71.3_
 
-  - [ ] 8.5 Build the spooky objects
+  - [x] 8.5 Build the spooky objects
     - Moon Goal_Ring, eye switches, blood buttons, plaster Niches with oak planks, bookend and skull, Candle smoke and gutter, glass-tube bars with blood grooves, and the blood run-in
     - Wire Liquid_Elements into Button, ProgressBar, Track and Candle
     - _Requirements: 68.1, 68.2, 68.3, 68.4, 68.5, 68.6, 68.7, 68.8, 71.4, 14.8_
@@ -375,63 +375,63 @@ Notes for every task:
     - Ask permission at the moment of use and return a denied result
     - _Requirements: 15.12, 15.13, 22.7, 22.12, 22.13, 24.8, 24.9, 24.10, 57.3, 57.8, 80.1, 80.2, 80.3, 80.4, 80.5_
 
-- [ ] 10. Screens
-  - [ ] 10.1 Build the Welcome, Sign_Up and Log_In screens
+- [x] 10. Screens
+  - [x] 10.1 Build the Welcome, Sign_Up and Log_In screens
     - Add the copy entries file for these screens
     - Welcome_Alcove and wordmark, the forms, hints and error lines, provider sign-in, and reset and link controls
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.8, 21.9, 21.10, 21.11, 21.12, 21.13, 21.14_
 
-  - [ ] 10.2 Build the onboarding setup screens and Edit_Mode
+  - [x] 10.2 Build the onboarding setup screens and Edit_Mode
     - Card, Goal, Comfort, Room, Reminder and First_Book screens with their stores, name check states, face picker and photo, reminder scheduling and permission denial
     - Edit_Mode copy and save targets
     - _Requirements: 22.1, 22.2, 22.3, 22.4, 22.5, 22.6, 22.8, 22.9, 22.11, 22.12, 22.13, 22.14, 23.1, 23.2, 23.3, 23.4, 23.5, 23.6, 23.7, 23.8, 23.9, 23.10, 23.11, 23.12, 24.1, 24.2, 24.3, 24.4, 24.5, 24.6, 24.7, 24.11, 25.1, 25.2, 25.3, 25.4, 25.5, 25.6, 25.7, 25.8, 26.1, 26.2, 26.3, 26.4, 26.5, 26.6, 26.7, 26.8_
 
-  - [ ] 10.3 Build Today, Streak, Lapsed, Quests and Inbox
+  - [x] 10.3 Build Today, Streak, Lapsed, Quests and Inbox
     - Today well, Goal_Ring, Race block, quests, feed with optimistic kudos, read-along and shelf blocks
     - Streak calendar, Freeze rows and purchase, Lapsed preview and spend, Quests hunt and month seal, Inbox rows with actions
     - _Requirements: 27.1, 27.2, 27.3, 27.4, 27.5, 27.6, 27.7, 27.8, 27.9, 27.10, 27.11, 27.12, 27.13, 28.9, 28.10, 28.11, 28.12, 28.13, 28.14, 28.16, 28.17, 29.1, 29.2, 29.3, 29.9, 30.1, 30.2, 30.3, 30.4, 30.5, 30.6, 30.7, 30.9, 12.8_
 
-  - [ ] 10.4 Build Library, Shelf, Drawer and Book screens
+  - [x] 10.4 Build Library, Shelf, Drawer and Book screens
     - Bookcases, catalogue cabinet, search, wrapped Shelf_Screen planks with sort and plates, Drawer cards with add-to-shelf, Book_Screen states and not-bundled line
     - _Requirements: 5.6, 5.7, 31.1, 31.2, 31.3, 31.4, 31.5, 31.6, 31.7, 31.8, 31.9, 32.1, 32.8, 32.9, 32.10, 33.1, 33.2, 33.3, 33.4, 34.1, 34.2, 34.3, 34.4, 34.5, 34.6, 34.7, 34.8, 34.9, 34.10, 34.11_
 
-  - [ ] 10.5 Build the reading screens
+  - [x] 10.5 Build the reading screens
     - Reader (page turn, footer, pace strip, position saving, Hunt_Mode, dictionary words, margin notes, line focus, read aloud), Reader_Menu, Book_Search, Contents and Aids screens
     - Dictionary_Sheet, hooking pagination to the layout and the 3-page prefetch, and chapter and book end navigation
     - _Requirements: 17.5, 17.6, 29.4, 29.5, 29.6, 29.7, 29.8, 29.10, 29.11, 29.12, 36.7, 37.1, 37.2, 37.3, 37.4, 37.5, 37.6, 37.7, 37.8, 37.9, 37.10, 37.11, 38.1, 38.2, 38.3, 38.4, 38.5, 38.6, 38.7, 39.1, 39.2, 39.3, 39.4, 39.8, 40.1, 40.2, 40.3, 40.4, 40.5, 40.6, 42.1, 42.2, 42.3, 42.4, 42.5, 42.6, 42.7, 42.8_
 
-  - [ ] 10.6 Build Checkpoint, Write, Chapter_Done, Finished and Words screens
+  - [x] 10.6 Build Checkpoint, Write, Chapter_Done, Finished and Words screens
     - Visual-novel stage with answers and spooky effects, written-question flow with verification, Chapter_Done stats and Candle, Finished card with seal panel and note link, word review cards and list
     - _Requirements: 35.9, 43.1, 43.2, 43.3, 43.4, 43.5, 43.6, 43.7, 43.8, 44.1, 44.2, 44.3, 44.5, 44.6, 44.7, 44.8, 45.1, 45.2, 45.3, 45.4, 45.5, 45.6, 45.7, 45.8, 45.9, 45.10, 46.4, 46.5, 46.6, 46.7, 46.8_
 
-  - [ ] 10.7 Build Races, New_Race, Race_End and League screens
+  - [x] 10.7 Build Races, New_Race, Race_End and League screens
     - Race wells with Tracks and standings, invitation rows, set-a-checkpoint panel, finished races, league block, race creation form, result screen and the full league ladder
     - _Requirements: 47.1, 47.2, 47.3, 47.4, 47.5, 48.1, 48.2, 48.3, 48.4, 48.5, 48.6, 48.7, 48.8, 49.1, 49.2, 49.3, 49.4, 49.5, 49.6, 49.7_
 
-  - [ ] 10.8 Build the Club group screens
+  - [x] 10.8 Build the Club group screens
     - Club (with Club_Sheet), Note, Members, Find, New_Club, Read_Along and Friend screens with Friend_Sheet, nudges, note creation, club creation and the block flow
     - _Requirements: 50.1, 50.2, 50.3, 50.4, 50.5, 50.6, 50.7, 50.8, 51.1, 51.2, 51.3, 51.4, 51.5, 52.1, 52.2, 52.3, 52.4, 52.5, 53.1, 53.2, 53.3, 53.4, 53.5, 53.6, 53.7, 54.1, 54.2, 54.3, 55.1, 55.2, 55.3, 55.4, 55.5, 55.6_
 
-  - [ ] 10.9 Build the Exchange group screens
+  - [x] 10.9 Build the Exchange group screens
     - Exchange with Own_Book_Sheet, Add_Paper (barcode, search), Add_Own (picture, live Spine coloured from the uncropped picked image through the Skia `PixelSource` as the Prototype does, while the 240×360 cover crop is still saved for the cover), Their_Shelf, Swap_Offer, Swap_Done (signatures, stamp, handovers) and Swap_Chat with Chat_Sheet and Meet_Sheet
     - _Requirements: 56.1, 56.2, 56.3, 56.4, 56.5, 56.6, 56.7, 56.8, 56.9, 57.1, 57.2, 57.4, 57.5, 57.6, 57.7, 57.8, 57.9, 57.10, 58.1, 58.2, 58.3, 58.4, 58.6, 59.1, 59.2, 59.3, 59.4, 59.5, 59.6, 59.7, 59.8, 59.9, 59.10, 60.1, 60.2, 60.3, 60.4, 60.6, 60.7, 60.8, 60.9, 60.10, 60.11, 60.13, 60.15, 60.16, 60.17, 60.18, 60.19, 15.12, 15.13_
 
-  - [ ] 10.10 Build Profile, Friends, Seals, Settings, Places and Account screens
+  - [x] 10.10 Build Profile, Friends, Seals, Settings, Places and Account screens
     - Profile card with photo change, Friends requests, Seals families and info panel, Settings blocks with store-backed and repository-backed toggles, Places, Account forms and Delete_Sheet
     - _Requirements: 61.1, 61.2, 61.3, 61.4, 61.5, 61.6, 62.1, 62.2, 62.3, 62.4, 63.1, 63.2, 63.3, 63.4, 63.5, 63.6, 64.1, 64.2, 64.3, 64.4, 64.5, 65.1, 65.2, 65.3, 65.4, 65.5, 65.6, 65.7, 65.8, 4.1, 4.2, 10.6_
 
 - [ ] 11. Integration, gallery and test suites
-  - [ ] 11.1 Build the Screen_Gallery
+  - [x] 11.1 Build the Screen_Gallery
     - Dev-only route listing the 52 screens in the Prototype groups, theme picker, and switches for clock mode, year-on seed, failure share and reset
     - Lazy import so production leaves it out
     - _Requirements: 84.1, 84.2, 84.3, 84.4, 16.1_
 
-  - [ ] 11.2 Complete accessibility, text size and Larger buttons
+  - [x] 11.2 Complete accessibility, text size and Larger buttons
     - Audit labels, roles and states, live-region announcements, focus order, composite labels and decorative hiding across all screens
     - Verify text wrapping under the 2.0 scale and the Larger buttons sizes
     - _Requirements: 72.1, 72.2, 72.3, 72.4, 72.5, 72.6, 73.1, 73.2, 73.3, 73.4, 79.1, 79.3_
 
-  - [ ] 11.3 Add the web fallbacks
+  - [x] 11.3 Add the web fallbacks
     - Plain looks for Skia shaders, hidden controls for camera and speech, and a smoke check that every screen and link opens
     - _Requirements: 85.1, 85.2_
 
@@ -447,13 +447,13 @@ Notes for every task:
     - Sign-up, Card, Account and New_Race rules, Chapter_Done and Finished triggers, and cross-screen refresh after mutations
     - _Requirements: 83.4, 83.5, 75.1, 75.2, 75.6_
 
-- [ ] 12. Checkpoint - Engines and data layer
+- [x] 12. Checkpoint - Engines and data layer
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 13. Checkpoint - Components and navigation
+- [x] 13. Checkpoint - Components and navigation
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 14. Final checkpoint - Ensure all tests pass
+- [x] 14. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

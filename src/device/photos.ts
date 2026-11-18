@@ -59,12 +59,17 @@ export async function pickPhoto(): Promise<PictureResult> {
   }
 }
 
+/** Whether this device has a camera to take a picture with; the web has none (85.2). */
+export function cameraAvailable(): boolean {
+  return isNativePlatform();
+}
+
 /**
  * Asks for the camera at the moment of use (80.2) and takes one picture with the back camera.
  * On web there is no camera to ask for, so the result is `unavailable` and the control is hidden.
  */
 export async function takePhoto(): Promise<PictureResult> {
-  if (!isNativePlatform()) return UNAVAILABLE;
+  if (!cameraAvailable()) return UNAVAILABLE;
   if (!(await askPermission(ImagePicker.requestCameraPermissionsAsync))) return DENIED;
   try {
     return toResult(

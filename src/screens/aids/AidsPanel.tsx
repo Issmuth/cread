@@ -9,7 +9,9 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Segmented, Stepper, Switch } from '@/components/controls';
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { useCopy } from '@/copy';
+import { speechAvailable } from '@/device/speech';
 import {
   AID_PAPERS,
   AID_SIZE_MAX,
@@ -61,7 +63,7 @@ export const AidsPanel = memo(function AidsPanel({ aids, onChange, onReadAloud }
   // each Typeface button is set in its own face at the `.seg button` weight
   const faceOf = (f: AidTypeface) => resolveFont(AID_FAMILY[f], tokens.text.segButton.weight);
   return (
-    <View
+    <ShadowView
       role="group"
       accessibilityLabel={t('readingAids.label')}
       style={[
@@ -81,7 +83,7 @@ export const AidsPanel = memo(function AidsPanel({ aids, onChange, onReadAloud }
         },
       ]}
     >
-      <View
+      <ShadowView
         style={[
           styles.handle,
           {
@@ -142,9 +144,10 @@ export const AidsPanel = memo(function AidsPanel({ aids, onChange, onReadAloud }
         ]}
       >
         <Switch label={t('readingAids.lineFocus')} value={aids.lineFocus} onChange={(lineFocus) => onChange({ lineFocus })} style={styles.half} />
-        <Switch label={t('readingAids.readAloud')} value={aids.readAloud} onChange={onReadAloud} style={styles.half} />
+        {/* no speech in a browser without speech synthesis (85.2) */}
+        {speechAvailable() ? <Switch label={t('readingAids.readAloud')} value={aids.readAloud} onChange={onReadAloud} style={styles.half} /> : null}
       </View>
-    </View>
+    </ShadowView>
   );
 });
 

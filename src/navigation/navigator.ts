@@ -70,10 +70,10 @@ export function openScreen(root: RootNavigation, screen: ScreenId, params: Scree
  * Opens `screen` with the Navigation_History cleared (16.12): back to the first entry, then that entry
  * is replaced, so no back press from `screen` reaches a screen shown before.
  */
-export function openWithClearedHistory(root: RootNavigation, screen: ScreenId): void {
+export function openWithClearedHistory(root: RootNavigation, screen: ScreenId, params: ScreenParams = {}): void {
   const history = currentHistory(root);
   for (let step = history.length - 1; step > 0; step--) router.back();
-  router.replace(hrefOf(screen));
+  router.replace(hrefOf(screen, params));
 }
 
 /**
@@ -106,8 +106,14 @@ export function useBack(screen: ScreenId, target?: ScreenId): () => void {
   }, [screen, target]);
 }
 
-/** `open(screen)` with the Navigation_History cleared, after a session change (16.12). */
-export function useOpenWithClearedHistory(): (screen: ScreenId) => void {
+/**
+ * `open(screen, params)` with the Navigation_History cleared, after a session change (16.12), such as
+ * the end of onboarding opening the Reader_Screen on the first book (25.3).
+ */
+export function useOpenWithClearedHistory(): (screen: ScreenId, params?: ScreenParams) => void {
   const root = useRootNavigation();
-  return useCallback((screen: ScreenId) => openWithClearedHistory(root, screen), [root]);
+  return useCallback(
+    (screen: ScreenId, params?: ScreenParams) => openWithClearedHistory(root, screen, params),
+    [root],
+  );
 }

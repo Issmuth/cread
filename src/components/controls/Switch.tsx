@@ -9,6 +9,7 @@ import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-nat
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
+import { InsetShadow, outerShadow } from './InsetShadow';
 import { ToggleTrack } from './ToggleTrack';
 
 export interface SwitchProps {
@@ -49,11 +50,12 @@ export const Switch = memo(function Switch({
           paddingRight: s.switchPaddingRight,
           borderRadius: s.switchBorderRadius,
           backgroundColor: tokens.colour.switchBackground,
-          boxShadow: tokens.shadow.switch,
+          boxShadow: outerShadow(tokens.shadow.switch),
         },
         style,
       ]}
     >
+      <InsetShadow layers={tokens.shadow.switch} radius={s.switchBorderRadius} />
       <ThemedText textStyle="switch" colour={value ? 'switchCheckedColor' : 'switchColor'} style={styles.label}>
         {label}
       </ThemedText>

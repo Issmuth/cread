@@ -3,7 +3,7 @@
  * ("See all quests") or a plain note (`span`) at the end, on a shared baseline. The link has 8 pt
  * padding above and below and touch area extended to 44 pt (9.7).
  */
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/theme/ThemedText';
@@ -22,11 +22,13 @@ export interface BlockHeadProps {
   readonly action?: BlockHeadAction;
   /** `.block-head span`: a note in place of the link. */
   readonly note?: string;
+  /** Drawn before the note (the Exchange_Screen's open-to-swap dot, `.dotkey`). */
+  readonly noteLead?: ReactNode;
   readonly style?: StyleProp<ViewStyle>;
   readonly testID?: string;
 }
 
-export const BlockHead = memo(function BlockHead({ title, action, note, style, testID }: BlockHeadProps) {
+export const BlockHead = memo(function BlockHead({ title, action, note, noteLead, style, testID }: BlockHeadProps) {
   const tokens = useTokens();
   const s = tokens.size;
   const linkText = tokens.text.blockHeadA;
@@ -52,9 +54,12 @@ export const BlockHead = memo(function BlockHead({ title, action, note, style, t
         </Pressable>
       ) : null}
       {note !== undefined ? (
-        <ThemedText textStyle="blockHeadSpan" colour="blockHeadSpanColor">
-          {note}
-        </ThemedText>
+        <View style={styles.note}>
+          {noteLead}
+          <ThemedText textStyle="blockHeadSpan" colour="blockHeadSpanColor">
+            {note}
+          </ThemedText>
+        </View>
       ) : null}
     </View>
   );
@@ -65,4 +70,5 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   title: { flexShrink: 1 },
   link: { textDecorationLine: 'underline' },
+  note: { flexDirection: 'row', alignItems: 'center' },
 });

@@ -2,9 +2,10 @@
  * `useLiquidElement()`: one Liquid_Element's state, frame callback and gates (Requirement 70).
  *
  * - The element's sim lives in a shared value, created on the UI thread at its first measured frame,
- *   and a Reanimated frame callback steps it there; each new picture is written to a shared value
- *   the canvas reads as shader uniforms, so a frame causes no React render (70.13).
- * - The callback runs, and the canvas is mounted, only while the Spooky_Theme is on, the screen is
+ *   and a reaction to the motion clock (about 30 steps a second, shared by every element and looping
+ *   effect so all of them change on the same frames) steps it there; each new picture is written to a
+ *   shared value the canvas reads as shader uniforms, so a frame causes no React render (70.13).
+ * - The reaction runs, and the canvas is mounted, only while the Spooky_Theme is on, the screen is
  *   in focus, the app is not in the background, the element lies inside the visible area plus
  *   60 pt, its shader compiled and it has not thrown (70.5, 70.11, 70.14, 70.15). Visibility is
  *   checked on layout, when the viewport scrolls and every 3 s while running.
@@ -20,7 +21,6 @@ import {
     runOnUI,
     useAnimatedReaction,
     useAnimatedRef,
-    useFrameCallback,
     useSharedValue,
     type AnimatedRef,
     type SharedValue,
@@ -47,6 +47,8 @@ import {
 } from '@/engines/liquidElement';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
+
+import { useMotionClock } from '@/components/spooky/motionClock';
 
 import { liquidEffect } from './liquidEffects';
 import { liquidQuality, useAppActive, useLiquidViewport } from './liquidGates';
@@ -136,9 +138,11 @@ export function useLiquidElement({ kind, index, progress = 0, waxHeight, radius 
     if (spooky) fresh.set(2);
   }, [fresh, spooky]);
 
-  const onFrame = useFrameCallback((info) => {
+  const running = useSharedValue(false);
+  const clock = useMotionClock(active);
+
+  const onFrame = (now: number) => {
     'worklet';
-    const now = info.timestamp;
     const L = layout.get();
     let it = item.get();
     if (it === null) {
@@ -146,6 +150,9 @@ export function useLiquidElement({ kind, index, progress = 0, waxHeight, radius 
       it = createLiquidItem(kind, index);
       item.set(it);
     }
+    // the clock starts again from 0 when nothing has used it for a while
+    if (it.last > now) it.last = -1;
+    if (checked.get() > now) checked.set(0);
     const restart = fresh.get();
     if (restart > 0) {
       fresh.set(0);
@@ -185,13 +192,20 @@ export function useLiquidElement({ kind, index, progress = 0, waxHeight, radius 
       live.set(0);
       runOnJS(setBroken)(true);
     }
-  }, false);
+  };
+
+  useAnimatedReaction(
+    () => clock.get(),
+    (now, before) => {
+      if (running.get() && now !== before) onFrame(now);
+    },
+  );
 
   useEffect(() => {
     if (active) fresh.set(Math.max(fresh.get(), 1));
     else live.set(0);
-    onFrame.setActive(active);
-  }, [active, onFrame, fresh, live]);
+    running.set(active);
+  }, [active, fresh, live, running]);
 
   // on view: checked after each layout change and each scroll of the viewport (70.5)
   useAnimatedReaction(
@@ -205,7 +219,6 @@ export function useLiquidElement({ kind, index, progress = 0, waxHeight, radius 
         runOnJS(setInView)(v);
       }
     },
-    [viewport, windowWidth, windowHeight],
   );
 
   const onLayout = (event: LayoutChangeEvent) => {

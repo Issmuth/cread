@@ -2,8 +2,8 @@
  * ChatRepo on the Mock_Backend (Requirement 60, 76.8).
  *
  * Only the two members of an agreed Swap reach its chat (60.1). The other member's side is
- * simulated on the Mock_Clock (`chatSim.ts`): after a message the chat shows the typing indicator
- * for 1.5 s and then the next of the seeded replies (60.5); after a proposal it agrees 1.5 s later,
+ * simulated on the Mock_Clock and, under a pinned one, the device clock (`chatSim.ts`): after a
+ * message the chat shows the typing indicator for 1.5 s and then the next of the seeded replies (60.5); after a proposal it agrees 1.5 s later,
  * replies "Works for me. See you there." and sets the Meet_Up (60.14). Every change is refused with
  * `conflict` once the chat is closed (60.17, 60.18).
  */
@@ -41,12 +41,12 @@ function proposalToUser(g: MockGraph, swapId: SwapId, proposalId: ChatEntryId) {
 }
 export function createChatRepo(ctx: MockContext): ChatRepo {
   /** Runs a change on an open chat after the clock step and returns the chat. */
-  const change = async (swapId: SwapId, recipe: (g: MockGraph, chat: SwapChat, now: number) => void): Promise<SwapChat> => {
+  const change = async (swapId: SwapId, recipe: (g: MockGraph, chat: SwapChat, now: number, releaseAt: number) => void): Promise<SwapChat> => {
     await settled(ctx);
     const now = ctx.clock.now();
     return mutate(ctx, (g) => {
       const { chat } = openChatIn(g, swapId);
-      recipe(g, chat, now);
+      recipe(g, chat, now, ctx.deviceNow() + TYPING_MS);
       return chat;
     });
   };
@@ -58,9 +58,9 @@ export function createChatRepo(ctx: MockContext): ChatRepo {
     async send(swapId: SwapId, text: string): Promise<SwapChat> {
       const message = text.trim();
       if (message.length === 0 || text.length > MAX_MESSAGE) fail('invalid_input', `A message of 1 to ${MAX_MESSAGE} characters`);
-      return change(swapId, (g, chat, now) => {
+      return change(swapId, (g, chat, now, releaseAt) => {
         addEntry(chat, { kind: 'message', from: g.userId, text: message, at: now });
-        g.chat.pending.push({ kind: 'reply', swapId, dueAt: now + TYPING_MS });
+        g.chat.pending.push({ kind: 'reply', swapId, dueAt: now + TYPING_MS, releaseAt });
         chat.typing = true;
       });
     },
@@ -70,11 +70,11 @@ export function createChatRepo(ctx: MockContext): ChatRepo {
       checkPublicPlace(proposal.place);
       const today = ctx.clock.today();
       if (proposal.day < today) fail('invalid_input', 'The day has passed');
-      return change(swapId, (g, chat, now) => {
+      return change(swapId, (g, chat, now, releaseAt) => {
         if (proposal.saveToMyPlaces) savePlaceIn(g, proposal.place, today);
         const meetUp = { day: proposal.day, time: proposal.time, place: { ...proposal.place } };
         const card = addEntry(chat, { kind: 'proposal', from: g.userId, meetUp, state: 'open', at: now });
-        g.chat.pending.push({ kind: 'agree', swapId, proposalId: card.id, dueAt: now + TYPING_MS });
+        g.chat.pending.push({ kind: 'agree', swapId, proposalId: card.id, dueAt: now + TYPING_MS, releaseAt });
         chat.typing = true;
       });
     },

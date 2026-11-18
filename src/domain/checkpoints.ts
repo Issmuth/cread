@@ -45,5 +45,7 @@ export interface CheckpointDraft {
   wrongAnswers: [string, string];
 }
 
+/** The question a Write_Screen opens with for a race (44.1): a draft without its passage. */
+export type DraftQuestion = Omit<CheckpointDraft, 'passage'>;
 /** `verifyQuestion`: found on `page`, or not found on these pages (44.4). */
 export type VerifyResult = { found: true; page: number } | { found: false };

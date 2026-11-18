@@ -12,11 +12,12 @@
  * apart. The puffs show only while the screen is in focus and the Motion_Policy is off.
  */
 import { useIsFocused } from 'expo-router';
-import { memo, useEffect, useId } from 'react';
+import { memo, useId } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, Defs, FeGaussianBlur, Filter } from 'react-native-svg';
 
+import { useLoop } from '@/components/spooky/useLoop';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { useTokens } from '@/theme/ThemeProvider';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
@@ -89,15 +90,8 @@ export const CandleSmoke = memo(function CandleSmoke({ waxHeight }: CandleSmokeP
   const { size, colour } = useTokens();
   const calm = useMotionPolicy();
   const focused = useIsFocused();
-  const clock = useSharedValue(0);
   const live = focused && !calm;
-
-  useEffect(() => {
-    cancelAnimation(clock);
-    clock.set(0);
-    if (live) clock.set(withRepeat(withTiming(1, { duration: SMOKE_MS, easing: Easing.linear }), -1, false));
-    return () => cancelAnimation(clock);
-  }, [live, clock]);
+  const clock = useLoop({ active: live, duration: SMOKE_MS });
 
   if (!live) return null;
   return (

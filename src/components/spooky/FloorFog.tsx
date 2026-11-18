@@ -11,12 +11,14 @@
  * screen. While `live` the layer slides one tile to the right every 70 s, a transform of a picture
  * already drawn.
  */
-import { memo, useEffect } from 'react';
+import { memo } from 'react';
 import { Image, StyleSheet } from 'react-native';
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { FOG_HEIGHT_SHARE, FOG_MS, FOG_OPACITY, FOG_TILE, fogShift } from '@/engines/spookyMotion';
 import { useTokens } from '@/theme/ThemeProvider';
+
+import { useLoop } from './useLoop';
 
 /** The floor fog image of 8.9: `--fog` at 900 × 320 with its fade baked in, 1x only. */
 const FOG = require('../../../assets/textures/fog-floor.png');
@@ -28,17 +30,8 @@ export interface FloorFogProps {
 
 export const FloorFog = memo(function FloorFog({ width, live }: FloorFogProps) {
   const { size } = useTokens();
-  const phase = useSharedValue(0);
+  const phase = useLoop({ active: live, duration: FOG_MS });
 
-  useEffect(() => {
-    phase.value = 0;
-    if (!live) {
-      cancelAnimation(phase);
-      return;
-    }
-    phase.value = withRepeat(withTiming(1, { duration: FOG_MS, easing: Easing.linear }), -1, false);
-    return () => cancelAnimation(phase);
-  }, [live, phase]);
 
   const slide = useAnimatedStyle(() => ({ transform: [{ translateX: live ? fogShift(phase.value) : 0 }] }));
 
@@ -71,5 +64,6 @@ export const FloorFog = memo(function FloorFog({ width, live }: FloorFogProps) {
 const styles = StyleSheet.create({
   fog: { position: 'absolute', overflow: 'hidden' },
   // background-position 0 100%, background-size 900px 100%
-  tile: { position: 'absolute', top: 0, bottom: 0 },
+  // a height outright: the bundled tile's own height would win over top and bottom insets
+  tile: { position: 'absolute', top: 0, height: '100%' },
 });

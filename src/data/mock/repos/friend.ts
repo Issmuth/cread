@@ -39,6 +39,8 @@ const requestView = (g: MockGraph, r: FriendRequestRecord): FriendRequest => ({
   id: r.id,
   from: readerSummary(g, r.from),
   at: r.at,
+  xp: g.league.rows.find((row) => row.readerId === r.from)?.xp ?? 0,
+  ...(r.friendOf ? { friendOf: readerSummary(g, r.friendOf) } : {}),
   ...(r.answer ? { answer: r.answer } : {}),
 });
 const knownReader = (g: MockGraph, id: ReaderId): ReaderSummary => {
@@ -157,7 +159,7 @@ export function createFriendRepo(ctx: MockContext): FriendRepo {
           const withThem = (swap.a === g.userId && swap.b === readerId) || (swap.b === g.userId && swap.a === readerId);
           if (withThem && swap.state === 'open') callOffIn(g, swap.id);
         }
-        settleChats(g, now);
+        settleChats(g, now, ctx.deviceNow());
       });
     },
     async unblock(readerId: ReaderId): Promise<void> {

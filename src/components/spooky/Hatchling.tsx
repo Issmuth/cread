@@ -41,7 +41,7 @@ export const Hatchling = memo(function Hatchling({ plan }: { readonly plan: Hatc
   return (
     <Animated.View testID="spooky-hatchling" pointerEvents="none" style={[styles.hatch, { left, top }, scurry]}>
       <View style={{ transform: [{ rotate: `${rotate}deg` }] }}>
-        <SpiderSvg art={ART} zoom={SPIDER_ZOOM.hatch} walk={gait.walk} gait={gait.gait} />
+        <SpiderSvg art={ART} walk={gait.walk} gait={gait.gait} />
       </View>
     </Animated.View>
   );

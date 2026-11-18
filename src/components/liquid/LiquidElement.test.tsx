@@ -5,6 +5,8 @@ import { useAccessStore } from '@/state/access';
 import { useThemeStore } from '@/state/theme';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 
+import { motionClockUsers } from '@/components/spooky/motionClock';
+
 import { liquidEffect } from './liquidEffects';
 import { LiquidElement } from './LiquidElement';
 
@@ -12,8 +14,6 @@ let mockFocused = true;
 jest.mock('expo-router', () => ({ useIsFocused: () => mockFocused }));
 
 interface FrameDriver {
-  __runFrame: (timestamp: number) => void;
-  __activeFrameCallbacks: () => number;
   __setMeasure: (rect: { x: number; y: number; width: number; height: number; pageX: number; pageY: number } | null) => void;
   __resetMeasure: () => void;
 }
@@ -47,21 +47,14 @@ describe('LiquidElement (70.5, 70.11, 70.13 to 70.15)', () => {
     expect(screen.getByText('plain', HIDDEN)).toBeTruthy();
     expect(screen.getByText('glass', HIDDEN)).toBeTruthy();
     expect(screen.queryByTestId('liquid-canvas', HIDDEN)).toBeNull();
-    expect(frames.__activeFrameCallbacks()).toBe(0);
+    expect(motionClockUsers()).toBe(0);
   });
 
-  test('in the Spooky_Theme on view, mounts one canvas and runs one frame callback', async () => {
+  test('in the Spooky_Theme on view, mounts one canvas and keeps the motion clock running', async () => {
     useThemeStore.getState().update({ name: 'spooky' });
     await draw();
     expect(screen.getAllByTestId('liquid-canvas', HIDDEN)).toHaveLength(1);
-    expect(frames.__activeFrameCallbacks()).toBe(1);
-    await act(async () => {
-      frames.__runFrame(1000);
-      frames.__runFrame(1100);
-    });
-    // drawing did not throw: the element was not switched to its plain look
-    expect(screen.getAllByTestId('liquid-canvas', HIDDEN)).toHaveLength(1);
-    expect(frames.__activeFrameCallbacks()).toBe(1);
+    expect(motionClockUsers()).toBe(1);
   });
 
   test('stops and unmounts its canvas when the screen loses focus', async () => {
@@ -74,7 +67,7 @@ describe('LiquidElement (70.5, 70.11, 70.13 to 70.15)', () => {
       </ThemeProvider>,
     );
     expect(screen.queryByTestId('liquid-canvas', HIDDEN)).toBeNull();
-    expect(frames.__activeFrameCallbacks()).toBe(0);
+    expect(motionClockUsers()).toBe(0);
   });
 
   test('stays plain while it lies outside the visible area plus 60 pt', async () => {
@@ -82,7 +75,7 @@ describe('LiquidElement (70.5, 70.11, 70.13 to 70.15)', () => {
     frames.__setMeasure({ x: 0, y: 0, width: 300, height: 11, pageX: 0, pageY: 5000 });
     await draw();
     expect(screen.queryByTestId('liquid-canvas', HIDDEN)).toBeNull();
-    expect(frames.__activeFrameCallbacks()).toBe(0);
+    expect(motionClockUsers()).toBe(0);
   });
 
   test('stops when the theme goes back to day', async () => {
@@ -90,7 +83,7 @@ describe('LiquidElement (70.5, 70.11, 70.13 to 70.15)', () => {
     await draw();
     await act(async () => useThemeStore.getState().update({ name: 'day' }));
     expect(screen.queryByTestId('liquid-canvas', HIDDEN)).toBeNull();
-    expect(frames.__activeFrameCallbacks()).toBe(0);
+    expect(motionClockUsers()).toBe(0);
   });
 
   test('keeps the plain look on the web, where RuntimeEffect does not compile', () => {

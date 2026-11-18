@@ -78,7 +78,7 @@ export const Avatar = memo(function Avatar({
   if (picture.kind === 'photo') {
     return (
       <View {...a11y} style={[styles.box, styles.clip, circle, style]} testID={testID}>
-        <Image source={picture.source} resizeMode="cover" style={StyleSheet.absoluteFill} />
+        <Image source={picture.source} resizeMode="cover" style={styles.picture} />
       </View>
     );
   }
@@ -96,6 +96,9 @@ const styles = StyleSheet.create({
   // .av { flex: none }
   box: { flexGrow: 0, flexShrink: 0 },
   clip: { overflow: 'hidden' },
+  // A bundled image brings its own width and height, which outrank `absoluteFill`'s insets: the
+  // picture is sized to the disc outright, or it is drawn at the file's size, a corner of it showing.
+  picture: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
   // display: grid; place-items: center
   centre: { alignItems: 'center', justifyContent: 'center' },
 });

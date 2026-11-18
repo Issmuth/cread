@@ -1,6 +1,132 @@
-/** Placeholder for the Club_Screen until task 10.8 builds it. */
-import { PlaceholderScreen } from '@/screens/shared/PlaceholderScreen';
+/**
+ * Club_Screen (33, `#club`, index.html:995-1039, `showClub()` in app.js:815-820, Requirement 50): the
+ * club head with its Club_Sheet, the schedule well and the "Margin notes" block, over the Tab_Bar.
+ *
+ * - The club shown is the `club` param (an inbox row, a new club, 53.6) or the User's first club; the
+ *   Club_Sheet switches it in place (50.6), and a club the User has left gives way to the first one.
+ * - A club with no Track data and no notes hides the Track, ticks, nudges, notes and avatar stack and
+ *   shows "No notes yet" (50.7). With no club at all the screen offers Find and Start (50.8).
+ * - "Leave a note at page {p}" opens the Note_Screen on the User's page in the club's book.
+ */
+import { useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { View } from 'react-native';
+
+import { Button } from '@/components/controls';
+import { CreadScreen } from '@/components/frame';
+import { RouteTabBar } from '@/components/navigation';
+import { QuerySection } from '@/components/QuerySection';
+import { useCopy } from '@/copy';
+import type { Club, ClubDetail, ClubId } from '@/domain';
+import { useOpen } from '@/navigation';
+import { useBook, useClub, useMyClubs, useReadingState } from '@/query';
+import { ThemedText } from '@/theme/ThemedText';
+import { useTokens } from '@/theme/ThemeProvider';
+
+import { LockedPanel } from '../reading/Press';
+import { ClubHead } from './ClubHead';
+import { ClubNotes } from './ClubNotes';
+import { ClubSheet } from './ClubSheet';
+import { ScheduleWell } from './ScheduleWell';
+
+/** About the head and the schedule well. */
+const PLACEHOLDER_HEIGHT = 320;
+/** `quiet.style.marginTop='18px'` (app.js:818). */
+const QUIET_MARGIN_TOP = 18;
 
 export function ClubScreen() {
-  return <PlaceholderScreen id="club" />;
+  const clubs = useMyClubs();
+  // a new `club` param (from the inbox or a new club) starts the choice again
+  const param = useLocalSearchParams<{ club?: string }>().club;
+  return (
+    <CreadScreen testID="screen-club" layout="tabs" spooky="club" bar={<RouteTabBar current="club" />}>
+      <QuerySection query={clubs} placeholderHeight={PLACEHOLDER_HEIGHT}>
+        {(list) => (list.length === 0 ? <NoClub /> : <Clubs key={param ?? ''} clubs={list} param={param} />)}
+      </QuerySection>
+    </CreadScreen>
+  );
+}
+
+function Clubs({ clubs, param }: { readonly clubs: readonly Club[]; readonly param: string | undefined }) {
+  const [shown, setShown] = useState<ClubId>(param ?? clubs[0].id);
+  const [sheet, setSheet] = useState(false);
+  // a club the User has left (52.4) is no longer theirs: show their first club
+  const id = clubs.some((c) => c.id === shown) ? shown : clubs[0].id;
+  const detail = useClub(id);
+  return (
+    <>
+      <QuerySection query={detail} placeholderHeight={PLACEHOLDER_HEIGHT}>
+        {(d) => <ShownClub detail={d} onPick={() => setSheet(true)} />}
+      </QuerySection>
+      <ClubSheet
+        open={sheet}
+        onClose={() => setSheet(false)}
+        clubs={clubs}
+        shown={id}
+        onPick={(next) => {
+          setShown(next);
+          setSheet(false);
+        }}
+      />
+    </>
+  );
+}
+
+function ShownClub({ detail, onPick }: { readonly detail: ClubDetail; readonly onPick: () => void }) {
+  const t = useCopy();
+  const open = useOpen();
+  const { club, members, notes } = detail;
+  const book = useBook(club.bookId).data;
+  const reading = useReadingState(club.bookId).data;
+  const tracked = members.length > 0 || notes.shown.length > 0 || notes.waiting > 0;
+  const line =
+    club.tagline !== undefined
+      ? t('club.subTagline', { n: club.memberCount, tagline: club.tagline })
+      : t('club.sub', { n: club.memberCount, title: book?.title ?? '' });
+  // where the User is in the club's book: their place on the Track, else their reading position
+  const page = members.find((m) => m.reader.avatar.kind === 'self')?.page ?? reading?.furthestPage ?? 1;
+  return (
+    <View>
+      <ClubHead
+        name={club.name}
+        line={line}
+        memberCount={club.memberCount}
+        members={tracked ? members : []}
+        onPick={onPick}
+        onMembers={() => open('members', { club: club.id })}
+      />
+      <ScheduleWell detail={tracked ? detail : { ...detail, members: [] }} book={book} />
+      {tracked ? (
+        <ClubNotes
+          notes={notes}
+          page={page}
+          onLeaveNote={() => open('note', { book: club.bookId, page: String(page), club: club.id })}
+        />
+      ) : (
+        <LockedPanel
+          icon="note-pencil"
+          title={t('club.noNotes')}
+          line={t('club.noNotesLine')}
+          style={{ marginTop: QUIET_MARGIN_TOP }}
+          testID="club-quiet"
+        />
+      )}
+    </View>
+  );
+}
+
+/** "You are not in a club yet" with "Find clubs to join" and "Start a club" (50.8). */
+function NoClub() {
+  const t = useCopy();
+  const s = useTokens().size;
+  const open = useOpen();
+  return (
+    <View testID="club-none">
+      <ThemedText textStyle="title" accessibilityRole="header" style={{ marginTop: s.titleMarginTop, marginBottom: s.titleMarginBottom }}>
+        {t('club.none')}
+      </ThemedText>
+      <Button variant="coal" icon="magnifying-glass" label={t('club.find')} onPress={() => open('find')} testID="club-none-find" />
+      <Button variant="ghost" icon="plus" label={t('club.start')} onPress={() => open('newclub')} style={{ marginTop: s.twin2MarginTop }} testID="club-none-start" />
+    </View>
+  );
 }

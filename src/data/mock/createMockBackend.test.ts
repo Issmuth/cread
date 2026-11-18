@@ -226,6 +226,25 @@ describe('ChatRepo simulation (60.5, 60.14, 60.17)', () => {
     await swaps.callOff(swap.id);
     await expect(chat.send(swap.id, 'Still there?')).rejects.toMatchObject({ code: 'conflict' });
   });
+
+  it('replies after 1.5 s on the device clock while the Mock_Clock stays pinned (76.4)', async () => {
+    let device = 0;
+    const clock = createPinnedClock(DEMO_NOW);
+    const { exchange, chat } = (
+      await createMockBackend({ kv: createMemoryKeyValueStore(), clock, latency: TEST_LATENCY, rng: rng(7), deviceNow: () => device })
+    ).repositories;
+    const swap = await exchange.answer('req-pixel-dracula', { accept: true, pickedBookId: 'paper-pixel-willows' });
+    if (!swap) throw new Error('The swap was not agreed');
+    await chat.send(swap.id, 'Hello');
+    device = 1499;
+    expect((await chat.get(swap.id)).typing).toBe(true);
+    device = 1500;
+    const replied = await chat.get(swap.id);
+    expect(replied.typing).toBe(false);
+    // the answer arrives at the pinned moment, not 1.5 s after it
+    expect(replied.entries.at(-1)).toMatchObject({ kind: 'message', from: 'pixel', text: 'See you then.', at: DEMO_NOW });
+    expect(clock.now()).toBe(DEMO_NOW);
+  });
 });
 describe('PlaceRepo search (60.12, 64.3)', () => {
   it('finds only Public_Places by name, street or type and saves a place once', async () => {

@@ -69,7 +69,7 @@ export const Crawler = memo(function Crawler({ brain, index, register, live }: C
 
   return (
     <Animated.View testID="spooky-crawler" pointerEvents="none" style={[styles.crawl, { width: art.size, height: art.size }, onPath]}>
-      <SpiderSvg art={art} zoom={zoom} shadow={SPIDER_SHADOWS.crawl} walk={gait.walk} gait={gait.gait} />
+      <SpiderSvg art={art} shadow={SPIDER_SHADOWS.crawl} walk={gait.walk} gait={gait.gait} />
     </Animated.View>
   );
 });

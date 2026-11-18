@@ -6,12 +6,12 @@
  */
 import { memo } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
 
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { backgroundStyle } from './background';
+import { AnimatedShadowView, ShadowView } from './InsetShadow';
 import { useHitSlop } from './useHitSlop';
 import { usePressFeedback, usePressScale } from './usePressFeedback';
 
@@ -39,7 +39,7 @@ function SegmentedInner<T extends string>({ options, value, onChange, accessibil
   const tokens = useTokens();
   const s = tokens.size;
   return (
-    <View
+    <ShadowView
       testID={testID}
       role="group"
       accessibilityLabel={accessibilityLabel}
@@ -58,7 +58,7 @@ function SegmentedInner<T extends string>({ options, value, onChange, accessibil
       {options.map((option) => (
         <Segment key={option.value} option={option} selected={option.value === value} onSelect={onChange} />
       ))}
-    </View>
+    </ShadowView>
   );
 }
 
@@ -87,7 +87,7 @@ function SegmentInner<T extends string>({ option, selected, onSelect }: SegmentP
       onPressOut={onPressOut}
       style={styles.cell}
     >
-      <Animated.View
+      <AnimatedShadowView
         style={[
           styles.button,
           { height: s.segButtonHeight, borderRadius: s.segButtonBorderRadius, gap: s.segSwGap },
@@ -114,7 +114,7 @@ function SegmentInner<T extends string>({ option, selected, onSelect }: SegmentP
         >
           {option.label}
         </ThemedText>
-      </Animated.View>
+      </AnimatedShadowView>
     </Pressable>
   );
 }

@@ -260,13 +260,14 @@ export interface ChatRecord {
   pending: PendingChatAnswer[];
 }
 /**
- * An answer of the other member that arrives at `dueAt` on the Mock_Clock; until then the chat
- * shows the typing indicator. `reply` sends the next of `replies`; `agree` agrees to the User's
- * proposal and sets the Meet_Up.
+ * An answer of the other member that arrives at `dueAt` on the Mock_Clock, or once the device clock
+ * reaches `releaseAt` (a pinned Mock_Clock never reaches `dueAt`, 76.4); until then the chat shows
+ * the typing indicator. `reply` sends the next of `replies`; `agree` agrees to the User's proposal
+ * and sets the Meet_Up.
  */
 export type PendingChatAnswer =
-  | { kind: 'reply'; swapId: SwapId; dueAt: Instant }
-  | { kind: 'agree'; swapId: SwapId; proposalId: ChatEntryId; dueAt: Instant };
+  | { kind: 'reply'; swapId: SwapId; dueAt: Instant; releaseAt?: Instant }
+  | { kind: 'agree'; swapId: SwapId; proposalId: ChatEntryId; dueAt: Instant; releaseAt?: Instant };
 
 export interface PlacesRecord {
   /** The Public_Places a place search can find. */

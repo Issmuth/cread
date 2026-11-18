@@ -11,14 +11,15 @@
  * first positions.
  */
 import { Canvas, Circle, Group, LinearGradient, Mask, Paint, RadialGradient, Rect, vec } from '@shopify/react-native-skia';
-import { memo, useEffect, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { cancelAnimation, Easing, useDerivedValue, useSharedValue, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
+import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
 import { DUST_MS, DUST_OPACITY, dustShift, dustStep } from '@/engines/spookyMotion';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { dustPlan, linearPaint, type MoteLayer } from './dustGeometry';
+import { useLoop } from './useLoop';
 
 /** `SkGradientShader::kInterpolateColorsInPremul_Flag`: CSS blends gradient colours premultiplied. */
 const PREMUL = 1;
@@ -46,17 +47,8 @@ const Motes = memo(function Motes({ layer, step }: { layer: MoteLayer; step: Sha
 
 export const DustBeam = memo(function DustBeam({ width, height, live }: DustBeamProps) {
   const { gradient } = useTokens();
-  const phase = useSharedValue(0);
+  const phase = useLoop({ active: live, duration: DUST_MS });
 
-  useEffect(() => {
-    phase.value = 0;
-    if (!live) {
-      cancelAnimation(phase);
-      return;
-    }
-    phase.value = withRepeat(withTiming(1, { duration: DUST_MS, easing: Easing.linear }), -1, false);
-    return () => cancelAnimation(phase);
-  }, [live, phase]);
 
   // Stepped, so the canvas sees a new value only eight times a second.
   const step = useDerivedValue(() => (live ? dustStep(phase.value) : 0));

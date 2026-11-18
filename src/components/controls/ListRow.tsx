@@ -11,12 +11,14 @@ import { Icon, type IconName } from '@/components/vector';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
+import { ShadowView } from './InsetShadow';
+
 /** `.rowic`: the 36 pt coal tile with an icon (19 pt). */
 export const RowIcon = memo(function RowIcon({ icon }: { readonly icon: IconName }) {
   const tokens = useTokens();
   const s = tokens.size;
   return (
-    <View
+    <ShadowView
       style={[
         styles.rowic,
         {
@@ -29,7 +31,7 @@ export const RowIcon = memo(function RowIcon({ icon }: { readonly icon: IconName
       ]}
     >
       <Icon name={icon} size={tokens.text.rowic.fontSize} colour="rowicColor" />
-    </View>
+    </ShadowView>
   );
 });
 

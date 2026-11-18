@@ -7,6 +7,7 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Avatar, type AvatarPicture } from '@/components/cards';
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { Icon } from '@/components/vector';
 import { resolveFont } from '@/theme/fonts';
 import { ThemedText } from '@/theme/ThemedText';
@@ -49,10 +50,10 @@ export const ChapterRow = memo(function ChapterRow({ mark, title, detail, who = 
       ]}
     >
       <View style={{ width: MARK_COLUMN }}>
-        <View style={[styles.st, { width: size.stWidth, height: size.stHeight, borderRadius: size.stWidth / 2 }, st]}>
+        <ShadowView style={[styles.st, { width: size.stWidth, height: size.stHeight, borderRadius: size.stWidth / 2 }, st]}>
           {mark === 'ok' ? <Icon name="check" size={text.st.fontSize} colour="stOkColor" /> : null}
           {mark === 'at' ? <Icon name="book-open" size={text.st.fontSize} colour="stAtColor" /> : null}
-        </View>
+        </ShadowView>
       </View>
       <View style={styles.text}>
         <ThemedText

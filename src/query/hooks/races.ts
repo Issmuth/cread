@@ -6,6 +6,7 @@ import type {
   Checkpoint,
   CheckpointDraft,
   CheckpointId,
+  DraftQuestion,
   NewRace,
   Passage,
   Race,
@@ -50,6 +51,10 @@ export function useBookCheckpoints(bookId: BookId, options?: Opts<BookCheckpoint
 
 export function usePassages(raceId: RaceId, options?: Opts<Passage[]>) {
   return useRepoQuery(keys.checkpoint.passages(raceId), (r) => r.checkpoint.passages(raceId), options);
+}
+
+export function useDraftQuestion(raceId: RaceId, options?: Opts<DraftQuestion | null>) {
+  return useRepoQuery(keys.checkpoint.draft(raceId), (r) => r.checkpoint.draft(raceId), options);
 }
 
 export function useAnswerCheckpointMutation() {

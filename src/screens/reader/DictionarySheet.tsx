@@ -9,10 +9,11 @@ import { memo, useRef } from 'react';
 import { Pressable, StyleSheet, View, type HostInstance } from 'react-native';
 
 import { Button, IconButton } from '@/components/controls';
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { BottomSheet } from '@/components/sheets';
 import { Icon } from '@/components/vector';
 import { useCopy } from '@/copy';
-import { speak } from '@/device/speech';
+import { speak, speechAvailable } from '@/device/speech';
 import type { BookId, DictionaryEntry } from '@/domain';
 import { useRemoveWordMutation, useSavedWords, useSaveWordMutation } from '@/query';
 import { ThemedText } from '@/theme/ThemedText';
@@ -56,7 +57,8 @@ export const DictionarySheet = memo(function DictionarySheet({ entry, open, book
           </ThemedText>
         </View>
         <View style={[styles.icons, { marginRight: size.dictTopSpanMarginRight }]}>
-          <IconButton icon="speaker-high" accessibilityLabel={t('dict.hear')} onPress={() => void speak(word)} />
+          {/* no speech in a browser without speech synthesis (85.2) */}
+          {speechAvailable() ? <IconButton icon="speaker-high" accessibilityLabel={t('dict.hear')} onPress={() => void speak(word)} /> : null}
           <IconButton icon="x" accessibilityLabel={t('dict.close')} onPress={onClose} />
         </View>
       </View>
@@ -66,7 +68,7 @@ export const DictionarySheet = memo(function DictionarySheet({ entry, open, book
       <ThemedText textStyle="dictDef" colour="wellColor" style={{ marginTop: size.dictDefMarginTop }}>
         {entry?.definition ?? ''}
       </ThemedText>
-      <View
+      <ShadowView
         style={{
           marginTop: size.dictHereMarginTop,
           paddingVertical: size.dictHerePaddingVertical,
@@ -83,7 +85,7 @@ export const DictionarySheet = memo(function DictionarySheet({ entry, open, book
           {SPACE}
           {entry?.context ?? ''}
         </ThemedText>
-      </View>
+      </ShadowView>
       {isSaved ? (
         <Pressable
           accessibilityRole="button"

@@ -19,9 +19,9 @@
 import { useIsFocused } from 'expo-router';
 import { memo, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, type HostInstance } from 'react-native';
-import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AnimatedShadowView, ShadowView } from '@/components/controls/InsetShadow';
 import { useTokens } from '@/theme/ThemeProvider';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
 
@@ -146,7 +146,7 @@ export const BottomSheet = memo(function BottomSheet({
         />
       ) : null}
       <View pointerEvents="box-none" style={[styles.frame, { paddingBottom: visible ? keyboard : 0 }]}>
-        <Animated.View onLayout={onLayout} style={[styles.sheet, look.sheet, slide]}>
+        <AnimatedShadowView onLayout={onLayout} style={[styles.sheet, look.sheet, slide]}>
           <ScrollView
             ref={field.scrollRef}
             onScroll={field.onScroll}
@@ -157,10 +157,10 @@ export const BottomSheet = memo(function BottomSheet({
             style={[styles.scroll, look.scroll]}
             contentContainerStyle={padding}
           >
-            <View accessible={false} importantForAccessibility="no" style={[styles.handle, look.handle]} />
+            <ShadowView accessible={false} importantForAccessibility="no" style={[styles.handle, look.handle]} />
             {children}
           </ScrollView>
-        </Animated.View>
+        </AnimatedShadowView>
       </View>
     </View>
   );

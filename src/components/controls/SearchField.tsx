@@ -7,7 +7,6 @@ import { memo, type ReactNode, type Ref } from 'react';
 import {
     StyleSheet,
     TextInput,
-    View,
     type StyleProp,
     type TextInputInstance,
     type TextInputProps,
@@ -18,6 +17,7 @@ import { Icon } from '@/components/vector';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { useNativeText } from './FieldInput';
+import { ShadowView } from './InsetShadow';
 
 export interface SearchFieldProps
   extends Omit<TextInputProps, 'style' | 'placeholderTextColor' | 'maxFontSizeMultiplier' | 'accessibilityLabel'> {
@@ -35,7 +35,7 @@ export const SearchField = memo(function SearchField({ inSheet = false, trailing
     const c = tokens.colour;
     const text = useNativeText('searchInput');
     return (
-      <View
+      <ShadowView
         style={[
           styles.search,
           {
@@ -64,7 +64,7 @@ export const SearchField = memo(function SearchField({ inSheet = false, trailing
           style={[styles.input, text, { color: inSheet ? c.optsSheetSearchInputColor : c.searchInputColor }]}
         />
         {trailing}
-      </View>
+      </ShadowView>
     );
 });
 

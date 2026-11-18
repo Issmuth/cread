@@ -20,6 +20,19 @@
  *                      45%{transform:rotate(.6deg)}60%{transform:rotate(-.5deg) skewX(.6deg)}80%{transform:rotate(.25deg)}}
  */
 
+/**
+ * The step of the shared motion clock: every looping effect and the Liquid_Renderer change only when
+ * the frame clock enters a new step, so they all change on the same frames, about 30 times a second
+ * (the Prototype's phone rate, 70.8).
+ */
+export const MOTION_STEP_MS = 1000 / 30;
+
+/** The motion clock's step at frame time `now` (ms). */
+export function motionStep(now: number): number {
+  'worklet';
+  return Math.floor(now / MOTION_STEP_MS);
+}
+
 /** One keyframe: `at` is the offset in [0, 1]. */
 interface Key {
   readonly at: number;

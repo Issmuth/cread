@@ -20,6 +20,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import type { GradientKey, ShadowKey, SizeKey } from '@/theme/tokens';
 
 import { backgroundStyle } from './background';
+import { ShadowView } from './InsetShadow';
 
 /** Which `.bar` colouring: on a coal panel, in a `.press`, in the sign-up `.ob-top`, in `.fprog`. */
 export type BarTone = 'plain' | 'press' | 'obTop' | 'fprog';
@@ -99,12 +100,12 @@ export const ProgressBar = memo(function ProgressBar({
   }
 
   return (
-    <View {...label} testID={testID} style={[track, styles.clip, style]}>
+    <ShadowView {...label} testID={testID} style={[track, styles.clip, style]}>
       <View
         testID="bar-fill"
         style={[styles.fill, { width: `${fill}%`, borderRadius: s.barIBorderRadius }, backgroundStyle(tokens.gradient[keys.fill])]}
       />
-    </View>
+    </ShadowView>
   );
 });
 

@@ -6,11 +6,11 @@
  */
 import { memo, type ReactNode } from 'react';
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
 
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
+import { AnimatedShadowView } from './InsetShadow';
 import { useHitSlop } from './useHitSlop';
 import { usePressFeedback, usePressScale } from './usePressFeedback';
 
@@ -55,7 +55,7 @@ export const PickChip = memo(function PickChip({
       onPressOut={onPressOut}
       style={style}
     >
-      <Animated.View
+      <AnimatedShadowView
         style={[
           styles.chip,
           {
@@ -74,7 +74,7 @@ export const PickChip = memo(function PickChip({
         <ThemedText textStyle="pickChip" colour={on ? 'pickChipPressedColor' : 'ink'} numberOfLines={1}>
           {label}
         </ThemedText>
-      </Animated.View>
+      </AnimatedShadowView>
     </Pressable>
   );
 });

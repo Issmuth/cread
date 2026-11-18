@@ -16,6 +16,7 @@ import { memo } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
+import { ShadowView } from '@/components/controls/InsetShadow';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -60,12 +61,10 @@ export const GoalRing = memo(function GoalRing({
   const colours = ringColours(gradient.ring);
   const sector = conicSectorPath(r, r, r, pct);
 
+  // spooky: a tag grown from its height up and leftward with the text size, anchored at the moon's lower right
   const span: ViewStyle = spooky
     ? {
-        position: 'absolute',
-        right: size.ringSpanRight,
-        bottom: size.ringSpanBottom,
-        height: size.ringSpanHeight,
+        minHeight: size.ringSpanHeight,
         paddingLeft: size.ringSpanPaddingLeft,
         paddingRight: size.ringSpanPaddingRight,
         borderRadius: size.ringSpanBorderTopLeftRadius,
@@ -95,18 +94,46 @@ export const GoalRing = memo(function GoalRing({
       )}
       {spooky && <MoonFace pct={pct} size={side} />}
       {shadow.ring.length > 0 && (
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: r, boxShadow: [...shadow.ring] }]} />
+        <ShadowView pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: r, boxShadow: [...shadow.ring] }]} />
       )}
-      <View style={[styles.centre, span]} testID="ring-label">
-        <ThemedText textStyle="ringSpan" colour={labelColour} {...HIDDEN_FROM_SCREEN_READERS}>
-          {label}
-        </ThemedText>
-      </View>
+      {spooky ? (
+        <View pointerEvents="none" style={[styles.tagRoom, { right: size.ringSpanRight, bottom: size.ringSpanBottom }]} testID="ring-tag">
+          <RingLabel label={label} colour={labelColour} span={span} spooky />
+        </View>
+      ) : (
+        <RingLabel label={label} colour={labelColour} span={span} spooky={false} />
+      )}
     </View>
   );
 });
 
+function RingLabel({
+  label,
+  colour,
+  span,
+  spooky,
+}: {
+  readonly label: string;
+  readonly colour: ColourKey;
+  readonly span: ViewStyle;
+  readonly spooky: boolean;
+}) {
+  return (
+    <View style={[styles.centre, span]} testID="ring-label">
+      <ThemedText textStyle="ringSpan" colour={colour} numberOfLines={1} style={spooky ? undefined : styles.overflow} {...HIDDEN_FROM_SCREEN_READERS}>
+        {label}
+      </ThemedText>
+    </View>
+  );
+}
+
+/** Wider than the 38 pt disc: "20/20" stays on one line and spills past it, centred, as CSS lets it. */
+const LABEL_ROOM = 80;
+
 const styles = StyleSheet.create({
+  overflow: { width: LABEL_ROOM, textAlign: 'center' },
+  // the spooky tag's room: as wide as the day label's, so "20/20" at twice the text size fits on one line
+  tagRoom: { position: 'absolute', width: LABEL_ROOM, alignItems: 'flex-end' },
   // .ring { flex: none; display: grid; place-items: center }
   ring: { flexGrow: 0, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   centre: { alignItems: 'center', justifyContent: 'center' },
