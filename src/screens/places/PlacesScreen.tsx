@@ -13,6 +13,7 @@ import { Pressable, View } from 'react-native';
 import { Stamp } from '@/components/cards';
 import { BlockHead, DoneButton, errorCodeOf, FieldHint, ListRow, RowIcon, SearchField } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
+import { EmptyNote } from '@/components/states';
 import { QuerySection } from '@/components/QuerySection';
 import { errorCopy, useCopy } from '@/copy';
 import type { ClubPlace, ISODate, PublicPlace, SavedPlace } from '@/domain';
@@ -54,7 +55,6 @@ export function PlacesScreen() {
 
 function MyPlaces() {
   const t = useCopy();
-  const s = useTokens().size;
   const places = useSavedPlaces();
   return (
     <View testID="places-mine">
@@ -63,14 +63,7 @@ function MyPlaces() {
         {(list) => (
           <Press rows>
             {list.length === 0 ? (
-              <ThemedText
-                textStyle="rowSmall"
-                colour="rowSmallColor"
-                style={{ paddingVertical: s.rowPaddingVertical, paddingHorizontal: s.rowPaddingHorizontal }}
-                testID="places-none"
-              >
-                {t('places.none')}
-              </ThemedText>
+              <EmptyNote icon="map-pin" text={t('places.none')} testID="places-none" />
             ) : (
               list.map((p, i) => <SavedRow key={p.place.name} saved={p} divider={i > 0} />)
             )}

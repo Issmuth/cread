@@ -12,8 +12,9 @@ import { useRef, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 
 import { SPOOKY_CARD_FILTER } from '@/components/cards/LibraryCard';
-import { Button, errorCodeOf, Field, FieldHint, IconButton, ListRow, SearchField, Segmented, TextLink, ToggleRow } from '@/components/controls';
+import { Button, errorCodeOf, Field, FieldHint, IconButton, SearchField, Segmented, TextLink, ToggleRow } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
+import { EmptyNote } from '@/components/states';
 import { Icon } from '@/components/vector';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { errorCopy, useCopy } from '@/copy';
@@ -107,7 +108,7 @@ export function AddPaperScreen() {
         testID="addpaper-search"
       />
       {denied ? <FieldHint text={t('addPaper.cameraOff')} tone="bad" testID="addpaper-denied" /> : null}
-      {book !== null ? <MatchRow book={book} /> : q !== '' && match.isSuccess ? <ListRow title={t('addPaper.none')} testID="addpaper-none" /> : null}
+      {book !== null ? <MatchRow book={book} /> : q !== '' && match.isSuccess ? <EmptyNote icon="books" text={t('addPaper.none')} testID="addpaper-none" /> : null}
       <TextLink label={t('addPaper.byHand')} align="start" accessibilityRole="link" onPress={() => open('addown')} testID="addpaper-byhand" />
       <FieldLabel text={t('own.condition')} style={{ marginTop: CONDITION_MARGIN_TOP }} />
       <Segmented options={conditions} value={condition} onChange={setCondition} accessibilityLabel={t('own.condition')} testID="addpaper-condition" />

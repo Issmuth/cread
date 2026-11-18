@@ -1,6 +1,6 @@
 /**
  * `QuerySection`: one section of a screen drawn from one query. While the query loads, the section's
- * frame holds a placeholder block in a theme colour (74.8); if it fails, the frame holds the line
+ * frame holds a `LoadingTray` in a theme colour (74.8); if it fails, the frame holds the line
  * "This did not load." and a "Try again" text link that refetches the query (74.9). Data already
  * shown stays on screen while it refetches in the background.
  */
@@ -9,10 +9,10 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { TextLink } from '@/components/controls/TextLink';
+import { LoadingTray } from '@/components/states/LoadingTray';
 import { errorCopy, useCopy } from '@/copy';
 import { errorCodeOf } from '@/query/errors';
 import { ThemedText } from '@/theme/ThemedText';
-import { useTokens } from '@/theme/ThemeProvider';
 import type { ColourKey } from '@/theme/tokens';
 
 type SectionQuery<T> = Pick<UseQueryResult<T, Error>, 'data' | 'error' | 'status' | 'fetchStatus' | 'refetch'>;
@@ -43,7 +43,6 @@ export function QuerySection<T>({
   testID,
 }: QuerySectionProps<T>) {
   const t = useCopy();
-  const { colour } = useTokens();
 
   if (query.data !== undefined) return <>{frame(children(query.data))}</>;
 
@@ -65,13 +64,7 @@ export function QuerySection<T>({
 
   return (
     <>
-      {frame(
-        <View
-          testID={testID && `${testID}-loading`}
-          accessibilityState={{ busy: true }}
-          style={{ height: placeholderHeight, backgroundColor: colour[placeholderColour] }}
-        />,
-      )}
+      {frame(<LoadingTray height={placeholderHeight} colour={placeholderColour} ink={textColour} testID={testID && `${testID}-loading`} />)}
     </>
   );
 }

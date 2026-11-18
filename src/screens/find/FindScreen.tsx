@@ -12,6 +12,7 @@ import { View } from 'react-native';
 import { Avatar } from '@/components/cards';
 import { BlockHead, Button, DoneButton, IconButton, ListRow, RowIcon, SearchField } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
+import { EmptyNote } from '@/components/states';
 import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
 import { useCopy } from '@/copy';
@@ -121,7 +122,7 @@ function SearchResults({ query }: { readonly query: string }) {
       <QuerySection query={found} placeholderHeight={ROWS_PLACEHOLDER}>
         {(list) =>
           list.length === 0 ? (
-            <ListRow title={t('find.noneFound')} testID="find-none" />
+            <EmptyNote icon="users-three" text={t('find.noneFound')} testID="find-none" />
           ) : (
             <View testID="find-results">
               {list.map((r, i) => (
