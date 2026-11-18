@@ -5,13 +5,13 @@
  * and below (9.7). A swatch segment (`.sw`, the Paper choice) shows its colour dot before the label.
  */
 import { memo } from 'react';
-import { Pressable, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type BoxShadowValue, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { backgroundStyle } from './background';
-import { AnimatedShadowView, ShadowView } from './InsetShadow';
+import { AnimatedShadowView, outerShadow, ShadowView } from './InsetShadow';
 import { useHitSlop } from './useHitSlop';
 import { usePressFeedback, usePressScale } from './usePressFeedback';
 
@@ -35,9 +35,19 @@ export interface SegmentedProps<T extends string> {
   readonly testID?: string;
 }
 
+/**
+ * The pressed button's lip: the solid outer shadow it casts below itself (`0 2px 0`). The track moves
+ * half of it from its top padding to its bottom one, so the pressed button and its lip sit as far
+ * from the track's foot as from its top, and the track keeps its height.
+ */
+function lipOf(layers: readonly BoxShadowValue[]): number {
+  return Math.max(0, ...outerShadow(layers).filter((l) => Number(l.blurRadius ?? 0) === 0).map((l) => Number(l.offsetY ?? 0)));
+}
+
 function SegmentedInner<T extends string>({ options, value, onChange, accessibilityLabel, style, testID }: SegmentedProps<T>) {
   const tokens = useTokens();
   const s = tokens.size;
+  const lip = lipOf(tokens.shadow.segButtonPressed);
   return (
     <ShadowView
       testID={testID}
@@ -48,6 +58,8 @@ function SegmentedInner<T extends string>({ options, value, onChange, accessibil
         {
           gap: s.segGap,
           padding: s.segPadding,
+          paddingTop: s.segPadding - lip / 2,
+          paddingBottom: s.segPadding + lip / 2,
           borderRadius: s.segBorderRadius,
           backgroundColor: tokens.colour.segBackground,
           boxShadow: tokens.shadow.seg,
