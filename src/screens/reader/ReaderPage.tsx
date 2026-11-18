@@ -41,8 +41,9 @@ export interface ReaderPageProps {
   readonly onNote: (id: string) => void;
   readonly onHit: () => void;
   readonly onMiss: () => void;
-  readonly onNext: () => void;
-  readonly onPrevious: () => void;
+  /** The screen-reader page turns on the lines (37.3); absent on the pages beside the shown one. */
+  readonly onNext?: () => void;
+  readonly onPrevious?: () => void;
 }
 
 interface Paragraph {

@@ -5,7 +5,9 @@
  * 1. `PaperBackground`: `paper` under the `--tex` tile, or `coal` on the `.phone.dark` screens, plus
  *    the Spooky_Theme vignette; fixed, edge to edge behind both system bars (19.1, 2.7, 8.5).
  * 2. `webs`: the Spooky_Layer's `.webs` slot, behind the content, never taking touches. A screen
- *    that names itself in `spooky` gets its Spooky_Layer here and in `haunt` (Requirement 66).
+ *    that names itself in `spooky` gets its Spooky_Layer here and in `haunt` (Requirement 66). The
+ *    Reader_Screen, whose pages are cards over a dark backdrop, draws it over the content instead
+ *    (`websAbove`), as it lay over the bare page.
  * 3. The content: a scroll area with no scroll indicator between the status bar and the navigation
  *    bar, so content never scrolls under either, padded per `frameMetrics` (19.3, 19.4, 19.7, 19.8),
  *    or a fixed view on the Reader_Screen and Aids_Screen.
@@ -65,6 +67,8 @@ export interface CreadScreenProps {
   readonly spooky?: SpookyScreenId;
   /** The `.webs` layer, drawn behind the content (overrides the Spooky_Layer's). */
   readonly webs?: ReactNode;
+  /** Draws the `.webs` layer over the content, under the bar and the haunt. */
+  readonly websAbove?: boolean;
   /** The `.haunt` layer, drawn in front of everything. */
   readonly haunt?: ReactNode;
   /** The `<TabBar />` or the message composer. */
@@ -84,6 +88,7 @@ export const CreadScreen = memo(function CreadScreen({
   bars,
   spooky,
   webs: websSlot,
+  websAbove = false,
   haunt: hauntSlot,
   bar,
   contentStyle,
@@ -125,7 +130,7 @@ export const CreadScreen = memo(function CreadScreen({
   return (
     <SpookyTouchObserver testID={testID} style={styles.root} onTouch={spookyLayer.onTouch}>
       <PaperBackground colour={background.colour} texture={background.texture} />
-      {webs !== undefined ? (
+      {webs !== undefined && !websAbove ? (
         <View testID="frame-webs" pointerEvents="none" style={[styles.webs, area]}>
           {webs}
         </View>
@@ -158,6 +163,11 @@ export const CreadScreen = memo(function CreadScreen({
             <FrameLiquidScope viewport={liquid.viewport}>{children}</FrameLiquidScope>
           </View>
         )}
+        {webs !== undefined && websAbove ? (
+          <View testID="frame-webs" pointerEvents="none" style={[styles.webs, area]}>
+            {webs}
+          </View>
+        ) : null}
         {metrics.statusFade ? <StatusFade dark={dark} /> : null}
         {bar !== undefined ? (
           <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, { transform: [{ translateY: -barLift }] }]}>

@@ -13,7 +13,7 @@ import { ReaderScreen } from '@/screens/reader/ReaderScreen';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
-import { Text } from 'react-native';
+import { Dimensions, Text } from 'react-native';
 
 import type { Repositories } from '@/data/repositories';
 import { installTestRepositories, testQueryClient } from '@/query/testing';
@@ -86,9 +86,44 @@ beforeEach(async () => {
 describe('Reader_Screen (37)', () => {
   it('opens the book at its saved page with the next checkpoint and the percentage', async () => {
     await open('/reader?book=crime');
-    expect(await screen.findByText('Checkpoint in 8 pages', ALL)).toBeTruthy();
+    // the foot; the menu's own "Checkpoint in 8 pages" is hidden while reading
+    expect(await screen.findByText('Checkpoint in 8 pages')).toBeTruthy();
     expect(screen.getByText('26%', ALL)).toBeTruthy();
     expect(screen.getByLabelText(/^You are at 26 percent\. One reader is ahead, two are behind\.$/)).toBeTruthy();
+  });
+});
+
+describe('the page strip and the zoomed-out menu (37.2, 39.1)', () => {
+  const { width } = Dimensions.get('window');
+  /** A tap on the pages at `x` across the screen. */
+  async function tapAt(x: number) {
+    await fireEvent.press(screen.getByTestId('reader-pages', ALL), { nativeEvent: { pageX: x } });
+    await settle();
+  }
+
+  it('zooms out to the menu with a tap in the middle and back in with a tap on the pages', async () => {
+    await open('/reader?book=crime');
+    await screen.findByText('Checkpoint in 8 pages');
+    expect(screen.queryByText('Contents')).toBeNull();
+    await tapAt(width / 2);
+    expect(screen.getByText('Contents')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Back to the page' })).toBeTruthy();
+    await tapAt(width * 0.9);
+    expect(screen.queryByText('Contents')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Back to the page' })).toBeNull();
+  });
+
+  it('turns on with a tap on the right of the page, as far as a checkpoint', async () => {
+    const view = await open('/reader?book=crime&page=120');
+    await settle(5);
+    await tapAt(width * 0.9);
+    expect(view.getPathnameWithParams()).toMatch(/^\/checkpoint\?book=crime&checkpoint=/);
+  });
+
+  it('opens zoomed out on the Reader_Menu_Screen route', async () => {
+    await open('/menu?book=crime');
+    expect(await screen.findByText('Contents')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Back to the page' })).toBeTruthy();
   });
 });
 

@@ -19,10 +19,10 @@ export interface ScreenPages {
   readonly position: number | null;
   /** Shows the page holding `offset`. */
   readonly show: (offset: number) => void;
-  /** The next page (without showing it), or null at the end of the book. */
-  readonly peekNext: () => ShownPage | null;
-  readonly peekPrevious: () => ShownPage | null;
-  /** Shows a page from `peekNext` / `peekPrevious`. */
+  /** The next page (without showing it), or null at the end of the book or while a new layout is made. */
+  readonly next: ShownPage | null;
+  readonly previous: ShownPage | null;
+  /** Shows `next` or `previous`. */
   readonly showPage: (page: ShownPage) => void;
 }
 
@@ -66,12 +66,15 @@ export function useScreenPages(book: ReaderBook | null, fit: ReaderFit): ScreenP
   // A page of the previous layout stays shown until the new layout is ready, but cannot be turned.
   const current = shown?.page ?? null;
   const fresh = shown !== null && set !== null && shown.key === set.key;
+  // the pages either side, drawn beside the shown one in the page strip
+  const next = useMemo(() => (set === null || !fresh || current === null ? null : set.next(current)), [set, fresh, current]);
+  const previous = useMemo(() => (set === null || !fresh || current === null ? null : set.previous(current)), [set, fresh, current]);
   return {
     shown: current,
     position: shown === null ? null : Math.max(shown.page.start, Math.min(shown.at, shown.page.end - 1)),
     show,
     showPage,
-    peekNext: () => (set === null || !fresh || current === null ? null : set.next(current)),
-    peekPrevious: () => (set === null || !fresh || current === null ? null : set.previous(current)),
+    next,
+    previous,
   };
 }

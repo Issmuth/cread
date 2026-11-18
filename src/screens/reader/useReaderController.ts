@@ -6,7 +6,8 @@
  *   the position params are cleared, so a later control naming a place moves this screen again.
  * - A forward turn records the pages read past for the first time, saves the position (not in
  *   Hunt_Mode) and opens the Checkpoint_Screen, the Chapter_Done_Screen or the Finished_Screen as
- *   `forwardTurn` decides.
+ *   `forwardTurn` decides. Each turn reports whether the page moved, so the page strip either
+ *   settles on the new page or springs back.
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
@@ -73,11 +74,9 @@ export interface TurnsInput {
   readonly furthest: number | null;
   readonly checkpoints: readonly CheckpointMark[];
   readonly hunting: boolean;
-  /** Called with the turn's direction after a new page is shown (the page-turn animation). */
-  readonly onTurned: (direction: 1 | -1) => void;
 }
 
-export function useTurns({ book, pages, furthest, checkpoints, hunting, onTurned }: TurnsInput) {
+export function useTurns({ book, pages, furthest, checkpoints, hunting }: TurnsInput) {
   const open = useOpen();
   const record = useRecordPageTurnMutation();
   const save = useSavePositionMutation();
@@ -89,21 +88,21 @@ export function useTurns({ book, pages, furthest, checkpoints, hunting, onTurned
   const { mutate: savePosition } = save;
 
   const moved = useCallback(
-    (page: ShownPage, direction: 1 | -1) => {
+    (page: ShownPage) => {
       if (book === null) return;
       pages.showPage(page);
-      onTurned(direction);
       if (!hunting) savePosition({ bookId: book.id, positionOffset: page.start });
     },
-    [book, pages, onTurned, hunting, savePosition],
+    [book, pages, hunting, savePosition],
   );
 
-  const forward = useCallback(() => {
+  /** Turns on; true when the next page is now shown. */
+  const forward = useCallback((): boolean => {
     const shown = pages.shown;
-    if (book === null || shown === null) return;
-    const next = pages.peekNext();
+    if (book === null || shown === null) return false;
+    const next = pages.next;
     const lastChapter = shown.chapter === book.chapters.length - 1;
-    if (next === null && !(shown.lastOfChapter && lastChapter)) return; // the new layout is not ready
+    if (next === null && !(shown.lastOfChapter && lastChapter)) return false; // the new layout is not ready
     const turn = forwardTurn({
       canonicalOffsets: book.canonicalOffsets,
       furthest: read.current,
@@ -117,16 +116,21 @@ export function useTurns({ book, pages, furthest, checkpoints, hunting, onTurned
       read.current = turn.newFurthest;
       recordTurn({ bookId: book.id, canonicalPage: turn.newFurthest });
     }
-    if (turn.advance && next !== null) moved(next, 1);
+    const advanced = turn.advance && next !== null;
+    if (advanced) moved(next);
     const { outcome } = turn;
     if (outcome.kind === 'checkpoint') open('checkpoint', { book: book.id, checkpoint: outcome.id });
     else if (outcome.kind === 'chapterDone') open('done', { book: book.id, chapter: String(outcome.chapter) });
     else if (outcome.kind === 'finished') open('finished', { book: book.id });
+    return advanced;
   }, [book, pages, checkpoints, recordTurn, moved, open]);
 
-  const backward = useCallback(() => {
-    const previous = pages.peekPrevious();
-    if (previous !== null) moved(previous, -1);
+  /** Turns back; true when the previous page is now shown. */
+  const backward = useCallback((): boolean => {
+    const previous = pages.previous;
+    if (previous === null) return false;
+    moved(previous);
+    return true;
   }, [pages, moved]);
 
   return { forward, backward };

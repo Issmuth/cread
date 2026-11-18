@@ -1,7 +1,9 @@
 /**
- * The foot of the Reader_Menu_Screen (`.rm-acts`, `.rm-next`, app.css:932-939; 39.1, 39.3): the four
- * actions with their 26 pt icons, pushed to the foot (`margin-top: auto`), each scaled to 0.94 while
- * pressed, and "Checkpoint in {k} pages" under them.
+ * The Reader_Menu's actions and checkpoint link (`.rm-acts`, `.rm-next`, app.css:932-939; 39.1, 39.3):
+ * - `MenuActions`: the four actions with their 26 pt icons, each scaled to 0.94 while pressed;
+ * - `MenuNext`: "Checkpoint in {k} pages". The zoomed-out pages leave the foot too little room for
+ *   it under the actions, so it stands under the top row; it is drawn at its text's height and keeps
+ *   the 36 pt of `a.rm-next { min-height }` as touch area beyond it.
  */
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -14,13 +16,10 @@ import { useTokens } from '@/theme/ThemeProvider';
 export interface MenuActionsProps {
   readonly notes: number;
   readonly words: number;
-  /** Pages to the next Checkpoint, or null when every Checkpoint is passed. */
-  readonly next: number | null;
   readonly onContents: () => void;
   readonly onNotes: () => void;
   readonly onWords: () => void;
   readonly onHunt: () => void;
-  readonly onCheckpoint: () => void;
 }
 
 export const MenuActions = memo(function MenuActions(props: MenuActionsProps) {
@@ -33,52 +32,57 @@ export const MenuActions = memo(function MenuActions(props: MenuActionsProps) {
     { icon: 'puzzle-piece', label: t('readerMenu.hunt'), onPress: props.onHunt },
   ];
   return (
-    <>
-      <View style={[styles.acts, { gap: size.rmActsGap, paddingTop: size.rmActsPaddingTop }]}>
-        {acts.map((a) => (
-          <Pressable
-            key={a.icon}
-            accessibilityRole="link"
-            accessibilityLabel={a.label}
-            onPress={a.onPress}
-            style={({ pressed }) => [
-              styles.act,
-              {
-                gap: size.rmActsAGap,
-                paddingVertical: size.rmActsAPaddingVertical,
-                borderRadius: size.rmActsABorderRadius,
-              },
-              pressed && { transform: [{ scale: size.rmActsAActiveScale }] },
-            ]}
-          >
-            <Icon name={a.icon} size={size.rmActsIconFontSize} colour="rmActsIconColor" />
-            <ThemedText textStyle="rmActsA" colour="rmActsAColor" numberOfLines={1}>
-              {a.label}
-            </ThemedText>
-          </Pressable>
-        ))}
-      </View>
-      {props.next !== null ? (
+    <View style={[styles.acts, { gap: size.rmActsGap, paddingTop: size.rmActsPaddingTop }]}>
+      {acts.map((a) => (
         <Pressable
+          key={a.icon}
           accessibilityRole="link"
-          onPress={props.onCheckpoint}
-          style={[styles.next, { marginTop: size.rmNextMarginTop, minHeight: size.aRmNextMinHeight }]}
+          accessibilityLabel={a.label}
+          onPress={a.onPress}
+          style={({ pressed }) => [
+            styles.act,
+            {
+              gap: size.rmActsAGap,
+              paddingVertical: size.rmActsAPaddingVertical,
+              borderRadius: size.rmActsABorderRadius,
+            },
+            pressed && { transform: [{ scale: size.rmActsAActiveScale }] },
+          ]}
         >
-          <ThemedText textStyle="rmNext" colour="rmNextColor">
-            {t('readerMenu.nextLead')}
-            <ThemedText textStyle="rmNextB" colour="rmNextBColor">
-              {t('readerMenu.nextPages', { k: props.next })}
-            </ThemedText>
+          <Icon name={a.icon} size={size.rmActsIconFontSize} colour="rmActsIconColor" />
+          <ThemedText textStyle="rmActsA" colour="rmActsAColor" numberOfLines={1}>
+            {a.label}
           </ThemedText>
         </Pressable>
-      ) : null}
-    </>
+      ))}
+    </View>
+  );
+});
+
+export const MenuNext = memo(function MenuNext({ pages, onPress }: { readonly pages: number; readonly onPress: () => void }) {
+  const t = useCopy();
+  const { size, text } = useTokens();
+  const slop = Math.max(0, (size.aRmNextMinHeight - text.rmNext.fontSize) / 2);
+  return (
+    <Pressable
+      accessibilityRole="link"
+      onPress={onPress}
+      hitSlop={{ top: slop, bottom: slop }}
+      style={[styles.next, { marginTop: size.rmNextMarginTop }]}
+    >
+      <ThemedText textStyle="rmNext" colour="rmNextColor">
+        {t('readerMenu.nextLead')}
+        <ThemedText textStyle="rmNextB" colour="rmNextBColor">
+          {t('readerMenu.nextPages', { k: pages })}
+        </ThemedText>
+      </ThemedText>
+    </Pressable>
   );
 });
 
 const styles = StyleSheet.create({
-  // .rm-acts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: auto }
-  acts: { flexDirection: 'row', marginTop: 'auto' },
+  // .rm-acts { display: grid; grid-template-columns: repeat(4, 1fr) }
+  acts: { flexDirection: 'row' },
   // .rm-acts a { display: grid; justify-items: center }
   act: { flex: 1, flexBasis: 0, alignItems: 'center' },
   // .rm-next { text-align: center }

@@ -1,16 +1,21 @@
 /**
- * The Reader_Screen (`#reader`, screen 19; Requirements 37, 38, 29.4 to 29.12, 36.7, 42.5, 42.6).
+ * The Reader_Screen (`#reader`, screen 19; Requirements 37, 38, 39, 29.4 to 29.12, 36.7, 42.5, 42.6).
  *
  * A bare page in the reading aids' typeface, size, spacing and paper with the status bar hidden and
- * no header or Tab_Bar. A swipe turns the page; a tap on the bare page opens the Reader_Menu_Screen,
- * or closes the Dictionary_Sheet or note that is open. The foot shows the next Checkpoint and the
- * percentage, with the race's pace strip. In Hunt_Mode the hunt bar sits over the page and taps are
- * guesses. After dark only the one quiet corner web shows (the `reader` Spooky_Layer, 37.11).
+ * no header or Tab_Bar, in a strip between the pages either side (`usePageStrip`). A drag, or a tap
+ * on the left or right of the page, turns it; a tap in the middle or a flick up zooms the strip out
+ * to the Reader_Menu around it (`MenuChrome`), and a tap on the pages or a flick down zooms back in.
+ * A tap on the bare page first closes the Dictionary_Sheet or note that is open. The foot shows the
+ * next Checkpoint and the percentage, with the race's pace strip, and fades as the strip zooms out.
+ * In Hunt_Mode the hunt bar sits over the page, taps are guesses and the strip does not zoom. After
+ * dark only the one quiet corner web shows (the `reader` Spooky_Layer, 37.11), over the pages.
+ *
+ * The Reader_Menu_Screen's route opens this screen zoomed out (`startZoomed`).
  */
 import { useState } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
-import Animated from 'react-native-reanimated';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -24,25 +29,31 @@ import { useAidsStore } from '@/state/aids';
 import { readerPaper } from '@/theme/readingPaper';
 import { useTokens } from '@/theme/ThemeProvider';
 
+import { MenuChrome } from '../menu/MenuChrome';
 import { FocusVeil } from '../reading/FocusVeil';
 import { useReaderBook } from '../reading/useReaderBook';
 import { isUserReader, useReadingBook } from '../reading/useReadingBook';
 import { DictionarySheet } from './DictionarySheet';
 import { HuntBar } from './HuntBar';
+import { PageCard } from './PageCard';
+import type { ShownPage } from './pagination/pagerSet';
 import { usePageFit } from './pagination/usePageFit';
 import { useScreenPages } from './pagination/useScreenPages';
 import { ReaderPage } from './ReaderPage';
 import { ReadFoot } from './ReadFoot';
 import { useFocusBand } from './useFocusBand';
 import { useHunt } from './useHunt';
+import { usePageStrip } from './usePageStrip';
 import { useReadAloud } from './useReadAloud';
 import { useOpenAt, useReaderTarget, useTurns } from './useReaderController';
-import { usePageGestures, usePageTurnMotion } from './useReaderGestures';
 
-export function ReaderScreen() {
+const ignore = () => undefined;
+
+export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: boolean }) {
   const t = useCopy();
   const tokens = useTokens();
   const insets = useSafeAreaInsets();
+  const window = useWindowDimensions();
   const open = useOpen();
   const { bookId, target } = useReaderTarget();
   const book = useReaderBook(bookId);
@@ -55,12 +66,24 @@ export function ReaderScreen() {
   const huntStart = !hunt.ready ? undefined : (hunt.line?.start ?? null);
   useOpenAt({ book, target, saved: reading.state.data?.positionOffset ?? null, huntStart, pages });
 
-  const motion = usePageTurnMotion();
   const furthest = reading.state.data?.furthestPage ?? null;
-  const turns = useTurns({ book, pages, furthest, checkpoints: reading.marks, hunting: hunt.active, onTurned: motion.onTurned });
-  const say = useReadAloud(book?.text ?? null, pages.shown, turns.forward);
+  const turns = useTurns({ book, pages, furthest, checkpoints: reading.marks, hunting: hunt.active });
   const band = useFocusBand(pages.shown?.lines ?? [], fit, aids.lineFocus);
-  const gesture = usePageGestures(turns.forward, turns.backward, { enabled: aids.lineFocus, onBand: band.onBand, moveTo: band.moveTo });
+  const strip = usePageStrip({
+    forward: turns.forward,
+    backward: turns.backward,
+    canBack: pages.previous !== null,
+    canOn: pages.next !== null,
+    zoomable: !hunt.active,
+    startZoomed,
+    band: { enabled: aids.lineFocus, top: band.top, height: band.height, moveTo: band.moveTo },
+  });
+  const turnOn = () => strip.turnBy(1);
+  const turnBack = () => strip.turnBy(-1);
+  const say = useReadAloud(book?.text ?? null, pages.shown, turnOn);
+  // the shared value alone: a worklet that read `strip` would copy the whole strip, gesture and all
+  const zoom = strip.zoom;
+  const footFade = useAnimatedStyle(() => ({ opacity: 1 - zoom.get() }));
 
   const dictionary = useDictionary();
   const notes = useNotesForBook(bookId ?? '', { enabled: bookId !== null });
@@ -69,6 +92,8 @@ export function ReaderScreen() {
   const [noteId, setNoteId] = useState<string | null>(null);
 
   const paper = readerPaper(tokens, aids.paper);
+  const sheet = { colour: paper.background, texture: paper.texture };
+  const backdrop = tokens.colour.phoneDarkBackground;
   const shown = pages.shown;
   const pagesInBook = book?.pages ?? 0;
   const page = book !== null && pages.position !== null ? pageAt(book.canonicalOffsets, pages.position) : 0;
@@ -77,6 +102,8 @@ export function ReaderScreen() {
   const race = reading.race;
   const pace = race === null ? null : race.readers.filter((r) => r.reader.avatar.kind !== 'self').map((r) => percentOf(r.furthestPage, pagesInBook));
   const entries = dictionary.data ?? [];
+  const words = entries.map((e) => e.word);
+  const shownNotes = notes.data?.shown ?? [];
   const entry = entries.find((e) => e.word === word?.word) ?? null;
 
   const closeAll = () => {
@@ -84,66 +111,125 @@ export function ReaderScreen() {
     setWord(null);
     setNoteId(null);
   };
-  const tapPage = () => {
+  const tapPage = (e: GestureResponderEvent) => {
     if (hunt.active) return;
     if (sheetOpen || noteId !== null) closeAll();
-    else if (bookId !== null) open('menu', { book: bookId });
+    else strip.tap(e.nativeEvent.pageX);
   };
   const writerName = (note: NoteView) => (note.writer.avatar.kind === 'self' ? t('contents.you') : note.writer.name);
 
+  /** A page beside the shown one: the same marks, no touches. */
+  const beside = (p: ShownPage, place: number) =>
+    book === null ? null : (
+      <PageCard key={p.start} left={place * strip.pitch} width={window.width} height={window.height} paper={sheet} zoom={strip.zoom} scale={strip.scale} beside>
+        <ReaderPage
+          book={book}
+          page={p}
+          fit={fit}
+          ink={paper.ink}
+          words={words}
+          notes={shownNotes}
+          openNote={null}
+          selected={null}
+          hunt={null}
+          huntFound={false}
+          hunting={false}
+          say={null}
+          writerName={writerName}
+          onWord={ignore}
+          onNote={ignore}
+          onHit={ignore}
+          onMiss={ignore}
+        />
+      </PageCard>
+    );
+
   return (
-    <CreadScreen layout="reader" spooky="reader" paper={{ colour: paper.background, texture: paper.texture }} testID="screen-reader">
-      <GestureDetector gesture={gesture}>
-        <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={tapPage}>
-          <Animated.View pointerEvents="box-none" style={[StyleSheet.absoluteFill, motion.turnStyle]}>
-            {book !== null && shown !== null ? (
-              <ReaderPage
-                book={book}
-                page={shown}
-                fit={fit}
-                ink={paper.ink}
-                words={entries.map((e) => e.word)}
-                notes={notes.data?.shown ?? []}
-                openNote={noteId}
-                selected={sheetOpen ? (word?.start ?? null) : null}
-                hunt={hunt.line === null ? null : { start: hunt.line.start, end: hunt.line.end }}
-                huntFound={hunt.found}
-                hunting={hunt.active}
-                say={say}
-                writerName={writerName}
-                onWord={(w, start) => {
-                  setNoteId(null);
-                  setWord({ word: w, start });
-                  setSheetOpen(true);
-                }}
-                onNote={(id) => {
-                  setNoteId((current) => (current === id ? null : id));
-                  setSheetOpen(false);
-                }}
-                onHit={hunt.hit}
-                onMiss={hunt.miss}
-                onNext={turns.forward}
-                onPrevious={turns.backward}
-              />
-            ) : null}
+    <CreadScreen
+      layout="reader"
+      spooky="reader"
+      websAbove
+      paper={{ colour: backdrop, texture: false }}
+      bars={{ statusHidden: !strip.zoomed, top: strip.zoomed ? backdrop : paper.background, bottom: strip.zoomed ? backdrop : paper.background }}
+      testID="screen-reader"
+    >
+      <GestureDetector gesture={strip.gesture}>
+        <Pressable
+          accessible={strip.zoomed}
+          accessibilityRole={strip.zoomed ? 'button' : undefined}
+          accessibilityLabel={strip.zoomed ? t('readerMenu.backToPage') : undefined}
+          style={StyleSheet.absoluteFill}
+          onPress={tapPage}
+          testID="reader-pages"
+        >
+          <Animated.View pointerEvents={strip.zoomed ? 'none' : 'box-none'} style={[StyleSheet.absoluteFill, strip.zoomStyle]}>
+            <Animated.View pointerEvents="box-none" style={[StyleSheet.absoluteFill, strip.stripStyle]}>
+              {pages.previous !== null ? beside(pages.previous, strip.index - 1) : null}
+              {book !== null && shown !== null ? (
+                <PageCard
+                  key={shown.start}
+                  left={strip.index * strip.pitch}
+                  width={window.width}
+                  height={window.height}
+                  paper={sheet}
+                  zoom={strip.zoom}
+                  scale={strip.scale}
+                  beside={false}
+                  testID="reader-page"
+                >
+                  <ReaderPage
+                    book={book}
+                    page={shown}
+                    fit={fit}
+                    ink={paper.ink}
+                    words={words}
+                    notes={shownNotes}
+                    openNote={noteId}
+                    selected={sheetOpen ? (word?.start ?? null) : null}
+                    hunt={hunt.line === null ? null : { start: hunt.line.start, end: hunt.line.end }}
+                    huntFound={hunt.found}
+                    hunting={hunt.active}
+                    say={say}
+                    writerName={writerName}
+                    onWord={(w, start) => {
+                      setNoteId(null);
+                      setWord({ word: w, start });
+                      setSheetOpen(true);
+                    }}
+                    onNote={(id) => {
+                      setNoteId((current) => (current === id ? null : id));
+                      setSheetOpen(false);
+                    }}
+                    onHit={hunt.hit}
+                    onMiss={hunt.miss}
+                    onNext={turnOn}
+                    onPrevious={turnBack}
+                  />
+                </PageCard>
+              ) : null}
+              {pages.next !== null ? beside(pages.next, strip.index + 1) : null}
+            </Animated.View>
           </Animated.View>
-          <FocusVeil visible={aids.lineFocus && shown !== null} top={band.top} height={band.height} veil={paper.veil} />
+          <FocusVeil visible={aids.lineFocus && shown !== null && !strip.zoomed} top={band.top} height={band.height} veil={paper.veil} />
         </Pressable>
       </GestureDetector>
       {hunt.active && hunt.line !== null ? (
         <HuntBar clue={hunt.line.clue} message={hunt.message} onBack={() => open('quests')} />
       ) : null}
-      <ReadFoot
-        pagesTo={next?.pagesTo ?? null}
-        percent={percent}
-        paper={paper.background}
-        bottomInset={insets.bottom}
-        disabled={hunt.active}
-        onCheckpoint={() => {
-          if (bookId !== null && next !== null) open('checkpoint', { book: bookId, checkpoint: next.mark.id });
-        }}
-        pace={race !== null && isUserReader(race) ? pace : null}
-      />
+      <Animated.View pointerEvents={strip.zoomed ? 'none' : 'box-none'} style={[StyleSheet.absoluteFill, footFade]}>
+        <ReadFoot
+          pagesTo={next?.pagesTo ?? null}
+          percent={percent}
+          paper={paper.background}
+          bottomInset={insets.bottom}
+          disabled={hunt.active}
+          onCheckpoint={() => {
+            if (bookId !== null && next !== null) open('checkpoint', { book: bookId, checkpoint: next.mark.id });
+          }}
+          pace={race !== null && isUserReader(race) ? pace : null}
+        />
+      </Animated.View>
+      {bookId !== null ? <MenuChrome bookId={bookId} page={page} pages={pagesInBook} zoom={strip.zoom} open={strip.zoomed} /> : null}
       {bookId !== null ? (
         <DictionarySheet
           entry={entry}
