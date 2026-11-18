@@ -5,7 +5,7 @@ import { gradientImage } from './CssLayerSvg';
 import { preScaleAngle } from './Drawer';
 import { planLayers } from './layerPlan';
 import { bookmarkPercent, nicheShades, nicheSnapOffsets, scrollRowEnds } from './nicheGeometry';
-import { labelBox, labelLook, ornamentLayers, spineCorners } from './spineLook';
+import { labelBox, spineCorners } from './spineLook';
 
 describe('placeLayer (background-position / background-size)', () => {
   test('resolves the band, hub and Ornament placements of the bindings', () => {
@@ -137,31 +137,16 @@ describe('Niche geometry (13.2, 13.9)', () => {
 });
 
 describe('Spine look (14.3, 14.5)', () => {
-  test('Ornaments sit where each Binding stamps them', () => {
-    const tops = (key: 'spineBHubsDeco' | 'spineBGiltDeco' | 'spineBTwinDeco', w: number, h: number) =>
-      ornamentLayers(dayTokens.gradient[key]).map((l) => placeLayer(l, w, h).y);
-    expect(tops('spineBHubsDeco', 36, 136)).toEqual([16.5, 136 - 17.5 - 8]);
-    expect(tops('spineBGiltDeco', 28, 132)).toEqual([14]);
-    expect(tops('spineBTwinDeco', 34, 136)).toEqual([136 - 19.5 - 8]);
-    expect(ornamentLayers(dayTokens.gradient.spineDeco)).toHaveLength(0);
-    expect(ornamentLayers(dayTokens.gradient.spineBCalfDeco)).toHaveLength(0);
-  });
-
-  test('the label is centred, sized to the title and capped by the Binding', () => {
-    const cloth = labelBox(labelLook(dayTokens), dayTokens, undefined, 30, 138, 60, 9.5);
+  test('the title is centred along the Spine, sized to the title and capped by its length', () => {
+    const cloth = labelBox(dayTokens, 30, 138, 60, 9.5);
     expect(cloth).toEqual({ left: (30 - 16.15) / 2, top: 34, thickness: 16.15, length: 70, pad: 5 });
-    const long = labelBox(labelLook(dayTokens), dayTokens, undefined, 30, 138, 400, 7.5);
+    const long = labelBox(dayTokens, 30, 138, 400, 7.5);
     expect(long.length).toBe(98);
     expect(long.thickness).toBeCloseTo(12.75);
-    const twin = labelBox(labelLook(dayTokens, 'twin'), dayTokens, 'twin', 34, 136, 40, 9.5);
-    expect(twin).toMatchObject({ left: 0, top: 19, thickness: 34, length: 52, pad: 6 });
-    const calf = labelBox(labelLook(dayTokens, 'calf'), dayTokens, 'calf', 34, 140, 60, 9.5);
-    expect(calf.top).toBe((140 - 3 - 70) / 2);
   });
 
-  test('hubs and calf take their own corners', () => {
-    expect(spineCorners(dayTokens.size, 'hubs')).toEqual({ tl: 6, tr: 6, br: 1, bl: 1 });
-    expect(spineCorners(dayTokens.size, 'pb')).toEqual({ tl: 1.5, tr: 1.5, br: 1, bl: 1 });
+  test('every Spine takes the plain cloth corners', () => {
+    expect(spineCorners(dayTokens.size)).toEqual({ tl: 5, tr: 5, br: 1, bl: 1 });
     expect(spineCorners(spookyTokens.size)).toEqual({ tl: 5, tr: 5, br: 1, bl: 1 });
   });
 });

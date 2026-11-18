@@ -7,11 +7,10 @@ import { ThemeProvider } from '@/theme/ThemeProvider';
 import { dayTokens, spookyTokens } from '@/theme/tokens';
 
 import { classProps, numericProps, prepareArt, scopeProps } from './artTree';
-import { ART } from './generated/art';
 import { ICONS } from './generated/icons';
 import { Icon } from './Icon';
 import { IconStyleProvider } from './IconSizeContext';
-import { Bookend, Ornament, ORNAMENT_GILT, Signature, Skull } from './VectorArt';
+import { Bookend, Signature, Skull } from './VectorArt';
 
 interface Json {
   readonly type: string;
@@ -120,15 +119,6 @@ describe('Vector_Art (7.3, 7.4)', () => {
     expect(group().strokeWidth).toBe(spookyTokens.size.sigStrokeWidth);
   });
 
-  test('swaps each Ornament for its night tool and tints the gilt', async () => {
-    await draw(<Ornament kind="b" tint="#112233" testID="orn" />);
-    const circles = () => ofType(screen.toJSON(), 'RNSVGCircle');
-    expect(circles()).toHaveLength(5);
-    await act(async () => applyTheme('spooky'));
-    expect(circles()).toHaveLength(0);
-    const [moon] = ofType(screen.toJSON(), 'RNSVGPath');
-    expect(moon.props.d).toBe(ART.ornNb.children[0].props.d);
-  });
 });
 
 describe('artTree', () => {
@@ -159,11 +149,4 @@ describe('artTree', () => {
     });
   });
 
-  test('every Ornament source is drawn in the gilt that tinting replaces', () => {
-    for (const name of ['ornA', 'ornB', 'ornC', 'ornNa', 'ornNb', 'ornNc'] as const) {
-      const art = ART[name];
-      const fills = [art.props.fill, ...art.children.map((c) => c.props.fill)];
-      expect(fills).toContain(ORNAMENT_GILT);
-    }
-  });
 });

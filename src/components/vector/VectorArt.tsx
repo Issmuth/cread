@@ -3,15 +3,13 @@
  * (`.skull { filter: drop-shadow(...) }`) and motion (the bat's flight and flapping, the signature's
  * stroke-on) belong to the component that places the drawing.
  */
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import type { NumberProp } from 'react-native-svg';
 
-import { useTheme, useTokens } from '@/theme/ThemeProvider';
-import { dayTokens } from '@/theme/tokens';
+import { useTokens } from '@/theme/ThemeProvider';
 
 import { Art } from './Art';
-import type { ArtName } from './generated/art';
 
 interface SizedProps {
   readonly width?: NumberProp;
@@ -72,46 +70,6 @@ export const Signature = memo(function Signature({ which, width, height, style, 
   );
 });
 
-export type OrnamentKind = 'a' | 'b' | 'c';
-
-const ORNAMENTS: Readonly<Record<'day' | 'spooky', Readonly<Record<OrnamentKind, ArtName>>>> = {
-  // --orn-a, --orn-b, --orn-c in app.css
-  day: { a: 'ornA', b: 'ornB', c: 'ornC' },
-  // html.spooky { --orn-a: var(--orn-na); ... }: after dark the tools are a bat, a moon and a coffin
-  spooky: { a: 'ornNa', b: 'ornNb', c: 'ornNc' },
-};
-
-/**
- * The gilt every Ornament source is drawn in (`%23d9b46a`, the Day_Theme `--gold`), which `tint()` in
- * `app.js` replaces.
- */
-export const ORNAMENT_GILT = dayTokens.colour.gold;
-
-export interface OrnamentProps {
-  readonly kind: OrnamentKind;
-  /** Width and height in pt; the source is a 12 x 12 viewBox. */
-  readonly size?: number;
-  /** A tinted spine's title colour (`--acc`), replacing the gilt as `tint()` in `app.js` does. */
-  readonly tint?: string;
-  readonly style?: StyleProp<ViewStyle>;
-  readonly testID?: string;
-}
-
-/** One of the binder's Ornaments; the Spooky_Theme swaps each for its night tool. */
-export const Ornament = memo(function Ornament({ kind, size = 12, tint, style, testID }: OrnamentProps) {
-  const { name } = useTheme();
-  const recolour = useMemo(() => (tint === undefined ? undefined : { [ORNAMENT_GILT]: tint }), [tint]);
-  return (
-    <Art
-      name={ORNAMENTS[name][kind]}
-      width={size}
-      height={size}
-      recolour={recolour}
-      style={style}
-      testID={testID}
-    />
-  );
-});
 
 const styles = StyleSheet.create({
   visible: { overflow: 'visible' },

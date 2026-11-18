@@ -12,11 +12,8 @@ export {
 export {
   Bat,
   Bookend,
-  Ornament,
   RoomBats,
   Signature,
   Skull,
-  type OrnamentKind,
-  type OrnamentProps,
   type SignatureProps,
 } from './VectorArt';

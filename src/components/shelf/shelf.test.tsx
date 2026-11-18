@@ -55,26 +55,18 @@ beforeEach(() => {
 });
 
 describe('Spine (Requirement 14)', () => {
-  test.each([
-    ['cloth', CAROL, 0],
-    ['hubs', EMMA, 2],
-    ['calf', SLEEPY, 0],
-    ['gilt', TIME, 1],
-    ['gilt without an Ornament', DRACULA, 0],
-    ['pb', JEKYLL, 0],
-    ['lat', JANE, 0],
-    ['twin', FRANK, 1],
-  ])('draws the %s Binding with its title and Ornaments', async (_name, book, ornaments) => {
+  test.each([CAROL, EMMA, SLEEPY, TIME, DRACULA, JEKYLL, JANE, FRANK])('draws $title as bare cloth with its title printed on it', async (book) => {
     await draw(<Spine book={book} testID="spine" />);
     expect(flat(screen.getByTestId('spine', HIDDEN).props.style)).toMatchObject({ width: book.w, height: book.h });
-    expect(screen.getAllByText(book.title, HIDDEN).length).toBeGreaterThan(0);
-    expect(screen.queryAllByTestId('spine-ornament', HIDDEN)).toHaveLength(ornaments);
+    // the printed title and the hidden copy it is measured in; no label under it
+    expect(screen.getAllByText(book.title, HIDDEN)).toHaveLength(2);
+    expect(flat(screen.getByTestId('spine-label', HIDDEN).props.style).backgroundColor).toBeUndefined();
   });
 
-  test('a gilt title is stamped with two shadows; others carry the tinted shadow', async () => {
+  test('the title is printed in the title colour, a shade thin, pressed into the cloth', async () => {
     await draw(<Spine book={TIME} />);
-    // the front and the stamped back run, and the hidden copy the title is measured in
-    expect(screen.getAllByText('Time Machine', HIDDEN)).toHaveLength(3);
+    const title = within(screen.getByTestId('spine-title', HIDDEN)).getByText('Time Machine', HIDDEN);
+    expect(title).toHaveStyle({ color: TIME.titleColour, opacity: 0.9 });
   });
 
   test('the title steps down by 0.5 pt to 7.5 pt while it is too long for its label (14.5, 14.11)', async () => {
@@ -128,10 +120,9 @@ describe('Spine (Requirement 14)', () => {
     expect(flat(screen.getByTestId('spine-open', HIDDEN).props.style)).toMatchObject({ bottom: 3, width: 9, marginLeft: -4.5 });
   });
 
-  test('a Room_Screen arch Spine has no title or Ornament (14.7)', async () => {
+  test('a Room_Screen arch Spine has no title (14.7)', async () => {
     await draw(<Spine book={EMMA} bare />);
     expect(screen.queryByText('Emma', HIDDEN)).toBeNull();
-    expect(screen.queryAllByTestId('spine-ornament', HIDDEN)).toHaveLength(0);
   });
 
   test('a Spine with onPress is a link named by its title', async () => {
