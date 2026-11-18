@@ -120,18 +120,29 @@ function RingLabel({
 }) {
   return (
     <View style={[styles.centre, span]} testID="ring-label">
-      <ThemedText textStyle="ringSpan" colour={colour} numberOfLines={1} style={spooky ? undefined : styles.overflow} {...HIDDEN_FROM_SCREEN_READERS}>
+      <ThemedText
+        textStyle="ringSpan"
+        colour={colour}
+        numberOfLines={1}
+        // by day the figure stays inside the disc, past the goal too ("49/20"), set smaller to fit
+        adjustsFontSizeToFit={!spooky}
+        minimumFontScale={spooky ? undefined : MIN_DISC_SCALE}
+        style={spooky ? undefined : [styles.disc, { width: span.width }]}
+        {...HIDDEN_FROM_SCREEN_READERS}
+      >
         {label}
       </ThemedText>
     </View>
   );
 }
 
-/** Wider than the 38 pt disc: "20/20" stays on one line and spills past it, centred, as CSS lets it. */
+/** The spooky tag's room: as wide as "20/20" at twice the text size. */
 const LABEL_ROOM = 80;
+/** The smallest the day figure is set to stay inside its disc. */
+const MIN_DISC_SCALE = 0.6;
 
 const styles = StyleSheet.create({
-  overflow: { width: LABEL_ROOM, textAlign: 'center' },
+  disc: { textAlign: 'center' },
   // the spooky tag's room: as wide as the day label's, so "20/20" at twice the text size fits on one line
   tagRoom: { position: 'absolute', width: LABEL_ROOM, alignItems: 'flex-end' },
   // .ring { flex: none; display: grid; place-items: center }
