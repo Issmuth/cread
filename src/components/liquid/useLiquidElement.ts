@@ -8,7 +8,10 @@
  * - The reaction runs, and the canvas is mounted, only while the Spooky_Theme is on, the screen is
  *   in focus, the app is not in the background, the element lies inside the visible area plus
  *   60 pt, its shader compiled and it has not thrown (70.5, 70.11, 70.14, 70.15). Visibility is
- *   checked on layout, when the viewport scrolls and every 3 s while running.
+ *   checked on layout, when the viewport scrolls, when the screen comes into focus or the app back
+ *   to the foreground, and every 3 s while running. A view not laid out yet measures as nothing: it
+ *   is measured again on the next frames rather than taken as off view, so an element on a screen
+ *   laid out in the background (a preloaded tab) or mid-transition does not stay in its plain look.
  * - `live` is 1 while the canvas shows the element's picture: the host hides its plain paint then.
  */
 import type { SkRuntimeEffect } from '@shopify/react-native-skia';
@@ -65,6 +68,9 @@ export interface LiquidElementOptions {
   readonly radius?: number;
 }
 
+/** How many frames a view that measures as nothing is measured again before it waits for a layout or scroll. */
+const MEASURE_RETRIES = 30;
+
 /** What `LiquidCanvas` draws from. */
 export interface LiquidCanvasSource {
   readonly effect: SkRuntimeEffect;
@@ -119,9 +125,14 @@ export function useLiquidElement({ kind, index, progress = 0, waxHeight, radius 
   /** Set when the canvas mounts (draw again) and when the Spooky_Theme starts (bars run in again). */
   const fresh = useSharedValue(0);
   const rev = useRef(0);
+  /** Bumped to measure the element again: on focus, on return to the foreground, after a failed measure. */
+  const recheck = useSharedValue(0);
+  const retries = useRef(0);
 
   useEffect(() => {
     rev.current += 1;
+    // a new layout earns a fresh round of measuring
+    retries.current = 0;
     layout.set({ width: size.width, height: size.height, wax: waxHeight ?? size.height, radius, rev: rev.current });
   }, [layout, size, waxHeight, radius]);
 
@@ -207,12 +218,28 @@ export function useLiquidElement({ kind, index, progress = 0, waxHeight, radius 
     running.set(active);
   }, [active, fresh, live, running]);
 
+  // a screen coming into focus or the app coming back may have been laid out while hidden
+  useEffect(() => {
+    if (!spooky || !focused || !appActive) return;
+    retries.current = 0;
+    recheck.set(recheck.get() + 1);
+  }, [spooky, focused, appActive, recheck]);
+
+  const measureAgain = () => {
+    if (retries.current >= MEASURE_RETRIES) return;
+    retries.current += 1;
+    requestAnimationFrame(() => recheck.set(recheck.get() + 1));
+  };
+
   // on view: checked after each layout change and each scroll of the viewport (70.5)
   useAnimatedReaction(
-    () => [viewport === null ? 0 : viewport.get(), layout.get().rev],
+    () => [viewport === null ? 0 : viewport.get(), layout.get().rev, recheck.get()],
     () => {
       const m = measure(ref);
-      if (m === null) return;
+      if (m === null || (m.width === 0 && m.height === 0)) {
+        runOnJS(measureAgain)();
+        return;
+      }
       const v = inLiquidArea(m, windowWidth, windowHeight);
       if (v !== shown.get()) {
         shown.set(v);
