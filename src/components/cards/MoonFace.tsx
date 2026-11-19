@@ -11,7 +11,7 @@
  * fades from the first glow to the second in ten steps and back (71.6), while the screen is in focus
  * and the Motion_Policy is off.
  */
-import { useIsFocused } from 'expo-router';
+import { useScreenFocused } from '@/components/frame/screenFocus';
 import { memo, useId, useMemo } from 'react';
 import { StyleSheet, View, type BoxShadowValue } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -56,7 +56,7 @@ export interface MoonFaceProps {
 export const MoonFace = memo(function MoonFace({ pct, size }: MoonFaceProps) {
   const s = useTokens().size;
   const calm = useMotionPolicy();
-  const focused = useIsFocused();
+  const focused = useScreenFocused();
   const prefix = `moon${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const art = useMemo(() => moon(Math.min(1, Math.max(0, pct / 100)), prefix), [pct, prefix]);
   const side = size - s.moonLeft - s.moonRight;

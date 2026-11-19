@@ -104,7 +104,7 @@ describe('Spooky_Layer touches and motion (66.5, 66.7, 66.8)', () => {
 
   test('a touch near a web shakes it, at most once every 1.4 s', async () => {
     useThemeStore.getState().update({ name: 'spooky' });
-    const { result } = await renderHook(() => useSpookyLayer('welcome'), { wrapper });
+    const { result } = await renderHook(() => useSpookyLayer('welcome', true), { wrapper });
     const { scene } = (result.current.webs as ReactElement<{ scene: ReturnType<typeof spookyScene> }>).props;
     const S = scene.main.size;
     const [cx, cy] = [scene.main.left ? S / 2 : scene.width - S / 2, S / 2];
@@ -123,7 +123,7 @@ describe('Spooky_Layer touches and motion (66.5, 66.7, 66.8)', () => {
   test('under the Motion_Policy nothing moves and a touch shakes nothing', async () => {
     useThemeStore.getState().update({ name: 'spooky' });
     useAccessStore.getState().update({ reduceMotion: true });
-    const { result } = await renderHook(() => useSpookyLayer('welcome'), { wrapper });
+    const { result } = await renderHook(() => useSpookyLayer('welcome', true), { wrapper });
     const webs = result.current.webs as ReactElement<{ live: boolean; scene: ReturnType<typeof spookyScene> }>;
     expect(webs.props.live).toBe(false);
     const S = webs.props.scene.main.size;

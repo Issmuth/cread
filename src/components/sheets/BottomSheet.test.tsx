@@ -40,7 +40,8 @@ jest.mock(
   () => jest.requireActual<{ default: object }>('react-native-safe-area-context/jest/mock').default,
 );
 let mockFocused = true;
-jest.mock('expo-router', () => ({ useIsFocused: () => mockFocused }));
+// the screen's focus as its frame passes it down
+jest.mock('@/components/frame/screenFocus', () => ({ useScreenFocused: () => mockFocused }));
 
 const LABEL = 'Your clubs';
 

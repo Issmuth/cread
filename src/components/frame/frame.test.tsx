@@ -1,4 +1,5 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { Text } from 'react-native';
 import type { ReactNode } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
@@ -11,6 +12,7 @@ import { dayTokens, spookyTokens } from '@/theme/tokens';
 import { CreadScreen } from './CreadScreen';
 import { floatingBarPlacement, frameMetrics, statusFadeHeight } from './frameLayout';
 import { TabBar } from './TabBar';
+import { setStagedArrival } from './arrivalStaging';
 
 // Reanimated 4.7.1 cannot be imported under Jest: jest.setup.ts replaces it with the shared stand-in
 // (jest/mocks/reanimated.ts): shared values are plain boxes, timings land at once. The frame's
@@ -209,5 +211,25 @@ describe('TabBar (16.3, 16.4, 16.7, 19.9)', () => {
     });
     expect(screen.getByRole('tab', { name: 'Tonight' })).toBeSelected();
     expect(screen.getByText('Tonight')).toBeTruthy();
+  });
+});
+
+describe('arrival (the frame first, then its contents, then the spooky layer)', () => {
+  beforeEach(() => setStagedArrival(true));
+  afterEach(() => setStagedArrival(false));
+
+  test('a new frame draws its paper first and its contents and decorations after it', async () => {
+    useThemeStore.getState().update({ name: 'spooky' });
+    await render(
+      <ThemeProvider>
+        <CreadScreen spooky="today">
+          <Text>contents</Text>
+        </CreadScreen>
+      </ThemeProvider>,
+    );
+    // the contents come in the transition that follows the first commit
+    expect(screen.getByTestId('frame-paper', HIDDEN)).toBeTruthy();
+    await waitFor(() => expect(screen.getByText('contents')).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId('frame-haunt', HIDDEN)).toBeTruthy());
   });
 });

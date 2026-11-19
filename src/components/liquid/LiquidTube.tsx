@@ -12,7 +12,7 @@
  * stands at its length under the Motion_Policy (71.4); a bar's glass, over the drawn blood; then
  * `children` (a groove's Checkpoint markers).
  */
-import { useIsFocused } from 'expo-router';
+import { useScreenFocused } from '@/components/frame/screenFocus';
 import { memo, type ReactNode } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -45,7 +45,7 @@ export const LiquidTube = memo(function LiquidTube({ kind, index, pct, style, co
   const tokens = useTokens();
   const s = tokens.size;
   const calm = useMotionPolicy();
-  const focused = useIsFocused();
+  const focused = useScreenFocused();
   const fill = Math.min(100, Math.max(0, pct));
   const liquid = useLiquidElement({ kind, index, progress: fill / 100 });
   const plain = useAnimatedStyle(() => ({ opacity: 1 - liquid.live.get() }));

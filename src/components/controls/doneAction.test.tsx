@@ -26,9 +26,10 @@ const mockFocus = {
     };
   },
 };
-jest.mock('expo-router', () => {
+// the screen's focus as its frame passes it down
+jest.mock('@/components/frame/screenFocus', () => {
   const { useSyncExternalStore } = jest.requireActual<typeof import('react')>('react');
-  return { useIsFocused: () => useSyncExternalStore(mockFocus.subscribe, mockFocus.get) };
+  return { useScreenFocused: () => useSyncExternalStore(mockFocus.subscribe, mockFocus.get) };
 });
 
 const PRESS: DoneEvent = { type: 'press', confirm: false };

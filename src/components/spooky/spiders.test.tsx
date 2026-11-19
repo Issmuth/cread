@@ -40,7 +40,7 @@ async function draw(ui: ReactElement) {
 
 /** Draws a screen's two Spooky_Layer parts and hands back the parts, to touch them. */
 function Harness({ id, onParts }: { id: SpookyScreenId; onParts: (parts: SpookyLayerParts) => void }) {
-  const parts = useSpookyLayer(id);
+  const parts = useSpookyLayer(id, true);
   useEffect(() => onParts(parts));
   return (
     <>

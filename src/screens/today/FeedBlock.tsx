@@ -8,7 +8,7 @@
  *   .feed li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:12px 0}
  *   .feed li+li{border-top:1px solid rgba(var(--ink-rgb),.16)}  .feed small{display:block;margin-top:2px}
  */
-import { useIsFocused } from 'expo-router';
+import { useScreenFocused } from '@/components/frame/screenFocus';
 import { memo, useEffect } from 'react';
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 
@@ -89,7 +89,7 @@ const FeedRow = memo(function FeedRow({ item, first, error, onClap }: FeedRowPro
 function FeedList({ items }: { readonly items: readonly FeedItem[] }) {
   const t = useCopy();
   const kudos = useFeedKudosMutation();
-  const focused = useIsFocused();
+  const focused = useScreenFocused();
   const failedOn = kudosFailedOn(kudos);
   const error = failedOn === null ? null : t(errorCopy(errorCodeOf(kudos.error), 'kudos'));
   const { reset } = kudos;

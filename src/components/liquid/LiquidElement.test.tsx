@@ -11,7 +11,8 @@ import { liquidEffect } from './liquidEffects';
 import { LiquidElement } from './LiquidElement';
 
 let mockFocused = true;
-jest.mock('expo-router', () => ({ useIsFocused: () => mockFocused }));
+// the screen's focus as its frame passes it down
+jest.mock('@/components/frame/screenFocus', () => ({ useScreenFocused: () => mockFocused }));
 
 interface FrameDriver {
   __setMeasure: (rect: { x: number; y: number; width: number; height: number; pageX: number; pageY: number } | null) => void;

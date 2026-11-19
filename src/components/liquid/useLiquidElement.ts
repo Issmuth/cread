@@ -15,7 +15,7 @@
  * - `live` is 1 while the canvas shows the element's picture: the host hides its plain paint then.
  */
 import type { SkRuntimeEffect } from '@shopify/react-native-skia';
-import { useIsFocused } from 'expo-router';
+import { useScreenFocused } from '@/components/frame/screenFocus';
 import { useEffect, useRef, useState } from 'react';
 import { PixelRatio, useWindowDimensions, type LayoutChangeEvent, type View } from 'react-native';
 import {
@@ -96,7 +96,7 @@ export interface LiquidHandle {
 
 export function useLiquidElement({ kind, index, progress = 0, waxHeight, radius = 0 }: LiquidElementOptions): LiquidHandle {
   const { name: theme } = useTheme();
-  const focused = useIsFocused();
+  const focused = useScreenFocused();
   const appActive = useAppActive();
   const calm = useMotionPolicy();
   const viewport = useLiquidViewport();

@@ -21,7 +21,6 @@
  * it, at most once every 1.4 s (66.7), then the spiders hear it. Skia is native only, so on
  * web the webs and dust are left out and the fog and light remain (85.2).
  */
-import { useIsFocused } from 'expo-router';
 import { memo, useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -123,10 +122,12 @@ const HauntLayer = memo(function HauntLayer({ state, height }: { state: SpookyLa
   );
 });
 
-/** The Spooky_Layer of screen `screen` (none when undefined), as parts for the screen frame. */
-export function useSpookyLayer(screen: SpookyScreenId | undefined): SpookyLayerParts {
+/**
+ * The Spooky_Layer of screen `screen` (none when undefined), as parts for the screen frame; `focused`
+ * is the screen's focus as the frame passes it to its contents (`screenFocus`).
+ */
+export function useSpookyLayer(screen: SpookyScreenId | undefined, focused: boolean): SpookyLayerParts {
   const { name } = useTheme();
-  const focused = useIsFocused();
   const foreground = useAppActive();
   const calm = useMotionPolicy();
   const { width, height } = useWindowDimensions();

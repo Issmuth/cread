@@ -16,7 +16,7 @@
  *
  * Render it as the last child of the screen frame, so its siblings are the screen and Tab_Bar.
  */
-import { useIsFocused } from 'expo-router';
+import { useScreenFocused } from '@/components/frame/screenFocus';
 import { memo, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, type HostInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -68,7 +68,7 @@ export const BottomSheet = memo(function BottomSheet({
 }: BottomSheetProps) {
   const tokens = useTokens();
   const calm = useMotionPolicy();
-  const focused = useIsFocused();
+  const focused = useScreenFocused();
   const insets = useSafeAreaInsets();
   const keyboard = useKeyboardHeight(calm);
   const { visible, slide, onLayout } = useSheetMotion(open, calm);

@@ -11,7 +11,7 @@
  *   announced, until the next press or until the holder closes (10.8, 10.11).
  * - Armed and the error line reset when the screen loses focus or `open` turns false (10.4).
  */
-import { useIsFocused } from 'expo-router';
+import { useScreenFocused } from '@/components/frame/screenFocus';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
@@ -59,7 +59,7 @@ export function useDoneAction(options: DoneActionOptions): DoneAction {
   const confirm = options.confirm === true;
   const confirmLabel = options.confirm === true ? options.confirmLabel : undefined;
   const t = useCopy();
-  const shown = useIsFocused() && open;
+  const shown = useScreenFocused() && open;
 
   const [state, setState] = useState<DoneState>(DONE_IDLE);
   const current = useRef<DoneState>(DONE_IDLE);

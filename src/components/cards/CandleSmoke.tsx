@@ -11,7 +11,7 @@
  * The blur is an SVG Gaussian blur of the puff. One clock drives the three puffs, a third of a cycle
  * apart. The puffs show only while the screen is in focus and the Motion_Policy is off.
  */
-import { useIsFocused } from 'expo-router';
+import { useScreenFocused } from '@/components/frame/screenFocus';
 import { memo, useId } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
@@ -89,7 +89,7 @@ export interface CandleSmokeProps {
 export const CandleSmoke = memo(function CandleSmoke({ waxHeight }: CandleSmokeProps) {
   const { size, colour } = useTokens();
   const calm = useMotionPolicy();
-  const focused = useIsFocused();
+  const focused = useScreenFocused();
   const live = focused && !calm;
   const clock = useLoop({ active: live, duration: SMOKE_MS });
 

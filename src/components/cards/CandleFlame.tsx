@@ -11,7 +11,7 @@
  * off; under the Motion_Policy the flame stands upright at scale 1. While its `CandleGutter` box
  * gutters it (68.6), the flame plays `gutter` (0.18 s, alternating) in place of `flick`.
  */
-import { useIsFocused } from 'expo-router';
+import { useScreenFocused } from '@/components/frame/screenFocus';
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -33,7 +33,7 @@ const FLAME_RADIUS_Y: RadiusPercents = [62, 62, 38, 38];
 export const CandleFlame = memo(function CandleFlame({ bottom }: { readonly bottom: number }) {
   const { size, shadow, gradient } = useTokens();
   const calm = useMotionPolicy();
-  const focused = useIsFocused();
+  const focused = useScreenFocused();
   const gutter = useCandleGutter() && !calm;
   // gutter: `gutter .18s linear infinite alternate`; flick: `flick 3.2s ease-in-out infinite`
   const phase = useLoop({ active: !calm && focused, duration: gutter ? GUTTER_MS : FLICK_MS, reverse: gutter });

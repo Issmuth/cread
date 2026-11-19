@@ -19,6 +19,11 @@ jest.mock('expo-clipboard', () => require('./jest/mocks/deviceModules').createCl
 jest.mock('expo-sqlite/kv-store', () => require('./jest/mocks/kvStore').createKvStoreModule());
 jest.mock('react-native-reanimated', () => require('./jest/mocks/reanimated').createReanimatedModule());
 
+// Screen frames draw their contents and spooky layers in their first render (`useArrival` stages
+// them over frames in the app; `requestAnimationFrame` is real here, outside `act`).
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+require('./src/components/frame/arrivalStaging').setStagedArrival(false);
+
 // Fake only `Date`, so `new Date()` and `Date.now()` return the Demo_Date until a
 // test moves the clock with `jest.setSystemTime`.
 jest.useFakeTimers({

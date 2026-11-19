@@ -13,7 +13,7 @@
  * farthest-corner distance (71.6). The eye blinks at the end of each 7 s cycle while its screen is in
  * focus and the Motion_Policy is off; under the Motion_Policy it neither blinks nor glances.
  */
-import { useIsFocused } from 'expo-router';
+import { useScreenFocused } from '@/components/frame/screenFocus';
 import { memo, useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
@@ -72,7 +72,7 @@ export interface EyeThumbProps {
 
 export const EyeThumb = memo(function EyeThumb({ look, checked, fade, trackRef }: EyeThumbProps) {
   const calm = useMotionPolicy();
-  const focused = useIsFocused();
+  const focused = useScreenFocused();
   const appActive = useAppActive();
   const awake = checked && focused && appActive && !calm;
   useEyeGlances(awake);
