@@ -4,8 +4,8 @@
  *
  *   if (changing) return;
  *   if (still()) return apply();
- *   changing = true; ...veil...; if (to) setTimeout(() => bats(6), 220);
- *   setTimeout(() => { apply(); changing = false; veil off; setTimeout(remove veil, 800); }, to ? 640 : 330);
+ *   changing = true; ...veil...;
+ *   setTimeout(() => { apply(); changing = false; veil off; if (to) bats(6); setTimeout(remove veil, 800); }, to ? 640 : 330);
  *
  * and the Room_Screen cards' `if (to === active) return` (4.11). The controller owns the timers and
  * a snapshot of what the overlay draws (veils and bat flocks); `ThemeTransitionOverlay` renders it
@@ -14,7 +14,6 @@
 import {
   APPLY_AT_MS,
   BAT_COUNT,
-  BATS_AT_MS,
   batFlights,
   transitionKind,
   VEIL_REMOVE_AFTER_APPLY_MS,
@@ -71,6 +70,8 @@ export interface ThemeTransitionDeps {
   readonly activeTheme: () => ThemeName;
   readonly apply: (name: ThemeName) => void;
   readonly schedule: (run: () => void, ms: number) => void;
+  /** Runs `run` once what was just rendered is on the screen. */
+  readonly afterDrawn: (run: () => void) => void;
   readonly random: () => number;
 }
 
@@ -125,13 +126,19 @@ export function createThemeTransitionController(deps: ThemeTransitionDeps): Them
       const kind = transitionKind(target);
       const veilId = nextId++;
       publish({ ...state, changing: true, veils: [...state.veils, { id: veilId, kind, phase: 'in' }] });
-      if (kind === 'nightfall') deps.schedule(() => spawnBats(width, height), BATS_AT_MS);
       deps.schedule(() => {
         deps.apply(target);
-        publish({ ...setVeilPhase(veilId, 'out'), changing: false });
-        deps.schedule(() => {
-          publish({ ...state, veils: state.veils.filter((v) => v.id !== veilId) });
-        }, VEIL_REMOVE_AFTER_APPLY_MS);
+        // Drawing every screen in the new theme can hold the phone for a few seconds. Lifting the veil
+        // and starting the bats and their timers once it is drawn, and not at the apply, keeps that
+        // from eating the fade (the veil vanished at once) and the bats' crossing (they flew, unseen,
+        // over the black veil).
+        deps.afterDrawn(() => {
+          publish({ ...setVeilPhase(veilId, 'out'), changing: false });
+          if (kind === 'nightfall') spawnBats(width, height);
+          deps.schedule(() => {
+            publish({ ...state, veils: state.veils.filter((v) => v.id !== veilId) });
+          }, VEIL_REMOVE_AFTER_APPLY_MS);
+        });
       }, APPLY_AT_MS[kind]);
       return 'started';
     },
@@ -153,6 +160,11 @@ export const themeTransition: ThemeTransitionController = createThemeTransitionC
   },
   schedule: (run, ms) => {
     setTimeout(run, ms);
+  },
+  // React renders the theme in a microtask after `apply`; a frame callback comes once the UI thread
+  // is free again, and the second once the frame with the new theme has been drawn.
+  afterDrawn: (run) => {
+    requestAnimationFrame(() => requestAnimationFrame(run));
   },
   random: Math.random,
 });

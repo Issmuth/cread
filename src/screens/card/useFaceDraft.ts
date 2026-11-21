@@ -5,7 +5,8 @@
  * photo becomes the Kept_Photo at once and "take it off" deletes it at once (22.7, 22.13). In
  * Edit_Mode both wait for "Save my card", so leaving by Back keeps the photo on the device and the
  * User's face everywhere as they were (26.7). `commit()` applies what waits and returns the face to
- * store; the save calls it after the Repository_Layer has taken the card.
+ * store; the save calls it after the Repository_Layer has taken the card. The photo is picked through
+ * the system's square crop, and whether it is toned after dark waits for the save too.
  */
 import { useCallback, useRef, useState } from 'react';
 
@@ -25,6 +26,9 @@ export interface FaceDraft {
   readonly upload: () => Promise<UploadOutcome>;
   /** "take it off" (22.13). */
   readonly takeOff: () => void;
+  /** Whether the photo is toned after dark. */
+  readonly toned: boolean;
+  readonly setToned: (toned: boolean) => void;
   readonly commit: () => Promise<Face>;
 }
 
@@ -40,6 +44,7 @@ export function startingFace(saved: Face | FaceChoice | null, photo: string | nu
 export function useFaceDraft(editing: boolean, saved: Face | FaceChoice | null): FaceDraft {
   const [photo, setPhoto] = useState<string | null>(() => useUiStore.getState().keptPhotoPath);
   const [choice, setChoice] = useState<FaceChoice>(() => startingFace(saved, useUiStore.getState().keptPhotoPath));
+  const [toned, setToned] = useState(() => useUiStore.getState().keptPhotoToned);
   const picking = useRef(false);
 
   const chooseColour = useCallback((colour: FaceColourName) => setChoice({ kind: 'colour', colour }), []);
@@ -52,7 +57,7 @@ export function useFaceDraft(editing: boolean, saved: Face | FaceChoice | null):
     if (picking.current) return 'cancelled';
     picking.current = true;
     try {
-      const picked = await pickPhoto();
+      const picked = await pickPhoto({ square: true });
       if (picked.kind === 'cancelled') return 'cancelled';
       if (picked.kind !== 'ok') return 'failed';
       const crop = await cropToSquare192(picked.picture.uri);
@@ -78,6 +83,7 @@ export function useFaceDraft(editing: boolean, saved: Face | FaceChoice | null):
   }, [editing]);
 
   const commit = useCallback(async (): Promise<Face> => {
+    useUiStore.getState().update({ keptPhotoToned: toned });
     let path = photo;
     if (photo !== useUiStore.getState().keptPhotoPath) {
       if (photo === null) deleteKeptPhoto();
@@ -90,7 +96,7 @@ export function useFaceDraft(editing: boolean, saved: Face | FaceChoice | null):
     }
     if (choice.kind === 'photo' && path !== null) return { kind: 'photo', path };
     return { kind: 'colour', colour: choice.kind === 'colour' ? choice.colour : 'coal' };
-  }, [photo, choice]);
+  }, [photo, choice, toned]);
 
-  return { choice, photo, chooseColour, upload, takeOff, commit };
+  return { choice, photo, chooseColour, upload, takeOff, toned, setToned, commit };
 }

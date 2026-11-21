@@ -10,6 +10,9 @@ export interface Session {
 /** The simulated sign-in providers of the Sign_Up_Screen (21.5). */
 export type AuthProvider = 'google' | 'apple';
 
+/** The screen a provider sign-in starts from: signing up starts onboarding, logging in returns a reader. */
+export type ProviderEntry = 'signUp' | 'logIn';
+
 /** "Save changes" on the Account_Screen; `newPassword` only when the field is not empty (65.2). */
 export interface AccountUpdate {
   email: string;

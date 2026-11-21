@@ -37,6 +37,9 @@ export const setup = defineCopy({
   'card.faceHintOn': { day: 'Your photo is on the card. Tap it again to change it, or ' },
   'card.faceHintTakeOff': { day: 'take it off' },
   'card.faceHintOnEnd': { day: '.' },
+  // The tone switch under the face hint while the photo is the face (UI review, screen 04)
+  'card.photoTone': { day: 'Tone my photo after dark', spooky: 'Tone my photo' },
+  'card.photoToneDetail': { day: 'Sepia, like an old print.' },
   'card.submit': { day: 'Stamp my card' }, // index.html:115
   'card.save': { day: 'Save my card' }, // app.js:841
 

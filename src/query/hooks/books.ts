@@ -41,6 +41,10 @@ export function useFirstBookOptions(variant: ContentVariant, options?: Opts<Cata
   return useRepoQuery(keys.catalogue.firstBookOptions(variant), (r) => r.catalogue.firstBookOptions(variant), options);
 }
 
+export function useFeatured(variant: ContentVariant, options?: Opts<CatalogueBook[]>) {
+  return useRepoQuery(keys.catalogue.featured(variant), (r) => r.catalogue.featured(variant), options);
+}
+
 export function useDrawer(id: DrawerId, variant: ContentVariant, options?: Opts<IndexCard[]>) {
   return useRepoQuery(keys.catalogue.drawer(id, variant), (r) => r.catalogue.drawer(id, variant), options);
 }

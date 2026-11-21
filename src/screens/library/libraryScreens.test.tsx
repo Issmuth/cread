@@ -62,6 +62,12 @@ async function settle() {
   });
 }
 
+/** Switches the Library_Screen to its Explore tab. */
+async function explore() {
+  await fireEvent.press(await screen.findByText('Explore', ALL));
+  await settle();
+}
+
 async function open(url: string) {
   const view = await renderRouter(tree, { initialUrl: url });
   await settle();
@@ -85,9 +91,13 @@ describe('Library_Screen (31)', () => {
     expect(screen.getByText('Finished · 5', ALL)).toBeTruthy();
     expect(screen.getByText('Up next · 9', ALL)).toBeTruthy();
     expect(screen.getByText(/^On paper · \d+$/, ALL)).toBeTruthy();
-    expect(screen.getByText('6 drawers', ALL)).toBeTruthy();
     expect(screen.getByLabelText('Crime and Punishment, 26 percent read')).toBeTruthy();
+    // The catalogue is on the Explore tab, not beside the User's shelves.
+    expect(screen.queryByText('6 drawers', ALL)).toBeNull();
+    await explore();
+    expect(screen.getByText('6 drawers', ALL)).toBeTruthy();
     expect(screen.getByText('Short reads', ALL)).toBeTruthy();
+    expect(screen.queryByTestId('library-bookcase', ALL)).toBeNull();
   });
 
   it('shows the night Up next shelf and wordings after dark (5.6)', async () => {
@@ -95,9 +105,10 @@ describe('Library_Screen (31)', () => {
     await open('/library');
     expect(await screen.findByText('Waiting · 10', ALL)).toBeTruthy();
     expect(screen.getByText('Laid to rest · 5', ALL)).toBeTruthy();
-    expect(screen.getByText('Ghost stories', ALL)).toBeTruthy();
     expect(screen.getByTestId('spine-frankenstein', ALL)).toBeTruthy();
     expect(screen.queryByTestId('spine-janeeyre', ALL)).toBeNull();
+    await explore();
+    expect(screen.getByText('Ghost stories', ALL)).toBeTruthy();
   });
 
   it('opens the Reader for the current book and the Book_Screen for another (31.4, 31.5)', async () => {
@@ -115,8 +126,23 @@ describe('Library_Screen (31)', () => {
     expect(await screen.findByText('Up next', ALL)).toBeTruthy();
   });
 
+  it('shows the featured covers on Explore, and its plate opens the whole shelf', async () => {
+    const view = await open('/library');
+    await explore();
+    expect(await screen.findByText('Featured · 10', ALL)).toBeTruthy();
+    expect(screen.getByLabelText('The Great Gatsby, F. Scott Fitzgerald')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('plate-featured', ALL));
+    await settle();
+    expect(view.getPathnameWithParams()).toBe('/shelf?shelf=featured');
+    expect(await screen.findByText('Picked by the Cread librarians.', ALL)).toBeTruthy();
+    expect(screen.getByText('10 books, the newest first.', ALL)).toBeTruthy();
+    expect(screen.queryByTestId('shelf-add', ALL)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Covers', selected: true })).toBeTruthy();
+  });
+
   it('opens the Drawer_Screen on a submitted search', async () => {
     const view = await open('/library');
+    await explore();
     const field = await screen.findByLabelText('Search books');
     await fireEvent.changeText(field, '  poe ');
     await fireEvent(field, 'submitEditing');

@@ -8,6 +8,7 @@ import type {
   NameCheckResult,
   NotificationSettings,
   PrivacySettings,
+  ProviderEntry,
   ReaderCard,
   ReaderCardUpdate,
   Session,
@@ -36,7 +37,9 @@ export function useLogInMutation() {
 }
 
 export function useSignInWithProviderMutation() {
-  return useRepoMutation('auth.signInWithProvider', (r, provider: AuthProvider) => r.auth.signInWithProvider(provider));
+  return useRepoMutation('auth.signInWithProvider', (r, v: { provider: AuthProvider; from: ProviderEntry }) =>
+    r.auth.signInWithProvider(v.provider, v.from),
+  );
 }
 
 export function useRequestPasswordResetMutation() {

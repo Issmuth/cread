@@ -71,6 +71,9 @@ export const nightWordings = defineCopy({
 
   // Shelf_Screen (#shelf)
   'shelf.title': { day: 'Finished', spooky: 'Laid to rest' }, // index.html:484
+  // The Explore tab's featured shelf and its Shelf_Screen (UI review, screen 15)
+  'library.featuredPlate': { day: 'Featured · {n}', spooky: 'Unearthed · {n}' },
+  'shelf.featuredTitle': { day: 'Featured', spooky: 'Unearthed' },
 
   // Drawer_Screen (#drawer), Short reads
   'drawer.shortReadsLead': {

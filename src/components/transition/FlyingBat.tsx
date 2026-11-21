@@ -11,6 +11,7 @@
  * in the bat's own space, so the bob scales with it. The wings' paths are rebuilt from the flock's
  * flap value in a worklet; the bob and flap values are shared by the flock (see `BatFlock`).
  * `filter: blur()` becomes an SVG Gaussian blur over the whole bat, in the same unscaled space.
+ * `.fbat path` gives the bat its near-black fill and the moonlit edge that shows it against the veil.
  */
 import { memo, useEffect, useId } from 'react';
 import { StyleSheet } from 'react-native';
@@ -27,6 +28,7 @@ import Animated, {
 import Svg, { Defs, FeGaussianBlur, Filter, G, Path } from 'react-native-svg';
 
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
+import { useTokens } from '@/theme/ThemeProvider';
 import { ART } from '@/components/vector/generated/art';
 import {
   BAT_BOB_Y,
@@ -63,6 +65,7 @@ export interface FlyingBatProps {
 
 export const FlyingBat = memo(function FlyingBat({ flight, flap, bob, testID }: FlyingBatProps) {
   const filterId = `fbat${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const tokens = useTokens();
   const t = useSharedValue(0);
   const { x0, y0, x1, y1, scale, durationMs, delayMs } = flight;
 
@@ -95,7 +98,12 @@ export const FlyingBat = memo(function FlyingBat({ flight, flap, bob, testID }: 
               </Filter>
             </Defs>
           ) : null}
-          <G filter={flight.blur > 0 ? `url(#${filterId})` : undefined}>
+          <G
+            filter={flight.blur > 0 ? `url(#${filterId})` : undefined}
+            fill={tokens.colour.fbatPathFill}
+            stroke={tokens.colour.fbatPathStroke}
+            strokeWidth={tokens.size.fbatPathStrokeWidth}
+          >
             <AnimatedPath d={LEFT_D} animatedProps={leftWing} />
             <AnimatedPath d={RIGHT_D} animatedProps={rightWing} />
             <Path d={BODY_D} />

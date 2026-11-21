@@ -63,6 +63,7 @@ export const keys = {
     books: (ids: readonly BookId[]) => ['catalogue', 'books', [...ids]],
     detail: (id: BookId) => ['catalogue', 'detail', id],
     firstBookOptions: (variant: ContentVariant) => ['catalogue', 'firstBookOptions', variant],
+    featured: (variant: ContentVariant) => ['catalogue', 'featured', variant],
     drawer: (id: DrawerId, variant: ContentVariant) => ['catalogue', 'drawer', id, variant],
     search: (query: string) => ['catalogue', 'search', query],
     bestMatch: (query: string) => ['catalogue', 'bestMatch', query],

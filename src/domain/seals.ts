@@ -3,7 +3,8 @@ import type { IconRef } from './common';
 import type { SealId } from './ids';
 
 /** The wax colour of a pressed seal (`.seal`, `.seal.gold`, `.seal.moss`). */
-export type SealTone = 'red' | 'gold' | 'moss';
+/** The wax a seal presses in: the three baked tones, then the ones drawn from them (UI review, screen 49). */
+export type SealTone = 'red' | 'gold' | 'moss' | 'navy' | 'plum' | 'teal' | 'silver' | 'ebony' | 'ivory';
 
 /** The six families of the Seals_Screen, in screen order (62.1). */
 export type SealFamily = 'streak' | 'books' | 'races' | 'club' | 'words' | 'exchange';

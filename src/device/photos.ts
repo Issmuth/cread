@@ -47,13 +47,22 @@ function toResult(result: ImagePicker.ImagePickerResult): PictureResult {
   return { kind: 'ok', picture: { uri: asset.uri, width: asset.width, height: asset.height } };
 }
 
+export interface PickOptions {
+  /**
+   * Let the User frame the picture in the system's square crop before it comes back (the face photo).
+   * The crop is the User's own framing, so the pixels kept are the ones they chose.
+   */
+  readonly square?: boolean;
+}
+
 /**
  * Opens the system photo picker. The system picker needs no library permission, so none is asked;
  * a picker that cannot open reports `failed`.
  */
-export async function pickPhoto(): Promise<PictureResult> {
+export async function pickPhoto({ square = false }: PickOptions = {}): Promise<PictureResult> {
+  const options: ImagePicker.ImagePickerOptions = square ? { ...OPTIONS, allowsEditing: true, aspect: [1, 1] } : OPTIONS;
   try {
-    return toResult(await ImagePicker.launchImageLibraryAsync(OPTIONS));
+    return toResult(await ImagePicker.launchImageLibraryAsync(options));
   } catch (error) {
     return failed(error);
   }

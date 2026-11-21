@@ -44,6 +44,16 @@ export const UP_NEXT: Readonly<Record<ContentVariant, readonly CatalogueKey[]>> 
   night: ['dracula', 'frankenstein', 'usher', 'carmilla', 'vampyre', 'kinginyellow', 'phantom', 'beetle', 'sevenstars', 'otranto'],
 };
 
+/**
+ * Cread's featured shelf on the Library_Screen's Explore tab, newest pick last (UI review, screen 15):
+ * catalogue books with covers that are on none of the User's seeded shelves, classics by day and the
+ * gothic and horror ones after dark.
+ */
+export const FEATURED: Readonly<Record<ContentVariant, readonly CatalogueKey[]>> = {
+  day: ['annakarenina', 'gatsby', 'eightydays', 'callwild', 'northanger', 'junglebook', 'moonstone', 'peterpan', 'oz', 'kidnapped'],
+  night: ['hound', 'invisible', 'moreau', 'heartdark', 'womanwhite', 'moonstone', 'amontillado', 'reddeath', 'dubliners', 'northanger'],
+};
+
 /** design/index.html lines 217-226. */
 export const FIRST_BOOKS: Readonly<Record<ContentVariant, readonly CatalogueKey[]>> = {
   day: ['happyprince', 'ripvanwinkle', 'peterrabbit'],

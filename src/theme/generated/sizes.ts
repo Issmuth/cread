@@ -1373,7 +1373,8 @@ export type SizeKey =
   | 'nightfallBottom'
   | 'nightfallLeft'
   | 'fbatTop'
-  | 'fbatLeft';
+  | 'fbatLeft'
+  | 'fbatPathStrokeWidth';
 
 /** Day_Theme values (`:root`). */
 export const DAY_SIZES: Readonly<Record<SizeKey, number>> = {
@@ -2749,6 +2750,7 @@ export const DAY_SIZES: Readonly<Record<SizeKey, number>> = {
   nightfallLeft: 0, // .nightfall
   fbatTop: 0, // .fbat
   fbatLeft: 0, // .fbat
+  fbatPathStrokeWidth: 1.1, // .fbat path
 };
 
 /** Spooky_Theme values that differ from the Day_Theme (`html.spooky`, `.spooky` rules, spooky.css). */

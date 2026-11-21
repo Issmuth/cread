@@ -10,7 +10,8 @@
  *
  * The face colours are the Face picker's `--fc` values, as tokens. The Photo_Face draws the Kept_Photo
  * (the `ui` store's file) scaled to cover the circle; with no Kept_Photo it draws Coal, the choice
- * "take it off" falls back to (22.13).
+ * "take it off" falls back to (22.13). After dark the photo is toned unless the User turned the tone
+ * off on the Card_Screen (the `ui` store's `keptPhotoToned`).
  */
 import { memo } from 'react';
 import { Image, StyleSheet, View, type FilterFunction, type StyleProp, type ViewStyle } from 'react-native';
@@ -44,18 +45,21 @@ export interface FaceProps {
   readonly size: number;
   /** Overrides the Kept_Photo file (e.g. the Card_Screen preview of a photo just taken). */
   readonly photoUri?: string | null;
+  /** Overrides whether the photo is toned after dark (the Card_Screen preview of an unsaved choice). */
+  readonly toned?: boolean;
   readonly style?: StyleProp<ViewStyle>;
   readonly testID?: string;
 }
 
-export const Face = memo(function Face({ choice, size, photoUri, style, testID }: FaceProps) {
+export const Face = memo(function Face({ choice, size, photoUri, toned, style, testID }: FaceProps) {
   const { name, tokens } = useTheme();
   const kept = useUiStore((s) => s.keptPhotoPath);
+  const keptToned = useUiStore((s) => s.keptPhotoToned);
   const uri = photoUri === undefined ? kept : photoUri;
   const circle: ViewStyle = { width: size, height: size, borderRadius: size / 2 };
 
   if (choice.kind === 'photo' && uri !== null) {
-    const spooky = name === 'spooky';
+    const spooky = name === 'spooky' && (toned ?? keptToned);
     return (
       <View
         {...HIDDEN_FROM_SCREEN_READERS}

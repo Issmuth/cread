@@ -7,25 +7,39 @@
  * "Email or password is wrong." under the Password field until either field changes or "Log in" is
  * pressed again (21.8); any other failure shows the error line under "Log in" (17.8). "Reset my
  * password" and "Email me a sign-in link" are Done_Controls, available only with a
- * Valid_Email_Address in the Email field (21.9, 21.10, 21.12).
+ * Valid_Email_Address in the Email field (21.9, 21.10, 21.12). "Continue with Google" and "Continue
+ * with Apple", as on the Sign_Up_Screen, sign in through the simulated provider whatever the fields
+ * hold and open the Today_Screen with the Navigation_History cleared, or the Card_Screen when the
+ * account still has onboarding to do; a failure shows the error line under the pressed button.
  */
 import { useCallback, useState } from 'react';
 
 import { Button, DoneButton, FieldHint, OrDivider, PasswordField, TextLink, useDoneAction } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { errorCopy, useCopy } from '@/copy';
+import type { AuthProvider } from '@/domain';
 import { MAX_PASSWORD_LENGTH } from '@/engines/authForm';
 import { isValidEmail } from '@/engines/format';
 import { useOpen, useOpenWithClearedHistory } from '@/navigation';
-import { useLogInMutation, useRequestPasswordResetMutation, useRequestSignInLinkMutation } from '@/query';
+import {
+  useLogInMutation,
+  useRequestPasswordResetMutation,
+  useRequestSignInLinkMutation,
+  useSignInWithProviderMutation,
+} from '@/query';
 import { EmailField } from '@/screens/start/EmailField';
 import { Foot } from '@/screens/start/Foot';
 import { ObHead } from '@/screens/start/ObHead';
 import { useSessionSubmit, type SubmitFailure } from '@/screens/start/useSessionSubmit';
+import { useSessionStore } from '@/state/session';
+
+type LogInControl = 'logIn' | AuthProvider;
 
 /** index.html:81 `style="justify-items:start;margin-top:4px"`; index.html:82 `style="margin-top:8px"`. */
 const RESET_MARGIN_TOP = 4;
 const LOG_IN_MARGIN_TOP = 8;
+/** The gap between stacked ghost buttons, as on the Sign_Up_Screen (index.html:65 `style="margin-top:10px"`). */
+const GHOST_MARGIN_TOP = 10;
 
 export function LogInScreen() {
   const t = useCopy();
@@ -34,15 +48,21 @@ export function LogInScreen() {
   const logIn = useLogInMutation();
   const reset = useRequestPasswordResetMutation();
   const link = useRequestSignInLinkMutation();
+  const provider = useSignInWithProviderMutation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const emailValid = isValidEmail(email);
   const address = email.trim();
 
-  const describe = useCallback((f: SubmitFailure<'logIn'>) => t(errorCopy(f.code, 'logIn')), [t]);
-  const { submit, failure, clear } = useSessionSubmit<'logIn'>(describe);
-  const rejected = failure?.code === 'invalid_input';
+  const describe = useCallback(
+    (f: SubmitFailure<LogInControl>) => t(errorCopy(f.code, f.where === 'logIn' ? 'logIn' : 'action')),
+    [t],
+  );
+  const { submit, failure, clear } = useSessionSubmit<LogInControl>(describe);
+  const rejected = failure?.where === 'logIn' && failure.code === 'invalid_input';
   const failureText = failure === null ? undefined : describe(failure);
+  const errorUnder = (where: LogInControl) =>
+    failure !== null && failure.where === where && !rejected ? <FieldHint text={describe(failure)} tone="bad" /> : null;
 
   const onEmail = useCallback(
     (text: string) => {
@@ -65,6 +85,10 @@ export function LogInScreen() {
     run: () => reset.mutateAsync(address),
   });
   const onLogIn = () => submit('logIn', () => logIn.mutateAsync({ email, password }), () => openCleared('today'));
+  // The session is in the Local_Store by the time `next` runs (useSessionSubmit).
+  const afterProvider = () => (useSessionStore.getState().onboardingDone ? openCleared('today') : open('card'));
+  const withProvider = (p: AuthProvider) => () =>
+    submit(p, () => provider.mutateAsync({ provider: p, from: 'logIn' }), afterProvider);
 
   return (
     <CreadScreen testID="screen-login" layout="onboarding" spooky="login">
@@ -102,8 +126,18 @@ export function LogInScreen() {
         onPress={onLogIn}
         style={{ marginTop: LOG_IN_MARGIN_TOP }}
       />
-      {failureText !== undefined && !rejected ? <FieldHint text={failureText} tone="bad" /> : null}
+      {errorUnder('logIn')}
       <OrDivider text={t('start.or')} />
+      <Button testID="login-google" variant="ghost" label={t('signUp.google')} onPress={withProvider('google')} />
+      {errorUnder('google')}
+      <Button
+        testID="login-apple"
+        variant="ghost"
+        label={t('signUp.apple')}
+        onPress={withProvider('apple')}
+        style={{ marginTop: GHOST_MARGIN_TOP }}
+      />
+      {errorUnder('apple')}
       <DoneButton
         testID="login-link"
         variant="ghost"
@@ -111,6 +145,7 @@ export function LogInScreen() {
         doneLabel={t('logIn.linkDone')}
         run={() => link.mutateAsync(address)}
         unavailable={!emailValid}
+        style={{ marginTop: GHOST_MARGIN_TOP }}
       />
       <Foot>
         <TextLink testID="login-signup" label={t('logIn.createCard')} onPress={() => open('signup')} accessibilityRole="link" />

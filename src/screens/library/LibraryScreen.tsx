@@ -1,16 +1,17 @@
 /**
- * Library_Screen (15, `#library`, Requirement 31): the title, the catalogue search, the bookcase of
- * Reading, Finished and Up next, the paper bookcase and the catalogue cabinet (mounted just after
- * the rest, `Deferred`), over the Tab_Bar.
- * A non-empty search opens the Drawer_Screen on what was typed (31.8, app.js:549-553).
+ * Library_Screen (15, `#library`, Requirement 31), over the Tab_Bar: the title and two tabs, so it is
+ * plain which books are the User's and which are Cread's (UI review, screen 15).
+ * - My shelf: the bookcase of Reading, Finished and Up next, and the paper bookcase (mounted just
+ *   after the rest, `Deferred`).
+ * - Explore: the catalogue search and cabinet (`CatalogueBlock`).
+ * The screen opens on My shelf and keeps the chosen tab while it stays in the Navigation_History.
  */
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
-import { SearchField } from '@/components/controls';
+import { Segmented, type SegmentOption } from '@/components/controls';
 import { CreadScreen, Deferred } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { useCopy } from '@/copy';
-import { useOpen } from '@/navigation';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -18,15 +19,19 @@ import { CatalogueBlock } from './CatalogueBlock';
 import { LibraryBookcase } from './LibraryBookcase';
 import { PaperBookcase } from './PaperBookcase';
 
+type LibraryTab = 'mine' | 'explore';
+
 export function LibraryScreen() {
   const t = useCopy();
   const s = useTokens().size;
-  const open = useOpen();
-  const [query, setQuery] = useState('');
-  const search = () => {
-    const q = query.trim();
-    if (q !== '') open('drawer', { q });
-  };
+  const [tab, setTab] = useState<LibraryTab>('mine');
+  const tabs = useMemo<SegmentOption<LibraryTab>[]>(
+    () => [
+      { value: 'mine', label: t('library.tabMine') },
+      { value: 'explore', label: t('library.tabExplore') },
+    ],
+    [t],
+  );
   return (
     <CreadScreen testID="screen-library" layout="tabs" spooky="library" bar={<RouteTabBar current="library" />}>
       <ThemedText
@@ -36,20 +41,26 @@ export function LibraryScreen() {
       >
         {t('library.title')}
       </ThemedText>
-      <SearchField
-        value={query}
-        onChangeText={setQuery}
-        onSubmitEditing={search}
-        placeholder={t('library.searchPlaceholder')}
-        accessibilityLabel={t('library.searchLabel')}
-        testID="library-search"
+      <Segmented
+        options={tabs}
+        value={tab}
+        onChange={setTab}
+        accessibilityLabel={t('library.tabs')}
+        // the gap the search field kept above the bookcase (.search margin-bottom)
+        style={{ marginBottom: s.searchMarginBottom }}
+        testID="library-tabs"
       />
-      <LibraryBookcase />
-      {/* below the fold: mounted once the bookcase is on view */}
-      <Deferred placeholderHeight={s.nicheShortHeight + s.nicheNextLedgeHeight}>
-        <PaperBookcase />
+      {tab === 'mine' ? (
+        <>
+          <LibraryBookcase />
+          {/* below the fold: mounted once the bookcase is on view */}
+          <Deferred placeholderHeight={s.nicheShortHeight + s.nicheNextLedgeHeight}>
+            <PaperBookcase />
+          </Deferred>
+        </>
+      ) : (
         <CatalogueBlock />
-      </Deferred>
+      )}
     </CreadScreen>
   );
 }

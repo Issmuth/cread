@@ -6,13 +6,15 @@
  *                  box-shadow:0 0 22px 8px rgba(226,112,47,.5),0 0 70px 26px rgba(226,112,47,.22);
  *                  transform-origin:50% 100%;animation:flick 3.2s ease-in-out infinite}
  *
- * The body is an SVG egg with the exact elliptical corners; the glow is the shadow token on a view of
- * the same box. The flick runs on the UI thread while the screen is focused and the Motion_Policy is
+ * The body is an SVG egg with the exact elliptical corners. The glow is the shadow token on a capsule
+ * GLOW_INSET pt inside the flame's box, its spread widened by as much: an outer shadow leaves its own
+ * box unpainted, and a box with the egg's corners averaged to circles stood out past the egg at its
+ * shoulders, a sliver of neither flame nor glow that showed the dark behind the candle. The flick runs on the UI thread while the screen is focused and the Motion_Policy is
  * off; under the Motion_Policy the flame stands upright at scale 1. While its `CandleGutter` box
  * gutters it (68.6), the flame plays `gutter` (0.18 s, alternating) in place of `flick`.
  */
 import { useScreenFocused } from '@/components/frame/screenFocus';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
@@ -29,6 +31,8 @@ import { RadialPaint } from './RadialPaint';
 /** `border-radius:50%/62% 62% 38% 38%`. */
 const FLAME_RADIUS_X: RadiusPercents = [50, 50, 50, 50];
 const FLAME_RADIUS_Y: RadiusPercents = [62, 62, 38, 38];
+/** How far inside the flame's box the glow's capsule sits; it then lies within the egg everywhere. */
+const GLOW_INSET = 2;
 
 export const CandleFlame = memo(function CandleFlame({ bottom }: { readonly bottom: number }) {
   const { size, shadow, gradient } = useTokens();
@@ -40,6 +44,10 @@ export const CandleFlame = memo(function CandleFlame({ bottom }: { readonly bott
   const w = size.candleFlameWidth;
   const h = size.candleFlameHeight;
   const corners = cornerRadii(w, h, FLAME_RADIUS_X, FLAME_RADIUS_Y);
+  const glow = useMemo(
+    () => shadow.candleFlame.map((l) => ({ ...l, spreadDistance: Number(l.spreadDistance ?? 0) + GLOW_INSET })),
+    [shadow.candleFlame],
+  );
 
   const flick = useAnimatedStyle(() => {
     if (gutter && !calm) {
@@ -57,16 +65,15 @@ export const CandleFlame = memo(function CandleFlame({ bottom }: { readonly bott
       style={[styles.flame, { bottom, width: w, height: h, marginLeft: size.candleFlameMarginLeft }, flick]}
     >
       <View
-        style={[
-          StyleSheet.absoluteFill,
-          {
-            borderTopLeftRadius: (corners.tl.x + corners.tl.y) / 2,
-            borderTopRightRadius: (corners.tr.x + corners.tr.y) / 2,
-            borderBottomRightRadius: (corners.br.x + corners.br.y) / 2,
-            borderBottomLeftRadius: (corners.bl.x + corners.bl.y) / 2,
-            boxShadow: [...shadow.candleFlame],
-          },
-        ]}
+        style={{
+          position: 'absolute',
+          top: GLOW_INSET,
+          right: GLOW_INSET,
+          bottom: GLOW_INSET,
+          left: GLOW_INSET,
+          borderRadius: w / 2 - GLOW_INSET,
+          boxShadow: glow,
+        }}
       />
       <RadialPaint width={w} height={h} d={roundRectPath(w, h, corners)} layers={gradient.candleFlame} />
     </Animated.View>

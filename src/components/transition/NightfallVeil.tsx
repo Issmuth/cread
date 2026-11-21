@@ -8,6 +8,8 @@
  *
  * Opacity runs on the UI thread: to 1 while the phase is `in`, back to 0 once it is `out`, ease-in
  * both ways. The gradient is painted once the veil knows its size; it is transparent until then.
+ * It is painted a point wider and taller than the veil: drawn at the veil's fractional size, the SVG
+ * came up a pixel short and left a line of the old theme along the right edge.
  */
 import { memo, useEffect, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
@@ -40,6 +42,7 @@ export const NightfallVeil = memo(function NightfallVeil({ kind, phase, testID }
     const { width, height } = e.nativeEvent.layout;
     setBox((old) => (old?.width === width && old.height === height ? old : { width, height }));
   };
+  const paint = box === null ? null : { width: Math.ceil(box.width) + 1, height: Math.ceil(box.height) + 1 };
   const inset = {
     top: size.nightfallTop,
     right: size.nightfallRight,
@@ -55,12 +58,12 @@ export const NightfallVeil = memo(function NightfallVeil({ kind, phase, testID }
       onLayout={onLayout}
       style={[styles.veil, inset, fade]}
     >
-      {box !== null ? (
+      {paint !== null ? (
         <View style={StyleSheet.absoluteFill}>
           <RadialPaint
-            width={box.width}
-            height={box.height}
-            d={`M0 0H${box.width}V${box.height}H0Z`}
+            width={paint.width}
+            height={paint.height}
+            d={`M0 0H${paint.width}V${paint.height}H0Z`}
             layers={gradient[kind === 'nightfall' ? 'nightfall' : 'nightfallDawn']}
           />
         </View>

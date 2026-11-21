@@ -23,9 +23,11 @@ export interface ReaderCardPreviewProps {
   readonly name: string;
   readonly choice: FaceChoice;
   readonly photo: string | null;
+  /** Whether the photo is toned after dark, as the User has it now. */
+  readonly toned: boolean;
 }
 
-export const ReaderCardPreview = memo(function ReaderCardPreview({ card, name, choice, photo }: ReaderCardPreviewProps) {
+export const ReaderCardPreview = memo(function ReaderCardPreview({ card, name, choice, photo, toned }: ReaderCardPreviewProps) {
   const t = useCopy();
   const s = useTokens().size;
   return (
@@ -35,7 +37,7 @@ export const ReaderCardPreview = memo(function ReaderCardPreview({ card, name, c
       style={{ marginTop: CARD_MARGIN_TOP, paddingBottom: s.meCardPaddingBottom }}
     >
       <View style={[styles.row, { gap: s.lcRowGap }]}>
-        <Face testID="card-face" choice={choice} photoUri={photo} size={s.avBigWidth} />
+        <Face testID="card-face" choice={choice} photoUri={photo} toned={toned} size={s.avBigWidth} />
         <View style={styles.text}>
           <CardText testID="card-name" textStyle="lcRowB">
             {name === '' ? t('card.noName') : name}

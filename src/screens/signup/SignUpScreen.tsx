@@ -55,7 +55,7 @@ export function SignUpScreen() {
   );
   const toCard = useCallback(() => open('card'), [open]);
   const create = () => submit('create', () => signUp.mutateAsync({ email: email.trim(), password }), toCard);
-  const withProvider = (p: AuthProvider) => () => submit(p, () => provider.mutateAsync(p), toCard);
+  const withProvider = (p: AuthProvider) => () => submit(p, () => provider.mutateAsync({ provider: p, from: 'signUp' }), toCard);
 
   const n = charCount(password);
   const long = passwordLongEnough(password);

@@ -10,6 +10,8 @@ export interface CatalogueRepo {
   getBookDetail(id: BookId): Promise<BookDetail>;
   /** The First_Book_Screen options of the day or night Content_Variant, in screen order (5.6, 5.7). */
   firstBookOptions(variant: ContentVariant): Promise<CatalogueBook[]>;
+  /** Cread's featured books in the Content_Variant, newest pick last (the Explore tab's shelf). */
+  featured(variant: ContentVariant): Promise<CatalogueBook[]>;
   /** A drawer's index cards in the Content_Variant, shortest first (33.1, 33.5, 5.6). */
   drawer(id: DrawerId, variant: ContentVariant): Promise<IndexCard[]>;
   /** Index cards of the Catalogue_Books matching a non-empty query, shortest first (31.8). */

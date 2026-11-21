@@ -42,6 +42,7 @@ function setup() {
       applyTheme(name);
     },
     schedule: clock.schedule,
+    afterDrawn: (run) => clock.schedule(run, 0),
     random: () => 0.5,
   });
   return { clock, applied, controller };
@@ -55,31 +56,29 @@ beforeEach(() => {
 });
 
 describe('theme transition controller (4.4 to 4.7, 4.10, 4.11)', () => {
-  test('nightfall: veil from the press, 6 bats at 220 ms, theme at 640 ms, veil gone 800 ms later', () => {
+  test('nightfall: veil from the press, theme and 6 bats at 640 ms, veil gone 800 ms later', () => {
     const { clock, applied, controller } = setup();
     expect(controller.run('spooky', SCREEN)).toBe('started');
     expect(controller.snapshot()).toMatchObject({ changing: true, veils: [{ kind: 'nightfall', phase: 'in' }], flocks: [] });
 
-    clock.advanceTo(219);
-    expect(controller.snapshot().flocks).toHaveLength(0);
-    clock.advanceTo(220);
-    expect(controller.snapshot().flocks[0].bats).toHaveLength(6);
-
     clock.advanceTo(639);
     expect(applied).toEqual([]);
     expect(useThemeStore.getState().name).toBe('day');
+    expect(controller.snapshot().flocks).toHaveLength(0);
     clock.advanceTo(640);
     expect(applied).toEqual(['spooky']);
+    // The bats set off as the veil starts to lift, so they cross the new theme.
     expect(controller.snapshot()).toMatchObject({ changing: false, veils: [{ phase: 'out' }] });
+    expect(controller.snapshot().flocks[0].bats).toHaveLength(6);
 
     clock.advanceTo(1440);
     expect(controller.snapshot().veils).toHaveLength(0);
 
     // random() = 0.5: every bat waits f(0.35) s and crosses in f(1.75) s, then is removed.
     const { delayMs, durationMs } = controller.snapshot().flocks[0].bats[0].flight;
-    clock.advanceTo(220 + delayMs + durationMs - 1);
+    clock.advanceTo(640 + delayMs + durationMs - 1);
     expect(controller.snapshot().flocks[0].bats).toHaveLength(6);
-    clock.advanceTo(220 + delayMs + durationMs);
+    clock.advanceTo(640 + delayMs + durationMs);
     expect(controller.snapshot().flocks).toHaveLength(0);
   });
 
@@ -153,7 +152,7 @@ describe('ThemeTransitionOverlay and useThemeTransition', () => {
     expect(overlay.props.pointerEvents).toBe('none');
     expect(screen.getByTestId('nightfall-veil-nightfall', { includeHiddenElements: true })).toBeTruthy();
 
-    await act(async () => clock.advanceTo(220));
+    await act(async () => clock.advanceTo(640));
     expect(screen.getAllByTestId('nightfall-bat', { includeHiddenElements: true })).toHaveLength(6);
     expect(screen.queryAllByTestId('nightfall-bat')).toHaveLength(0);
 

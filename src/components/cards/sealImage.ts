@@ -4,7 +4,13 @@
  * Each emblem is baked in the three `WAX` tones, four ragged-edge variants (warp seeds 3, 10, 17, 24)
  * and two sizes (`.seal` 60 pt, `.seal.sm` 46 pt). A grid of seals walks the variants by position,
  * `variantIndex = position mod 4`, as `waxFilter`'s variant loop in app.js does, so neighbours differ.
+ *
+ * The other waxes are drawn from a baked one through a colour filter rather than baked themselves:
+ * each baked tone is about 15 MB of images. The filters keep the wax's own light and relief, and were
+ * chosen against the baked seals for the muted colours real sealing wax comes in.
  */
+import type { FilterFunction } from 'react-native';
+
 import type { SealTone } from '@/domain';
 
 import { SEAL_EMBLEMS, SEAL_IMAGES, type SealEmblem } from './generated/sealImages';
@@ -30,10 +36,32 @@ export function sealVariantIndex(position: number): number {
   return ((p % SEAL_VARIANTS) + SEAL_VARIANTS) % SEAL_VARIANTS;
 }
 
-/** `<emblem>-<tone>-<variant>[-sm]`: the image's base name in assets/seals/. */
+/** The tones the Seal_Image_Set is baked in. */
+export type BakedSealTone = 'red' | 'gold' | 'moss';
+
+export interface SealToneLook {
+  /** The baked images the seal is drawn from. */
+  readonly baked: BakedSealTone;
+  /** The colour filter that turns them to this wax, in order; none for a baked tone. */
+  readonly filter: readonly FilterFunction[];
+}
+
+export const SEAL_TONE_LOOK: Readonly<Record<SealTone, SealToneLook>> = {
+  red: { baked: 'red', filter: [] },
+  gold: { baked: 'gold', filter: [] },
+  moss: { baked: 'moss', filter: [] },
+  navy: { baked: 'red', filter: [{ hueRotate: '215deg' }, { saturate: 0.6 }, { brightness: 0.72 }] },
+  plum: { baked: 'red', filter: [{ hueRotate: '295deg' }, { saturate: 0.5 }, { brightness: 0.7 }] },
+  teal: { baked: 'moss', filter: [{ hueRotate: '55deg' }, { saturate: 0.7 }, { brightness: 0.8 }] },
+  silver: { baked: 'gold', filter: [{ saturate: 0 }] },
+  ebony: { baked: 'red', filter: [{ saturate: 0.12 }, { brightness: 0.42 }] },
+  ivory: { baked: 'gold', filter: [{ saturate: 0.25 }, { brightness: 1.2 }] },
+};
+
+/** `<emblem>-<baked tone>-<variant>[-sm]`: the image's base name in assets/seals/. */
 export function sealImageKey(emblem: SealEmblem, tone: SealTone, variantIndex: number, size: SealSize): string {
   const suffix = size === 'sm' ? '-sm' : '';
-  return `${emblem}-${tone}-${sealVariantIndex(variantIndex)}${suffix}`;
+  return `${emblem}-${SEAL_TONE_LOOK[tone].baked}-${sealVariantIndex(variantIndex)}${suffix}`;
 }
 
 /** The bundled image for a key, or `undefined` when the set has no such image. */

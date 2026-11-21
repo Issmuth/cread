@@ -1,58 +1,48 @@
 /**
- * `NicheEnd`: the end of a finished shelf under the Spooky_Theme (68.5), the bookend holding the row
- * upright and the skull resting on a book lying flat, spooky.css:
+ * `NicheEnd`: the end of a finished shelf under the Spooky_Theme (68.5), using the shelf-skull.png
+ * image asset which shows a skull resting on books with decorative corners.
  *
- *   .skull { flex: none; align-self: flex-end; width: 92px; margin-left: -1px; filter: drop-shadow(4px 2px 4px rgba(0,0,0,.55)) }
- *   .bookend { flex: none; align-self: flex-end; width: 34px; margin-left: 1px; filter: drop-shadow(3px 0 3px rgba(0,0,0,.5)) }
- *
- * The drawings are `BOOKEND` and `SKULL` of spooky.js (Vector_Art). React Native clips a filtered
- * view to its bounds, so each drop shadow is drawn on a wrapper with room round the drawing that a
- * negative margin takes back, leaving the row's layout as the Prototype's.
+ * Replaces the custom SVG-based bookend and skull implementation with a single image asset.
  */
-import { memo, type ReactNode } from 'react';
-import { StyleSheet, View, type DropShadowValue } from 'react-native';
+import { memo } from 'react';
+import { Image, StyleSheet, View } from 'react-native';
 
-import { Bookend, Skull } from '@/components/vector';
 import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
-import { useTokens } from '@/theme/ThemeProvider';
 
-/** `.bookend { filter: drop-shadow(3px 0 3px rgba(0,0,0,.5)) }`. */
-const BOOKEND_SHADOW: DropShadowValue = { offsetX: 3, offsetY: 0, standardDeviation: 3, color: 'rgba(0,0,0,0.5)' };
-/** `.skull { filter: drop-shadow(4px 2px 4px rgba(0,0,0,.55)) }`. */
-const SKULL_SHADOW: DropShadowValue = { offsetX: 4, offsetY: 2, standardDeviation: 4, color: 'rgba(0,0,0,0.55)' };
-/** Room for the larger shadow: its 4 pt offset plus three deviations. */
-const ROOM = 16;
+const SHELF_SKULL = require('../../../assets/shelf-skull.png');
 
-function Shadowed({ shadow, marginLeft, children }: { shadow: DropShadowValue; marginLeft: number; children: ReactNode }) {
-  return (
-    <View
-      style={[
-        styles.item,
-        { marginLeft: marginLeft - ROOM, marginRight: -ROOM, marginVertical: -ROOM, padding: ROOM, filter: [{ dropShadow: shadow }] },
-      ]}
-    >
-      {children}
-    </View>
-  );
-}
+/** Combined width approximating the original bookend (34px) + gap + skull (92px) ≈ 130px */
+const SHELF_SKULL_WIDTH = 100;
 
 export const NicheEnd = memo(function NicheEnd({ testID }: { readonly testID?: string }) {
-  const { size } = useTokens();
   return (
-    <View {...HIDDEN_FROM_SCREEN_READERS} pointerEvents="none" testID={testID} style={[styles.end, { gap: size.nicheGap }]}>
-      <Shadowed shadow={BOOKEND_SHADOW} marginLeft={size.bookendMarginLeft}>
-        <Bookend testID="niche-bookend" />
-      </Shadowed>
-      <Shadowed shadow={SKULL_SHADOW} marginLeft={size.skullMarginLeft}>
-        <Skull testID="niche-skull" />
-      </Shadowed>
+    <View {...HIDDEN_FROM_SCREEN_READERS} pointerEvents="none" testID={testID} style={styles.end}>
+      <Image
+        source={SHELF_SKULL}
+        style={[
+          styles.image,
+          {
+            width: SHELF_SKULL_WIDTH,
+            // Maintain aspect ratio; the image is 1008x1276, ratio ~0.79
+            height: SHELF_SKULL_WIDTH / 0.79,
+          },
+        ]}
+        resizeMode="contain"
+        testID="niche-shelf-skull"
+      />
     </View>
   );
 });
 
 const styles = StyleSheet.create({
-  // the two stand in the Niche's row, at its foot, the row's gap apart
-  end: { flexDirection: 'row', alignItems: 'flex-end', alignSelf: 'flex-end' },
-  // flex: none; align-self: flex-end
-  item: { flexGrow: 0, flexShrink: 0, alignSelf: 'flex-end' },
+  // Align to the bottom end of the niche row
+  end: { flexGrow: 0, flexShrink: 0, alignSelf: 'flex-end' },
+  image: {
+    // Add subtle shadow to match the original drop-shadow effect
+    shadowColor: 'rgba(0,0,0,0.55)',
+    shadowOffset: { width: 4, height: 2 },
+    shadowOpacity: 1,
+    shadowRadius: 4,
+    marginLeft: -2,
+  },
 });

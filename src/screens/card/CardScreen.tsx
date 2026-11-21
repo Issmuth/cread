@@ -9,8 +9,9 @@
  * card", and Back and the save return to the Settings_Screen.
  */
 import { useCallback, useState } from 'react';
+import { StyleSheet } from 'react-native';
 
-import { Button, Field, FieldHint } from '@/components/controls';
+import { Button, Field, FieldHint, ToggleRow } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { QuerySection } from '@/components/QuerySection';
 import { errorCopy, useCopy } from '@/copy';
@@ -93,7 +94,9 @@ export function CardScreen() {
         title={t(editing ? 'card.editTitle' : 'card.title')}
       />
       <QuerySection query={card} placeholderHeight={CARD_PLACEHOLDER_HEIGHT} testID="card-preview">
-        {(data) => <ReaderCardPreview card={data} name={name.trimmed} choice={face.choice} photo={face.photo} />}
+        {(data) => (
+          <ReaderCardPreview card={data} name={name.trimmed} choice={face.choice} photo={face.photo} toned={face.toned} />
+        )}
       </QuerySection>
       <Field
         testID="card-name-input"
@@ -118,8 +121,18 @@ export function CardScreen() {
       >
         {t('card.faceLabel')}
       </ThemedText>
-      <FacePicker choice={face.choice} photo={face.photo} onUpload={upload} onColour={face.chooseColour} />
+      <FacePicker choice={face.choice} photo={face.photo} toned={face.toned} onUpload={upload} onColour={face.chooseColour} />
       <FaceHint choice={face.choice} photo={face.photo} onTakeOff={face.takeOff} />
+      {face.choice.kind === 'photo' && face.photo !== null ? (
+        <ToggleRow
+          testID="card-photo-tone"
+          label={t('card.photoTone')}
+          detail={t('card.photoToneDetail')}
+          value={face.toned}
+          onChange={face.setToned}
+          style={styles.tone}
+        />
+      ) : null}
       {pickFailed ? <FieldHint text={t('error.actionFailed')} tone="bad" /> : null}
       <Foot>
         <Button
@@ -134,3 +147,8 @@ export function CardScreen() {
     </CreadScreen>
   );
 }
+
+const styles = StyleSheet.create({
+  // The switch row sits flush with the field edges, as the other full-width controls do.
+  tone: { paddingHorizontal: 0 },
+});

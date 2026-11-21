@@ -4,6 +4,7 @@
  * - Lit: the Seal_Image_Set image for the emblem, tone (`.seal` red, `.gold`, `.moss`), ragged-edge
  *   variant (`position mod 4`) and size, centred on the 60 × 60 pt (or 46 × 46 pt `.seal.sm`) layout
  *   box at 1.7 times its side, so the edge and shadow spill past the box without moving the layout.
+ *   A wax that is not baked is its baked base under the tone's colour filter (`SEAL_TONE_LOOK`).
  * - Off (`.seal.off`): no image; the box with the irregular `.seal` outline
  *   (`47% 53% 50% 50%/52% 48% 54% 46%`), filled `rgba(var(--pf-rgb),.07)`, the `--press` shadow, and
  *   the emblem in `rgba(var(--ink-rgb),.38)`.
@@ -21,7 +22,7 @@ import { Icon } from '@/components/vector/Icon';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { cornerRadii, type RadiusPercents } from './cssShapes';
-import { isSealEmblem, SEAL_IMAGE_SCALE, sealImageKey, sealImageSource, type SealSize } from './sealImage';
+import { isSealEmblem, SEAL_IMAGE_SCALE, SEAL_TONE_LOOK, sealImageKey, sealImageSource, type SealSize } from './sealImage';
 
 /** `.seal{border-radius:47% 53% 50% 50%/52% 48% 54% 46%}`. */
 const SEAL_RADIUS_X: RadiusPercents = [47, 53, 50, 50];
@@ -79,7 +80,14 @@ export const WaxSeal = memo(function WaxSeal({
         <Image
           source={source}
           testID={testID === undefined ? undefined : `${testID}-image`}
-          style={{ position: 'absolute', left: inset, top: inset, width: image, height: image }}
+          style={{
+            position: 'absolute',
+            left: inset,
+            top: inset,
+            width: image,
+            height: image,
+            filter: SEAL_TONE_LOOK[tone].filter.length > 0 ? [...SEAL_TONE_LOOK[tone].filter] : undefined,
+          }}
         />
       </View>
     );

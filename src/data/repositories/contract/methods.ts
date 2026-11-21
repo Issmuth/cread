@@ -25,6 +25,7 @@ export const REPO_METHODS: { readonly [K in RepoName]: MethodTable<Repositories[
     getBooks: true,
     getBookDetail: true,
     firstBookOptions: true,
+    featured: true,
     drawer: true,
     search: true,
     bestMatch: true,

@@ -6,7 +6,7 @@
  * the reset and sign-in links and the export succeed after the delay (76.9). Deleting the account
  * puts back a fresh Seed_Data graph without the deleted device account (77.1).
  */
-import type { AccountDeletionSummary, AccountUpdate, AuthProvider, Session } from '@/domain';
+import type { AccountDeletionSummary, AccountUpdate, AuthProvider, ProviderEntry, Session } from '@/domain';
 import { computeStreak } from '@/engines/streak';
 import { isValidEmail } from '@/engines/format';
 
@@ -75,12 +75,13 @@ export function createAuthRepo(ctx: MockContext): AuthRepo {
       });
     },
 
-    async signInWithProvider(provider: AuthProvider): Promise<Session> {
+    async signInWithProvider(provider: AuthProvider, from: ProviderEntry = 'signUp'): Promise<Session> {
       if (provider !== 'google' && provider !== 'apple') fail('invalid_input', 'Unknown sign-in provider');
-      // The simulated provider signs in to the seeded account (76.9), with onboarding still to do (21.5).
+      // The simulated provider signs in to the seeded account (76.9): from the Sign_Up_Screen with
+      // onboarding still to do (21.5), from the Log_In_Screen as the reader it already is.
       return mutate(ctx, (g) => {
         g.signedInEmail = g.account.email;
-        return { signedIn: true, onboardingDone: false, email: g.account.email };
+        return { signedIn: true, onboardingDone: from === 'logIn', email: g.account.email };
       });
     },
 

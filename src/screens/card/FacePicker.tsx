@@ -28,11 +28,13 @@ export function faceSide(width: number | null, gap: number): number {
 export interface FacePickerProps {
   readonly choice: FaceChoice;
   readonly photo: string | null;
+  /** Whether the photo is toned after dark, as the User has it now. */
+  readonly toned: boolean;
   readonly onUpload: () => void;
   readonly onColour: (colour: FaceColourName) => void;
 }
 
-export const FacePicker = memo(function FacePicker({ choice, photo, onUpload, onColour }: FacePickerProps) {
+export const FacePicker = memo(function FacePicker({ choice, photo, toned, onUpload, onColour }: FacePickerProps) {
   const t = useCopy();
   const { name: theme, tokens } = useTheme();
   const s = tokens.size;
@@ -57,9 +59,9 @@ export const FacePicker = memo(function FacePicker({ choice, photo, onUpload, on
       >
         {photo !== null ? (
           <>
-            <Face choice={{ kind: 'photo' }} photoUri={photo} size={side} />
-            {/* By day `.faces .up.has` keeps the `.faces .up` inset ring over the photo; after dark `Face` draws its own. */}
-            {theme === 'day' ? (
+            <Face choice={{ kind: 'photo' }} photoUri={photo} toned={toned} size={side} />
+            {/* By day `.faces .up.has` keeps the `.faces .up` inset ring over the photo; after dark a toned `Face` draws its own. */}
+            {theme === 'day' || !toned ? (
               <View
                 pointerEvents="none"
                 style={[StyleSheet.absoluteFill, circle, { boxShadow: [...tokens.shadow.facesUp] }]}

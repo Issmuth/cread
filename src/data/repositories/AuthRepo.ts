@@ -1,4 +1,4 @@
-import type { AccountDeletionSummary, AccountUpdate, AuthProvider, Session } from '@/domain';
+import type { AccountDeletionSummary, AccountUpdate, AuthProvider, ProviderEntry, Session } from '@/domain';
 
 /** Auth and account (Requirements 21, 65, 76.7, 76.9). */
 export interface AuthRepo {
@@ -6,8 +6,8 @@ export interface AuthRepo {
   signUp(email: string, password: string): Promise<Session>;
   /** Rejects `invalid_input` when the email and password match no account, including empty fields (21.8). */
   logIn(email: string, password: string): Promise<Session>;
-  /** The simulated Google or Apple sign-in (21.5, 76.9). */
-  signInWithProvider(provider: AuthProvider): Promise<Session>;
+  /** The simulated Google or Apple sign-in (21.5, 76.9), from the Sign_Up_Screen unless `from` says otherwise. */
+  signInWithProvider(provider: AuthProvider, from?: ProviderEntry): Promise<Session>;
   /** "Reset my password" (21.9). */
   requestPasswordReset(email: string): Promise<void>;
   /** "Email me a sign-in link" (21.10). */

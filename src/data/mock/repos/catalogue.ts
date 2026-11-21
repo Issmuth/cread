@@ -15,6 +15,7 @@ import { checkpointCount } from '@/engines/checkpoints';
 
 import type { CatalogueRepo } from '../../repositories';
 import { fail, type MockContext } from '../context';
+import { FEATURED } from '../seed/library';
 import { catalogueBook, readerSummary } from '../derive';
 import type { MockGraph } from '../graph';
 
@@ -76,6 +77,11 @@ export function createCatalogueRepo(ctx: MockContext): CatalogueRepo {
     async firstBookOptions(variant: ContentVariant): Promise<CatalogueBook[]> {
       const g = ctx.store.get();
       return g.firstBooks[variant].map((id) => catalogueBook(g, id));
+    },
+
+    async featured(variant: ContentVariant): Promise<CatalogueBook[]> {
+      const g = ctx.store.get();
+      return FEATURED[variant].map((id) => catalogueBook(g, id));
     },
 
     async drawer(id: DrawerId, variant: ContentVariant): Promise<IndexCard[]> {

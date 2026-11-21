@@ -1,8 +1,9 @@
 /**
- * Shelf_Screen (16, `#shelf`, Requirement 32): the whole Finished or Up next shelf, whichever plate
- * was pressed (`?shelf=finished|upNext`), wrapped onto planks. The heading names the shelf, the add
- * button opens the Short reads drawer, the tools switch Spines / Covers and cycle the sort, and the
- * live note reads "{n} books, {order}." (app.js:362-420).
+ * Shelf_Screen (16, `#shelf`, Requirement 32): the whole Finished, Up next or Featured shelf,
+ * whichever plate was pressed (`?shelf=finished|upNext|featured`), wrapped onto planks. The heading
+ * names the shelf, the add button opens the Short reads drawer, the tools switch Spines / Covers and
+ * cycle the sort, and the live note reads "{n} books, {order}." (app.js:362-420). The Featured shelf
+ * is Cread's, not the User's: it says who picked it, has no add button and opens on covers.
  */
 import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -16,7 +17,7 @@ import type { BookId, Library } from '@/domain';
 import { sortShelf, type ShelfSort, type ShelfView } from '@/engines/shelfLayout';
 import { shelvedBooks } from '@/engines/shelfView';
 import { useOpen } from '@/navigation';
-import { useBooks, useLibrary } from '@/query';
+import { useBooks, useFeatured, useLibrary } from '@/query';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -27,45 +28,65 @@ import { Nav2 } from '../library/parts/Nav2';
 import { ShelfPlanks } from './ShelfPlanks';
 import { SORT_ORDER, ShelfTools } from './ShelfTools';
 
-export type ShelfName = 'finished' | 'upNext';
+export type ShelfName = 'finished' | 'upNext' | 'featured';
 
 /** The shelf a plate opened; the Finished shelf when none is named. */
-export const shelfParam = (value: string | undefined): ShelfName => (value === 'upNext' ? 'upNext' : 'finished');
+export const shelfParam = (value: string | undefined): ShelfName =>
+  value === 'upNext' || value === 'featured' ? value : 'finished';
+
+const TITLE = { finished: 'shelf.title', upNext: 'shelf.upNextTitle', featured: 'shelf.featuredTitle' } as const;
 
 export function ShelfScreen() {
   const t = useCopy();
   const open = useOpen();
   const s = useTokens().size;
   const shelf = shelfParam(useLocalSearchParams<{ shelf?: string }>().shelf);
-  const library = useLibrary(useContentVariant());
-  const [view, setView] = useState<ShelfView>('spines');
+  const variant = useContentVariant();
+  const featured = shelf === 'featured';
+  const library = useLibrary(variant, { enabled: !featured });
+  const picks = useFeatured(variant, { enabled: featured });
+  // Featured faces out on the Explore tab, so its whole shelf opens on covers; the User's shelves on spines.
+  const [view, setView] = useState<ShelfView>(featured ? 'covers' : 'spines');
   const [sort, setSort] = useState<ShelfSort>('newest');
   return (
     <CreadScreen testID="screen-shelf" layout="tabs" spooky="shelf" bar={<RouteTabBar current="library" />}>
       <Nav2
         screen="shelf"
-        title={t(shelf === 'finished' ? 'shelf.title' : 'shelf.upNextTitle')}
+        title={t(TITLE[shelf])}
         trailing={
-          <IconButton
-            icon="plus"
-            variant="pb"
-            accessibilityLabel={t('library.addBook')}
-            onPress={() => open('drawer', { drawer: ADD_DRAWER })}
-            testID="shelf-add"
-          />
+          featured ? undefined : (
+            <IconButton
+              icon="plus"
+              variant="pb"
+              accessibilityLabel={t('library.addBook')}
+              onPress={() => open('drawer', { drawer: ADD_DRAWER })}
+              testID="shelf-add"
+            />
+          )
         }
       />
+      {featured ? (
+        <ThemedText textStyle="lead2" colour="lead2Color" style={{ marginBottom: s.lead2MarginBottom }} testID="shelf-lead">
+          {t('shelf.featuredLead')}
+        </ThemedText>
+      ) : null}
       <ShelfTools view={view} sort={sort} onView={setView} onSort={setSort} />
-      <QuerySection query={library} placeholderHeight={3 * (s.nicheHeight + s.nicheNextLedgeHeight)}>
-        {(lib) => <ShelfBooks library={lib} shelf={shelf} view={view} sort={sort} />}
-      </QuerySection>
+      {featured ? (
+        <QuerySection query={picks} placeholderHeight={3 * (s.nicheHeight + s.nicheNextLedgeHeight)}>
+          {(list) => <SortedShelf books={list} finishedOn={undefined} done={false} view={view} sort={sort} />}
+        </QuerySection>
+      ) : (
+        <QuerySection query={library} placeholderHeight={3 * (s.nicheHeight + s.nicheNextLedgeHeight)}>
+          {(lib) => <ShelfBooks library={lib} shelf={shelf} view={view} sort={sort} />}
+        </QuerySection>
+      )}
     </CreadScreen>
   );
 }
 
 interface ShelfBooksProps {
   readonly library: Library;
-  readonly shelf: ShelfName;
+  readonly shelf: Exclude<ShelfName, 'featured'>;
   readonly view: ShelfView;
   readonly sort: ShelfSort;
 }

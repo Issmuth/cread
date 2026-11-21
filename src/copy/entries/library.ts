@@ -16,6 +16,10 @@ export const library = defineCopy({
   'library.addBook': { day: 'Add a book' }, // index.html:451, 484 aria-label
   'library.catalogue': { day: 'Catalogue' }, // index.html:464
   'library.drawerCount': { day: '{n} drawers' }, // index.html:464 ("6 drawers")
+  // The Library_Screen's two tabs (UI review, screen 15): the User's own books, and Cread's
+  'library.tabs': { day: 'Library section' },
+  'library.tabMine': { day: 'My shelf' },
+  'library.tabExplore': { day: 'Explore' },
 
   // Shelf_Screen (#shelf)
   'shelf.upNextTitle': { day: 'Up next', spooky: 'Waiting' }, // Requirement 32.1, as the plate "Waiting · 10"
@@ -31,6 +35,7 @@ export const library = defineCopy({
   'shelf.sortLabel': { day: 'Sorted {order}. Change the order' }, // app.js:417
   'shelf.note': { day: '{n} books, {order}.' }, // app.js:411
   'shelf.coverLabel': { day: '{title}, {author}' }, // app.js:389 img.alt
+  'shelf.featuredLead': { day: 'Picked by the Cread librarians.' }, // where the featured books come from
 
   // Drawer_Screen (#drawer)
   'drawer.searchTitle': { day: '“{q}”' }, // app.js:552

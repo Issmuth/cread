@@ -45,7 +45,7 @@ export const FRIEND_PROFILES: FriendProfileRecord[] = [
       badge(SEAL.days30, 'fire-simple', 'gold'),
       badge(SEAL.racesWon3, 'sword', 'red'),
       badge(SEAL.gothic2, 'skull', 'moss'),
-      badge(SEAL.clubFounder, 'users-three', 'red'),
+      badge(SEAL.clubFounder, 'users-three', 'plum'),
     ],
     sealsPressed: 11,
   },
@@ -62,8 +62,8 @@ export const FRIEND_PROFILES: FriendProfileRecord[] = [
     seals: [
       badge(SEAL.days7, 'fire-simple', 'red'),
       badge(SEAL.firstRace, 'sword', 'gold'),
-      badge(SEAL.books5, 'book-open', 'moss'),
-      badge(SEAL.firstNote, 'chat-teardrop-text', 'red'),
+      badge(SEAL.books5, 'book-open', 'navy'),
+      badge(SEAL.firstNote, 'chat-teardrop-text', 'teal'),
     ],
     sealsPressed: 6,
   },
@@ -77,7 +77,7 @@ export const FRIEND_PROFILES: FriendProfileRecord[] = [
       { bookId: 'dracula', via: { kind: 'club', clubId: CLUB_NIGHT_SHIFT, chapter: 5 }, note: { kind: 'quiet', days: 3 } },
     ],
     paper: { openToSwap: 7, tag: { kind: 'youAsked' } },
-    seals: [badge(SEAL.days7, 'fire-simple', 'red'), badge(SEAL.books5, 'book-open', 'moss')],
+    seals: [badge(SEAL.days7, 'fire-simple', 'red'), badge(SEAL.books5, 'book-open', 'navy')],
     sealsPressed: 2,
   },
 ];

@@ -13,8 +13,8 @@
  *   .fbat .wing.l{transform-origin:100% 45%}.fbat .wing.r{transform-origin:0 45%}
  *   @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.3) skewY(-14deg)}}
  *
- *   if (to) setTimeout(() => bats(LITE ? 6 : 10), 220);
- *   setTimeout(() => { apply(); changing = false; veil.classList.remove('on'); setTimeout(() => veil.remove(), 800); }, to ? 640 : 330);
+ *   setTimeout(() => { apply(); changing = false; veil.classList.remove('on'); if (to) bats(LITE ? 6 : 10);
+ *                      setTimeout(() => veil.remove(), 800); }, to ? 640 : 330);
  */
 
 export type ThemeTransitionKind = 'nightfall' | 'dawn';
@@ -25,8 +25,6 @@ export const VEIL_FADE_MS: Readonly<Record<ThemeTransitionKind, number>> = { nig
 export const APPLY_AT_MS: Readonly<Record<ThemeTransitionKind, number>> = { nightfall: 640, dawn: 330 };
 /** `setTimeout(() => veil.remove(), 800)` after the theme is applied. */
 export const VEIL_REMOVE_AFTER_APPLY_MS = 800;
-/** `setTimeout(() => bats(...), 220)`: nightfall only. */
-export const BATS_AT_MS = 220;
 /** `bats(LITE ? 6 : 10)`: a phone is `LITE`. */
 export const BAT_COUNT = 6;
 /** `BAT`: `<svg viewBox="-40 -22 80 40" width="80" height="40">`. */

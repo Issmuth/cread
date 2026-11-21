@@ -424,6 +424,8 @@ export type RuleColourKey =
   | 'wClotFill'
   | 'smokeBackground'
   | 'phoneStruckHauntAfterBackground'
+  | 'fbatPathFill'
+  | 'fbatPathStroke'
   | 'facesButtonFcCoal'
   | 'facesButtonFcOxblood'
   | 'facesButtonFcMoss'
@@ -855,6 +857,8 @@ export const DAY_COLOURS: Readonly<Record<RuleColourKey, string>> = {
   wClotFill: 'rgba(214,205,190,0.18)', // .w-clot
   smokeBackground: 'rgba(206,200,188,0.5)', // .smoke
   phoneStruckHauntAfterBackground: '#e9f4ff', // .phone.struck .haunt::after
+  fbatPathFill: '#0e0807', // .fbat path
+  fbatPathStroke: 'rgba(226,208,180,0.55)', // .fbat path
   facesButtonFcCoal: '#33302b', // .faces button --fc (index.html, Coal)
   facesButtonFcOxblood: '#7c2416', // .faces button --fc (index.html, Oxblood)
   facesButtonFcMoss: '#34502c', // .faces button --fc (index.html, Moss)
