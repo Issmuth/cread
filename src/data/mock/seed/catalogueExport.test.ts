@@ -14,9 +14,7 @@ describe('the catalogue export for the backend (backend decision I31)', () => {
     }
     expect(existsSync(FILE)).toBe(true);
     // Git may check the file out with CRLF line ends
-    expect(readFileSync(FILE, 'utf8').replace(/
-/g, '
-')).toBe(text());
+    expect(readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n')).toBe(text());
   });
 
   it('holds the 64 books, 10 bundled texts and every drawer by day and night', () => {
