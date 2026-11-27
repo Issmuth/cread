@@ -13,7 +13,10 @@ describe('the catalogue export for the backend (backend decision I31)', () => {
       writeFileSync(FILE, text(), 'utf8');
     }
     expect(existsSync(FILE)).toBe(true);
-    expect(readFileSync(FILE, 'utf8')).toBe(text());
+    // Git may check the file out with CRLF line ends
+    expect(readFileSync(FILE, 'utf8').replace(/
+/g, '
+')).toBe(text());
   });
 
   it('holds the 64 books, 10 bundled texts and every drawer by day and night', () => {
