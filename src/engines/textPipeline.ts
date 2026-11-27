@@ -14,6 +14,16 @@ const END_MARKERS: readonly RegExp[] = [
 ];
 /** Producer credits that sit between the start marker and the work. */
 const CREDIT_PARAGRAPH = /^(?:produced by|transcribed (?:by|from)|e-?text prepared by)\b/i;
+/** A transcriber's picture mark, "[Illustration]" or "[Illustration: caption]", which the Reader has no picture for. */
+const ILLUSTRATION = /\[Illustration(?::[^\]]*)?\]/gi;
+const CHAPTER_LINE = /^chapter\s+[ivxlc\d]+\.?$/i;
+
+/** A picture mark goes, all but a caption's closing chapter line (Pride and Prejudice's "Chapter I."). */
+function keepCaptionHeading(mark: string): string {
+  const lines = mark.slice(1, -1).split('\n').map((l) => l.trim()).filter((l) => l !== '');
+  const last = lines.at(-1) ?? '';
+  return lines.length > 1 && CHAPTER_LINE.test(last) ? `\n\n${last}\n\n` : '';
+}
 
 function normaliseNewlines(text: string): string {
   return text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
@@ -22,7 +32,8 @@ function normaliseNewlines(text: string): string {
 /**
  * Removes the Project Gutenberg header and footer (35.3): keeps the text after the
  * `*** START OF ... ***` line and before the first end marker, then drops leading producer
- * credit paragraphs. Throws when the start or end marker is missing, so a malformed source
+ * credit paragraphs and the "[Illustration]" marks (a paragraph holding nothing else goes with its
+ * mark). Throws when the start or end marker is missing, so a malformed source
  * fails the build instead of shipping licence text.
  */
 export function stripGutenberg(raw: string): string {
@@ -37,7 +48,12 @@ export function stripGutenberg(raw: string): string {
     if (m && (bodyTo < 0 || m.index < bodyTo)) bodyTo = m.index;
   }
   if (bodyTo < 0) throw new Error('stripGutenberg: no "*** END OF THE PROJECT GUTENBERG EBOOK" line');
-  const blocks = rest.slice(0, bodyTo).split(/\n[ \t]*\n/);
+  const blocks = rest
+    .slice(0, bodyTo)
+    // before the split, as a caption can run over blank lines
+    .replace(ILLUSTRATION, keepCaptionHeading)
+    .split(/\n[ \t]*\n/)
+    .filter((block) => block.trim() !== '');
   let first = 0;
   while (first < blocks.length && (blocks[first].trim() === '' || CREDIT_PARAGRAPH.test(blocks[first].trim()))) {
     first++;

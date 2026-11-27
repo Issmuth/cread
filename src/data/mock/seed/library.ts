@@ -110,6 +110,18 @@ export const DRAWERS: Partial<Record<DrawerId, Record<ContentVariant, IndexCard[
   },
 };
 
+/**
+ * The catalogue books filed in the drawers the Prototype leaves unfilled (UI review: they opened on
+ * an empty screen). Poetry has no catalogue book yet and stays empty.
+ */
+export const DRAWER_BOOKS: Readonly<Record<Exclude<DrawerId, 'short'>, readonly BookId[]>> = {
+  gothic: ['otranto', 'vampyre', 'frankenstein', 'usher', 'carmilla', 'jekyll', 'dracula', 'beetle', 'kinginyellow', 'sevenstars', 'phantom', 'northanger'],
+  russian: ['crime', 'annakarenina'],
+  mystery: ['sherlock', 'hound', 'moonstone', 'womanwhite', 'mummy'],
+  adventure: ['treasure', 'kidnapped', 'eightydays', 'callwild', 'junglebook', 'heartdark', 'moreau'],
+  poetry: [],
+};
+
 /** The text offset that starts a Canonical_Page of a Bundled_Book (0 for other books). */
 function pageStart(bookId: BookId, page: number): number {
   if (!isBundledBookId(bookId)) return 0;

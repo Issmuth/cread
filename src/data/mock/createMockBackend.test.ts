@@ -390,3 +390,24 @@ describe('Mock dev "Next day" (UI review)', () => {
     expect(joined.readers.some((r) => r.reader.name === 'Marlow_reads')).toBe(true);
   });
 });
+
+describe('ReadingRepo finishedSummary', () => {
+  it('counts a book borrowed and finished on one day as 1 day', async () => {
+    const { repositories, store } = await backend();
+    const g = store.get();
+    const { bookId, finishedOn } = g.library.finished[0];
+    await store.update((graph) => ({ ...graph, borrowedOn: { ...graph.borrowedOn, [bookId]: finishedOn } }));
+    expect((await repositories.reading.finishedSummary(bookId)).days).toBe(1);
+  });
+});
+
+describe('CatalogueRepo drawers', () => {
+  it('files catalogue books in the drawers the Prototype leaves unfilled, shortest first', async () => {
+    const { repositories } = await backend();
+    const gothic = await repositories.catalogue.drawer('gothic', 'day');
+    expect(gothic.map((c) => c.bookId)).toContain('dracula');
+    expect(gothic.map((c) => c.pages)).toEqual([...gothic.map((c) => c.pages)].sort((a, b) => a - b));
+    expect(await repositories.catalogue.drawer('poetry', 'night')).toEqual([]);
+    expect((await repositories.catalogue.drawer('short', 'day')).map((c) => c.title)[0]).toBe('The Cask of Amontillado');
+  });
+});

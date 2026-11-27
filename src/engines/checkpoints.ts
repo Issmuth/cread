@@ -90,8 +90,20 @@ export function letterRuns(text: string, from = 0, to = text.length): TextSpan[]
 
 const SENTENCE_END = /[.!?]/;
 const CLOSERS = /["'\u201d\u2019)\]_]/;
+/** Titles whose full stop never ends a sentence in the bundled classics ("Mrs. Rabbit", "Mr. McGregor"). */
+const TITLES = new Set(['mr', 'mrs', 'messrs', 'dr', 'st', 'mme', 'mlle', 'rev', 'capt', 'col', 'gen', 'lt', 'sgt', 'prof', 'hon', 'jr', 'sr']);
 
-/** Sentences of one paragraph `[ps, pe)`: each ends after `.`, `!` or `?` (and closers) before a space, or at the paragraph end. */
+/** Whether the `.` at `dot` closes a title or a single-letter initial ("J. Watson") rather than a sentence. */
+function abbreviationDot(text: string, ps: number, dot: number): boolean {
+  let k = dot;
+  while (k > ps && isLetterAt(text, k - 1)) k--;
+  if (k === dot || (k > ps && !isSpaceCode(text.charCodeAt(k - 1)) && !CLOSERS.test(text[k - 1]))) return false;
+  const word = text.slice(k, dot);
+  // "I." mostly ends a sentence ("taller than I."), so it is no initial
+  return TITLES.has(word.toLowerCase()) || (word.length === 1 && word !== 'I' && word === word.toUpperCase());
+}
+
+/** Sentences of one paragraph `[ps, pe)`: each ends after `.`, `!` or `?` (and closers) before a space, or at the paragraph end; the full stop of a title or an initial does not end one. */
 function paragraphSentences(text: string, ps: number, pe: number, out: TextSpan[]): void {
   let i = ps;
   while (i < pe) {
@@ -101,6 +113,7 @@ function paragraphSentences(text: string, ps: number, pe: number, out: TextSpan[
     let end = -1;
     for (; i < pe; i++) {
       if (!SENTENCE_END.test(text[i])) continue;
+      if (text[i] === '.' && abbreviationDot(text, ps, i)) continue;
       let j = i + 1;
       while (j < pe && CLOSERS.test(text[j])) j++;
       if (j >= pe || isSpaceCode(text.charCodeAt(j))) {

@@ -120,7 +120,8 @@ const table = {
   'feed.setKudos': [k.feed.all],
   'feed.nudge': [k.feed.all, k.friend.all, k.inbox.all],
   // notes
-  'note.add': [k.note.all, k.club.all, k.quest.all],
+  // a last-page note turns the Finished_Screen's link into "Note left"
+  'note.add': [k.note.all, k.club.all, k.quest.all, k.reading.all],
   'note.setKudos': [k.note.all],
   // words
   'word.save': WORDS,

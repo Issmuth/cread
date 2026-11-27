@@ -243,7 +243,8 @@ export function createReadingRepo(ctx: MockContext): ReadingRepo {
         borrowedOn,
         finishedOn: finished.finishedOn,
         pages: book.pages,
-        days: Math.max(0, daysBetween(borrowedOn, finished.finishedOn)),
+        // a book borrowed and finished on one day took 1 day, not 0
+        days: Math.max(1, daysBetween(borrowedOn, finished.finishedOn)),
         checkpointsPassed: checkpoints.filter((c) => c.passed).length,
         checkpoints: checkpoints.length,
         ...(race && me ? { racePlace: 1 + race.readers.filter((x) => x.racePosition > me.racePosition).length } : {}),

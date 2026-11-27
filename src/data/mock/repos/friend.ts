@@ -14,11 +14,12 @@ import type {
     FriendRequestId,
     FriendStatus,
     ReaderId,
+    ReaderStamp,
     ReaderSuggestion,
     ReaderSummary,
 } from '@/domain';
-import { daysBetween } from '@/engines/calendarDay';
-import { currentStreak } from '@/engines/streak';
+import { daysBetween, toISODate } from '@/engines/calendarDay';
+import { currentStreak, friendStreak } from '@/engines/streak';
 import type { FriendRepo } from '../../repositories';
 import { settleChats } from '../chatSim';
 import { fail, found, mutate, type MockContext } from '../context';
@@ -26,6 +27,21 @@ import { friendIds, isFriend, readerSummary } from '../derive';
 import type { FriendRequestRecord, MockGraph } from '../graph';
 import { callOffIn } from './swap';
 const INVITE_CODE_LENGTH = 8;
+/**
+ * A profile's stamps with the streak ones read from the days on the Mock_Clock, so a card agrees
+ * with the Streak_Screen after a missed day; a streak stamp at 0 days is dropped.
+ */
+function liveStamps(g: MockGraph, id: ReaderId, stamps: readonly ReaderStamp[], now: number): ReaderStamp[] {
+  const days = g.readerDays[id] ?? { lit: [], frozen: [] };
+  return stamps.flatMap((stamp): ReaderStamp[] => {
+    if (stamp.kind === 'league') return [stamp];
+    const n =
+      stamp.kind === 'streak'
+        ? currentStreak(days.lit, days.frozen, toISODate(now))
+        : friendStreak(g.streak, days, now);
+    return n > 0 ? [{ ...stamp, days: n }] : [];
+  });
+}
 /** A new friend's row status: their streak, or the days since they last read. */
 function statusOf(g: MockGraph, id: ReaderId, today: string): FriendStatus {
   const days = g.readerDays[id];
@@ -108,7 +124,7 @@ export function createFriendRepo(ctx: MockContext): FriendRepo {
         reader: readerSummary(g, readerId),
         readerNo: found(reader.readerNo, `The reader number of "${readerId}"`),
         memberSince: found(reader.memberSince, `The membership date of "${readerId}"`),
-        stamps: record.stamps,
+        stamps: liveStamps(g, readerId, record.stamps, ctx.clock.now()),
         racesWon: record.racesWon,
         booksInCommon: record.booksInCommon,
         readingNow: record.readingNow,

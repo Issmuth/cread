@@ -40,6 +40,7 @@ export const library = defineCopy({
   // Drawer_Screen (#drawer)
   'drawer.searchTitle': { day: '“{q}”' }, // app.js:552
   'drawer.searchLead': { day: '{n} cards match. Shortest first.' }, // app.js:552
+  'drawer.empty': { day: 'Nothing is filed in this drawer yet.' }, // UI review: an empty drawer or search
   'drawer.cardHead': { day: '{drawer} · {mm} MIN' }, // index.html:505 .lc-head
   'drawer.cardBy': { day: '{author} · {year}' }, // index.html:505
   'drawer.cardFootOne': { day: '{pages} pages · {c} checkpoint' }, // index.html:505 .ic-foot

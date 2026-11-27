@@ -83,7 +83,7 @@ function RaceList({ races }: { readonly races: readonly Race[] }) {
           />
         );
       })}
-      <WaitingRows races={waiting} books={books} />
+      <WaitingRows races={waiting} books={books} apart={running.length > 0} />
       {gate !== null ? <SetCheckpoint race={gate} /> : null}
       <FinishedRaces races={finished} books={books} />
     </>

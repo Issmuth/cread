@@ -66,6 +66,14 @@ describe('textPipeline', () => {
     for (const h of heads) expect(text.startsWith(h.title, h.offset)).toBe(true);
     expect(findHeadings(['Book did not matter.', 'Chapter In which'])).toEqual([]);
   });
+
+  it('drops picture marks, captions over blank lines included, but keeps a caption chapter line', () => {
+    const raw = RAW.replace(
+      'CHAPTER I\r\n',
+      '[Illustration: THE TITLE\r\n\r\nChapter I.]\r\n\r\nThe [Illustration] cat sat.\r\n\r\n[Illustration]\r\n'
+    );
+    expect(splitParagraphs(stripGutenberg(raw)).slice(0, 3)).toEqual(['PART I', 'Chapter I.', 'The cat sat.']);
+  });
 });
 
 describe('pagination', () => {

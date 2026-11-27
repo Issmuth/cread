@@ -76,15 +76,21 @@ function Lead({ text }: { readonly text: string }) {
 const CARD_PLACEHOLDER = 160;
 
 function Cards({ query, drawer }: { readonly query: ReturnType<typeof useDrawer>; readonly drawer: string }) {
+  const t = useCopy();
   return (
     <QuerySection query={query} placeholderHeight={CARD_PLACEHOLDER}>
-      {(list: IndexCard[]) => (
-        <IndexCards testID="drawer-cards">
-          {list.map((card) => (
-            <DrawerCard key={`${card.title}|${card.author}`} card={card} drawer={drawer} />
-          ))}
-        </IndexCards>
-      )}
+      {(list: IndexCard[]) =>
+        // a drawer with no cards says so rather than leaving the screen blank (UI review)
+        list.length === 0 ? (
+          <Lead text={t('drawer.empty')} />
+        ) : (
+          <IndexCards testID="drawer-cards">
+            {list.map((card) => (
+              <DrawerCard key={`${card.title}|${card.author}`} card={card} drawer={drawer} />
+            ))}
+          </IndexCards>
+        )
+      }
     </QuerySection>
   );
 }

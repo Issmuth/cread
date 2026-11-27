@@ -44,14 +44,23 @@ export const RowCover = memo(function RowCover({ cover }: { readonly cover: Cove
   );
 });
 
-export const WaitingRows = memo(function WaitingRows({ races, books }: { readonly races: readonly Race[]; readonly books: Books }) {
+export const WaitingRows = memo(function WaitingRows({
+  races,
+  books,
+  apart = false,
+}: {
+  readonly races: readonly Race[];
+  readonly books: Books;
+  /** A block's space above, when a race well stands over the rows (UI review: they sat flush under it). */
+  readonly apart?: boolean;
+}) {
   const t = useCopy();
   const s = useTokens().size;
   if (races.length === 0) return null;
   const join = t('races.namesJoin');
   // `ul.press.rows#raceWait` has no margin of its own (index.html:873).
   return (
-    <Press rows testID="race-waiting">
+    <Press rows testID="race-waiting" style={apart ? { marginTop: s.blockMarginTop } : undefined}>
       {races.map((race, i) => {
         const book = books.get(race.bookId);
         return (
