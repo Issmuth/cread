@@ -55,7 +55,8 @@ const SWAP_REQUESTS: readonly QueryKey[] = [k.exchange.all, k.inbox.all];
 const SWAPS: readonly QueryKey[] = [...PAPER_SHELF, k.swap.all, k.chat.all, k.inbox.all, k.seal.all];
 
 /** Club membership: the Club_Sheet list and the Club_Screen (75.5), club places and club notes. */
-const CLUBS: readonly QueryKey[] = [k.club.all, k.place.all, k.note.all, k.profile.all];
+/** Joining a club also puts its book on the Reading shelf (UI review). */
+const CLUBS: readonly QueryKey[] = [k.club.all, k.place.all, k.note.all, k.profile.all, k.shelf.all, k.reading.all];
 
 /** Words saved or rated: the word list, the profile's "words due today" and word quests. */
 const WORDS: readonly QueryKey[] = [k.word.all, k.profile.all, k.quest.all];
@@ -83,6 +84,7 @@ const table = {
   // reading (75.6)
   'reading.recordPageTurn': READING_PROGRESS,
   'reading.savePosition': [k.reading.all],
+  'reading.setDailyParts': [k.reading.all],
   // streak
   'streak.spendFreeze': [k.streak.all, k.reading.all, k.quest.all, k.profile.all],
   'streak.buyFreeze': [k.streak.all, k.reading.all, k.quest.all, k.league.all, k.profile.all],
@@ -97,12 +99,15 @@ const table = {
   // races
   'race.create': RACES,
   'race.join': RACES,
+  'race.decline': RACES,
+  'league.dismissWeekResult': [k.league.all],
   // clubs (75.5)
   'club.join': CLUBS,
   'club.leave': CLUBS,
   'club.create': CLUBS,
   'club.setNotifyNewNotes': [k.club.all],
-  'club.joinReadAlong': [k.club.all],
+  'club.joinReadAlong': CLUBS,
+  'club.markEntryRead': [k.club.all],
   // friends; a block or unblock shows on the Account_Screen and every list of that reader (75.7)
   'friend.answerRequest': [k.profile.all, ...READER_LISTS],
   'friend.sendRequest': [k.friend.all],

@@ -4,19 +4,21 @@
  * reset to Seed_Data), and the 52 screens by number and name in the Prototype's groups.
  *
  * Picking a screen puts the chosen theme in place and opens the screen with the params, or after the
- * step, that gives the Prototype's state (`galleryEntries.ts`). A backend switch empties the query
+ * step, that gives the Prototype's state (`galleryEntries.ts`). A backend switch resets the query
  * cache, so every screen reads the new data.
  */
 import { useQueryClient } from '@tanstack/react-query';
 import { memo, useState } from 'react';
 import { View } from 'react-native';
 
-import { BlockHead, DoneButton, errorCodeOf, FieldHint, ListRow, Segmented, ToggleRow, type SegmentOption } from '@/components/controls';
+import { BlockHead, Button, DoneButton, errorCodeOf, FieldHint, ListRow, Segmented, ToggleRow, type SegmentOption } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { errorCopy, useCopy } from '@/copy';
-import { applyGalleryBackendSettings, galleryBackendSettings, type GalleryBackendSettings } from '@/data/registry';
+import { appClock, applyGalleryBackendSettings, galleryBackendSettings, galleryNextDay, type GalleryBackendSettings } from '@/data/registry';
+import { toISODate } from '@/engines/calendarDay';
 import type { ClockMode } from '@/data/mock/clock';
 import { SCREENS, useOpen, type ScreenId } from '@/navigation';
+import { clockMoved } from '@/query/clock';
 import { repositories } from '@/query/ready';
 import { useThemeStore } from '@/state/theme';
 import { ThemedText } from '@/theme/ThemedText';
@@ -110,12 +112,19 @@ function BackendSwitches({ onError }: { readonly onError: (reason: unknown) => v
   const s = useTokens().size;
   const client = useQueryClient();
   const [settings, setSettings] = useState<GalleryBackendSettings>(galleryBackendSettings);
+  // the Mock_Clock's reading, so a Next day press shows where it has got to
+  const [now, setNow] = useState(() => appClock().now());
+  const at = new Date(now);
+  const time = `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
 
   const apply = async (next: GalleryBackendSettings, reset = false) => {
     setSettings(next);
     try {
       await applyGalleryBackendSettings(next, reset);
-      client.clear();
+      // reset in place, not clear: a cleared cache leaves screens already open on their old data,
+      // out of reach of later refetches (device check: Today kept Seed_Data after Next day)
+      await client.resetQueries();
+      setNow(appClock().now());
     } catch (reason) {
       setSettings(galleryBackendSettings());
       onError(reason);
@@ -139,6 +148,7 @@ function BackendSwitches({ onError }: { readonly onError: (reason: unknown) => v
         accessibilityLabel={t('gallery.clock')}
         testID="gallery-clock"
       />
+      <FieldHint text={t('gallery.now', { date: toISODate(now), time })} testID="gallery-now" />
       {/* each switch is a block of its own, `.block{margin-top}` apart */}
       <View style={{ marginTop: s.blockMarginTop }}>
         <BlockHead title={t('gallery.failures')} />
@@ -160,6 +170,20 @@ function BackendSwitches({ onError }: { readonly onError: (reason: unknown) => v
             testID="gallery-yearon"
           />
         </Press>
+        {settings.clockMode === 'pinned' ? (
+          <Button
+            variant="ghost"
+            label={t('gallery.nextDay')}
+            onPress={() => {
+              void galleryNextDay().then(() => {
+                setNow(appClock().now());
+                clockMoved();
+                return client.invalidateQueries();
+              }, onError);
+            }}
+            testID="gallery-nextday"
+          />
+        ) : null}
         <DoneButton
           variant="ghost"
           label={t('gallery.reset')}

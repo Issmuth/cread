@@ -27,7 +27,8 @@ const TARGET_LABEL = {
   club: 'inbox.openClub',
 } as const satisfies Readonly<Record<InboxTarget['screen'], CopyKey>>;
 
-function go(open: Open, to: InboxTarget): void {
+/** Opens the screen an Inbox item points at. */
+export function go(open: Open, to: InboxTarget): void {
   switch (to.screen) {
     case 'checkpoint':
       return open('checkpoint', { checkpoint: to.checkpointId });
@@ -46,13 +47,30 @@ function go(open: Open, to: InboxTarget): void {
 
 const done = (p: Promise<unknown>): Promise<void> => p.then(() => undefined);
 
-export const InboxAction = memo(function InboxAction({ action, testID }: { readonly action: Action; readonly testID?: string }) {
+export const InboxAction = memo(function InboxAction({
+  action,
+  onUse,
+  testID,
+}: {
+  readonly action: Action;
+  /** Called whenever the action is used: the row it sits in counts as read (UI review). */
+  readonly onUse?: () => void;
+  readonly testID?: string;
+}) {
   const t = useCopy();
   const open = useOpen();
   const join = useJoinRaceMutation();
   const answer = useAnswerFriendRequestMutation();
+  const used = (run: () => void) => () => {
+    onUse?.();
+    run();
+  };
+  const usedAsync = (run: () => Promise<void>) => () => {
+    onUse?.();
+    return run();
+  };
   const small = (label: string, onPress: () => void) => (
-    <Button size="small" variant="coal" label={label} onPress={onPress} testID={testID} />
+    <Button size="small" variant="coal" label={label} onPress={used(onPress)} testID={testID} />
   );
   const settled = (label: string) => <Button size="small" variant="coal" label={label} disabled testID={testID} />;
 
@@ -61,7 +79,7 @@ export const InboxAction = memo(function InboxAction({ action, testID }: { reado
       const label = t(TARGET_LABEL[action.to.screen]);
       if (action.style === 'icon') {
         return (
-          <IconButton icon="caret-right" variant="pb" accessibilityLabel={label} onPress={() => go(open, action.to)} testID={testID} />
+          <IconButton icon="caret-right" variant="pb" accessibilityLabel={label} onPress={used(() => go(open, action.to))} testID={testID} />
         );
       }
       return small(label, () => go(open, action.to));
@@ -74,7 +92,7 @@ export const InboxAction = memo(function InboxAction({ action, testID }: { reado
           variant="coal"
           label={t('inbox.join')}
           doneLabel={t('inbox.joined')}
-          run={() => done(join.mutateAsync(action.raceId))}
+          run={usedAsync(() => done(join.mutateAsync(action.raceId)))}
           testID={testID}
         />
       );
@@ -87,7 +105,7 @@ export const InboxAction = memo(function InboxAction({ action, testID }: { reado
           variant="coal"
           label={t('inbox.accept')}
           doneLabel={t('inbox.friends')}
-          run={() => done(answer.mutateAsync({ id: action.requestId, accept: true }))}
+          run={usedAsync(() => done(answer.mutateAsync({ id: action.requestId, accept: true })))}
           testID={testID}
         />
       );

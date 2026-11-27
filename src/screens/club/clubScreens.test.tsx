@@ -213,7 +213,9 @@ describe('Find_Screen and New_Club_Screen (53)', () => {
     await press('newclub-start');
     await settle();
     expect(view.getPathname()).toBe('/club');
-    expect(await screen.findByText('The Slow Burn', ALL)).toBeTruthy();
+    // the new club is shown, and with two clubs it also has its chip (UI review)
+    expect((await screen.findAllByText('The Slow Burn', ALL)).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByTestId('club-chips', ALL)).toBeTruthy();
   });
 });
 
@@ -221,10 +223,15 @@ describe('Read_Along_Screen (54)', () => {
   it('shows the start, joins and locks the entries ahead', async () => {
     await open('/readalong?readalong=readalong-dracula');
     expect(await screen.findByText('Dracula by the calendar', ALL)).toBeTruthy();
-    expect(screen.getByText('4 of your club joined', ALL)).toBeTruthy();
+    // Whitby Watch hosts it: its readers are the read-along's (UI review).
+    expect(screen.getByText('9 readers in Whitby Watch', ALL)).toBeTruthy();
     expect(screen.getAllByTestId('readalong-lock', ALL)).toHaveLength(5);
     await press('readalong-join');
     expect(await screen.findByText(/^You are in\. First entry on 3 May$/, ALL)).toBeTruthy();
+    // Joining joins the host club, counts the User and puts Dracula on the Reading shelf.
+    expect(await screen.findByText('10 readers in Whitby Watch', ALL)).toBeTruthy();
+    expect((await repos.club.listMine()).map((c) => c.name)).toContain('Whitby Watch');
+    expect((await repos.shelf.getLibrary('day')).reading).toContain('dracula');
   });
 });
 

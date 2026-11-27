@@ -2,7 +2,9 @@
  * The current book well (index.html:249-266, app.css:105-115, Requirements 27.2 to 27.5, 27.10): the
  * cover, "Your current book" (spooky "Tonight's reading"), title, author, progress bar and page line
  * with the minutes to the next Checkpoint; the Goal_Ring with today's pages; and the button that opens
- * the Reader_Screen at the saved position.
+ * the Reader_Screen at the saved position. While Daily parts are on for the book, the eyebrow reads
+ * "Today's part", the page line names the part's pages and the button reads "Read today's part" until
+ * the part is read (UI review).
  *
  *   .hero-row{display:flex;gap:14px}  .hero-txt{min-width:0;flex:1;display:flex;flex-direction:column}
  *   .hero-txt .bar{margin-top:auto}   .goal{display:flex;align-items:center;gap:12px;margin:14px 0}
@@ -14,10 +16,10 @@ import { Image, StyleSheet, View } from 'react-native';
 import { GoalRing } from '@/components/cards';
 import { Button, Eyebrow, ProgressBar } from '@/components/controls';
 import { useCopy } from '@/copy';
-import type { BookCheckpoint, BookId, CatalogueBook } from '@/domain';
+import type { BookCheckpoint, BookId, CatalogueBook, DailyPart } from '@/domain';
 import { goalView, minutesToCheckpoint, percentRead } from '@/engines/progressViews';
 import { useOpen } from '@/navigation';
-import { useBook, useBookCheckpoints, useReadingState, useStreak } from '@/query';
+import { useBook, useBookCheckpoints, useDailyPart, useReadingState, useStreak } from '@/query';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -36,7 +38,15 @@ export interface CurrentBookWellProps {
   readonly pace: number;
 }
 
-function Hero({ book, page, checkpoints, pace }: { readonly book: CatalogueBook; readonly page: number; readonly checkpoints: readonly BookCheckpoint[]; readonly pace: number }) {
+interface HeroProps {
+  readonly book: CatalogueBook;
+  readonly page: number;
+  readonly checkpoints: readonly BookCheckpoint[];
+  readonly pace: number;
+  readonly part: DailyPart | null;
+}
+
+function Hero({ book, page, checkpoints, pace, part }: HeroProps) {
   const t = useCopy();
   const tokens = useTokens();
   const s = tokens.size;
@@ -57,7 +67,7 @@ function Hero({ book, page, checkpoints, pace }: { readonly book: CatalogueBook;
         />
       ) : null}
       <View style={[styles.text, { minWidth: s.heroTxtMinWidth }]}>
-        <Eyebrow text={t('today.currentBookEyebrow')} />
+        <Eyebrow text={part !== null ? t('today.partEyebrow') : t('today.currentBookEyebrow')} />
         <ThemedText textStyle="heroTxtH2" colour="wellColor" accessibilityRole="header" style={{ marginTop: s.heroTxtH2MarginTop }}>
           {book.title}
         </ThemedText>
@@ -66,9 +76,11 @@ function Hero({ book, page, checkpoints, pace }: { readonly book: CatalogueBook;
         </ThemedText>
         <ProgressBar pct={pct} accessibilityLabel={t('today.percentRead', { pct })} style={styles.bar} testID="today-bar" />
         <ThemedText textStyle="heroTxtMeta" colour="heroTxtMetaColor" style={{ marginTop: s.heroTxtMetaMarginTop }} testID="today-meta">
-          {m === null
-            ? t('today.pageOf', { p: page, total: book.pages })
-            : t('today.pageOfCheckpoint', { p: page, total: book.pages, m })}
+          {part !== null
+            ? t('today.partPages', { a: part.from, b: part.to })
+            : m === null
+              ? t('today.pageOf', { p: page, total: book.pages })
+              : t('today.pageOfCheckpoint', { p: page, total: book.pages, m })}
         </ThemedText>
       </View>
     </View>
@@ -82,7 +94,9 @@ export const CurrentBookWell = memo(function CurrentBookWell({ bookId, pagesRead
   const book = useBook(bookId).data;
   const state = useReadingState(bookId).data;
   const checkpoints = useBookCheckpoints(bookId).data ?? [];
-  const streak = useStreak().data?.current ?? 0;
+  const streakInfo = useStreak().data;
+  const streak = streakInfo?.current ?? 0;
+  const part = useDailyPart(bookId).data ?? null;
   const view = goalView(pagesRead, goal);
   const k = view.left;
 
@@ -95,13 +109,20 @@ export const CurrentBookWell = memo(function CurrentBookWell({ bookId, pagesRead
     action = t('today.keepReading');
   } else {
     bold = k === 1 ? t('today.pageLeft') : t('today.pagesLeft', { k });
-    line = streak > 0 ? t('today.keepStreak', { s: streak }) : t('today.newCandle');
+    // a stored Freeze covered yesterday by itself (UI review): say so once, on the day after
+    line =
+      streakInfo?.frozenAutomatically === true
+        ? t('today.freezeKept', { s: streak })
+        : streak > 0
+          ? t('today.keepStreak', { s: streak })
+          : t('today.newCandle');
     action = k === 1 ? t('today.readNextOne') : t('today.readNext', { k });
   }
+  if (part !== null) action = part.done ? t('today.keepReading') : t('today.readPart');
 
   return (
     <Well testID="today-well">
-      {book !== undefined ? <Hero book={book} page={state?.furthestPage ?? 0} checkpoints={checkpoints} pace={pace} /> : null}
+      {book !== undefined ? <Hero book={book} page={state?.furthestPage ?? 0} checkpoints={checkpoints} pace={pace} part={part} /> : null}
       <View style={[styles.goal, { gap: s.goalGap, marginVertical: s.goalMarginVertical }]}>
         <GoalRing
           pct={view.pct}

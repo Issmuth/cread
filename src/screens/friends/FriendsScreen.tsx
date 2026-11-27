@@ -168,7 +168,13 @@ function FriendList({ friends }: { readonly friends: readonly FriendListItem[] }
                 key={f.reader.id}
                 leading={<Avatar picture={picture(f.reader.avatar)} />}
                 title={f.reader.name}
-                detail={title !== undefined ? t('friends.reading', { status, title }) : status}
+                detail={
+                  title === undefined
+                    ? status
+                    : (f.otherBooks ?? 0) > 0
+                      ? t('friends.readingMore', { status, title, n: f.otherBooks ?? 0 })
+                      : t('friends.reading', { status, title })
+                }
                 endIcon="caret-right"
                 onPress={() => open('friend', { who: f.reader.id })}
                 divider={i > 0}

@@ -15,6 +15,22 @@ export interface ReadingState {
   finishedOn?: ISODate;
   /** The last page turn in this book; the current book is the latest (27.4). */
   lastTurnAt?: Instant;
+  /** Daily parts are on for this book (UI review: a part the size of the daily goal, each morning). */
+  dailyParts?: boolean;
+}
+
+/**
+ * Today's daily part of a book with Daily parts on: the daily goal's worth of Canonical_Pages from where
+ * the reader stood when the day began. Reading on past it is allowed; tomorrow's part starts there.
+ */
+export interface DailyPart {
+  bookId: BookId;
+  /** The first and last Canonical_Pages of the part. */
+  from: number;
+  to: number;
+  /** Pages of the part read so far today. */
+  read: number;
+  done: boolean;
 }
 
 /** Pages added on one local day in one book; they count toward the daily goal (37.9). */

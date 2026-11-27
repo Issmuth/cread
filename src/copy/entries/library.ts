@@ -66,7 +66,10 @@ export const library = defineCopy({
   'book.notBundled': { day: "This book's text is not in this build yet." }, // Requirement 34.8
   'book.startRace': { day: 'Start a race' }, // index.html:531
   'book.dailyParts': { day: 'Daily parts' }, // app.js:702
-  'book.dailyPartsDone': { day: 'On: a part each morning' }, // app.js:702
+  // The Daily parts switch (UI review): a part the size of the daily goal, each morning
+  'book.dailyPartsDetail': { day: '{n} pages each morning at {time}, from where you stopped' },
+  'book.contents': { day: 'Contents' }, // the reading book's second button
+  'book.shareText': { day: 'I finished {title} by {author} on Cread.' }, // the Book_Screen's "Share my card"
   'book.offUpNext': { day: 'Off Up next' }, // app.js:702
   'book.offUpNextDone': { day: 'Taken off Up next' }, // app.js:702
   'book.shareCard': { day: 'Share my card' }, // app.js:702

@@ -11,12 +11,13 @@ import type { GraphSchema } from './persistence';
 
 export const MOCK_GRAPH_KEY = 'cread.mockBackend.graph';
 
-type Kind = 'array' | 'object' | 'string' | 'stringOrNull';
+type Kind = 'array' | 'object' | 'string' | 'stringOrNull' | 'optionalString';
 
 const KINDS: Readonly<Record<keyof MockGraph, Kind>> = {
   account: 'object',
   deviceAccounts: 'array',
   signedInEmail: 'stringOrNull',
+  unconfirmedEmail: 'optionalString',
   userId: 'string',
   readers: 'array',
   takenNames: 'array',
@@ -74,6 +75,8 @@ function hasKind(value: unknown, kind: Kind): boolean {
       return typeof value === 'string';
     case 'stringOrNull':
       return value === null || typeof value === 'string';
+    case 'optionalString':
+      return value === undefined || typeof value === 'string';
   }
 }
 

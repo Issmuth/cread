@@ -24,7 +24,7 @@ import { useCopy } from '@/copy';
 import type { NoteView } from '@/domain';
 import { nextCheckpoint, pageAt, percentOf } from '@/engines/readerLayout';
 import { useOpen } from '@/navigation';
-import { useDictionary, useNotesForBook } from '@/query';
+import { useDictionary, useNotesForBook, useDailyPart } from '@/query';
 import { useAidsStore } from '@/state/aids';
 import { readerPaper } from '@/theme/readingPaper';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -45,7 +45,7 @@ import { useFocusBand } from './useFocusBand';
 import { useHunt } from './useHunt';
 import { usePageStrip } from './usePageStrip';
 import { useReadAloud } from './useReadAloud';
-import { useOpenAt, useReaderTarget, useTurns } from './useReaderController';
+import { useOpenAt, useReadAlongEntry, useReaderTarget, useTurns } from './useReaderController';
 
 const ignore = () => undefined;
 
@@ -67,7 +67,9 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   useOpenAt({ book, target, saved: reading.state.data?.positionOffset ?? null, huntStart, pages });
 
   const furthest = reading.state.data?.furthestPage ?? null;
-  const turns = useTurns({ book, pages, furthest, checkpoints: reading.marks, hunting: hunt.active });
+  const part = useDailyPart(bookId ?? '', { enabled: bookId !== null }).data ?? null;
+  const readAlongEntry = useReadAlongEntry();
+  const turns = useTurns({ book, pages, furthest, checkpoints: reading.marks, hunting: hunt.active, part, entry: readAlongEntry });
   const band = useFocusBand(pages.shown?.lines ?? [], fit, aids.lineFocus);
   const strip = usePageStrip({
     forward: turns.forward,

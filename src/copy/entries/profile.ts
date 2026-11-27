@@ -43,6 +43,7 @@ export const profile = defineCopy({
   'friends.withYou': { day: '{d} days running with you' }, // index.html:1514
   'friends.quiet': { day: 'Quiet for {d} days' }, // index.html:1515
   'friends.reading': { day: '{status} · reading {title}' }, // index.html:1513-1515
+  'friends.readingMore': { day: '{status} · reading {title} and {n} more' }, // a friend with several books open (UI review)
   'friends.findAll': { day: 'Find readers and clubs' }, // index.html:1518
 
   // Seals_Screen (49)
@@ -72,6 +73,9 @@ export const profile = defineCopy({
   'settings.friendsCheckpoints': { day: 'Friends can set checkpoints for me' }, // index.html:1582
   'settings.league': { day: 'Appear in the weekly league' }, // index.html:1583
   'settings.paperShelf': { day: 'Show my paper shelf' }, // index.html:1584
+  'settings.showPageDetail': { day: 'Off: friends see you in races and clubs without your page' },
+  'settings.friendsCheckpointsDetail': { day: "Off: questions friends set skip you; the book's own still apply" },
+  'settings.leagueDetail': { day: "Off: you are hidden from other readers' league lists" },
   'settings.paperShelfDetail': { day: 'To friends and club members, never to anyone else' }, // index.html:1584
   'settings.exchange': { day: 'Exchange' }, // index.html:1588
   'settings.places': { day: 'Meet-up places' }, // index.html:1590
@@ -122,6 +126,9 @@ export const profile = defineCopy({
   'account.title': { day: 'Account' }, // index.html:1652
   'account.email': { day: 'Email' }, // index.html:1653
   'account.confirmed': { day: 'Confirmed' }, // index.html:1653
+  'account.unconfirmed': { day: 'Check your inbox to confirm' }, // a changed email before its link is used (UI review)
+  'account.currentPassword': { day: 'Current password' }, // needed to save any change (UI review)
+  'account.currentWrong': { day: 'That is not your current password.' },
   'account.password': { day: 'New password' }, // index.html:1654
   'account.passwordPlaceholder': { day: 'Leave empty to keep yours' }, // index.html:1654
   'account.passwordShort': { day: 'The minimum is 8.' }, // Requirement 65.3

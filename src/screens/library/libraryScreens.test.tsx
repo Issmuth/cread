@@ -87,9 +87,10 @@ beforeEach(async () => {
 describe('Library_Screen (31)', () => {
   it('shows the three shelves, the paper bookcase and the catalogue by day', async () => {
     await open('/library');
-    expect(await screen.findByText('Reading · 3', ALL)).toBeTruthy();
+    // Dracula, Night Shift's book, is on Reading (UI review)
+    expect(await screen.findByText('Reading · 4', ALL)).toBeTruthy();
     expect(screen.getByText('Finished · 5', ALL)).toBeTruthy();
-    expect(screen.getByText('Up next · 9', ALL)).toBeTruthy();
+    expect(screen.getByText('Up next · 8', ALL)).toBeTruthy();
     expect(screen.getByText(/^On paper · \d+$/, ALL)).toBeTruthy();
     expect(screen.getByLabelText('Crime and Punishment, 26 percent read')).toBeTruthy();
     // The catalogue is on the Explore tab, not beside the User's shelves.
@@ -103,7 +104,7 @@ describe('Library_Screen (31)', () => {
   it('shows the night Up next shelf and wordings after dark (5.6)', async () => {
     useThemeStore.getState().update({ name: 'spooky' });
     await open('/library');
-    expect(await screen.findByText('Waiting · 10', ALL)).toBeTruthy();
+    expect(await screen.findByText('Waiting · 9', ALL)).toBeTruthy();
     expect(screen.getByText('Laid to rest · 5', ALL)).toBeTruthy();
     expect(screen.getByTestId('spine-frankenstein', ALL)).toBeTruthy();
     expect(screen.queryByTestId('spine-janeeyre', ALL)).toBeNull();
@@ -130,11 +131,13 @@ describe('Library_Screen (31)', () => {
     const view = await open('/library');
     await explore();
     expect(await screen.findByText('Featured · 10', ALL)).toBeTruthy();
+    expect(screen.getByText('This week: long journeys and the people who take them', ALL)).toBeTruthy();
     expect(screen.getByLabelText('The Great Gatsby, F. Scott Fitzgerald')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('plate-featured', ALL));
     await settle();
     expect(view.getPathnameWithParams()).toBe('/shelf?shelf=featured');
-    expect(await screen.findByText('Picked by the Cread librarians.', ALL)).toBeTruthy();
+    // the librarians' weekly picks, with the week's theme (UI review)
+    expect(await screen.findByText('Picked by the Cread librarians. This week: long journeys and the people who take them.', ALL)).toBeTruthy();
     expect(screen.getByText('10 books, the newest first.', ALL)).toBeTruthy();
     expect(screen.queryByTestId('shelf-add', ALL)).toBeNull();
     expect(screen.getByRole('button', { name: 'Covers', selected: true })).toBeTruthy();
@@ -217,7 +220,7 @@ describe('Book_Screen (34)', () => {
   });
 
   it('takes a book off Up next (34.5)', async () => {
-    await open('/book?book=dracula');
+    await open('/book?book=janeeyre');
     expect(await screen.findByText('On your Up next', ALL)).toBeTruthy();
     await fireEvent.press(screen.getByText('Off Up next', ALL));
     await settle();

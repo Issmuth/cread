@@ -11,7 +11,7 @@ import { Image, StyleSheet, View, type StyleProp, type TextStyle } from 'react-n
 import { Avatar } from '@/components/cards';
 import { Button, PickChip, SettingRow, ToggleRow } from '@/components/controls';
 import { useCopy } from '@/copy';
-import type { CatalogueBook, FriendListItem, RaceRules, ReaderId } from '@/domain';
+import type { CatalogueBook, RaceRules, ReaderId, ReaderSummary } from '@/domain';
 import { checkpointCount } from '@/engines/checkpoints';
 import { useOpen } from '@/navigation';
 import { ThemedText } from '@/theme/ThemedText';
@@ -41,9 +41,11 @@ export interface BookPickProps {
   /** The small line; "{P} pages · {c} checkpoints" when not given (the New_Club_Screen gives "{author} · {P} pages"). */
   readonly meta?: string;
   readonly testID?: string;
+  /** "Change": the New_Race_Screen opens its book picker over the form (UI review). */
+  readonly onChange?: () => void;
 }
 
-export const BookPick = memo(function BookPick({ book, meta, testID = 'newrace-book' }: BookPickProps) {
+export const BookPick = memo(function BookPick({ book, meta, testID = 'newrace-book', onChange }: BookPickProps) {
   const t = useCopy();
   const tokens = useTokens();
   const s = tokens.size;
@@ -73,13 +75,14 @@ export const BookPick = memo(function BookPick({ book, meta, testID = 'newrace-b
           {meta ?? t('newRace.bookMeta', { pages: book.pages, c: checkpointCount(book.pages) })}
         </ThemedText>
       </View>
-      <Button size="small" variant="coal" label={t('newRace.change')} onPress={() => open('library')} testID="newrace-change" />
+      <Button size="small" variant="coal" label={t('newRace.change')} onPress={onChange ?? (() => open('library'))} testID="newrace-change" />
     </Press>
   );
 });
 
 export interface ReaderChipsProps {
-  readonly friends: readonly FriendListItem[];
+  /** The readers to offer: friends, and on the New_Race_Screen members of the User's clubs too. */
+  readonly friends: readonly { readonly reader: ReaderSummary }[];
   readonly chosen: ReadonlySet<ReaderId>;
   readonly onToggle: (id: ReaderId, on: boolean) => void;
   /** "Invite by link" after the chips (the New_Race_Screen's; the New_Club_Screen has none). */

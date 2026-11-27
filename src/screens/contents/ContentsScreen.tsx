@@ -85,7 +85,12 @@ export function ContentsScreen() {
           picture={(f) => picture(f.reader.avatar)}
           self={self}
           onChapter={(chapter) => open('reader', readerParams({ book: bookId, chapter }))}
-          onLastPage={() => open('finished', { book: bookId })}
+          // A finished book shows its card; otherwise the row opens the reader at the last page.
+          onLastPage={() =>
+            furthest >= book.pages
+              ? open('finished', { book: bookId })
+              : open('reader', readerParams({ book: bookId, page: book.pages }))
+          }
         />
       ) : null}
       {panel === 'notes' && bookId !== null ? (

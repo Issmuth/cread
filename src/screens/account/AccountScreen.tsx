@@ -21,6 +21,7 @@ import type { BlockedReader } from '@/domain';
 import { charCount, emailHintShown, MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH, passwordLongEnough } from '@/engines/authForm';
 import { useOpenWithClearedHistory } from '@/navigation';
 import {
+  useAccountEmail,
   useBlockedReaders,
   useDeleteAccountMutation,
   useDeletionSummary,
@@ -79,20 +80,34 @@ function useExportRun() {
   return () => exportNotes.mutateAsync();
 }
 
-/** The Email and New password fields with "Save changes" (65.1 to 65.3). */
+/**
+ * The Email and New password fields with "Save changes" (65.1 to 65.3). UI review: saving asks for the
+ * current password, and a changed email shows "Check your inbox to confirm" until its link is used.
+ */
 function SignIn() {
   const t = useCopy();
   const update = useUpdateAccountMutation();
+  const account = useAccountEmail().data;
   const [email, setEmail] = useState(() => useSessionStore.getState().email ?? '');
   const [password, setPassword] = useState('');
+  const [current, setCurrent] = useState('');
+  const [wrong, setWrong] = useState(false);
   const badEmail = emailHintShown(email);
   const short = charCount(password) > 0 && !passwordLongEnough(password);
+  const unconfirmed = account !== undefined && !account.confirmed && email.trim().toLowerCase() === account.email.toLowerCase();
 
   const save = async () => {
     const address = email.trim();
-    await update.mutateAsync({ email: address, ...(password !== '' ? { newPassword: password } : {}) });
+    setWrong(false);
+    try {
+      await update.mutateAsync({ email: address, currentPassword: current, ...(password !== '' ? { newPassword: password } : {}) });
+    } catch (error) {
+      if (errorCodeOf(error) === 'invalid_input') setWrong(true);
+      throw error;
+    }
     useSessionStore.getState().update({ email: address });
     setPassword('');
+    setCurrent('');
   };
 
   return (
@@ -108,9 +123,9 @@ function SignIn() {
         textContentType="emailAddress"
         autoCapitalize="none"
         autoCorrect={false}
-        hint={badEmail ? t('start.emailInvalid') : t('account.confirmed')}
-        hintTone={badEmail ? 'bad' : 'ok'}
-        hintIcon={badEmail ? undefined : 'check'}
+        hint={badEmail ? t('start.emailInvalid') : unconfirmed ? t('account.unconfirmed') : t('account.confirmed')}
+        hintTone={badEmail ? 'bad' : unconfirmed ? 'plain' : 'ok'}
+        hintIcon={badEmail || unconfirmed ? undefined : 'check'}
         containerStyle={styles.first}
         testID="account-email"
       />
@@ -128,11 +143,27 @@ function SignIn() {
         hintTone={short ? 'bad' : undefined}
         testID="account-password"
       />
+      <PasswordField
+        label={t('account.currentPassword')}
+        value={current}
+        onChangeText={(text) => {
+          setCurrent(text);
+          setWrong(false);
+        }}
+        maxLength={MAX_PASSWORD_LENGTH}
+        autoComplete="current-password"
+        textContentType="password"
+        showLabel={t('start.showPassword')}
+        hideLabel={t('start.hidePassword')}
+        hint={wrong ? t('account.currentWrong') : undefined}
+        hintTone={wrong ? 'bad' : undefined}
+        testID="account-current"
+      />
       <DoneButton
         variant="coal"
         label={t('account.save')}
         doneLabel={t('account.saved')}
-        unavailable={short || badEmail || email.trim() === ''}
+        unavailable={short || badEmail || email.trim() === '' || current === ''}
         run={save}
         style={{ marginTop: SAVE_MARGIN_TOP }}
         testID="account-save"

@@ -26,6 +26,10 @@ export interface RaceReader {
   /** The page of the Checkpoint holding the reader, while one does (the lock icon). */
   heldAt?: number;
   finishedOn?: ISODate;
+  /** The page the reader was on when they joined: with Even start, race pages count from here (UI review). */
+  startPage?: number;
+  /** The day the reader joined; later than the race's start for a late joiner (Ghost pace). */
+  joinedOn?: ISODate;
 }
 
 /** A Checkpoint marker on a Track. `setBy` is unset for an automatic Checkpoint. */
@@ -52,6 +56,18 @@ export interface Race {
   /** Readers invited who have not joined yet. */
   invited: ReaderSummary[];
   markers: TrackMarker[];
+  /**
+   * The race pages every racer must cover (UI review). With Even start it is the pages left for the
+   * racer who started furthest back, and pages count from each racer's own start; otherwise the book.
+   */
+  distance?: number;
+  /** The first racer to cover the distance with every friend-set Checkpoint passed. */
+  winner?: ReaderId;
+  /**
+   * Ghost pace, for a User who joined late: the race pages the leader had covered after as many days
+   * as the User has been in the race (UI review).
+   */
+  ghost?: number;
 }
 
 /** "Send {n} invitations" (48.7). */
@@ -97,4 +113,13 @@ export interface League {
   name: LeagueName;
   rows: LeagueRow[];
   weekEndsAt: Instant;
+  /** The week that just closed, until its results card is put away (UI review). */
+  lastWeek?: LeagueWeekResult;
+}
+
+/** How the User's last league week ended: their place, and the league they were in and are in now. */
+export interface LeagueWeekResult {
+  rank: number;
+  from: LeagueName;
+  to: LeagueName;
 }

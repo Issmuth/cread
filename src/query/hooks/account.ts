@@ -1,6 +1,7 @@
 /** Auth and account, profile and reader card, privacy and notification settings. */
 import type {
   AccountDeletionSummary,
+  AccountEmail,
   AccountSettings,
   AccountUpdate,
   AuthProvider,
@@ -52,6 +53,10 @@ export function useRequestSignInLinkMutation() {
 
 export function useUpdateAccountMutation() {
   return useRepoMutation('auth.updateAccount', (r, update: AccountUpdate) => r.auth.updateAccount(update));
+}
+
+export function useAccountEmail(options?: Opts<AccountEmail>) {
+  return useRepoQuery(keys.auth.email(), (r) => r.auth.accountEmail(), options);
 }
 
 export function useRequestExportMutation() {

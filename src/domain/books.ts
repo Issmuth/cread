@@ -79,6 +79,13 @@ export interface FinishedBook {
 }
 
 /** The User's three shelves (31.1). */
+/** Cread's weekly featured shelf (UI review): the librarians' theme for the week and its books. */
+export interface FeaturedShelf {
+  /** One line naming the week's theme ("This week: voyages"). */
+  theme: string;
+  books: CatalogueBook[];
+}
+
 export interface Library {
   /** Most recently read first (27.6). */
   reading: BookId[];

@@ -132,10 +132,14 @@ export const club = defineCopy({
   'readAlong.starts': { day: 'Starts {day} {month} · in {d} days' }, // index.html:1157
   'readAlong.startsTomorrow': { day: 'Starts {day} {month} · tomorrow' }, // Requirement 54.1, one day ahead
   'readAlong.startsToday': { day: 'Starts {day} {month} · today' }, // Requirement 54.1, the starting day
+  'readAlong.running': { day: 'Started {day} {month} · day {n}' }, // a read-along under way (UI review)
   'readAlong.join': { day: 'Join the read-along' }, // index.html:1159
   'readAlong.joined': { day: 'You are in. First entry on {day} {month}' }, // Requirement 54.2
   'readAlong.entries': { day: 'First entries' }, // index.html:1162
   'readAlong.clubJoined': { day: '{n} of your club joined' }, // index.html:1162
+  'readAlong.clubReaders': { day: '{n} readers in {club}' }, // the host club's readers (UI review)
+  'readAlong.missed': { day: 'missed' }, // an entry past its date and not read yet (UI review)
+  'readAlong.read': { day: '{title}, read' }, // a read entry for screen readers
   'readAlong.entryAt': { day: '{place} · {m} min' }, // index.html:1164
   'readAlong.entryMin': { day: '{m} min' }, // index.html:1167
   'readAlong.locked': { day: '{title}, opens on {day} {month}' }, // Requirement 54.3: a locked entry for screen readers

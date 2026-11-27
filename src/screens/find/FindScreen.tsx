@@ -195,6 +195,7 @@ function OpenClubs() {
 const ClubRow = memo(function ClubRow({ club, divider }: { readonly club: Club; readonly divider: boolean }) {
   const t = useCopy();
   const join = useJoinClubMutation();
+  const open = useOpen();
   const book = useBooks([club.bookId]).data?.[0];
   // the club's own line: its tagline, or the first part of its due line ("10 pages a day"), or its book
   const line =
@@ -210,7 +211,8 @@ const ClubRow = memo(function ClubRow({ club, divider }: { readonly club: Club; 
           variant="coal"
           label={t('find.join')}
           doneLabel={t('find.joined')}
-          run={() => join.mutateAsync(club.id).then(() => undefined)}
+          // joining shows the club (device check): the row leaves the open list as soon as it is joined
+          run={() => join.mutateAsync(club.id).then(() => open('club', { club: club.id }))}
           testID={`find-join-${club.id}`}
         />
       }

@@ -26,6 +26,15 @@ const standing = (
   extra: Partial<RaceReader> = {}
 ): RaceReader => ({ reader, furthestPage: page, racePosition: page, checkpointsPassed: passed, checkpointsMet: met, ...extra });
 
+/**
+ * The Checkpoint pages each friend has passed in Crime and Punishment, where they are not all of them
+ * (UI review): PixelPioneer is held at the one on page 60; Marlow_reads has passed the one on page 20.
+ */
+export const FRIEND_PASSED: Readonly<Record<string, readonly number[]>> = {
+  [R.pixel]: [20, 40],
+  [R.marlow]: [20],
+};
+
 export function seedRaces(time: SeedTime, readers: readonly ReaderRecord[]): Race[] {
   const who = (id: string) => summary(readers, id);
   const endsOn = time.next(0);

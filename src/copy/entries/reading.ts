@@ -118,6 +118,9 @@ export const reading = defineCopy({
   'readingAids.normal': { day: 'Normal' }, // index.html:712
   'readingAids.wide': { day: 'Wide' }, // index.html:712
   'readingAids.paper': { day: 'Paper' }, // index.html:714
+  // Daily parts for the current book, with the morning time (UI review)
+  'readingAids.dailyParts': { day: 'Daily parts' },
+  'readingAids.partsOff': { day: 'Off' },
   'readingAids.parchment': { day: 'Aged' }, // index.html:716
   'readingAids.night': { day: 'Night' }, // index.html:716
   'readingAids.contrast': { day: 'Sharp' }, // index.html:716

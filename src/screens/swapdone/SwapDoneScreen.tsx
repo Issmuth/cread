@@ -16,7 +16,7 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
 import { Avatar, CardText, LibraryCard, RuledArea, RuledRow, Stamp, WaxSeal } from '@/components/cards';
-import { BlockHead, Button, DoneButton } from '@/components/controls';
+import { BlockHead, Button, DoneButton, SettingDoneRow } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
@@ -29,7 +29,8 @@ import { admittedDate } from '@/engines/onboardingSetup';
 import { dayAndMonth } from '@/engines/progressViews';
 import { weekdayOf } from '@/engines/raceViews';
 import { useOpen } from '@/navigation';
-import { useReaderCard, useRecordHandoverMutation, useSwap } from '@/query';
+import { useCallOffSwapMutation, useReaderCard, useRecordHandoverMutation, useSwap } from '@/query';
+import { useNow } from '@/query/clock';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
@@ -39,6 +40,8 @@ import { Nav2 } from '../library/parts/Nav2';
 import { useRacePicture } from '../race/parts/racePicture';
 import { BoldText } from '../shared/BoldText';
 import { DateChip } from '../shared/DateChip';
+import { NotFound } from '@/screens/notfound/NotFound';
+
 import { Press } from '../today/parts/Well';
 
 /** About the slip. */
@@ -64,9 +67,13 @@ export function SwapDoneScreen() {
   return (
     <CreadScreen testID="screen-swapdone" layout="tabs" spooky="swapdone" bar={<RouteTabBar current="library" />}>
       <SwapDoneTitle />
-      <QuerySection query={swap} placeholderHeight={PLACEHOLDER_HEIGHT}>
-        {(v) => <SwapDone view={v} />}
-      </QuerySection>
+      {id === '' ? (
+        <NotFound />
+      ) : (
+        <QuerySection query={swap} placeholderHeight={PLACEHOLDER_HEIGHT}>
+          {(v) => <SwapDone view={v} />}
+        </QuerySection>
+      )}
     </CreadScreen>
   );
 }
@@ -107,6 +114,7 @@ function SwapDone({ view }: { readonly view: SwapView }) {
               testID="swapdone-message"
             />
           </View>
+          <NoShow view={view} />
           <Handovers view={view} />
         </>
       )}
@@ -235,7 +243,9 @@ function MeetRow({ view }: { readonly view: SwapView }) {
   const chipDay = m === undefined ? t('swapDone.unknownDay') : String(dayAndMonth(m.day).day);
   const chipMonth = m === undefined ? lapse.month : dayAndMonth(m.day).month;
   const text = m === undefined ? t('swapDone.noMeetUp') : t('swapDone.meetSet', { weekday: weekdayOf(m.day), time: m.time, place: m.place.name });
-  const sub = m === undefined ? t('swapDone.propose') : t('swapDone.reminder');
+  // a meet-up whose day has gone no longer promises a reminder (device check)
+  const today = toISODate(useNow());
+  const sub = m === undefined ? t('swapDone.propose') : m.day < today ? t('swapDone.meetPast') : t('swapDone.reminder');
   return (
     <Pressable
       accessibilityRole="link"
@@ -258,7 +268,11 @@ function MeetRow({ view }: { readonly view: SwapView }) {
   );
 }
 
-/** The handover rows (index.html:1401-1404). */
+/**
+ * The handover rows (index.html:1401-1404). UI review: each reader confirms only the book they
+ * received, so the User's row for their own book is a status, not a button: it changes when the
+ * other reader confirms it is in their hands.
+ */
 function Handovers({ view }: { readonly view: SwapView }) {
   const t = useCopy();
   const tokens = useTokens();
@@ -297,25 +311,76 @@ function Handovers({ view }: { readonly view: SwapView }) {
         <View style={styles.text}>
           <BoldText text={t('swapDone.yours', { title: view.given.title })} textStyle="rowP" />
           <ThemedText textStyle="rowSmall" colour="rowSmallColor" style={{ marginTop: s.rowSmallMarginTop }}>
-            {t('swapDone.yoursSub')}
+            {t('swapDone.yoursSubTheirs', { name: view.with.name })}
           </ThemedText>
         </View>
-        <DoneButton
-          key={`me-${String(gave)}`}
-          size="small"
-          variant="coal"
-          label={gave ? t('swapDone.handedOver') : t('swapDone.gaveIt')}
-          doneLabel={t('swapDone.handedOver')}
-          unavailable={gave}
-          run={() => record.mutateAsync({ swapId: swap.id, who: 'me' }).then(() => undefined)}
-          testID="swapdone-gave"
-        />
+        <ThemedText textStyle="rowSmall" colour="rowSmallColor" style={styles.status} testID="swapdone-gave">
+          {gave ? t('swapDone.theyHaveIt', { name: view.with.name }) : t('swapDone.waitingThem', { name: view.with.name })}
+        </ThemedText>
       </View>
     </Press>
   );
 }
 
+/**
+ * After the agreed meet-up time, while the books have not both changed hands (UI review): "Did you
+ * meet?". "We met" leaves the handover rows to confirm; "We didn't" offers a new time in the chat or
+ * calling the swap off (a second tap), with no penalty either way.
+ */
+/** The inner padding of the "Did you meet?" panel, as a `.press` row's. */
+const NOSHOW_PADDING = 14;
+
+function NoShow({ view }: { readonly view: SwapView }) {
+  const t = useCopy();
+  const s = useTokens().size;
+  const open = useOpen();
+  const now = useNow();
+  const callOff = useCallOffSwapMutation();
+  const [answer, setAnswer] = useState<'met' | 'missed' | null>(null);
+  const { swap } = view;
+  const m = swap.meetUp;
+  if (m === undefined || swap.state !== 'open' || answer === 'met') return null;
+  const [hh, mm] = m.time.split(':').map(Number);
+  const [y, mo, d] = m.day.split('-').map(Number);
+  const at = new Date(y, mo - 1, d, hh, mm).getTime();
+  if (now < at || (swap.handover.a && swap.handover.b)) return null;
+  return (
+    <Press style={{ marginTop: HANDOVER_MARGIN_TOP, padding: NOSHOW_PADDING }} testID="swapdone-noshow">
+      <ThemedText textStyle="dayP">{t('swapDone.didYouMeet', { place: m.place.name })}</ThemedText>
+      {answer === null ? (
+        <View style={[styles.pair, { gap: s.twin2Gap, marginTop: s.twin2MarginTop }]}>
+          <View style={styles.figure}>
+            <Button size="small" variant="coal" label={t('swapDone.weMet')} onPress={() => setAnswer('met')} testID="swapdone-met" />
+          </View>
+          <View style={styles.figure}>
+            <Button size="small" variant="coal" label={t('swapDone.weDidNot')} onPress={() => setAnswer('missed')} testID="swapdone-missed" />
+          </View>
+        </View>
+      ) : (
+        <View style={{ marginTop: s.twin2MarginTop }}>
+          <Button
+            variant="coal"
+            label={t('swapDone.newTime')}
+            onPress={() => open('swapchat', { swap: swap.id, meet: '1' })}
+            testID="swapdone-newtime"
+          />
+          <SettingDoneRow
+            confirm
+            label={t('chatSheet.callOff')}
+            confirmLabel={t('chatSheet.callOffConfirm', { no: swap.no })}
+            doneLabel={t('chatSheet.callOffDone')}
+            run={() => callOff.mutateAsync(swap.id).then(() => undefined)}
+            testID="swapdone-calloff"
+          />
+        </View>
+      )}
+    </Press>
+  );
+}
+
 const styles = StyleSheet.create({
+  // the User's own book: a status, read at the row's end
+  status: { flexShrink: 0, maxWidth: '40%', textAlign: 'right' },
   // .xpair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center }
   pair: { flexDirection: 'row', alignItems: 'center' },
   // .xpair figure { display: grid; justify-items: center; text-align: center }

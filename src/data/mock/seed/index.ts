@@ -33,13 +33,15 @@ import {
 } from './library';
 import { NOTE_DRAFTS, seedNotes } from './notes';
 import { seedPlaces } from './places';
-import { seedRaceResults, seedRaces } from './races';
+import { FRIEND_PASSED, seedRaceResults, seedRaces } from './races';
 import { seedAccount, seedReaders, TAKEN, USER_ID } from './readers';
 import { seedSeals } from './seals';
 import { seedTime } from './seedTime';
 import { QUESTS, SETTINGS, TOTALS } from './settings';
 import { seedReaderDays, seedStreak } from './streak';
 import { seedSavedWords, WORDS } from './words';
+import { raceGate } from '@/engines/raceGating';
+import { automaticCheckpoints, checkpointsOf, userStanding } from '../checkpointsOf';
 
 export interface SeedOptions {
   /** The "year-on" seed: the Finished shelf holds the 36 books of `CASE` (77.5). */
@@ -49,6 +51,37 @@ export interface SeedOptions {
 /** A deep copy of plain JSON data, so no two graphs share a mutable object. */
 const copy = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
+/**
+ * Makes the seed agree with itself across features (UI review): the User has answered every automatic
+ * Checkpoint before their page in the books they are reading (two days ago, so today's quest is
+ * untouched), and each running race's standings and markers come from the book's Checkpoints through
+ * the same gate the app uses, not from hand-typed counts. Friends' passed Checkpoints are
+ * `FRIEND_PASSED`: all of them unless a friend is held.
+ */
+function agree(g: MockGraph, time: ReturnType<typeof seedTime>): MockGraph {
+  const at = time.hoursAgo(48);
+  for (const state of g.reading) {
+    if (!g.library.reading.includes(state.bookId)) continue;
+    for (const c of automaticCheckpoints(state.bookId)) {
+      if (c.page >= state.furthestPage || g.checkpoints.answered.some((a) => a.id === c.id)) continue;
+      g.checkpoints.answered.push({ id: c.id, answer: c.rightIndex, right: true, at });
+    }
+  }
+  for (const race of g.races) {
+    if (race.state !== 'running') continue;
+    const book = race.bookId;
+    const checkpoints = checkpointsOf(g, book);
+    const pages = checkpoints.map((c) => c.page);
+    race.markers = checkpoints.map((c) => (c.setBy ? { page: c.page, setBy: c.setBy } : { page: c.page }));
+    race.readers = race.readers.map((r) => {
+      if (r.reader.id === g.userId) return { ...userStanding(g, book), startPage: 0 };
+      const passed = FRIEND_PASSED[r.reader.id] ?? pages;
+      return { ...r, ...raceGate(r.furthestPage, pages, passed), startPage: 0 };
+    });
+  }
+  return g;
+}
+
 /** Builds the whole Seed_Data graph for the clock's current moment. */
 export function buildSeedGraph(clock: MockClock, options: SeedOptions = {}): MockGraph {
   const time = seedTime(clock);
@@ -56,7 +89,7 @@ export function buildSeedGraph(clock: MockClock, options: SeedOptions = {}): Moc
   const library = seedLibrary(time);
   if (options.yearOn) library.finished = yearOnFinished(time);
 
-  return {
+  return agree({
     account: seedAccount(time),
     deviceAccounts: [],
     signedInEmail: null,
@@ -115,7 +148,7 @@ export function buildSeedGraph(clock: MockClock, options: SeedOptions = {}): Moc
     settings: copy(SETTINGS),
     quests: { readTogether: { ...QUESTS.readTogether, on: time.today } },
     totals: copy(TOTALS),
-  };
+  }, time);
 }
 
 export { MOCK_GRAPH_VERSION } from '../graph';

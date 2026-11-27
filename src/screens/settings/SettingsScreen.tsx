@@ -38,9 +38,10 @@ interface Toggle<K> {
 }
 
 const PRIVACY = [
-  { key: 'showPageToFriends', label: 'settings.showPage' },
-  { key: 'friendsSetCheckpoints', label: 'settings.friendsCheckpoints' },
-  { key: 'appearInLeague', label: 'settings.league' },
+  // each says what turning it off does (UI review)
+  { key: 'showPageToFriends', label: 'settings.showPage', detail: 'settings.showPageDetail' },
+  { key: 'friendsSetCheckpoints', label: 'settings.friendsCheckpoints', detail: 'settings.friendsCheckpointsDetail' },
+  { key: 'appearInLeague', label: 'settings.league', detail: 'settings.leagueDetail' },
   { key: 'showPaperShelf', label: 'settings.paperShelf', detail: 'settings.paperShelfDetail' },
 ] as const satisfies readonly Toggle<keyof PrivacySettings>[];
 

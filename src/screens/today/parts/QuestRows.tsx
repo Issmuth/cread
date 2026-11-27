@@ -78,6 +78,12 @@ const QuestRow = memo(function QuestRow({ quest, first }: { readonly quest: Dail
               {t('quests.together')}
             </ThemedText>
           ) : null}
+          {quest.kind === 'readTogether' && quest.selfProgress !== undefined && quest.partnerProgress !== undefined ? (
+            // both readers' pages count: show whose are whose (UI review)
+            <ThemedText textStyle="questTag" colour="questNColor" style={{ marginLeft: s.questTagMarginLeft }} testID="quest-together-split">
+              {t('quests.togetherSplit', { you: quest.selfProgress, name: partner?.name ?? '', them: quest.partnerProgress })}
+            </ThemedText>
+          ) : null}
         </View>
         <ThemedText textStyle="questN" colour="questNColor" testID={`quest-${quest.kind}-count`}>
           {t('quests.count', { progress: shown.progress, target: shown.target })}

@@ -10,6 +10,7 @@ import { isBundledBookId, loadBundledBook } from '@/books';
 import type {
     BookId,
     ChapterDoneSummary,
+    DailyPart,
     DailyQuestKind,
     FinishedSummary,
     ReaderPosition,
@@ -118,9 +119,6 @@ export function createReadingRepo(ctx: MockContext): ReadingRepo {
             m.minutes += added * pace;
           });
           g.totals.pagesRead += added;
-          const together = g.quests.readTogether;
-          together.progress = (together.on === today ? together.progress : 0) + added;
-          together.on = today;
           g.streak = recordPagesRead(g.streak, pagesOn(g, today), ctx.dailyGoal(), now);
           const passed = answeredPages(g, bookId);
           restandUser(g, bookId, canonicalPage, passed, passed);
@@ -167,6 +165,30 @@ export function createReadingRepo(ctx: MockContext): ReadingRepo {
         xpEarned: xpBetween(g, startOfLocalDay(now), nextLocalMidnight(now)),
         readingPace: readingPace(g, today),
       };
+    },
+
+    async setDailyParts(bookId: BookId, on: boolean): Promise<ReadingState> {
+      catalogueBook(ctx.store.get(), bookId);
+      return mutate(ctx, (g) => {
+        const state = stateIn(g, bookId);
+        state.dailyParts = on;
+        return { ...state };
+      });
+    },
+
+    async dailyPart(bookId: BookId): Promise<DailyPart | null> {
+      const g = ctx.store.get();
+      const book = catalogueBook(g, bookId);
+      const state = g.reading.find((r) => r.bookId === bookId);
+      if (state?.dailyParts !== true) return null;
+      // The part starts where the reader stood when today began: today's pages in this book come off.
+      const today = ctx.clock.today();
+      const readToday = g.pageLog.filter((l) => l.date === today && l.bookId === bookId).reduce((n, l) => n + l.pages, 0);
+      const start = Math.max(0, state.furthestPage - readToday);
+      const from = Math.min(book.pages, start + 1);
+      const to = Math.min(book.pages, start + Math.max(1, ctx.dailyGoal()));
+      const read = Math.max(0, Math.min(state.furthestPage, to) - start);
+      return { bookId, from, to, read, done: state.furthestPage >= to };
     },
 
     async friendsInBook(bookId: BookId): Promise<ReaderPosition[]> {

@@ -185,7 +185,8 @@ describe('defineCopy and mergeCopy', () => {
 describe('errorCopy', () => {
   it('maps codes and contexts to error lines', () => {
     expect(errorCopy('unavailable', 'action')).toBe('error.actionFailed');
-    expect(errorCopy('not_found', 'load')).toBe('error.loadFailed');
+    expect(errorCopy('not_found', 'load')).toBe('error.notFound');
+    expect(errorCopy('unavailable', 'load')).toBe('error.loadFailed');
     expect(errorCopy('unavailable', 'kudos')).toBe('error.kudosFailed');
     expect(errorCopy('invalid_input', 'logIn')).toBe('error.logInRejected');
     expect(errorCopy('unavailable', 'logIn')).toBe('error.actionFailed');

@@ -4,6 +4,8 @@ import type {
     BookId,
     CatalogueBook,
     ChapterDoneSummary,
+    DailyPart,
+    FeaturedShelf,
     ContentVariant,
     DictionaryEntry,
     DrawerId,
@@ -41,7 +43,7 @@ export function useFirstBookOptions(variant: ContentVariant, options?: Opts<Cata
   return useRepoQuery(keys.catalogue.firstBookOptions(variant), (r) => r.catalogue.firstBookOptions(variant), options);
 }
 
-export function useFeatured(variant: ContentVariant, options?: Opts<CatalogueBook[]>) {
+export function useFeatured(variant: ContentVariant, options?: Opts<FeaturedShelf>) {
   return useRepoQuery(keys.catalogue.featured(variant), (r) => r.catalogue.featured(variant), options);
 }
 
@@ -103,6 +105,16 @@ export function useChapterDone(bookId: BookId, chapter: number, options?: Opts<C
 
 export function useFinishedSummary(bookId: BookId, options?: Opts<FinishedSummary>) {
   return useRepoQuery(keys.reading.finished(bookId), (r) => r.reading.finishedSummary(bookId), options);
+}
+
+export function useDailyPart(bookId: BookId, options?: Opts<DailyPart | null>) {
+  return useRepoQuery(keys.reading.dailyPart(bookId), (r) => r.reading.dailyPart(bookId), options);
+}
+
+export function useSetDailyPartsMutation() {
+  return useRepoMutation('reading.setDailyParts', (r, v: { readonly bookId: BookId; readonly on: boolean }) =>
+    r.reading.setDailyParts(v.bookId, v.on),
+  );
 }
 
 export function useRecordPageTurnMutation() {

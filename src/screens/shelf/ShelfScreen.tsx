@@ -67,13 +67,13 @@ export function ShelfScreen() {
       />
       {featured ? (
         <ThemedText textStyle="lead2" colour="lead2Color" style={{ marginBottom: s.lead2MarginBottom }} testID="shelf-lead">
-          {t('shelf.featuredLead')}
+          {picks.data !== undefined ? `${t('shelf.featuredLead')} ${picks.data.theme}.` : t('shelf.featuredLead')}
         </ThemedText>
       ) : null}
       <ShelfTools view={view} sort={sort} onView={setView} onSort={setSort} />
       {featured ? (
         <QuerySection query={picks} placeholderHeight={3 * (s.nicheHeight + s.nicheNextLedgeHeight)}>
-          {(list) => <SortedShelf books={list} finishedOn={undefined} done={false} view={view} sort={sort} />}
+          {(shelf) => <SortedShelf books={shelf.books} finishedOn={undefined} done={false} view={view} sort={sort} />}
         </QuerySection>
       ) : (
         <QuerySection query={library} placeholderHeight={3 * (s.nicheHeight + s.nicheNextLedgeHeight)}>

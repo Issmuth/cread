@@ -11,6 +11,17 @@ import { defineCopy } from '../define';
 
 export const today = defineCopy({
   // Today_Screen top bar (index.html:245-246, 27.1, 27.2)
+  // Today's daily part on the current book well (UI review)
+  // Today with no current book (UI review)
+  'today.pickEyebrow': { day: "Pick today's book", spooky: "Pick tonight's book" },
+  'today.pickDetail': { day: '{author} · {m} min' },
+  // The read-along well once a joined read-along has started (UI review)
+  'today.readAlongToday': { day: "Read-along · today's entry" },
+  'today.readAlongNext': { day: 'Read-along · next entry {day} {month}' },
+  'today.readEntry': { day: "Read today's entry" },
+  'today.partEyebrow': { day: "Today's part", spooky: "Tonight's part" },
+  'today.partPages': { day: 'Pages {a} to {b}' },
+  'today.readPart': { day: "Read today's part", spooky: "Read tonight's part" },
   'today.leagueTitle': { day: '{league} League' },
   'today.leagueRank': { day: '{rank} of {size} this week' },
   'today.profileLabel': { day: '{league} League, {rank} of {size} this week' },
@@ -105,6 +116,11 @@ export const today = defineCopy({
   'streak.freezeInStore': { day: '1 freeze in store' },
   'streak.freezeCovers': { day: 'A freeze covers one missed day' },
   'streak.buyFreeze': { day: 'Buy for 200 XP' },
+  // UI review: one XP currency, a store of 2
+  'streak.storeFull': { day: 'Store full' },
+  'streak.balance': { day: 'You have {xp} XP' },
+  'streak.balanceDrop': { day: 'You have {xp} XP · buying puts you {place} this week' },
+  'today.freezeKept': { day: 'A freeze kept your {s} days.', spooky: 'A freeze kept your {s} nights.' },
   'streak.inStore': { day: '{n} in store' },
   'streak.friendDays': { day: '{d} days with {name}' },
   'streak.friendDay': { day: '1 day with {name}' },
@@ -136,8 +152,10 @@ export const today = defineCopy({
   'quests.title': { day: 'Quests' },
   'quests.today': { day: 'Today' },
   'quests.hoursLeft': { day: '{h} h left' },
+  'quests.togetherSplit': { day: 'You {you} · {name} {them}' }, // a together quest's pages by each side (UI review)
   'quests.huntEyebrow': { day: "This week's hunt" },
   'quests.huntTitle': { day: 'Find the line' },
+  'quests.huntTitleIn': { day: 'Find the line in {title}' }, // names the hunt's book (UI review)
   'quests.huntScrap': { day: '{clue} Find the sentence and tap it.' },
   'quests.linesFound': { day: '{n} of {total} lines found' },
   'quests.openHunt': { day: 'Open the book to hunt' },

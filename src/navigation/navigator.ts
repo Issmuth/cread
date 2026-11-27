@@ -59,8 +59,10 @@ export function openScreen(root: RootNavigation, screen: ScreenId, params: Scree
   if (tab !== undefined) {
     const current = history.at(-1)?.screen ?? null;
     // In the current tab, a stack entered above its root gets the root in place of the current screen.
-    if (current !== null && tabOf(current) === tab) router.dismissTo(hrefOf(screen));
-    else router.navigate(hrefOf(screen));
+    // The params go along: a tab root may be opened on something, such as the Club_Screen on a club
+    // just joined or made (device check: the club was dropped and the first club shown).
+    if (current !== null && tabOf(current) === tab) router.dismissTo(hrefOf(screen, params));
+    else router.navigate(hrefOf(screen, params));
     return;
   }
   router.push(hrefOf(screen, params));

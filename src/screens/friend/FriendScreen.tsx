@@ -31,6 +31,7 @@ import { useRacePicture } from '../race/parts/racePicture';
 import { SealGrid } from '../shared/SealGrid';
 import { Press } from '../today/parts/Well';
 import { FriendSheet } from './FriendSheet';
+import { NotFound } from '@/screens/notfound/NotFound';
 
 /** About the card and the buttons. */
 const PLACEHOLDER_HEIGHT = 300;
@@ -46,9 +47,13 @@ export function FriendScreen() {
   const profile = useFriendProfile(who, { enabled: who !== '' });
   return (
     <CreadScreen testID="screen-friend" layout="tabs" spooky="friend" bar={<RouteTabBar current="club" />}>
-      <QuerySection query={profile} placeholderHeight={PLACEHOLDER_HEIGHT}>
-        {(p) => <Friend profile={p} />}
-      </QuerySection>
+      {who === '' ? (
+        <NotFound />
+      ) : (
+        <QuerySection query={profile} placeholderHeight={PLACEHOLDER_HEIGHT}>
+          {(p) => <Friend profile={p} />}
+        </QuerySection>
+      )}
     </CreadScreen>
   );
 }

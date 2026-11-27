@@ -11,6 +11,8 @@ export const errors = defineCopy({
   'error.kudosFailed': { day: 'Your kudos did not go through.' },
   // A query or the Name_Check failed (74.9, 22.14)
   'error.loadFailed': { day: 'This did not load.' },
+  // A query for something that does not exist: a retry cannot help, so no "Try again" (UI review)
+  'error.notFound': { day: 'This is not here any more.' },
   // The text link that repeats a failed query (74.9, 22.14)
   'error.tryAgain': { day: 'Try again' },
   // Log in rejected (21.8)

@@ -10,6 +10,8 @@ export interface RaceRepo {
   create(race: NewRace): Promise<Race>;
   /** "Join" on a race invite (30.3). */
   join(id: RaceId): Promise<Race>;
+  /** "Decline" on a race invite: the User is no longer invited (UI review). */
+  decline(id: RaceId): Promise<void>;
   /** The Race_End_Screen (49.1). Rejects `not_found` while the race has not finished. */
   result(id: RaceId): Promise<RaceResult>;
 }

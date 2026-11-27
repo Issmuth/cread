@@ -1,4 +1,4 @@
-import type { AccountDeletionSummary, AccountUpdate, AuthProvider, ProviderEntry, Session } from '@/domain';
+import type { AccountDeletionSummary, AccountEmail, AccountUpdate, AuthProvider, ProviderEntry, Session } from '@/domain';
 
 /** Auth and account (Requirements 21, 65, 76.7, 76.9). */
 export interface AuthRepo {
@@ -14,6 +14,8 @@ export interface AuthRepo {
   requestSignInLink(email: string): Promise<void>;
   /** "Save changes": the email and, when given, the new password (65.2). */
   updateAccount(update: AccountUpdate): Promise<void>;
+  /** The signed-in account's email, unconfirmed after a change until its link is used (UI review). */
+  accountEmail(): Promise<AccountEmail>;
   /** "Export my notes and words" (65.4). */
   requestExport(): Promise<void>;
   /** What the Delete_Sheet names (65.7). */

@@ -103,12 +103,19 @@ export function dailyQuests(g: MockGraph, now: Instant, dailyGoal: number): Dail
   return [
     { kind: 'readGoal', progress: pagesOn(g, today), target: dailyGoal },
     { kind: 'passCheckpoint', progress: checkpointsPassedToday(g, now), target: 1 },
-    {
-      kind: 'readTogether',
-      progress: together.on === today ? together.progress : 0,
-      target: together.target,
-      partner: readerSummary(g, together.partner),
-    },
+    (() => {
+      // both readers' pages count; the partner's are only today's
+      const self = pagesOn(g, today);
+      const partner = together.on === today ? (together.partnerProgress ?? Math.max(0, together.progress - self)) : 0;
+      return {
+        kind: 'readTogether' as const,
+        progress: self + partner,
+        target: together.target,
+        partner: readerSummary(g, together.partner),
+        selfProgress: self,
+        partnerProgress: partner,
+      };
+    })(),
   ];
 }
 

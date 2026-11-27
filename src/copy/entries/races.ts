@@ -16,8 +16,27 @@ export const races = defineCopy({
   'races.readersOpen': { day: '{n} readers · no deadline' }, // Requirement 48.2, a race with no deadline
   'races.trackLabel': { day: 'You are {place} of {n}, at page {page} of {pages}' }, // Requirement 47.1, the Track's role="img"
   'races.you': { day: 'You' }, // index.html:865
+  // The New_Race_Screen's book picker (UI review)
+  'newRace.pickBook': { day: 'Choose the book' },
+  'newRace.pickReading': { day: 'Reading' },
+  'newRace.pickUpNext': { day: 'Up next' },
+  // The league week's results card (UI review)
+  'races.weekOver': { day: 'The week is over' },
+  'races.weekStay': { day: 'You finished {place} and stay in {league} League.' },
+  'races.weekMove': { day: 'You finished {place} and move to {league} League.' },
+  'races.weekGotIt': { day: 'Got it' },
+  // Race invites at the top of Races (UI review)
+  'races.invitedTitle': { day: 'Invited' },
+  'races.invitedSub': { day: '{name} invites you · {length}' },
+  'races.lengthTwoWeeks': { day: '2 weeks' },
+  'races.lengthFourWeeks': { day: '4 weeks' },
+  'races.lengthNoDeadline': { day: 'no deadline' },
+  'races.join': { day: 'Join' },
+  'races.joined': { day: 'You are in' },
+  'races.decline': { day: 'Decline' },
   'races.page': { day: 'p. {page}' }, // index.html:864
-  'races.checkpoints': { day: '{passed}/{met}' }, // index.html:864
+  'races.checkpoints': { day: '{passed} of {met} passed' }, // index.html:864, in words (UI review)
+  'races.racePages': { day: '{n} of {d}' }, // race pages over the distance with Even start (UI review)
   'races.standLabel': { day: '{rank}. {name}, {where}, {passed} of {met} checkpoints' }, // Requirement 47.1
   'races.standHeldLabel': { day: '{rank}. {name}, {where}, {passed} of {met} checkpoints, held at a checkpoint' }, // Requirement 47.1
   'races.pageLabel': { day: 'page {page}' }, // Requirement 47.1

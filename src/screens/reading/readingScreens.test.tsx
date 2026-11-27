@@ -173,7 +173,9 @@ describe('Contents_Screen (40)', () => {
     expect(screen.getByText('Page 430 · the book is stamped on your card', ALL)).toBeTruthy();
     await fireEvent.press(screen.getByText('The last page', ALL));
     await settle();
-    expect(view.getPathnameWithParams()).toBe('/finished?book=crime');
+    // Crime and Punishment is not finished yet, so the row opens its last page.
+    expect(view.getPathname()).toBe('/reader');
+    expect(view.getPathnameWithParams()).toContain('book=crime');
   });
 
   it('opens on the notes panel with the locked count and the note link', async () => {

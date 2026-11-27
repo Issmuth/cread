@@ -96,3 +96,13 @@ export async function applyGalleryBackendSettings(next: GalleryBackendSettings, 
   if (reset) await backend.dev.reset();
   gallery = next;
 }
+
+/**
+ * Development only (UI review): the Screen_Gallery's "Next day". A pinned clock moves on a day and the
+ * other readers live it (`nextDay.ts`); with the live clock it does nothing. The day lasts until the
+ * app restarts, when the pinned clock is back at the Demo_Date.
+ */
+export async function galleryNextDay(): Promise<void> {
+  await applyGalleryBackendSettings(galleryBackendSettings());
+  await backend?.dev.nextDay();
+}

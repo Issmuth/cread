@@ -11,6 +11,7 @@ import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
 import { useCopy } from '@/copy';
 import type { Race } from '@/domain';
+import { isUser as isUserSummary } from '@/engines/progressViews';
 import { checkpointRace, isUser, weekdayOf } from '@/engines/raceViews';
 import { useOpen } from '@/navigation';
 import { useRaces } from '@/query';
@@ -18,7 +19,7 @@ import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { LeagueBlock } from './parts/LeagueBlock';
-import { FinishedRaces, WaitingRows } from './parts/RaceRows';
+import { FinishedRaces, InvitedRows, WaitingRows } from './parts/RaceRows';
 import { RaceWell } from './parts/RaceWell';
 import { SetCheckpoint } from './parts/SetCheckpoint';
 import { useRaceBooks } from './parts/useRaceBooks';
@@ -60,9 +61,12 @@ function RaceList({ races }: { readonly races: readonly Race[] }) {
   // A race the User started waits with its invitations out until a reader joins (47.2).
   const waiting = races.filter((r) => r.state === 'waiting' && r.readers.some(isUser));
   const finished = races.filter((r) => r.state === 'finished' && r.readers.some(isUser));
+  // races others invited the User to (UI review)
+  const invited = races.filter((r) => r.state !== 'finished' && r.invited.some(isUserSummary));
   const gate = checkpointRace(running);
   return (
     <>
+      <InvitedRows races={invited} books={books} />
       {running.map((race, i) => {
         const book = books.get(race.bookId);
         const n = race.readers.length;

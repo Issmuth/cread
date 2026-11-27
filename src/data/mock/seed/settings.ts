@@ -29,5 +29,6 @@ export const TOTALS: UserTotalsRecord = { pagesRead: 612, checkpointsPassedPct: 
 
 /** The read-together quest as printed; `buildSeedGraph` dates it today. */
 export const QUESTS: { readTogether: Omit<QuestsRecord['readTogether'], 'on'> } = {
-  readTogether: { partner: R.pixel, progress: 41, target: 60 },
+  // 41 of 60 on the Demo_Date: the User's 8 pages today and PixelPioneer's 33
+  readTogether: { partner: R.pixel, progress: 41, target: 60, partnerProgress: 33 },
 };

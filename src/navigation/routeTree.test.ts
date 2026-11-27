@@ -61,9 +61,9 @@ describe('screen table', () => {
 describe('route tree', () => {
   const files = filesUnder(APP);
 
-  it('has one route file per screen and no other screen route but the dev gallery (16.1, 84.4)', () => {
+  it('has one route file per screen and no other screen route but the dev gallery and not-found (16.1, 84.4)', () => {
     const routes = files.filter((file) => !file.endsWith('_layout.tsx') && file !== 'index.tsx');
-    expect([...routes].sort()).toEqual([...SCREEN_IDS.map(expectedRouteFile), 'dev/gallery.tsx'].sort());
+    expect([...routes].sort()).toEqual([...SCREEN_IDS.map(expectedRouteFile), 'dev/gallery.tsx', '+not-found.tsx'].sort());
   });
 
   it('has the root layout, the tabs layout and one stack layout per tab', () => {

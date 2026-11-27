@@ -38,6 +38,9 @@ import type { SeedTime } from './seedTime';
 export const READING: Readonly<Partial<Record<CatalogueKey, number>>> = { crime: 112, mummy: 160, pride: 14 };
 export const FINISHED = ['sleepyhollow', 'timemachine', 'jekyll', 'carol', 'wallpaper'] as const satisfies readonly CatalogueKey[];
 
+/** The book of Night Shift, the User's club. */
+const CLUB_BOOK: CatalogueKey = 'dracula';
+
 /** design/index.html lines 452 (day) and 453 (night). */
 export const UP_NEXT: Readonly<Record<ContentVariant, readonly CatalogueKey[]>> = {
   day: ['dracula', 'janeeyre', 'sherlock', 'treasure', 'olivertwist', 'willows', 'scarlet', 'emma', 'littlewomen'],
@@ -49,6 +52,12 @@ export const UP_NEXT: Readonly<Record<ContentVariant, readonly CatalogueKey[]>> 
  * catalogue books with covers that are on none of the User's seeded shelves, classics by day and the
  * gothic and horror ones after dark.
  */
+/** The librarians' line for this week's featured shelf, by Content_Variant (UI review). */
+export const FEATURED_THEME: Readonly<Record<ContentVariant, string>> = {
+  day: 'This week: long journeys and the people who take them',
+  night: 'This week: what waits in the fog',
+};
+
 export const FEATURED: Readonly<Record<ContentVariant, readonly CatalogueKey[]>> = {
   day: ['annakarenina', 'gatsby', 'eightydays', 'callwild', 'northanger', 'junglebook', 'moonstone', 'peterpan', 'oz', 'kidnapped'],
   night: ['hound', 'invisible', 'moreau', 'heartdark', 'womanwhite', 'moonstone', 'amontillado', 'reddeath', 'dubliners', 'northanger'],
@@ -114,9 +123,11 @@ function state(bookId: BookId, page: number, extra: Partial<ReadingState> = {}):
 
 export function seedLibrary(time: SeedTime): LibraryRecord {
   return {
-    reading: Object.keys(READING),
+    // Night Shift reads Dracula and the User is in it, so it is on their Reading shelf (UI review: a
+    // club's book goes on Reading); read 20 hours ago, it comes after the other three
+    reading: [...Object.keys(READING), CLUB_BOOK],
     finished: FINISHED.map((bookId) => ({ bookId, finishedOn: time.shift(FINISHED_ON[bookId]) })),
-    upNext: { day: [...UP_NEXT.day], night: [...UP_NEXT.night] },
+    upNext: { day: UP_NEXT.day.filter((id) => id !== CLUB_BOOK), night: UP_NEXT.night.filter((id) => id !== CLUB_BOOK) },
   };
 }
 

@@ -11,11 +11,13 @@ import { useShallow } from 'zustand/react/shallow';
 import { CreadScreen } from '@/components/frame';
 import { useCopy } from '@/copy';
 import { useBack } from '@/navigation';
+import { useReadingState, useSetDailyPartsMutation, useTodaySummary } from '@/query';
+import { useDailyPartsStore } from '@/state/dailyParts';
 import { useAidsStore } from '@/state/aids';
 import { previewPaper } from '@/theme/readingPaper';
 import { useTokens } from '@/theme/ThemeProvider';
 
-import { AidsPanel } from './AidsPanel';
+import { AidsPanel, type DailyPartChoice } from './AidsPanel';
 import { AidsPreview, usePreviewText } from './AidsPreview';
 import { usePreviewAloud } from './usePreviewAloud';
 
@@ -37,6 +39,17 @@ export function AidsScreen() {
   const paper = previewPaper(tokens, aids.paper);
   const { text, firstEnd } = usePreviewText();
   const aloud = usePreviewAloud(text, firstEnd);
+  // Daily parts are set per book: the row is for the book being read now.
+  const bookId = useTodaySummary().data?.currentBookId ?? null;
+  const reading = useReadingState(bookId ?? '', { enabled: bookId !== null }).data;
+  const setParts = useSetDailyPartsMutation();
+  const morning = useDailyPartsStore((s) => s.morning);
+  const onParts = (choice: DailyPartChoice) => {
+    if (bookId === null) return;
+    if (choice !== 'off') useDailyPartsStore.getState().update({ morning: choice });
+    setParts.mutate({ bookId, on: choice !== 'off' });
+  };
+  const parts = bookId === null ? undefined : { on: reading?.dailyParts === true, morning, onChange: onParts };
 
   return (
     <CreadScreen
@@ -47,7 +60,7 @@ export function AidsScreen() {
     >
       <AidsPreview aids={aids} paper={paper} say={aloud.say} />
       <Pressable accessibilityRole="button" accessibilityLabel={t('readerMenu.backToPage')} onPress={back} style={StyleSheet.absoluteFill} testID="aids-outside" />
-      <AidsPanel aids={aids} onChange={update} onReadAloud={aloud.setReadAloud} />
+      <AidsPanel aids={aids} onChange={update} onReadAloud={aloud.setReadAloud} parts={parts} />
     </CreadScreen>
   );
 }

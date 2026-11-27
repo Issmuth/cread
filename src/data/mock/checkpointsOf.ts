@@ -45,7 +45,9 @@ export function automaticCheckpoints(bookId: BookId): readonly Checkpoint[] {
  * automatic one at its page. Checkpoints the User set are for the readers behind (44.8), not the User.
  */
 export function checkpointsOf(g: MockGraph, bookId: BookId): Checkpoint[] {
-  const set = g.checkpoints.all.filter((c) => c.bookId === bookId && c.setBy !== g.userId);
+  // "Friends can set checkpoints for me" off: friends' questions skip the User; the book's own stay (UI review)
+  const friendsMay = g.settings.privacy.friendsSetCheckpoints;
+  const set = friendsMay ? g.checkpoints.all.filter((c) => c.bookId === bookId && c.setBy !== g.userId) : [];
   const byPage = new Map<number, Checkpoint>();
   for (const c of automaticCheckpoints(bookId)) byPage.set(c.page, c);
   for (const c of set) if (!byPage.get(c.page)?.setBy) byPage.set(c.page, c);

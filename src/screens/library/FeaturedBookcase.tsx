@@ -2,7 +2,8 @@
  * The Explore tab's featured shelf (UI review, screen 15): Cread's featured books face out in a Niche
  * that scrolls sideways, as the Reading shelf, over a Ledge whose plate "Featured · {n}" (spooky
  * "Unearthed · {n}") opens the whole shelf on the Shelf_Screen, as "Laid to rest" does. A cover opens
- * its Book_Screen. The books are the theme's Content_Variant, from the Repository_Layer.
+ * its Book_Screen. The books are the theme's Content_Variant, from the Repository_Layer; they are the
+ * librarians' weekly picks, under the week's theme line.
  */
 import { memo } from 'react';
 import { View } from 'react-native';
@@ -12,6 +13,7 @@ import { BrassPlate, Faceout, Ledge, Niche } from '@/components/shelf';
 import { useCopy } from '@/copy';
 import { useOpen } from '@/navigation';
 import { useFeatured } from '@/query';
+import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { coverSource, useContentVariant } from './parts/covers';
@@ -24,8 +26,12 @@ export const FeaturedBookcase = memo(function FeaturedBookcase() {
   return (
     <View style={{ marginBottom: s.bookcaseMarginBottom }} testID="library-featured">
       <QuerySection query={featured} placeholderHeight={s.nicheHeight + s.nicheNextLedgeHeight}>
-        {(books) => (
+        {({ theme, books }) => (
           <>
+            {/* the week's theme, from the librarians (UI review) */}
+            <ThemedText textStyle="lead2" colour="lead2Color" style={{ marginBottom: s.lead2MarginBottom }} testID="library-featured-theme">
+              {theme}
+            </ThemedText>
             <Niche testID="library-featured-niche">
               {books.flatMap((book) => {
                 const source = coverSource(book.cover);

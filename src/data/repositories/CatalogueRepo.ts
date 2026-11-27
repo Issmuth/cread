@@ -1,4 +1,4 @@
-import type { BookDetail, BookId, CatalogueBook, ContentVariant, DrawerId, IndexCard } from '@/domain';
+import type { BookDetail, FeaturedShelf, BookId, CatalogueBook, ContentVariant, DrawerId, IndexCard } from '@/domain';
 
 /** The catalogue and book metadata (Requirements 25, 31, 33, 34, 57.2). */
 export interface CatalogueRepo {
@@ -10,8 +10,8 @@ export interface CatalogueRepo {
   getBookDetail(id: BookId): Promise<BookDetail>;
   /** The First_Book_Screen options of the day or night Content_Variant, in screen order (5.6, 5.7). */
   firstBookOptions(variant: ContentVariant): Promise<CatalogueBook[]>;
-  /** Cread's featured books in the Content_Variant, newest pick last (the Explore tab's shelf). */
-  featured(variant: ContentVariant): Promise<CatalogueBook[]>;
+  /** Cread's featured shelf in the Content_Variant: the week's theme and its books, newest pick last. */
+  featured(variant: ContentVariant): Promise<FeaturedShelf>;
   /** A drawer's index cards in the Content_Variant, shortest first (33.1, 33.5, 5.6). */
   drawer(id: DrawerId, variant: ContentVariant): Promise<IndexCard[]>;
   /** Index cards of the Catalogue_Books matching a non-empty query, shortest first (31.8). */

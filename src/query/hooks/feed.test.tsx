@@ -95,7 +95,8 @@ describe('optimistic kudos (27.7, 27.13)', () => {
       result.current.kudos.mutate({ id: first.id, given: !first.kudos.given });
     });
     await waitFor(() => expect(held).toHaveLength(1));
-    expect(result.current.feed.data![0].kudos).toEqual(toggledKudos(first.kudos, !first.kudos.given));
+    // the optimistic change lands once onMutate's cancelQueries settles, which may be after the call
+    await waitFor(() => expect(result.current.feed.data![0].kudos).toEqual(toggledKudos(first.kudos, !first.kudos.given)));
 
     await act(async () => {
       held[0].reject(new RepoError('unavailable'));

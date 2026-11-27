@@ -11,6 +11,12 @@ import { useBuyFreezeMutation, useStreak } from './hooks/progress';
 import { INVALIDATES, invalidateAfter, MUTATION_NAMES, type MutationName } from './invalidation';
 import { AREAS, keys, type Area } from './keys';
 import { installTestRepositories, queryWrapper, testQueryClient } from './testing';
+import { createMockBackend } from '@/data/mock/createMockBackend';
+import { createMemoryKeyValueStore } from '@/data/keyValueStore';
+import { createPinnedClock } from '@/data/mock/clock';
+import { TEST_LATENCY } from '@/data/mock/latency';
+import { rng } from '@/engines/rng';
+import { DEMO_NOW } from '../../jest/demoDate';
 
 const HOOKS_DIR = join(__dirname, 'hooks');
 
@@ -96,7 +102,10 @@ describe('cross-screen consistency rules are in the table (Requirement 75)', () 
 
 describe('a mutation shows on every query of the data at once (74.7, 75)', () => {
   test('buying a freeze refetches the shown streak', async () => {
-    await installTestRepositories();
+    // the seeded store is full (2, UI review): spend one so there is room to buy
+    const backend = await createMockBackend({ kv: createMemoryKeyValueStore(), clock: createPinnedClock(DEMO_NOW), latency: TEST_LATENCY, rng: rng(7) });
+    await backend.store.update((g) => ({ ...g, streak: { ...g.streak, freezes: 1 } }));
+    await installTestRepositories(backend.repositories);
     const client = testQueryClient();
     const { result } = await renderHook(() => ({ streak: useStreak(), buy: useBuyFreezeMutation() }), {
       wrapper: queryWrapper(client),

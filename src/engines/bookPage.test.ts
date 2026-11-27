@@ -24,7 +24,7 @@ describe('bookPageView (34.3 to 34.6)', () => {
     expect(bookPageView({ kind: 'reading', page: 14 }, 476)).toEqual({
       pct: 3,
       main: 'continue',
-      side: 'dailyParts',
+      side: 'contents',
       checkpoints: 24,
       hours: 11,
     });

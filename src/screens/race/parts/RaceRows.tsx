@@ -6,15 +6,16 @@
  *   its Race_End_Screen.
  */
 import { memo } from 'react';
-import { Image, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import { Stamp } from '@/components/cards';
-import { BlockHead, ListRow } from '@/components/controls';
+import { BlockHead, Button, DoneButton, ListRow } from '@/components/controls';
 import { useCopy } from '@/copy';
 import type { BookId, CatalogueBook, CoverRef, Race } from '@/domain';
 import { ordinal } from '@/engines/format';
 import { dayMonth, placeOf, raceStandings, racesWon } from '@/engines/raceViews';
 import { useOpen } from '@/navigation';
+import { useDeclineRaceMutation, useJoinRaceMutation } from '@/query';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { coverSource } from '../../library/parts/covers';
@@ -45,6 +46,7 @@ export const RowCover = memo(function RowCover({ cover }: { readonly cover: Cove
 
 export const WaitingRows = memo(function WaitingRows({ races, books }: { readonly races: readonly Race[]; readonly books: Books }) {
   const t = useCopy();
+  const s = useTokens().size;
   if (races.length === 0) return null;
   const join = t('races.namesJoin');
   // `ul.press.rows#raceWait` has no margin of its own (index.html:873).
@@ -64,6 +66,50 @@ export const WaitingRows = memo(function WaitingRows({ races, books }: { readonl
         );
       })}
     </Press>
+  );
+});
+
+const LENGTH_KEY = { twoWeeks: 'races.lengthTwoWeeks', fourWeeks: 'races.lengthFourWeeks', noDeadline: 'races.lengthNoDeadline' } as const;
+
+/** Races others invited the User to, at the top of Races with Join and Decline (UI review). */
+export const InvitedRows = memo(function InvitedRows({ races, books }: { readonly races: readonly Race[]; readonly books: Books }) {
+  const t = useCopy();
+  const s = useTokens().size;
+  const join = useJoinRaceMutation();
+  const decline = useDeclineRaceMutation();
+  if (races.length === 0) return null;
+  return (
+    <View style={{ marginBottom: s.blockMarginTop }} testID="race-invited">
+      <BlockHead title={t('races.invitedTitle')} />
+      <Press rows>
+        {races.map((race, i) => {
+          const book = books.get(race.bookId);
+          const from = race.readers.find((r) => r.reader.id === race.startedBy)?.reader.name ?? '';
+          return (
+            <ListRow
+              key={race.id}
+              divider={i > 0}
+              leading={<RowCover cover={book?.cover} />}
+              title={book?.title ?? ''}
+              detail={t('races.invitedSub', { name: from, length: t(LENGTH_KEY[race.length]) })}
+              end={
+                <View style={styles.pair}>
+                  <DoneButton
+                    size="small"
+                    variant="coal"
+                    label={t('races.join')}
+                    doneLabel={t('races.joined')}
+                    run={() => join.mutateAsync(race.id).then(() => undefined)}
+                    testID={`race-join-${race.id}`}
+                  />
+                  <Button size="small" variant="cream" label={t('races.decline')} onPress={() => decline.mutate(race.id)} testID={`race-decline-${race.id}`} />
+                </View>
+              }
+            />
+          );
+        })}
+      </Press>
+    </View>
   );
 });
 
@@ -99,4 +145,9 @@ export const FinishedRaces = memo(function FinishedRaces({ races, books }: { rea
       </Press>
     </View>
   );
+});
+
+const styles = StyleSheet.create({
+  // Join and Decline side by side at the row's end
+  pair: { flexDirection: 'row', gap: 6, alignItems: 'center' },
 });

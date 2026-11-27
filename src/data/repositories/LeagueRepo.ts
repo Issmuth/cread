@@ -6,4 +6,6 @@ export interface LeagueRepo {
   getStanding(): Promise<LeagueStanding>;
   /** Every reader of the User's league ranked by weekly XP. */
   getLeague(): Promise<League>;
+  /** Puts away the results card of the week that just closed (UI review). */
+  dismissWeekResult(): Promise<void>;
 }

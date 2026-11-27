@@ -21,7 +21,7 @@ export type ErrorContext = 'action' | 'load' | 'kudos' | 'logIn' | 'signUp';
 export function errorCopy(code: RepoErrorCode, context: ErrorContext): ErrorCopyKey {
   switch (context) {
     case 'load':
-      return 'error.loadFailed';
+      return code === 'not_found' ? 'error.notFound' : 'error.loadFailed';
     case 'kudos':
       return 'error.kudosFailed';
     case 'logIn':

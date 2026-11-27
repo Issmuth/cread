@@ -19,6 +19,7 @@ import { useOnboardingStore } from '@/state/onboarding';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { CurrentBookWell } from './CurrentBookWell';
+import { PickBookWell } from './PickBookWell';
 import { FeedBlock } from './FeedBlock';
 import { QuestRows } from './parts/QuestRows';
 import { RaceBlock } from './RaceBlock';
@@ -58,6 +59,9 @@ export function TodayScreen() {
       <TodayTopBar />
       {today !== undefined && bookId !== null ? (
         <CurrentBookWell bookId={bookId} pagesRead={today.pagesRead} goal={goal} pace={today.readingPace} />
+      ) : today !== undefined ? (
+        // nothing open: three short reads to start tonight (UI review)
+        <PickBookWell />
       ) : null}
       {bookId !== null ? <CurrentRace bookId={bookId} /> : null}
       <QuestsBlock />

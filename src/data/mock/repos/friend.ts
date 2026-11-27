@@ -54,11 +54,20 @@ export function createFriendRepo(ctx: MockContext): FriendRepo {
       const friends = new Set(friendIds(g));
       return g.friendRows
         .filter((r) => friends.has(r.readerId))
-        .map((r) => ({
-          reader: readerSummary(g, r.readerId),
-          status: r.status,
-          ...(r.readingBookId ? { readingBookId: r.readingBookId } : {}),
-        }));
+        .map((r) => {
+          // the latest book first, then how many others they have open (UI review)
+          const open = (g.readerReading[r.readerId] ?? [])
+            .filter((s) => s.furthestPage > 0 && s.finishedOn === undefined)
+            .sort((a, b) => (b.lastTurnAt ?? 0) - (a.lastTurnAt ?? 0));
+          const latest = open[0]?.bookId ?? r.readingBookId;
+          const others = Math.max(0, open.length - 1);
+          return {
+            reader: readerSummary(g, r.readerId),
+            status: r.status,
+            ...(latest ? { readingBookId: latest } : {}),
+            ...(others > 0 ? { otherBooks: others } : {}),
+          };
+        });
     },
     async requests(): Promise<FriendRequest[]> {
       const g = ctx.store.get();

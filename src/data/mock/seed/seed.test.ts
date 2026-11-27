@@ -60,11 +60,12 @@ describe('buildSeedGraph at the Demo_Date', () => {
 
   it('seeds the User of 77.1', () => {
     const page = (id: string) => graph.reading.find((r) => r.bookId === id)?.furthestPage;
-    expect(graph.library.reading).toEqual(['crime', 'mummy', 'pride']);
+    // Dracula is Night Shift's book, so it is on Reading (UI review)
+    expect(graph.library.reading).toEqual(['crime', 'mummy', 'pride', 'dracula']);
     expect([page('crime'), page('mummy'), page('pride')]).toEqual([112, 160, 14]);
     expect(graph.library.finished).toHaveLength(5);
-    expect(graph.library.upNext.day).toHaveLength(9);
-    expect(graph.library.upNext.night).toHaveLength(10);
+    expect(graph.library.upNext.day).toHaveLength(8);
+    expect(graph.library.upNext.night).toHaveLength(9);
     expect(graph.exchange.paperBooks.filter((b) => b.owner === graph.userId)).toHaveLength(6);
     expect(graph.clubs.mine).toEqual(['nightshift']);
     const ranked = [...graph.league.rows].sort((a, b) => b.xp - a.xp);

@@ -22,7 +22,8 @@ export const singleCheckpointLine = (pages: number): boolean => pages < 30;
 export type BookMainAction = 'continue' | 'again' | 'start';
 
 /** The second button of the twin row (34.3 to 34.6). */
-export type BookSideAction = 'dailyParts' | 'shareCard' | 'offUpNext' | 'addUpNext';
+/** The second button: Contents while reading (Daily parts moved to its own switch, UI review). */
+export type BookSideAction = 'contents' | 'shareCard' | 'offUpNext' | 'addUpNext';
 
 export interface BookPageView {
   /** The progress bar's fill in whole percent, or `null` when the bar is hidden. */
@@ -37,7 +38,7 @@ export function bookPageView(state: BookShelfState, pages: number): BookPageView
   const base = { checkpoints: checkpointCount(pages), hours: bookHours(pages) };
   switch (state.kind) {
     case 'reading':
-      return { ...base, pct: Math.round((state.page / pages) * 100), main: 'continue', side: 'dailyParts' };
+      return { ...base, pct: Math.round((state.page / pages) * 100), main: 'continue', side: 'contents' };
     case 'finished':
       return { ...base, pct: 100, main: 'again', side: 'shareCard' };
     case 'upNext':

@@ -1,6 +1,7 @@
 import type {
   BookId,
   ChapterDoneSummary,
+  DailyPart,
   FinishedSummary,
   ReaderPosition,
   ReadingState,
@@ -26,4 +27,8 @@ export interface ReadingRepo {
   chapterDone(bookId: BookId, chapter: number): Promise<ChapterDoneSummary>;
   /** The Finished_Screen's card (45.6, 45.7). */
   finishedSummary(bookId: BookId): Promise<FinishedSummary>;
+  /** Turns Daily parts on or off for one book (UI review). */
+  setDailyParts(bookId: BookId, on: boolean): Promise<ReadingState>;
+  /** Today's part of the book, or null while Daily parts are off for it. */
+  dailyPart(bookId: BookId): Promise<DailyPart | null>;
 }

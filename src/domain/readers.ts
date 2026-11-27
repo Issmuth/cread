@@ -48,7 +48,10 @@ export type FriendStatus =
 export interface FriendListItem {
   reader: ReaderSummary;
   status: FriendStatus;
+  /** The book the friend read most recently. */
   readingBookId?: BookId;
+  /** How many other books the friend is reading ("and 1 more", UI review). */
+  otherBooks?: number;
 }
 
 /** A friend request to the User (30.4, 61.4). `answer` is unset while it is open. */

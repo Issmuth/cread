@@ -11,6 +11,14 @@ export const navigation = defineCopy({
   // `<nav class="tabs" aria-label="App sections">` (index.html, every tab screen)
   'tabs.label': { day: 'App sections' },
 
+  // A link that leads nowhere (UI review): the Not-found screen and missing-subject screens
+  'notFound.title': { day: 'Nothing here', spooky: 'Crumbled to dust' },
+  'notFound.line': { day: 'This link leads nowhere. What it pointed to may have moved or ended.' },
+  'notFound.back': { day: 'Back to Today' },
+  'notFound.noBook': { day: 'No book was named, so there is nothing to show.' },
+  'notFound.noReader': { day: 'No reader was named, so there is no shelf to show.' },
+  'notFound.noSwap': { day: 'No swap was named, so there is no chat to show.' },
+
   'screens.welcome': { day: 'Welcome' },
   'screens.signup': { day: 'Sign up' },
   'screens.login': { day: 'Log in' },

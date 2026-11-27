@@ -212,14 +212,21 @@ describe('Swap_Offer_Screen and Swap_Done_Screen (59)', () => {
     expect(screen.getByTestId('swapoffer-accept', ALL).props.accessibilityState?.disabled).toBe(true);
   });
 
-  it('records both handovers, stamps "Exchanged" and presses the seal', async () => {
+  it('each reader confirms the book they received; both done stamps "Exchanged" and presses the seal', async () => {
     const id = await agreeSwap();
     await open(`/swapdone?swap=${id}`);
     await screen.findByTestId('swapdone-have', ALL);
+    // the User cannot confirm for PixelPioneer: their own book's row is a status (UI review)
+    expect(screen.getByText('Waiting for PixelPioneer', ALL)).toBeTruthy();
     await press('swapdone-have');
     await settle();
     expect(screen.getByText('In your hands', ALL)).toBeTruthy();
-    await press('swapdone-gave');
+    // PixelPioneer confirms receiving the User's book in their own app
+    await act(async () => {
+      await repos.exchange.recordHandover(id, 'me');
+      await client.invalidateQueries();
+    });
+    await open(`/swapdone?swap=${id}`);
     await settle(6);
     expect(await screen.findByText('Exchanged', ALL)).toBeTruthy();
     expect(screen.getByText('New wax seal: First exchange', ALL)).toBeTruthy();

@@ -37,6 +37,7 @@ import { Press } from '../today/parts/Well';
 import { ChatEntries } from './ChatEntries';
 import { ChatSheet } from './ChatSheet';
 import { MeetSheet } from './MeetSheet';
+import { NotFoundScreen } from '@/screens/notfound/NotFound';
 
 /** `maxlength="240"` (index.html:1452, 60.4). */
 export const MESSAGE_MAX = 240;
@@ -58,6 +59,7 @@ export function SwapChatScreen() {
     enabled: id !== '',
     refetchInterval: (query) => (query.state.data?.typing === true ? TYPING_POLL_MS : false),
   });
+  if (id === '') return <NoSwap />;
   return (
     <QuerySection query={swap} placeholderHeight={PLACEHOLDER_HEIGHT}>
       {(v) => (
@@ -292,3 +294,8 @@ const styles = StyleSheet.create({
   // .send { flex: none; display: grid; place-items: center }
   send: { alignItems: 'center', justifyContent: 'center' },
 });
+
+function NoSwap() {
+  const t = useCopy();
+  return <NotFoundScreen line={t('notFound.noSwap')} />;
+}
