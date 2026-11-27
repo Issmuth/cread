@@ -12,7 +12,7 @@ import { RepoError } from '../repositories/errors';
 import { createMockClock, type MockClock, type PinnedClock } from './clock';
 import type { MockContext } from './context';
 import type { MockGraph } from './graph';
-import { mockGraphSchema } from './graphSchema';
+import { mockGraphSchema, refreshCatalogue } from './graphSchema';
 import { assertLatencyConfig, createLatency, defaultLatencyConfig, type LatencyConfig } from './latency';
 import { loadGraphStore, type GraphErrorLogger, type GraphStore } from './persistence';
 import { createAuthRepo } from './repos/auth';
@@ -80,6 +80,8 @@ export async function createMockBackend(options: MockBackendOptions): Promise<Mo
   const rng = options.rng ?? Math.random;
   const seed = () => buildSeedGraph(clock, { yearOn: options.yearOn === true });
   const store = await loadGraphStore(mockGraphSchema, { kv: options.kv, seed, log: options.log });
+  // the catalogue and its art are reference data: always as this build has them
+  await store.update(refreshCatalogue);
   const ctx: MockContext = { store, clock, deviceNow: options.deviceNow ?? Date.now, rng, seed, dailyGoal: options.dailyGoal ?? (() => SEED_DAILY_GOAL) };
 
   // a copy, so the Screen_Gallery can change the failure share of this backend alone

@@ -1,7 +1,8 @@
 /**
  * The real cover image of every Catalogue_Book (35.7), keyed by the book's key in `BOOKS` in
- * `design/app.js`, in the same order. Each file is `design/img/<key>.jpg`, or `.png` where the
- * `BOOKS` entry sets `x: 'png'` (only `crime`), copied unchanged into `assets/covers/`.
+ * `design/app.js`, in the same order. Each file is `design/img/<key>.jpg` copied unchanged into
+ * `assets/covers/`, or the front cover `scripts/build-spines.py` cuts from the user's photographs in
+ * `../book covers` (UI review, 27 Nov 2026), which also gave the books after `womanwhite`.
  */
 
 const files = {
@@ -14,7 +15,7 @@ const files = {
   janeeyre: require('../../../assets/covers/janeeyre.jpg'),
   frankenstein: require('../../../assets/covers/frankenstein.jpg'),
   usher: require('../../../assets/covers/usher.jpg'),
-  crime: require('../../../assets/covers/crime.png'),
+  crime: require('../../../assets/covers/crime.jpg'),
   mummy: require('../../../assets/covers/mummy.jpg'),
   pride: require('../../../assets/covers/pride.jpg'),
   happyprince: require('../../../assets/covers/happyprince.jpg'),
@@ -52,6 +53,23 @@ const files = {
   vampyre: require('../../../assets/covers/vampyre.jpg'),
   willows: require('../../../assets/covers/willows.jpg'),
   womanwhite: require('../../../assets/covers/womanwhite.jpg'),
+  donquixote: require('../../../assets/covers/donquixote.jpg'),
+  greatexpectations: require('../../../assets/covers/greatexpectations.jpg'),
+  mrsdalloway: require('../../../assets/covers/mrsdalloway.jpg'),
+  twocities: require('../../../assets/covers/twocities.jpg'),
+  ageofinnocence: require('../../../assets/covers/ageofinnocence.jpg'),
+  montecristo: require('../../../assets/covers/montecristo.jpg'),
+  huckfinn: require('../../../assets/covers/huckfinn.jpg'),
+  lesmis: require('../../../assets/covers/lesmis.jpg'),
+  bovary: require('../../../assets/covers/bovary.jpg'),
+  mobydick: require('../../../assets/covers/mobydick.jpg'),
+  persuasion: require('../../../assets/covers/persuasion.jpg'),
+  sense: require('../../../assets/covers/sense.jpg'),
+  karamazov: require('../../../assets/covers/karamazov.jpg'),
+  musketeers: require('../../../assets/covers/musketeers.jpg'),
+  tomsawyer: require('../../../assets/covers/tomsawyer.jpg'),
+  warandpeace: require('../../../assets/covers/warandpeace.jpg'),
+  wuthering: require('../../../assets/covers/wuthering.jpg'),
 };
 
 /** Key of a Catalogue_Book's cover, the same as its key in the Prototype's `BOOKS`. */

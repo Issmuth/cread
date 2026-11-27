@@ -3,14 +3,16 @@ import { createLiveClock, createPinnedClock } from '../clock';
 import { COVER_KEYS } from '@/data/assets/covers';
 import { relativeTime } from '@/engines/format';
 import { computeStreak, friendStreak } from '@/engines/streak';
+import { spineWidth } from '@/engines/bookArt';
+
 import { BOOKS, META } from './books';
 import { CASE } from './case';
 import { buildSeedGraph } from './index';
 import { DAY } from './seedTime';
 
 describe('seed tables', () => {
-  it('holds all 47 BOOKS with META, in the cover order', () => {
-    expect(Object.keys(BOOKS)).toHaveLength(47);
+  it("holds the Prototype's 47 BOOKS and the 17 of the user's photographs with META, in the cover order", () => {
+    expect(Object.keys(BOOKS)).toHaveLength(64);
     expect(Object.keys(META)).toEqual(Object.keys(BOOKS));
     expect(Object.keys(BOOKS)).toEqual([...COVER_KEYS]);
   });
@@ -98,5 +100,14 @@ describe('buildSeedGraph', () => {
     expect(finished.map((f) => f.bookId)).toEqual(CASE.map(([k]) => k));
     expect(finished[0].finishedOn).toBe('2027-03-01');
     expect(finished[35].finishedOn).toBe('2028-04-01');
+  });
+});
+
+describe('spineWidth', () => {
+  it('widens a Spine with the book: 12 + 0.9 √pages within 16 to 44 pt', () => {
+    expect(spineWidth(28)).toBe(17);
+    expect(spineWidth(430)).toBe(31);
+    expect(spineWidth(1463)).toBe(44);
+    expect(spineWidth(0)).toBe(16);
   });
 });

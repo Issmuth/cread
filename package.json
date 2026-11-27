@@ -67,7 +67,8 @@
     "seals:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-seal-index.ts --check",
     "icons": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-icons.ts",
     "art": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-art.ts",
-    "books": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-books.ts"
+    "books": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-books.ts",
+    "spines": "python scripts/build-spines.py"
   },
   "jest": {
     "preset": "jest-expo",

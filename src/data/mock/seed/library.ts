@@ -115,10 +115,10 @@ export const DRAWERS: Partial<Record<DrawerId, Record<ContentVariant, IndexCard[
  * an empty screen). Poetry has no catalogue book yet and stays empty.
  */
 export const DRAWER_BOOKS: Readonly<Record<Exclude<DrawerId, 'short'>, readonly BookId[]>> = {
-  gothic: ['otranto', 'vampyre', 'frankenstein', 'usher', 'carmilla', 'jekyll', 'dracula', 'beetle', 'kinginyellow', 'sevenstars', 'phantom', 'northanger'],
-  russian: ['crime', 'annakarenina'],
+  gothic: ['otranto', 'vampyre', 'frankenstein', 'usher', 'carmilla', 'jekyll', 'dracula', 'beetle', 'kinginyellow', 'sevenstars', 'phantom', 'northanger', 'wuthering'],
+  russian: ['crime', 'annakarenina', 'karamazov', 'warandpeace'],
   mystery: ['sherlock', 'hound', 'moonstone', 'womanwhite', 'mummy'],
-  adventure: ['treasure', 'kidnapped', 'eightydays', 'callwild', 'junglebook', 'heartdark', 'moreau'],
+  adventure: ['treasure', 'kidnapped', 'eightydays', 'callwild', 'junglebook', 'heartdark', 'moreau', 'montecristo', 'musketeers', 'huckfinn', 'tomsawyer', 'mobydick', 'donquixote'],
   poetry: [],
 };
 

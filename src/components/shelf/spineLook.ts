@@ -1,20 +1,26 @@
 /**
- * The geometry of a bare Spine (Requirement 14): its corners and where its title is printed. Every
- * Spine is plain cloth now, as a front cover is a plain picture: no bands, hubs, rules, lattice or
- * labels, only the cloth, its grain, its roundness and the title printed in the title colour. Pure:
- * no React or React Native import.
+ * The geometry of a Spine (Requirement 14): the shape of its head and where its title is printed.
+ * Pure: no React or React Native import.
  */
+import { domeRise } from '@/engines/bookArt';
 import { titleEndPadding, titleLabelMax } from '@/engines/spineText';
-import type { SizeKey, TextStyleKey, Tokens } from '@/theme/tokens';
-
-import type { Corners } from './Surface';
+import type { TextStyleKey, Tokens } from '@/theme/tokens';
 
 /** The title's type: `.spine.tinted span`. */
 export const SPINE_TITLE_STYLE: TextStyleKey = 'spineTintedSpan';
 
-/** Corner radii. CSS gives `5px 5px 1px 1px / 7px 7px 1px 1px`; React Native has round corners only, so the horizontal radii are used. */
-export function spineCorners(size: Readonly<Record<SizeKey, number>>): Corners {
-  return { tl: size.spineBorderTopLeftRadius, tr: size.spineBorderTopRightRadius, br: size.spineBorderBottomRightRadius, bl: size.spineBorderBottomLeftRadius };
+/**
+ * The head of a Spine (UI review, 27 Nov 2026, after the user's reference shelf): square corners and
+ * a shallow dome across the top, rising `domeRise(w)` in the middle, more on a thicker book. React
+ * Native rounds corners on circles only, so the Spine is clipped by a view `2 × radius` wide whose top
+ * corners are rounded by `radius`, centred on the Spine: across the Spine's own width that circle's
+ * arc falls by the rise at the edges. `left` places the Spine inside that view. The radius stays
+ * within the Spine's height, which a rounded corner cannot exceed.
+ */
+export function spineDome(w: number, h: number): { readonly radius: number; readonly left: number } {
+  const rise = Math.max(0.5, domeRise(w));
+  const radius = Math.min(h, (w * w) / (8 * rise) + rise / 2);
+  return { radius, left: radius - w / 2 };
 }
 
 export interface LabelBox {

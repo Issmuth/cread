@@ -71,7 +71,7 @@ import type {
 } from '@/domain';
 
 /** The current graph schema version (`GraphSchema.version`). */
-export const MOCK_GRAPH_VERSION = 1;
+export const MOCK_GRAPH_VERSION = 3;
 
 /** A reader: the User or an Other_Reader, with the card fields the Prototype gives. */
 export interface ReaderRecord extends ReaderSummary {

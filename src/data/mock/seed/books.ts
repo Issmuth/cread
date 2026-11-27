@@ -9,6 +9,9 @@
  */
 import { BUNDLED_BOOKS } from '@/books/manifest';
 import type { CoverKey } from '@/data/assets/covers';
+import { COVER_STRIPS } from '@/data/assets/coverStrips';
+import { isSpineKey } from '@/data/assets/spines';
+import { makeSpine } from '@/engines/bookArt';
 import type { BookMeta, CatalogueBook, CoverRef, SpineSpec } from '@/domain';
 
 type BookFields = Omit<BookMeta, 'key'>;
@@ -21,32 +24,32 @@ export const BOOKS = {
   carol: { t: 'Christmas Carol', a: 'Dickens', w: 32, h: 144, c: ['#7a604a', '#dec7a8'] },
   wallpaper: { t: 'Yellow Wallpaper', a: 'Gilman', w: 28, h: 146, b: 'pb', c: ['#b68545', '#413928'] },
   dracula: { t: 'Dracula', a: 'Stoker', w: 38, h: 142, b: 'gilt', orn: '0', c: ['#eaca4a', '#c62a00'] },
-  janeeyre: { t: 'Jane Eyre', a: 'Brontë', w: 34, h: 130, b: 'lat', c: ['#691520', '#be786a'] },
+  janeeyre: { t: 'Jane Eyre', a: 'Brontë', w: 34, h: 130, b: 'lat', c: ['#262626', '#b1b2b6'] },
   frankenstein: { t: 'Frankenstein', a: 'Shelley', w: 34, h: 136, b: 'twin', c: ['#eaebe5', '#708445'] },
   usher: { t: 'House of Usher', a: 'Poe', w: 30, h: 144, b: 'calf', c: ['#ecedee', '#383e44'] },
-  crime: { t: 'Crime and Punishment', a: 'Dostoevsky', w: 38, h: 144, x: 'png', c: ['#6d2a1a', '#e67651'] },
+  crime: { t: 'Crime and Punishment', a: 'Dostoevsky', w: 38, h: 144, c: ['#b56a46', '#f5eedc'] },
   mummy: { t: 'Green Mummy', a: 'Hume', w: 30, h: 134, b: 'gilt', orn: 'b', c: ['#1a2826', '#a0ab7d'] },
-  pride: { t: 'Pride and Prejudice', a: 'Austen', w: 34, h: 140, c: ['#565657', '#c1b292'] },
+  pride: { t: 'Pride and Prejudice', a: 'Austen', w: 34, h: 140, c: ['#585c50', '#f5eedc'] },
   happyprince: { t: 'Happy Prince', a: 'Wilde', w: 24, h: 126, b: 'gilt', orn: 'b', c: ['#bf712e', '#572100'] },
   ripvanwinkle: { t: 'Rip Van Winkle', a: 'Irving', w: 26, h: 136, b: 'calf', c: ['#39342c', '#9f978b'] },
   peterrabbit: { t: 'Peter Rabbit', a: 'Potter', w: 24, h: 112, b: 'gilt', c: ['#444844', '#e4d6a8'] },
   amontillado: { t: 'Amontillado', a: 'Poe', w: 24, h: 128, b: 'twin', c: ['#f3f0f1', '#462425'] },
   reddeath: { t: 'Red Death', a: 'Poe', w: 24, h: 124, b: 'twin', orn: 'c', c: ['#f3f0ee', '#561c15'] },
-  annakarenina: { t: 'Anna Karenina', a: 'Tolstoy', w: 40, h: 146, b: 'twin', orn: 'b', c: ['#0b0e10', '#746952'] },
+  annakarenina: { t: 'Anna Karenina', a: 'Tolstoy', w: 40, h: 146, b: 'twin', orn: 'b', c: ['#3d4d6c', '#a3a59e'] },
   beetle: { t: 'The Beetle', a: 'Marsh', w: 30, h: 134, b: 'gilt', orn: '0', c: ['#77282e', '#c49257'] },
   callwild: { t: 'Call of the Wild', a: 'London', w: 26, h: 132, c: ['#545e3f', '#bcbb88'] },
   carmilla: { t: 'Carmilla', a: 'Le Fanu', w: 24, h: 130, b: 'pb', c: ['#5a5358', '#090006'] },
   dubliners: { t: 'Dubliners', a: 'Joyce', w: 28, h: 134, b: 'pb', c: ['#6b6b69', '#121708'] },
   eightydays: { t: 'Eighty Days', a: 'Verne', w: 30, h: 138, b: 'lat', c: ['#47744e', '#e3ce8c'] },
-  emma: { t: 'Emma', a: 'Austen', w: 36, h: 136, b: 'hubs', c: ['#b21716', '#ffa073'] },
-  gatsby: { t: 'Great Gatsby', a: 'Fitzgerald', w: 26, h: 138, b: 'pb', c: ['#06435e', '#e1a412'] },
+  emma: { t: 'Emma', a: 'Austen', w: 36, h: 136, b: 'hubs', c: ['#ad8ea0', '#1e1814'] },
+  gatsby: { t: 'Great Gatsby', a: 'Fitzgerald', w: 26, h: 138, b: 'pb', c: ['#e7bb52', '#766d3c'] },
   heartdark: { t: 'Heart of Darkness', a: 'Conrad', w: 24, h: 140, c: ['#748c53', '#243313'] },
   hound: { t: 'Baskervilles', a: 'Doyle', w: 30, h: 136, b: 'gilt', c: ['#a4170f', '#e79b68'] },
   invisible: { t: 'Invisible Man', a: 'Wells', w: 28, h: 130, b: 'calf', c: ['#87171e', '#e0866c'] },
   junglebook: { t: 'Jungle Book', a: 'Kipling', w: 32, h: 142, b: 'lat', c: ['#514f2f', '#b7a87a'] },
   kidnapped: { t: 'Kidnapped', a: 'Stevenson', w: 30, h: 132, b: 'hubs', orn: 'c', c: ['#d3a775', '#7c4511'] },
   kinginyellow: { t: 'King in Yellow', a: 'Chambers', w: 28, h: 142, b: 'calf', c: ['#191616', '#e6b266'] },
-  littlewomen: { t: 'Little Women', a: 'Alcott', w: 36, h: 138, b: 'calf', c: ['#91a280', '#3d472a'] },
+  littlewomen: { t: 'Little Women', a: 'Alcott', w: 36, h: 138, b: 'calf', c: ['#c3c4be', '#95608f'] },
   moonstone: { t: 'The Moonstone', a: 'Collins', w: 38, h: 144, b: 'twin', c: ['#120e08', '#bb3f14'] },
   moreau: { t: 'Dr Moreau', a: 'Wells', w: 26, h: 128, b: 'gilt', orn: '0', c: ['#cb9156', '#792909'] },
   northanger: { t: 'Northanger Abbey', a: 'Austen', w: 30, h: 146, c: ['#5d5c34', '#ecaf5b'] },
@@ -55,13 +58,32 @@ export const BOOKS = {
   oz: { t: 'Wizard of Oz', a: 'Baum', w: 30, h: 140, b: 'lat', c: ['#918b67', '#641f17'] },
   peterpan: { t: 'Peter Pan', a: 'Barrie', w: 28, h: 136, b: 'gilt', c: ['#4f5027', '#bba375'] },
   phantom: { t: 'The Phantom', a: 'Leroux', w: 30, h: 132, b: 'pb', c: ['#e0cba7', '#be2c30'] },
-  scarlet: { t: 'Scarlet Letter', a: 'Hawthorne', w: 30, h: 142, b: 'calf', c: ['#273528', '#978667'] },
+  scarlet: { t: 'Scarlet Letter', a: 'Hawthorne', w: 30, h: 142, b: 'calf', c: ['#b83447', '#f5eedc'] },
   sevenstars: { t: 'Seven Stars', a: 'Stoker', w: 30, h: 134, b: 'gilt', c: ['#656051', '#d2c27c'] },
   sherlock: { t: 'Sherlock Holmes', a: 'Doyle', w: 32, h: 144, c: ['#2d6082', '#000216'] },
   treasure: { t: 'Treasure Island', a: 'Stevenson', w: 30, h: 146, b: 'twin', c: ['#5c4025', '#e7ac4a'] },
   vampyre: { t: 'The Vampyre', a: 'Polidori', w: 22, h: 122, b: 'gilt', orn: 'c', c: ['#410806', '#9c634a'] },
   willows: { t: 'Wind in the Willows', a: 'Grahame', w: 30, h: 144, c: ['#2d3a34', '#9a8858'] },
   womanwhite: { t: 'Woman in White', a: 'Collins', w: 38, h: 142, b: 'calf', c: ['#c1955e', '#5a4222'] },
+  // From the user's photographs (UI review, 27 Nov 2026): no binding of their own, the colours
+  // `scripts/build-spines.py` reads from each spine, or from the cover where none is pictured.
+  donquixote: { t: 'Don Quixote', a: 'Cervantes', w: 30, h: 146, c: ['#262022', '#f8d882'] },
+  greatexpectations: { t: 'Great Expectations', a: 'Dickens', w: 30, h: 140, c: ['#140909', '#b2a27d'] },
+  mrsdalloway: { t: 'Mrs Dalloway', a: 'Woolf', w: 30, h: 132, c: ['#cd996a', '#35302d'] },
+  twocities: { t: 'Two Cities', a: 'Dickens', w: 30, h: 142, c: ['#fffffb', '#424089'] },
+  ageofinnocence: { t: 'Age of Innocence', a: 'Wharton', w: 30, h: 138, c: ['#823b2d', '#d2b457'] },
+  montecristo: { t: 'Monte Cristo', a: 'Dumas', w: 30, h: 148, c: ['#754256', '#caad91'] },
+  huckfinn: { t: 'Huckleberry Finn', a: 'Twain', w: 30, h: 136, c: ['#284035', '#9e824a'] },
+  lesmis: { t: 'Les Misérables', a: 'Hugo', w: 30, h: 148, c: ['#f6f3e0', '#3f5a7d'] },
+  bovary: { t: 'Madame Bovary', a: 'Flaubert', w: 30, h: 134, c: ['#626855', '#e8dcc8'] },
+  mobydick: { t: 'Moby Dick', a: 'Melville', w: 30, h: 144, c: ['#231f20', '#85b8cc'] },
+  persuasion: { t: 'Persuasion', a: 'Austen', w: 30, h: 132, c: ['#d26274', '#f5eedc'] },
+  sense: { t: 'Sense and Sensibility', a: 'Austen', w: 30, h: 138, c: ['#f5a3c7', '#a75585'] },
+  karamazov: { t: 'Brothers Karamazov', a: 'Dostoevsky', w: 30, h: 146, c: ['#121518', '#ded5b2'] },
+  musketeers: { t: 'Three Musketeers', a: 'Dumas', w: 30, h: 142, c: ['#492e41', '#97735f'] },
+  tomsawyer: { t: 'Tom Sawyer', a: 'Twain', w: 30, h: 134, c: ['#d5c296', '#8e714b'] },
+  warandpeace: { t: 'War and Peace', a: 'Tolstoy', w: 30, h: 148, c: ['#664137', '#b5916e'] },
+  wuthering: { t: 'Wuthering Heights', a: 'Brontë', w: 30, h: 138, c: ['#015927', '#f5eedc'] },
 } as const satisfies Record<CoverKey, BookFields>;
 
 /** A catalogue key: a key of `BOOKS`, the same as the cover file's name. */
@@ -118,6 +140,23 @@ export const META: Readonly<Record<CatalogueKey, MetaRow>> = {
   vampyre: ['The Vampyre', 'John Polidori', 1819, 32, 'A young Englishman travels with a cold, charming lord. The first vampire story in English.'],
   willows: ['The Wind in the Willows', 'Kenneth Grahame', 1908, 302, 'A mole, a water rat, a badger and a reckless toad along an English river.'],
   womanwhite: ['The Woman in White', 'Wilkie Collins', 1860, 672, 'A drawing master meets a woman dressed in white on a moonlit road, newly escaped from an asylum.'],
+  donquixote: ['Don Quixote', 'Miguel de Cervantes', 1605, 1072, 'A country gentleman reads so many romances of chivalry that he rides out as a knight, with a farmer for his squire.'],
+  greatexpectations: ['Great Expectations', 'Charles Dickens', 1861, 544, "A blacksmith's boy is given money from an unnamed patron and sent to London to become a gentleman."],
+  mrsdalloway: ['Mrs Dalloway', 'Virginia Woolf', 1925, 194, 'One June day in London as a society hostess prepares for her party, and a shell-shocked soldier crosses the same streets.'],
+  twocities: ['A Tale of Two Cities', 'Charles Dickens', 1859, 448, 'A French aristocrat who gave up his name, the woman he loves and a dissolute lawyer, between London and revolutionary Paris.'],
+  ageofinnocence: ['The Age of Innocence', 'Edith Wharton', 1920, 368, 'A New York lawyer engaged to the right young woman falls for her scandalous cousin back from Europe.'],
+  montecristo: ['The Count of Monte Cristo', 'Alexandre Dumas', 1844, 1276, 'A sailor betrayed on his wedding day escapes from an island prison after fourteen years, rich and patient.'],
+  huckfinn: ['Adventures of Huckleberry Finn', 'Mark Twain', 1884, 366, 'A boy fakes his own death and rafts down the Mississippi with Jim, a man escaping slavery.'],
+  lesmis: ['Les Misérables', 'Victor Hugo', 1862, 1463, 'A convict released after nineteen years breaks parole, becomes a mayor, and is hunted by a policeman who never forgets.'],
+  bovary: ['Madame Bovary', 'Gustave Flaubert', 1857, 384, "A doctor's wife in a Normandy town wants the life the novels promised her, and borrows to pay for it."],
+  mobydick: ['Moby-Dick', 'Herman Melville', 1851, 635, 'Ishmael ships on the Pequod, whose captain means to hunt down the white whale that took his leg.'],
+  persuasion: ['Persuasion', 'Jane Austen', 1817, 272, 'Eight years after she was talked out of marrying a sailor, Anne Elliot meets him again, now a rich captain.'],
+  sense: ['Sense and Sensibility', 'Jane Austen', 1811, 409, 'Two sisters, one guarded and one headlong, lose their home and fall in love on very different terms.'],
+  karamazov: ['The Brothers Karamazov', 'Fyodor Dostoevsky', 1880, 824, 'Three brothers and a hated father in a provincial town, and the murder that tests what each believes.'],
+  musketeers: ['The Three Musketeers', 'Alexandre Dumas', 1844, 625, "A Gascon youth comes to Paris to join the King's Musketeers and duels three of them on his first day."],
+  tomsawyer: ['The Adventures of Tom Sawyer', 'Mark Twain', 1876, 274, 'A boy on the Mississippi whitewashes a fence, runs off to be a pirate and witnesses a murder in a graveyard.'],
+  warandpeace: ['War and Peace', 'Leo Tolstoy', 1869, 1225, "Five aristocratic families through Napoleon's invasion of Russia, from the ballroom to Borodino."],
+  wuthering: ['Wuthering Heights', 'Emily Brontë', 1847, 416, 'A foundling taken in at a farmhouse on the Yorkshire moors, and the love for Catherine that outlasts them both.'],
 };
 
 /** Minutes the Prototype prints for a book (First book options and index cards). */
@@ -143,18 +182,21 @@ export function bookMetas(): BookMeta[] {
   return CATALOGUE_KEYS.map((key) => ({ key, ...(BOOKS[key] as BookFields) }));
 }
 
-/** The Spine of a catalogue book from its `BOOKS` entry. */
+/**
+ * The Spine of a catalogue book, made by `makeSpine` like any book's: its `BOOKS` height and colours,
+ * its pages, its spine image where one is bundled, else its cover and the strip worked out for it.
+ */
 export function spineOf(key: CatalogueKey): SpineSpec {
   const b: BookFields = BOOKS[key];
-  return {
-    w: b.w,
-    h: b.h,
+  return makeSpine({
     title: b.t,
-    cloth: b.c[0],
-    titleColour: b.c[1],
-    ...(b.b ? { binding: b.b } : {}),
-    ...(b.orn ? { orn: b.orn } : {}),
-  };
+    pages: META[key][3],
+    h: b.h,
+    colours: b.c,
+    ...(isSpineKey(key) ? { spine: { kind: 'catalogue', key } } : {}),
+    cover: coverOf(key),
+    ...(COVER_STRIPS[key] !== undefined ? { strip: COVER_STRIPS[key] } : {}),
+  });
 }
 
 /** The cover of a catalogue book: `img/<key>.<x || 'jpg'>` (`coverOf` in design/app.js line 382). */

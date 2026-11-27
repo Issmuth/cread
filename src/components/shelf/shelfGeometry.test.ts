@@ -1,11 +1,13 @@
-import { dayTokens, spookyTokens } from '@/theme/tokens';
+import { dayTokens } from '@/theme/tokens';
 
 import { gradientLine, placeLayer, premultipliedStops, resolveStops } from './cssLayers';
 import { gradientImage } from './CssLayerSvg';
 import { preScaleAngle } from './Drawer';
 import { planLayers } from './layerPlan';
 import { bookmarkPercent, nicheShades, nicheSnapOffsets, scrollRowEnds } from './nicheGeometry';
-import { labelBox, spineCorners } from './spineLook';
+import { domeRise } from '@/engines/bookArt';
+
+import { labelBox, spineDome } from './spineLook';
 
 describe('placeLayer (background-position / background-size)', () => {
   test('resolves the band, hub and Ornament placements of the bindings', () => {
@@ -145,9 +147,18 @@ describe('Spine look (14.3, 14.5)', () => {
     expect(long.thickness).toBeCloseTo(12.75);
   });
 
-  test('every Spine takes the plain cloth corners', () => {
-    expect(spineCorners(dayTokens.size)).toEqual({ tl: 5, tr: 5, br: 1, bl: 1 });
-    expect(spineCorners(spookyTokens.size)).toEqual({ tl: 5, tr: 5, br: 1, bl: 1 });
+  test("a Spine's head is a shallow dome that bows more on a thicker book", () => {
+    for (const [w, h] of [[16, 146], [31, 144], [44, 148]] as const) {
+      const { radius, left } = spineDome(w, h);
+      expect(left).toBeCloseTo(radius - w / 2);
+      // the circle's height above its top at half the Spine's width from its centre
+      const fall = radius - Math.sqrt(radius * radius - (w / 2) ** 2);
+      expect(fall).toBeCloseTo(domeRise(w));
+      expect(radius).toBeLessThanOrEqual(h);
+    }
+    expect(domeRise(16)).toBeCloseTo(0.8);
+    expect(domeRise(44)).toBeCloseTo(3.52);
+    expect(domeRise(31) / 31).toBeGreaterThan(domeRise(16) / 16);
   });
 });
 
