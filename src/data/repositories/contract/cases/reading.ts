@@ -107,7 +107,7 @@ export const READING_CASES: ContractCaseTable = {
 
     it('lists every book started and today’s summary', async () => {
       const states = await ctx.repo().listStates();
-      expect(states.map((s) => s.bookId)).toEqual(expect.arrayContaining(SEED.library.reading));
+      expect(states.map((s) => s.bookId)).toEqual(expect.arrayContaining([...SEED.library.reading]));
       expect((await ctx.repo().todaySummary()).date).toBe(SEED.today);
     });
   },
