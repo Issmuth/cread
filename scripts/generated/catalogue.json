@@ -1769,5 +1769,63 @@
    "clue": "Placeholder clue for hunt line 5.",
    "missHint": "Not this one. Placeholder hint for hunt line 5."
   }
+ ],
+ "dictionary": [
+  {
+   "word": "garret",
+   "pos": "noun",
+   "definition": "A small room right under the roof of a house, usually the cheapest one to rent.",
+   "context": "his room is so small the narrator compares it to a cupboard."
+  },
+  {
+   "word": "lodged",
+   "pos": "verb",
+   "definition": "Lived in a rented room in someone else’s house.",
+   "context": "he rents the garret from the landlady on the floor below."
+  },
+  {
+   "word": "attendance",
+   "pos": "noun · older use",
+   "definition": "Household service: cleaning, laundry and meals carried up.",
+   "context": "it comes with the room, and it is part of what he owes for."
+  },
+  {
+   "word": "scowl",
+   "pos": "verb",
+   "definition": "To frown in an angry or bad-tempered way.",
+   "context": "the fear of meeting his landlady is what makes him do it."
+  }
+ ],
+ "venues": [
+  {
+   "name": "Central Library",
+   "street": "Mill Road",
+   "type": "library"
+  },
+  {
+   "name": "Corner Café",
+   "street": "Station Road",
+   "type": "café"
+  },
+  {
+   "name": "The Reading Room",
+   "street": "High Street",
+   "type": "café"
+  },
+  {
+   "name": "Hartley's Books",
+   "street": "Market Square",
+   "type": "bookshop"
+  },
+  {
+   "name": "Museum café",
+   "street": "Park Lane",
+   "type": "café"
+  },
+  {
+   "name": "Riverside Library",
+   "street": "Quay Street",
+   "type": "library"
+  }
  ]
 }

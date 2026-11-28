@@ -5,13 +5,15 @@
  * `npm run catalogue:export` rewrites it and the test fails while it is stale.
  */
 import { BUNDLED_BOOKS } from '@/books/manifest';
-import type { ContentVariant, DrawerId, Hex, HuntLine, IndexCard, Seal } from '@/domain';
+import type { ContentVariant, DictionaryEntry, DrawerId, Hex, HuntLine, IndexCard, PublicPlace, Seal } from '@/domain';
 import { DRAWER_IDS } from '@/domain';
 
 import { BOOKS, CATALOGUE_KEYS, catalogue } from './books';
 import { seedHunt } from './hunt';
 import { DRAWER_BOOKS, DRAWERS, FEATURED, FEATURED_THEME, FIRST_BOOKS } from './library';
+import { VENUES } from './places';
 import { seedSeals } from './seals';
+import { WORDS } from './words';
 
 export interface ExportBook {
   id: string;
@@ -43,6 +45,10 @@ export interface CatalogueExport {
   seals: Omit<Seal, 'progress' | 'pressed'>[];
   /** The curated weekly hunt (Hunt_Lines in reading order), without a reader's finds. */
   hunt: Omit<HuntLine, 'found'>[];
+  /** The dictionary entries the Prototype has, until a dictionary dataset is chosen (backend open question 2). */
+  dictionary: DictionaryEntry[];
+  /** The public places a place search finds, until a places service is chosen (backend open question 3). */
+  venues: PublicPlace[];
 }
 
 const VARIANTS: readonly ContentVariant[] = ['day', 'night'];
@@ -84,5 +90,7 @@ export function catalogueExport(): CatalogueExport {
     bundled: BUNDLED_BOOKS.map((b) => ({ id: b.id, gutenbergId: b.gutenbergId, pages: b.pages })),
     seals: seedSeals().map(({ id, family, emblem, tone, target }) => ({ id, family, emblem, tone, target })),
     hunt: seedHunt().lines.map(({ id, bookId, start, end, clue, missHint }) => ({ id, bookId, start, end, clue, missHint })),
+    dictionary: WORDS.map((w) => ({ ...w })),
+    venues: VENUES.map((v) => ({ ...v })),
   };
 }
