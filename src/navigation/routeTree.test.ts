@@ -61,9 +61,11 @@ describe('screen table', () => {
 describe('route tree', () => {
   const files = filesUnder(APP);
 
-  it('has one route file per screen and no other screen route but the dev gallery and not-found (16.1, 84.4)', () => {
+  it('has one route file per screen and no other screen route but the dev gallery, not-found and the two links', () => {
     const routes = files.filter((file) => !file.endsWith('_layout.tsx') && file !== 'index.tsx');
-    expect([...routes].sort()).toEqual([...SCREEN_IDS.map(expectedRouteFile), 'dev/gallery.tsx', '+not-found.tsx'].sort());
+    // the emailed sign-in link and the invite link open the app at these (backend decisions I18, I56)
+    const links = ['signed-in.tsx', 'invite/[code].tsx'];
+    expect([...routes].sort()).toEqual([...SCREEN_IDS.map(expectedRouteFile), 'dev/gallery.tsx', '+not-found.tsx', ...links].sort());
   });
 
   it('has the root layout, the tabs layout and one stack layout per tab', () => {
