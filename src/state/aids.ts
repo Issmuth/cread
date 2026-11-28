@@ -8,10 +8,9 @@ import type { StoreSchema } from './envelope';
 import { isBoolean, isOneOf, isRecord } from './guards';
 import { createPersistedStore } from './persistedStore';
 
-export type AidTypeface = 'literata' | 'atkinson' | 'lexend';
-export type AidSpacing = 'tight' | 'normal' | 'wide';
-/** Aged, Night and Sharp (`data-v` parchment, night, contrast). */
-export type AidPaper = 'parchment' | 'night' | 'contrast';
+import type { AidPaper, AidSpacing, AidTypeface, AidsState } from '@/domain/preferences';
+
+export type { AidPaper, AidSpacing, AidTypeface, AidsState } from '@/domain/preferences';
 
 export const AID_TYPEFACES: readonly AidTypeface[] = ['literata', 'atkinson', 'lexend'];
 export const AID_SPACINGS: readonly AidSpacing[] = ['tight', 'normal', 'wide'];
@@ -21,15 +20,6 @@ export const AID_PAPERS: readonly AidPaper[] = ['parchment', 'night', 'contrast'
 export const AID_SIZE_MIN = 15;
 export const AID_SIZE_MAX = 26;
 export const AID_SIZE_DEFAULT = 19;
-
-export interface AidsState {
-  typeface: AidTypeface;
-  size: number;
-  spacing: AidSpacing;
-  paper: AidPaper;
-  lineFocus: boolean;
-  readAloud: boolean;
-}
 
 export function clampAidSize(size: number): number {
   if (!Number.isFinite(size)) return AID_SIZE_DEFAULT;
