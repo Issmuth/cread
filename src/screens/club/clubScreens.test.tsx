@@ -144,6 +144,8 @@ describe('Note_Screen (51)', () => {
     await settle();
     expect(screen.getByTestId('note-post', ALL).props.accessibilityState?.disabled).toBe(true);
     expect(screen.getByLabelText('Night Shift')).toBeTruthy();
+    // the field holds at most what the Cread_API keeps (backend Requirement 31.3)
+    expect(screen.getByTestId('note-text', ALL).props.maxLength).toBe(500);
     await fireEvent.changeText(screen.getByTestId('note-text', ALL), 'A test note on the page.');
     await settle();
     await press('note-post');
