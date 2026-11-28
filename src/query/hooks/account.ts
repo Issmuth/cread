@@ -86,6 +86,11 @@ export function useSaveCardMutation() {
   return useRepoMutation('profile.saveCard', (r, card: ReaderCardUpdate) => r.profile.saveCard(card));
 }
 
+/** The end of onboarding on the account (backend decision I22). */
+export function useFinishOnboardingMutation() {
+  return useRepoMutation('profile.finishOnboarding', (r) => r.profile.finishOnboarding());
+}
+
 // settings
 
 export function useAccountSettings(options?: Opts<AccountSettings>) {

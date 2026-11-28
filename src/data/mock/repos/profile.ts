@@ -49,6 +49,9 @@ export function createProfileRepo(ctx: MockContext): ProfileRepo {
       return ctx.store.get().account.card;
     },
 
+    // the Mock_Backend treats every log-in as onboarded, so there is nothing to record
+    async finishOnboarding(): Promise<void> {},
+
     async getMyProfile(): Promise<MyProfile> {
       const g = ctx.store.get();
       const today = ctx.clock.today();

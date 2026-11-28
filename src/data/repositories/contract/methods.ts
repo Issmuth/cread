@@ -20,7 +20,7 @@ export const REPO_METHODS: { readonly [K in RepoName]: MethodTable<Repositories[
     deletionSummary: true,
     deleteAccount: true,
   },
-  profile: { checkName: true, saveCard: true, getCard: true, getMyProfile: true },
+  profile: { checkName: true, saveCard: true, getCard: true, getMyProfile: true, finishOnboarding: true },
   catalogue: {
     getBook: true,
     getBooks: true,

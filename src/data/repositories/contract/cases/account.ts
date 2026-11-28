@@ -120,6 +120,12 @@ export const ACCOUNT_CASES: ContractCaseTable = {
       expect(profile.booksFinished).toBe(SEED.library.finishedCount);
       expect(profile.friends).toBe(SEED.friends.length);
     });
+
+    it('finishes onboarding, again without harm (backend decision I22)', async () => {
+      await ctx.repo().finishOnboarding();
+      await ctx.repo().finishOnboarding();
+      expect((await ctx.repo().getCard()).name).toBeTruthy();
+    });
   },
 
   settings: (ctx) => {

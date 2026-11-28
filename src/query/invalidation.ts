@@ -76,6 +76,7 @@ const table = {
   'auth.deleteAccount': EVERY_AREA,
   // profile: the User's face and name (75.1)
   'profile.saveCard': [k.profile.all, ...READER_LISTS],
+  'profile.finishOnboarding': [],
   // shelf
   'shelf.addToReading': [k.shelf.all, k.reading.all, k.catalogue.all],
   'shelf.addToUpNext': [k.shelf.all, k.reading.all, k.catalogue.all],

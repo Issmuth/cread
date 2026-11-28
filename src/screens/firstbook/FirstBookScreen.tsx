@@ -15,7 +15,7 @@ import { CreadScreen } from '@/components/frame';
 import { useCopy } from '@/copy';
 import type { BookId, CatalogueBook, ContentVariant } from '@/domain';
 import { useOpenWithClearedHistory } from '@/navigation';
-import { useAddToReadingMutation, useFirstBookOptions } from '@/query';
+import { useAddToReadingMutation, useFinishOnboardingMutation, useFirstBookOptions } from '@/query';
 import { useStepSubmit } from '@/screens/setup/useStepSubmit';
 import { Foot } from '@/screens/start/Foot';
 import { ObHead } from '@/screens/start/ObHead';
@@ -44,6 +44,7 @@ export function FirstBookScreen() {
   const variant = useContentVariant();
   const books = useFirstBookOptions(variant);
   const addToReading = useAddToReadingMutation();
+  const finish = useFinishOnboardingMutation();
   const [pick, setPick] = useState<FirstBookChoice | null>(null);
   const { submit, errorUnder } = useStepSubmit<FirstBookControl>();
 
@@ -66,6 +67,7 @@ export function FirstBookScreen() {
       'start',
       async () => {
         await addToReading.mutateAsync(selected);
+        await finish.mutateAsync();
         useOnboardingStore.getState().update({ firstBook: selected });
         useSessionStore.getState().update({ onboardingDone: true });
         return 'next';
@@ -77,6 +79,7 @@ export function FirstBookScreen() {
     submit(
       'browse',
       async () => {
+        await finish.mutateAsync();
         useOnboardingStore.getState().update({ firstBook: null });
         useSessionStore.getState().update({ onboardingDone: true });
         return 'next';
