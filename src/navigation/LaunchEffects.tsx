@@ -10,6 +10,7 @@ import { BACKEND } from '@/data/registry';
 import { useLiveChannel } from '@/query/live';
 
 import { useAndroidBack } from './useAndroidBack';
+import { usePushNotifications } from './usePushNotifications';
 import { useDailyPartsNotification } from './useDailyPartsNotification';
 import { useLapsedLaunchCheck } from './useLapsedLaunchCheck';
 import { useSplashRelease } from './splash';
@@ -20,6 +21,7 @@ export function LaunchEffects() {
   useSplashRelease(screen !== null);
   useAndroidBack();
   useLiveChannel(BACKEND.kind === 'http' ? BACKEND.apiUrl : null);
+  usePushNotifications();
   useLapsedLaunchCheck(screen);
   useDailyPartsNotification();
   return null;

@@ -17,7 +17,7 @@ import { errorCopy, useCopy, type CopyKey } from '@/copy';
 import type { NotificationSettings, PrivacySettings } from '@/domain';
 import { speechAvailable } from '@/device/speech';
 import { useOpen, useOpenWithClearedHistory } from '@/navigation';
-import { useAccountSettings, useSavedPlaces, useSetNotificationMutation, useSetPrivacyMutation } from '@/query';
+import { appSignOut, useAccountSettings, useSavedPlaces, useSetNotificationMutation, useSetPrivacyMutation } from '@/query';
 import { useAccessStore, type AccessState } from '@/state/access';
 import { useOnboardingStore } from '@/state/onboarding';
 import { useSessionStore } from '@/state/session';
@@ -71,6 +71,8 @@ export function SettingsScreen() {
   const block = { marginTop: s.blockMarginTop };
 
   const logOut = () => {
+    // the server forgets the session and the phone's push token (backend Requirement 6.5)
+    void appSignOut();
     useSessionStore.getState().reset();
     openCleared('welcome');
   };

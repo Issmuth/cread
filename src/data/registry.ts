@@ -10,6 +10,7 @@ import { useSessionStore } from '@/state/session';
 import { backendConfig, type BackendConfig } from './backendConfig';
 import { createHttpRepositories, type HttpClient } from './http';
 import { secureTokenStore } from './http/secureTokenStore';
+import { unregisterPush } from '@/device/push';
 
 import { createMockClock, type ClockMode, type MockClock } from './mock/clock';
 import { createMockBackend, type MockBackend } from './mock/createMockBackend';
@@ -29,6 +30,16 @@ export const BACKEND: BackendConfig = backendConfig();
 /** The Client_Adapter when the app talks to the Cread_API, for the Live_Channel, push and uploads; else null. */
 export function appHttpClient(): HttpClient | null {
   return http;
+}
+
+/**
+ * Log-out against the Cread_API: the phone's push token is removed, then the session ends on the server
+ * and the token is forgotten (backend Requirement 6.5). With the Mock_Backend it does nothing.
+ */
+export async function appSignOut(): Promise<void> {
+  if (http === null) return;
+  await unregisterPush(http);
+  await http.signOut();
 }
 
 /** The Client_Adapter on the phone: its keychain token store, the phone's zone, and the reader's daily goal. */
