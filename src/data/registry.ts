@@ -1,9 +1,15 @@
 /**
- * The repository registry (74.4): chooses the Repository_Layer implementations once at start-up.
- * The Mock_Backend is the only implementation in this feature. Screens and components reach the
- * repositories only through the Query_Layer, which reads them from here (74.5).
+ * The repository registry (74.4): chooses the Repository_Layer implementations once at start-up, the
+ * Mock_Backend or the Cread_API through the Client_Adapter (backend Requirement 36.2, `./backendConfig`).
+ * Screens and components reach the repositories only through the Query_Layer, which reads them from
+ * here (74.5).
  */
 import { useOnboardingStore } from '@/state/onboarding';
+import { useSessionStore } from '@/state/session';
+
+import { backendConfig, type BackendConfig } from './backendConfig';
+import { createHttpRepositories, type HttpClient } from './http';
+import { secureTokenStore } from './http/secureTokenStore';
 
 import { createMockClock, type ClockMode, type MockClock } from './mock/clock';
 import { createMockBackend, type MockBackend } from './mock/createMockBackend';
@@ -15,6 +21,29 @@ let current: Repositories | null = null;
 let starting: Promise<Repositories> | null = null;
 let clock: MockClock | null = null;
 let backend: MockBackend | null = null;
+let http: HttpClient | null = null;
+
+/** The backend chosen for this build. */
+export const BACKEND: BackendConfig = backendConfig();
+
+/** The Client_Adapter when the app talks to the Cread_API, for the Live_Channel, push and uploads; else null. */
+export function appHttpClient(): HttpClient | null {
+  return http;
+}
+
+/** The Client_Adapter on the phone: its keychain token store, the phone's zone, and the reader's daily goal. */
+function createAppHttpClient(config: Extract<BackendConfig, { kind: 'http' }>): HttpClient {
+  return createHttpRepositories({
+    baseUrl: config.apiUrl,
+    fetch: (url, init) => fetch(url, init),
+    tokens: secureTokenStore(),
+    coreCommit: config.coreCommit,
+    timeZone: () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+    dailyGoal: () => useOnboardingStore.getState().dailyGoal,
+    // a 401 sends the reader back to sign in; the session store's guard opens the Log_In_Screen
+    onSignedOut: () => useSessionStore.setState({ signedIn: false }),
+  });
+}
 
 /**
  * The Mock_Clock the repositories read (76.3), and the one source of "now" for screens, so a screen's
@@ -22,13 +51,19 @@ let backend: MockBackend | null = null;
  * the Query_Layer's `useClock`.
  */
 export function appClock(): MockClock {
-  clock ??= createMockClock();
+  // the Cread_API runs on real time, so the screens do too
+  clock ??= createMockClock(BACKEND.kind === 'http' ? 'live' : undefined);
   return clock;
 }
 
 /** Builds the repositories once; later calls return the same ones. Called at start-up. */
 export function initRepositories(): Promise<Repositories> {
   if (current) return Promise.resolve(current);
+  if (BACKEND.kind === 'http') {
+    http = createAppHttpClient(BACKEND);
+    current = http.repositories;
+    return Promise.resolve(current);
+  }
   starting ??= createMockBackend({
     kv: appKeyValueStore,
     clock: appClock(),
@@ -78,6 +113,8 @@ export function galleryBackendSettings(): GalleryBackendSettings {
  * one. `reset` puts Seed_Data back either way.
  */
 export async function applyGalleryBackendSettings(next: GalleryBackendSettings, reset = false): Promise<void> {
+  // the Screen_Gallery's switches drive the Mock_Backend only
+  if (BACKEND.kind === 'http') return;
   const was = galleryBackendSettings();
   await initRepositories();
   if (next.clockMode !== was.clockMode || next.yearOn !== was.yearOn || backend === null) {
@@ -103,6 +140,7 @@ export async function applyGalleryBackendSettings(next: GalleryBackendSettings, 
  * app restarts, when the pinned clock is back at the Demo_Date.
  */
 export async function galleryNextDay(): Promise<void> {
+  if (BACKEND.kind === 'http') return;
   await applyGalleryBackendSettings(galleryBackendSettings());
   await backend?.dev.nextDay();
 }
