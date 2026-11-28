@@ -127,6 +127,18 @@ describe('Checkpoint_Screen (43)', () => {
     await settle();
     expect(view.getPathnameWithParams()).toBe('/reader?book=crime');
   });
+
+  it('shows the answer picked when the Checkpoint comes masked, as the Cread_API sends it (backend decision I51)', async () => {
+    const get = repos.checkpoint.get.bind(repos.checkpoint);
+    // the right answer and the explanation stay hidden, before and after the pass
+    repos.checkpoint.get = async (id) => ({ ...(await get(id)), rightIndex: 0, explanation: '' });
+    await open(url);
+    await fireEvent.press(await screen.findByLabelText("B Razumikhin's"));
+    await settle();
+    // the picked answer's button and the line under it; the masked index's answer on its button only
+    expect(screen.getAllByText("Razumikhin's", ALL)).toHaveLength(2);
+    expect(screen.getAllByText("Sonia's", ALL)).toHaveLength(1);
+  });
 });
 
 describe('Write_Screen (44)', () => {

@@ -151,7 +151,9 @@ function CheckpointBody({ checkpoint, book, strike, joltStyle }: BodyProps) {
 
   const right = phase.kind === 'right';
   const missedPage = phase.kind === 'asking' ? phase.answerPage : null;
-  const rightAnswer = checkpoint.answers[checkpoint.rightIndex];
+  // the answer the reader picked: the Cread_API masks a Checkpoint's right answer and explanation until it
+  // is passed, and the refetched Checkpoint brings the explanation a moment later (backend decision I51)
+  const rightAnswer = checkpoint.answers[right ? phase.chosen : checkpoint.rightIndex];
   const line = right
     ? checkpoint.explanation === ''
       ? rightAnswer
