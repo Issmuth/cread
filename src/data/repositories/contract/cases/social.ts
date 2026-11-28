@@ -55,12 +55,19 @@ export const SOCIAL_CASES: ContractCaseTable = {
       await expectRepoError(ctx.repo().get('no-such-checkpoint'), 'not_found');
     });
 
-    it('passes a Checkpoint on the right answer (43.2)', async () => {
+    it('passes a Checkpoint on the right answer, a miss costing nothing (43.2, 43.4)', async () => {
       const open = (await ctx.repo().forBook(SEED.books.bundled)).find((c) => !c.passed);
       expect(open).toBeDefined();
-      const right = open?.checkpoint.rightIndex ?? 0;
-      const outcome = await ctx.repo().answer(open?.checkpoint.id ?? '', right);
-      expect(outcome.right).toBe(true);
+      // a backend never sends the answer before a pass (backend Requirement 15.2), so try each in turn
+      const outcomes = [];
+      for (const answer of [0, 1, 2] as const) {
+        const outcome = await ctx.repo().answer(open?.checkpoint.id ?? '', answer);
+        outcomes.push(outcome);
+        if (outcome.right) break;
+      }
+      expect(outcomes.filter((o) => o.right)).toHaveLength(1);
+      for (const o of outcomes) if (!o.right) expect(o.answerPage).toBeGreaterThan(0);
+      expect((await ctx.repo().forBook(SEED.books.bundled)).find((c) => c.checkpoint.id === open?.checkpoint.id)?.passed).toBe(true);
     });
 
     it('sets a draft exactly when it verifies, at the passage’s end (44.4, 44.8)', async () => {
