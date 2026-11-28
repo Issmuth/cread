@@ -30,6 +30,7 @@ import {
 import { EmailField } from '@/screens/start/EmailField';
 import { Foot } from '@/screens/start/Foot';
 import { ObHead } from '@/screens/start/ObHead';
+import { offersAppleSignIn } from '@/screens/start/providers';
 import { useSessionSubmit, type SubmitFailure } from '@/screens/start/useSessionSubmit';
 import { useSessionStore } from '@/state/session';
 
@@ -130,14 +131,18 @@ export function LogInScreen() {
       <OrDivider text={t('start.or')} />
       <Button testID="login-google" variant="ghost" label={t('signUp.google')} onPress={withProvider('google')} />
       {errorUnder('google')}
-      <Button
-        testID="login-apple"
-        variant="ghost"
-        label={t('signUp.apple')}
-        onPress={withProvider('apple')}
-        style={{ marginTop: GHOST_MARGIN_TOP }}
-      />
-      {errorUnder('apple')}
+      {offersAppleSignIn() && (
+        <>
+          <Button
+            testID="login-apple"
+            variant="ghost"
+            label={t('signUp.apple')}
+            onPress={withProvider('apple')}
+            style={{ marginTop: GHOST_MARGIN_TOP }}
+          />
+          {errorUnder('apple')}
+        </>
+      )}
       <DoneButton
         testID="login-link"
         variant="ghost"

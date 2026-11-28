@@ -21,6 +21,7 @@ import { useSignInWithProviderMutation, useSignUpMutation } from '@/query';
 import { EmailField } from '@/screens/start/EmailField';
 import { FinePrint, Foot } from '@/screens/start/Foot';
 import { ObHead } from '@/screens/start/ObHead';
+import { offersAppleSignIn } from '@/screens/start/providers';
 import { useSessionSubmit, type SubmitFailure } from '@/screens/start/useSessionSubmit';
 
 type SignUpControl = 'create' | AuthProvider;
@@ -96,14 +97,18 @@ export function SignUpScreen() {
       <OrDivider text={t('start.or')} />
       <Button testID="signup-google" variant="ghost" label={t('signUp.google')} onPress={withProvider('google')} />
       {errorLine('google')}
-      <Button
-        testID="signup-apple"
-        variant="ghost"
-        label={t('signUp.apple')}
-        onPress={withProvider('apple')}
-        style={{ marginTop: APPLE_MARGIN_TOP }}
-      />
-      {errorLine('apple')}
+      {offersAppleSignIn() && (
+        <>
+          <Button
+            testID="signup-apple"
+            variant="ghost"
+            label={t('signUp.apple')}
+            onPress={withProvider('apple')}
+            style={{ marginTop: APPLE_MARGIN_TOP }}
+          />
+          {errorLine('apple')}
+        </>
+      )}
       <Foot>
         <FinePrint text={t('signUp.fine')} />
         <TextLink testID="signup-login" label={t('signUp.logInInstead')} onPress={() => open('login')} accessibilityRole="link" />
