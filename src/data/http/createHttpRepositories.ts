@@ -43,6 +43,8 @@ export interface HttpRepositoriesOptions {
   readonly readRetries?: number;
   /** The reader's daily goal, sent as `X-Daily-Goal` so the server's quests and streak use it (backend decision I39). */
   readonly dailyGoal?: () => number | undefined;
+  /** The Daily parts morning time, `07:00`, `08:00` or `09:00`, sent as `X-Daily-Part-Time` (backend decision I70). */
+  readonly dailyPartTime?: () => string | undefined;
 }
 
 export interface HttpClient {
@@ -81,11 +83,13 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
   async function headers(extra: Record<string, string> = {}): Promise<Record<string, string>> {
     const token = await options.tokens.get();
     const goal = options.dailyGoal?.();
+    const partTime = options.dailyPartTime?.();
     return {
       'content-type': 'application/json',
       'x-cread-core': options.coreCommit,
       'x-time-zone': options.timeZone(),
       ...(goal === undefined ? {} : { 'x-daily-goal': String(goal) }),
+      ...(partTime === undefined ? {} : { 'x-daily-part-time': partTime }),
       ...(token === null ? {} : { authorization: `Bearer ${token}` }),
       ...extra,
     };

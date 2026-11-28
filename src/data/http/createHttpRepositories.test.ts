@@ -31,7 +31,12 @@ function server(...replies: (Response | Error)[]) {
 function client(
   fetch: FetchLike,
   token: string | null = 'tok-1',
-  extra: { onSignedOut?: () => void; providerToken?: () => Promise<string>; dailyGoal?: () => number | undefined } = {}
+  extra: {
+    onSignedOut?: () => void;
+    providerToken?: () => Promise<string>;
+    dailyGoal?: () => number | undefined;
+    dailyPartTime?: () => string | undefined;
+  } = {}
 ) {
   const tokens = memoryTokenStore(token);
   const slept: number[] = [];
@@ -182,6 +187,13 @@ describe('Client_Adapter extensions (backend decisions I39, I56, I64, I67)', () 
     goal = 30;
     await http.repositories.inbox.unreadCount();
     expect(sent.map((s) => s.headers['x-daily-goal'])).toEqual([undefined, '30']);
+  });
+
+  it('sends the Daily parts morning time (backend decision I70)', async () => {
+    const { fetch, sent } = server(json(200, { ok: true, value: 1 }));
+    const { http } = client(fetch, 'tok-1', { dailyPartTime: () => '07:00' });
+    await http.repositories.inbox.unreadCount();
+    expect(sent[0]?.headers['x-daily-part-time']).toBe('07:00');
   });
 
   it('calls the uploads and push extensions in the RPC envelope, without retrying', async () => {

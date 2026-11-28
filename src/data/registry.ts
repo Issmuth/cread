@@ -6,6 +6,7 @@
  */
 import { fileBookTextCache } from '@/books/fileTextCache';
 import { apiBookTextSource, loadRemoteBook, setRemoteBookLoader } from '@/books/remote';
+import { useDailyPartsStore } from '@/state/dailyParts';
 import { useOnboardingStore } from '@/state/onboarding';
 import { useSessionStore } from '@/state/session';
 import { useUiStore } from '@/state/ui';
@@ -55,6 +56,7 @@ function createAppHttpClient(config: Extract<BackendConfig, { kind: 'http' }>): 
     coreCommit: config.coreCommit,
     timeZone: () => Intl.DateTimeFormat().resolvedOptions().timeZone,
     dailyGoal: () => useOnboardingStore.getState().dailyGoal,
+    dailyPartTime: () => useDailyPartsStore.getState().morning,
     // a 401 sends the reader back to sign in; the session store's guard opens the Log_In_Screen
     onSignedOut: () => useSessionStore.setState({ signedIn: false }),
   });
