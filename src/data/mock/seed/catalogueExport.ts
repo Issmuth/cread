@@ -5,11 +5,13 @@
  * `npm run catalogue:export` rewrites it and the test fails while it is stale.
  */
 import { BUNDLED_BOOKS } from '@/books/manifest';
-import type { ContentVariant, DrawerId, Hex, IndexCard } from '@/domain';
+import type { ContentVariant, DrawerId, Hex, HuntLine, IndexCard, Seal } from '@/domain';
 import { DRAWER_IDS } from '@/domain';
 
 import { BOOKS, CATALOGUE_KEYS, catalogue } from './books';
+import { seedHunt } from './hunt';
 import { DRAWER_BOOKS, DRAWERS, FEATURED, FEATURED_THEME, FIRST_BOOKS } from './library';
+import { seedSeals } from './seals';
 
 export interface ExportBook {
   id: string;
@@ -37,6 +39,10 @@ export interface CatalogueExport {
   featured: { variant: ContentVariant; theme: string; bookIds: string[] }[];
   firstBooks: { variant: ContentVariant; bookIds: string[] }[];
   bundled: { id: string; gutenbergId: number; pages: number }[];
+  /** The 24 Wax_Seals in family order, without a reader's progress. */
+  seals: Omit<Seal, 'progress' | 'pressed'>[];
+  /** The curated weekly hunt (Hunt_Lines in reading order), without a reader's finds. */
+  hunt: Omit<HuntLine, 'found'>[];
 }
 
 const VARIANTS: readonly ContentVariant[] = ['day', 'night'];
@@ -76,5 +82,7 @@ export function catalogueExport(): CatalogueExport {
     featured: VARIANTS.map((variant) => ({ variant, theme: FEATURED_THEME[variant], bookIds: [...FEATURED[variant]] })),
     firstBooks: VARIANTS.map((variant) => ({ variant, bookIds: [...FIRST_BOOKS[variant]] })),
     bundled: BUNDLED_BOOKS.map((b) => ({ id: b.id, gutenbergId: b.gutenbergId, pages: b.pages })),
+    seals: seedSeals().map(({ id, family, emblem, tone, target }) => ({ id, family, emblem, tone, target })),
+    hunt: seedHunt().lines.map(({ id, bookId, start, end, clue, missHint }) => ({ id, bookId, start, end, clue, missHint })),
   };
 }

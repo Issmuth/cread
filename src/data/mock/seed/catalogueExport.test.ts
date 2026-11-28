@@ -22,6 +22,8 @@ describe('the catalogue export for the backend (backend decision I31)', () => {
     expect(data.books).toHaveLength(64);
     expect(data.bundled).toHaveLength(10);
     expect(data.drawers).toHaveLength(12);
+    expect(data.seals).toHaveLength(24);
+    expect(data.hunt).toHaveLength(5);
     const ids = new Set(data.books.map((b) => b.id));
     for (const d of data.drawers) for (const e of d.entries) if ('bookId' in e) expect(ids.has(e.bookId)).toBe(true);
   });

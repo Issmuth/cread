@@ -1557,5 +1557,217 @@
    "gutenbergId": 2868,
    "pages": 295
   }
+ ],
+ "seals": [
+  {
+   "id": "streak-7-days",
+   "family": "streak",
+   "emblem": "fire-simple",
+   "tone": "red",
+   "target": 7
+  },
+  {
+   "id": "streak-30-days",
+   "family": "streak",
+   "emblem": "trophy",
+   "tone": "gold",
+   "target": 30
+  },
+  {
+   "id": "streak-100-days",
+   "family": "streak",
+   "emblem": "castle-turret",
+   "tone": "ebony",
+   "target": 100
+  },
+  {
+   "id": "streak-a-year",
+   "family": "streak",
+   "emblem": "calendar-blank",
+   "tone": "silver",
+   "target": 365
+  },
+  {
+   "id": "books-5",
+   "family": "books",
+   "emblem": "book-open",
+   "tone": "navy",
+   "target": 5
+  },
+  {
+   "id": "books-gothic-1",
+   "family": "books",
+   "emblem": "skull",
+   "tone": "moss",
+   "target": 3
+  },
+  {
+   "id": "books-10",
+   "family": "books",
+   "emblem": "books",
+   "tone": "plum",
+   "target": 10
+  },
+  {
+   "id": "books-25",
+   "family": "books",
+   "emblem": "ranking",
+   "tone": "gold",
+   "target": 25
+  },
+  {
+   "id": "books-russian-novels-1",
+   "family": "books",
+   "emblem": "snowflake",
+   "tone": "silver",
+   "target": 3
+  },
+  {
+   "id": "books-short-reads-1",
+   "family": "books",
+   "emblem": "note-pencil",
+   "tone": "teal",
+   "target": 10
+  },
+  {
+   "id": "races-first-race",
+   "family": "races",
+   "emblem": "sword",
+   "tone": "gold",
+   "target": 1
+  },
+  {
+   "id": "races-3-won",
+   "family": "races",
+   "emblem": "flag-checkered",
+   "tone": "red",
+   "target": 3
+  },
+  {
+   "id": "races-ghost-racer",
+   "family": "races",
+   "emblem": "ghost",
+   "tone": "ivory",
+   "target": 1
+  },
+  {
+   "id": "races-photo-finish",
+   "family": "races",
+   "emblem": "eye",
+   "tone": "navy",
+   "target": 1
+  },
+  {
+   "id": "races-gilt-league",
+   "family": "races",
+   "emblem": "crown-simple",
+   "tone": "gold",
+   "target": 4
+  },
+  {
+   "id": "club-founder",
+   "family": "club",
+   "emblem": "users-three",
+   "tone": "plum",
+   "target": 1
+  },
+  {
+   "id": "club-first-note",
+   "family": "club",
+   "emblem": "chat-teardrop-text",
+   "tone": "teal",
+   "target": 1
+  },
+  {
+   "id": "club-kind-reader",
+   "family": "club",
+   "emblem": "hands-clapping",
+   "tone": "red",
+   "target": 50
+  },
+  {
+   "id": "club-by-the-calendar",
+   "family": "club",
+   "emblem": "bell",
+   "tone": "navy",
+   "target": 1
+  },
+  {
+   "id": "words-50",
+   "family": "words",
+   "emblem": "bookmark-simple",
+   "tone": "moss",
+   "target": 50
+  },
+  {
+   "id": "words-clean-run",
+   "family": "words",
+   "emblem": "check",
+   "tone": "ivory",
+   "target": 10
+  },
+  {
+   "id": "words-question-setter",
+   "family": "words",
+   "emblem": "puzzle-piece",
+   "tone": "plum",
+   "target": 10
+  },
+  {
+   "id": "exchange-first",
+   "family": "exchange",
+   "emblem": "arrows-down-up",
+   "tone": "moss",
+   "target": 1
+  },
+  {
+   "id": "exchange-well-travelled",
+   "family": "exchange",
+   "emblem": "share-network",
+   "tone": "teal",
+   "target": 5
+  }
+ ],
+ "hunt": [
+  {
+   "id": "hunt-1",
+   "bookId": "crime",
+   "start": 5108,
+   "end": 5282,
+   "clue": "Placeholder clue for hunt line 1.",
+   "missHint": "Not this one. Placeholder hint for hunt line 1."
+  },
+  {
+   "id": "hunt-2",
+   "bookId": "crime",
+   "start": 5283,
+   "end": 5349,
+   "clue": "Placeholder clue for hunt line 2.",
+   "missHint": "Not this one. Placeholder hint for hunt line 2."
+  },
+  {
+   "id": "hunt-3",
+   "bookId": "crime",
+   "start": 5350,
+   "end": 5451,
+   "clue": "A young man's room is compared to a piece of furniture.",
+   "missHint": "Not this one. Look for a room that is likened to furniture."
+  },
+  {
+   "id": "hunt-4",
+   "bookId": "crime",
+   "start": 5452,
+   "end": 5649,
+   "clue": "Placeholder clue for hunt line 4.",
+   "missHint": "Not this one. Placeholder hint for hunt line 4."
+  },
+  {
+   "id": "hunt-5",
+   "bookId": "crime",
+   "start": 5650,
+   "end": 5759,
+   "clue": "Placeholder clue for hunt line 5.",
+   "missHint": "Not this one. Placeholder hint for hunt line 5."
+  }
  ]
 }
