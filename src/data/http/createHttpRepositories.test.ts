@@ -31,7 +31,7 @@ function server(...replies: (Response | Error)[]) {
 function client(
   fetch: FetchLike,
   token: string | null = 'tok-1',
-  extra: { onSignedOut?: () => void; providerToken?: () => Promise<string> } = {}
+  extra: { onSignedOut?: () => void; providerToken?: () => Promise<string>; dailyGoal?: () => number | undefined } = {}
 ) {
   const tokens = memoryTokenStore(token);
   const slept: number[] = [];
@@ -170,5 +170,40 @@ describe('Client_Adapter (backend Requirement 36.1)', () => {
   it('reports an unknown error code as unavailable', async () => {
     const { http } = client(server(json(500, { ok: false, error: { code: 'teapot', message: 'odd' } })).fetch);
     await expect(http.repositories.shelf.markFinished('crime')).rejects.toMatchObject({ code: 'unavailable' });
+  });
+});
+
+describe('Client_Adapter extensions (backend decisions I39, I56, I64, I67)', () => {
+  it('sends the daily goal on every call once it is known', async () => {
+    const { fetch, sent } = server(json(200, { ok: true, value: 1 }), json(200, { ok: true, value: 1 }));
+    let goal: number | undefined;
+    const { http } = client(fetch, 'tok-1', { dailyGoal: () => goal });
+    await http.repositories.inbox.unreadCount();
+    goal = 30;
+    await http.repositories.inbox.unreadCount();
+    expect(sent.map((s) => s.headers['x-daily-goal'])).toEqual([undefined, '30']);
+  });
+
+  it('calls the uploads and push extensions in the RPC envelope, without retrying', async () => {
+    const { fetch, sent } = server(
+      json(200, { ok: true, value: { ref: 'upload:k' } }),
+      json(503, { ok: false, error: { code: 'unavailable', message: 'down' } })
+    );
+    const { http, slept } = client(fetch);
+    expect(await http.extension('uploads', 'confirm', ['upload:k'])).toEqual({ ref: 'upload:k' });
+    await expect(http.extension('push', 'register', ['ExponentPushToken[x]', 'android'])).rejects.toMatchObject({ code: 'unavailable' });
+    expect(sent.map((s) => [s.url, s.body])).toEqual([
+      ['https://api.example/rpc/uploads/confirm', { args: ['upload:k'] }],
+      ['https://api.example/rpc/push/register', { args: ['ExponentPushToken[x]', 'android'] }],
+    ]);
+    expect(slept).toEqual([]);
+  });
+
+  it('redeems an invite link, and hands the Live_Channel the session token', async () => {
+    const { fetch, sent } = server(json(200, { ok: true, value: { friend: 'r-2' } }));
+    const { http } = client(fetch);
+    expect(await http.redeemInvite('abc def')).toEqual({ friend: 'r-2' });
+    expect(sent[0]?.url).toBe('https://api.example/invites/abc%20def');
+    expect(await http.sessionToken()).toBe('tok-1');
   });
 });

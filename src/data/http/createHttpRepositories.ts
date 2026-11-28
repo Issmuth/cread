@@ -41,6 +41,8 @@ export interface HttpRepositoriesOptions {
   readonly sleep?: (ms: number) => Promise<void>;
   /** Read retries after the first try, at 300 ms, 900 ms, 2.7 s. */
   readonly readRetries?: number;
+  /** The reader's daily goal, sent as `X-Daily-Goal` so the server's quests and streak use it (backend decision I39). */
+  readonly dailyGoal?: () => number | undefined;
 }
 
 export interface HttpClient {
@@ -51,6 +53,12 @@ export interface HttpClient {
   exchangeSignInCode(code: string): Promise<void>;
   /** True while a Session_Token is stored. */
   signedIn(): Promise<boolean>;
+  /** The stored Session_Token, for the Live_Channel's sign-in. */
+  sessionToken(): Promise<string | null>;
+  /** The RPC extensions beside the contract: `uploads.*` and `push.*` (backend decisions I64, I67). Never retried. */
+  extension(repo: 'uploads' | 'push', method: string, args: unknown[]): Promise<unknown>;
+  /** Redeems an opened `cread://invite/{code}` link (backend decision I56); the friend made, or null for one's own. */
+  redeemInvite(code: string): Promise<{ friend: string | null }>;
 }
 
 const TOKEN_HEADER = 'set-auth-token';
@@ -72,10 +80,12 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
 
   async function headers(extra: Record<string, string> = {}): Promise<Record<string, string>> {
     const token = await options.tokens.get();
+    const goal = options.dailyGoal?.();
     return {
       'content-type': 'application/json',
       'x-cread-core': options.coreCommit,
       'x-time-zone': options.timeZone(),
+      ...(goal === undefined ? {} : { 'x-daily-goal': String(goal) }),
       ...(token === null ? {} : { authorization: `Bearer ${token}` }),
       ...extra,
     };
@@ -87,12 +97,17 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
     if (repo === 'auth' && method === 'signInWithProvider' && args[0] === 'google' && options.providerToken) {
       extra['x-provider-token'] = await options.providerToken('google');
     }
+    return post(`/rpc/${repo}/${method}`, { args }, `${repo}.${method}`, extra);
+  }
+
+  /** One POST in the RPC envelope: resolves the value or throws a RepoError. */
+  async function post(path: string, body: unknown, name: string, extra: Record<string, string> = {}): Promise<unknown> {
     let res: Response;
     try {
-      res = await options.fetch(`${options.baseUrl}/rpc/${repo}/${method}`, {
+      res = await options.fetch(`${options.baseUrl}${path}`, {
         method: 'POST',
         headers: await headers(extra),
-        body: JSON.stringify({ args }),
+        body: JSON.stringify(body),
       });
     } catch {
       throw new RepoError('unavailable', 'The Cread service cannot be reached');
@@ -106,21 +121,21 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
       options.onUpgradeRequired?.();
       throw new RepoError('unavailable', 'This version of the app is no longer supported');
     }
-    let body: Envelope;
+    let reply: Envelope;
     try {
-      body = (await res.json()) as Envelope;
+      reply = (await res.json()) as Envelope;
     } catch {
       throw new RepoError('unavailable', `The Cread service answered ${res.status}`);
     }
-    if (body.ok === true) {
+    if (reply.ok === true) {
       const token = res.headers.get(TOKEN_HEADER);
       if (token !== null) await options.tokens.set(token);
-      if (SIGNS_OUT.has(`${repo}.${method}`)) await options.tokens.set(null);
+      if (SIGNS_OUT.has(name)) await options.tokens.set(null);
       // a void method's reply has no value; null is a value (bestMatch, dailyPart, a declined answer)
-      return body.value;
+      return reply.value;
     }
-    const code = body.error?.code;
-    const message = typeof body.error?.message === 'string' ? body.error.message : undefined;
+    const code = reply.error?.code;
+    const message = typeof reply.error?.message === 'string' ? reply.error.message : undefined;
     throw new RepoError(isRepoErrorCode(code) ? code : 'unavailable', message);
   }
 
@@ -174,5 +189,8 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
     async signedIn() {
       return (await options.tokens.get()) !== null;
     },
+    sessionToken: () => options.tokens.get(),
+    extension: (repo, method, args) => post(`/rpc/${repo}/${method}`, { args }, `${repo}.${method}`),
+    redeemInvite: async (code) => (await post(`/invites/${encodeURIComponent(code)}`, {}, 'invites.redeem')) as { friend: string | null },
   };
 }
