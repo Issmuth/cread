@@ -6,6 +6,9 @@
 import { usePathname } from 'expo-router';
 
 import { screenOfRouteName } from './history';
+import { BACKEND } from '@/data/registry';
+import { useLiveChannel } from '@/query/live';
+
 import { useAndroidBack } from './useAndroidBack';
 import { useDailyPartsNotification } from './useDailyPartsNotification';
 import { useLapsedLaunchCheck } from './useLapsedLaunchCheck';
@@ -16,6 +19,7 @@ export function LaunchEffects() {
   const screen = screenOfRouteName(usePathname());
   useSplashRelease(screen !== null);
   useAndroidBack();
+  useLiveChannel(BACKEND.kind === 'http' ? BACKEND.apiUrl : null);
   useLapsedLaunchCheck(screen);
   useDailyPartsNotification();
   return null;
