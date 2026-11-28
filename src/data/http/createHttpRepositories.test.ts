@@ -74,9 +74,10 @@ describe('Client_Adapter (backend Requirement 36.1)', () => {
     });
   });
 
-  it('resolves undefined for a void method', async () => {
-    const { http } = client(server(json(200, { ok: true, value: null })).fetch);
+  it('resolves undefined for a void method, and keeps a null value', async () => {
+    const { http } = client(server(json(200, { ok: true }), json(200, { ok: true, value: null })).fetch);
     await expect(http.repositories.inbox.markRead(['a'])).resolves.toBeUndefined();
+    await expect(http.repositories.catalogue.bestMatch('zzz')).resolves.toBeNull();
   });
 
   it('rejects with the server’s RepoError code and message', async () => {

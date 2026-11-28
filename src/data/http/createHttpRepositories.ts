@@ -116,7 +116,8 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
       const token = res.headers.get(TOKEN_HEADER);
       if (token !== null) await options.tokens.set(token);
       if (SIGNS_OUT.has(`${repo}.${method}`)) await options.tokens.set(null);
-      return body.value ?? undefined;
+      // a void method's reply has no value; null is a value (bestMatch, dailyPart, a declined answer)
+      return body.value;
     }
     const code = body.error?.code;
     const message = typeof body.error?.message === 'string' ? body.error.message : undefined;
