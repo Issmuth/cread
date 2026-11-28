@@ -6,10 +6,12 @@
  */
 import { useOnboardingStore } from '@/state/onboarding';
 import { useSessionStore } from '@/state/session';
+import { useUiStore } from '@/state/ui';
 
 import { backendConfig, type BackendConfig } from './backendConfig';
 import { createHttpRepositories, type HttpClient } from './http';
 import { secureTokenStore } from './http/secureTokenStore';
+import { withUploads } from './http/uploads';
 import { unregisterPush } from '@/device/push';
 
 import { createMockClock, type ClockMode, type MockClock } from './mock/clock';
@@ -72,7 +74,8 @@ export function initRepositories(): Promise<Repositories> {
   if (current) return Promise.resolve(current);
   if (BACKEND.kind === 'http') {
     http = createAppHttpClient(BACKEND);
-    current = http.repositories;
+    // pictures go up through pre-signed URLs on the way (task 16.5)
+    current = withUploads(http.repositories, http, { keptFacePath: () => useUiStore.getState().keptPhotoPath });
     return Promise.resolve(current);
   }
   starting ??= createMockBackend({
