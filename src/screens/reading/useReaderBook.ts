@@ -8,7 +8,8 @@
 import { useEffect, useState } from 'react';
 
 import { isBundledBookId, loadBundledBook } from '@/books';
-import { PARAGRAPH_SEPARATOR, type BookId, type Heading } from '@/domain/bundledBook';
+import { remoteBookLoader } from '@/books/remote';
+import { PARAGRAPH_SEPARATOR, type BookId, type BundledBook, type Heading } from '@/domain/bundledBook';
 import { chapterSpans, type ChapterSpan } from '@/engines/readerLayout';
 import { paragraphOffsets } from '@/engines/textPipeline';
 
@@ -28,15 +29,26 @@ export interface ReaderBook {
 
 const cache = new Map<BookId, ReaderBook>();
 
-/** The derived book, built once per book. Null for a book with no bundled text. */
+/** The derived book, built once per book. Null for a book with no bundled text that is not loaded yet. */
 export function readerBookOf(id: BookId): ReaderBook | null {
   const hit = cache.get(id);
   if (hit !== undefined) return hit;
   if (!isBundledBookId(id)) return null;
-  const book = loadBundledBook(id);
+  return built(id, loadBundledBook(id));
+}
+
+/** A book the app does not bundle, downloaded from the Cread_API or read from the phone (task 16.3). */
+async function loadReaderBook(id: BookId): Promise<ReaderBook | null> {
+  const bundled = readerBookOf(id);
+  if (bundled !== null) return bundled;
+  const book = await remoteBookLoader()?.(id);
+  return book == null ? null : built(id, book);
+}
+
+function built(id: BookId, book: BundledBook): ReaderBook {
   const text = book.paragraphs.join(PARAGRAPH_SEPARATOR);
   const paragraphStarts = paragraphOffsets(book.paragraphs);
-  const built: ReaderBook = {
+  const made: ReaderBook = {
     id,
     text,
     canonicalOffsets: book.canonicalOffsets,
@@ -46,8 +58,8 @@ export function readerBookOf(id: BookId): ReaderBook | null {
     headingOffsets: new Set(book.headings.map((h) => h.offset)),
     chapters: chapterSpans(text.length, book.headings, paragraphStarts),
   };
-  cache.set(id, built);
-  return built;
+  cache.set(id, made);
+  return made;
 }
 
 /** The book once loaded; null while loading, without a book, or for a book with no bundled text. */
@@ -57,8 +69,9 @@ export function useReaderBook(id: BookId | null): ReaderBook | null {
     if (id === null || cache.has(id)) return;
     let live = true;
     const cancel = whenIdle(() => {
-      const built = readerBookOf(id);
-      if (live) setLoaded(built);
+      void loadReaderBook(id).then((book) => {
+        if (live) setLoaded(book);
+      });
     });
     return () => {
       live = false;

@@ -4,6 +4,8 @@
  * Screens and components reach the repositories only through the Query_Layer, which reads them from
  * here (74.5).
  */
+import { fileBookTextCache } from '@/books/fileTextCache';
+import { apiBookTextSource, loadRemoteBook, setRemoteBookLoader } from '@/books/remote';
 import { useOnboardingStore } from '@/state/onboarding';
 import { useSessionStore } from '@/state/session';
 import { useUiStore } from '@/state/ui';
@@ -74,6 +76,10 @@ export function initRepositories(): Promise<Repositories> {
   if (current) return Promise.resolve(current);
   if (BACKEND.kind === 'http') {
     http = createAppHttpClient(BACKEND);
+    // books the app does not bundle come from the Cread_API and are kept on the phone (task 16.3)
+    const texts = apiBookTextSource(BACKEND.apiUrl);
+    const kept = fileBookTextCache();
+    setRemoteBookLoader((id) => loadRemoteBook(id, texts, kept));
     // pictures go up through pre-signed URLs on the way (task 16.5)
     current = withUploads(http.repositories, http, { keptFacePath: () => useUiStore.getState().keptPhotoPath });
     return Promise.resolve(current);
