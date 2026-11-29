@@ -232,6 +232,7 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
       {bookId !== null ? (
         <DictionarySheet
           word={word?.lookup ?? null}
+          printed={word?.word}
           context={book !== null && word !== null ? sentenceAround(book.text, word.start, word.end) : ''}
           open={sheetOpen && !hunt.active}
           bookId={bookId}

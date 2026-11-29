@@ -446,6 +446,8 @@ export function offsetAtX(
 export function sentenceAround(text: string, start: number, end: number, max = 220): string {
   let s = start;
   while (s > 0 && !/[.!?\n]/.test(text[s - 1] ?? '')) s--;
+  // the previous sentence's closing quote or bracket ("…then?” Zossimov…") is not this one's (device review)
+  while (s < start && /[\s”’"')\]]/.test(text[s] ?? '')) s++;
   let e = end;
   while (e < text.length && !/[.!?\n]/.test(text[e] ?? '')) e++;
   const sentence = text.slice(s, Math.min(text.length, e + 1)).trim().replace(/\s+/g, ' ');

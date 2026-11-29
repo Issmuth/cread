@@ -35,6 +35,9 @@ describe('sentenceAround', () => {
   it('gives the sentence around a span, shortened about it when long', () => {
     expect(sentenceAround('One. The   raven\ncried! Two.', 9, 14)).toBe('The raven');
     expect(sentenceAround('First. A lugubrious tune played. Last.', 9, 19)).toBe('A lugubrious tune played.');
+    // a closing quote after the previous sentence's mark belongs to it
+    const said = '“Was there evidence then?” Zossimov interrupted with marked displeasure.';
+    expect(sentenceAround(said, said.indexOf('displeasure'), said.indexOf('displeasure') + 11)).toBe('Zossimov interrupted with marked displeasure.');
     const long = `${'a '.repeat(200)}raven ${'b '.repeat(200)}`;
     const s = sentenceAround(long, 400, 405, 60);
     expect(s.startsWith('…') && s.endsWith('…') && s.includes('raven')).toBe(true);

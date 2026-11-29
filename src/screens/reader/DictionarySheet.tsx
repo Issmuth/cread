@@ -27,6 +27,8 @@ const SPACE = ' ';
 export interface DictionarySheetProps {
   /** The word to look up, lower case; null while no word is pressed. */
   readonly word: string | null;
+  /** The word as printed on the page, the heading for a word the dictionary has no entry for (a name). */
+  readonly printed?: string;
   /** The sentence the word stands in on the page. */
   readonly context: string;
   readonly open: boolean;
@@ -36,7 +38,7 @@ export interface DictionarySheetProps {
   readonly onClose: () => void;
 }
 
-export const DictionarySheet = memo(function DictionarySheet({ word: pressed, context, open, bookId, page, onClose }: DictionarySheetProps) {
+export const DictionarySheet = memo(function DictionarySheet({ word: pressed, printed, context, open, bookId, page, onClose }: DictionarySheetProps) {
   const t = useCopy();
   const { size, colour, shadow } = useTokens();
   const saved = useSavedWords();
@@ -46,6 +48,9 @@ export const DictionarySheet = memo(function DictionarySheet({ word: pressed, co
   const word = pressed ?? '';
   const lookup = useWordLookup(word, { enabled: pressed !== null });
   const entry = lookup.data ?? null;
+  // a dictionary word in its dictionary form; one with no entry (a name) as printed (device review)
+  const missing = lookup.isError && errorCodeOf(lookup.error) === 'not_found';
+  const heading = missing && printed !== undefined ? printed : word;
   const definition =
     entry !== null
       ? entry.definition
@@ -64,9 +69,9 @@ export const DictionarySheet = memo(function DictionarySheet({ word: pressed, co
   return (
     <BottomSheet open={open} onClose={onClose} accessibilityLabel={t('dict.label')} kind="dictionary" closeOnOutsideTap={false} initialFocusRef={first}>
       <View style={styles.top}>
-        <View ref={first} accessible accessibilityRole="header" accessibilityLabel={word} style={styles.word}>
+        <View ref={first} accessible accessibilityRole="header" accessibilityLabel={heading} style={styles.word}>
           <ThemedText textStyle="dictTopH3" colour="wellColor">
-            {word}
+            {heading}
           </ThemedText>
         </View>
         <View style={[styles.icons, { marginRight: size.dictTopSpanMarginRight }]}>

@@ -172,7 +172,8 @@ describe('looking up any word with a long press (38.2, decision I84)', () => {
     await fireEvent(line as never, 'accessibilityAction', { nativeEvent: { actionName: action.name } });
     await settle(5);
     const word = action.label!.replace(/^Look up /, '');
-    expect(screen.getByRole('header', { name: word.toLowerCase(), ...ALL })).toBeTruthy();
+    // its dictionary form, or as printed when the dictionary has no entry for it
+    expect(screen.getByRole('header', { name: new RegExp(`^${word}$`, 'i'), ...ALL })).toBeTruthy();
     expect(screen.getByText('On this page:', ALL)).toBeTruthy();
     expect(screen.getByText('Save word for review', ALL)).toBeTruthy();
     // looked up on demand: a definition, or the line for a word the dictionary lacks
