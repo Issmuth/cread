@@ -16,6 +16,8 @@ import { createHttpRepositories, type HttpClient } from './http';
 import { secureTokenStore } from './http/secureTokenStore';
 import { withUploads } from './http/uploads';
 import { unregisterPush } from '@/device/push';
+import { googleIdToken, googleSignOut } from '@/device/googleSignIn';
+import { RepoError } from './repositories/errors';
 
 import { createMockClock, createServerFollowingClock, type ClockMode, type MockClock } from './mock/clock';
 import { createMockBackend, type MockBackend } from './mock/createMockBackend';
@@ -59,6 +61,7 @@ export async function appSignOut(): Promise<void> {
   if (http === null) return;
   await unregisterPush(http);
   await http.signOut();
+  await googleSignOut();
 }
 
 /** The Client_Adapter on the phone: its keychain token store, the phone's zone, and the reader's daily goal. */
@@ -74,6 +77,12 @@ function createAppHttpClient(config: Extract<BackendConfig, { kind: 'http' }>): 
     // a 401 sends the reader back to sign in; the session store's guard opens the Log_In_Screen
     onSignedOut: () => useSessionStore.setState({ signedIn: false }),
     onServerNow: serverNow,
+    // "Continue with Google": the ID token Google issues to the Web client the server checks
+    providerToken: async (provider) => {
+      const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?.trim() ?? '';
+      if (provider !== 'google' || webClientId === '') throw new RepoError('unavailable', `${provider} sign-in is not set up in this build`);
+      return googleIdToken(webClientId);
+    },
   });
 }
 

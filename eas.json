@@ -20,7 +20,8 @@
         "EXPO_PUBLIC_API_URL": "https://cread-staging.onrender.com",
         "EXPO_PUBLIC_CORE_COMMIT": "ef7ef20618d48568de92a0a50958bf6291314074",
         "EXPO_PUBLIC_DEMO_EMAIL": "corvid@mail.example",
-        "EXPO_PUBLIC_DEMO_PASSWORD": "ravenquill9"
+        "EXPO_PUBLIC_DEMO_PASSWORD": "ravenquill9",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "1034090667881-1feceuh27lraf6idajit1c2rb5agbfu4.apps.googleusercontent.com"
       }
     },
     "production": {
