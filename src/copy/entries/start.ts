@@ -15,8 +15,10 @@ export const start = defineCopy({
   'start.email': { day: 'Email' }, // index.html:60, 79
   'start.password': { day: 'Password' }, // index.html:61, 80
   // The sample values of the Prototype's fields, shown as placeholders (21.1, 21.6)
-  'start.emailPlaceholder': { day: 'corvid@mail.example' }, // index.html:60, 79
-  'start.passwordPlaceholder': { day: 'ravenquill9' }, // index.html:61, 80
+  // the Prototype's sample login is the shared demo account's real one: shown as placeholders it read as
+  // filled in, and invited signing up with it (device review)
+  'start.emailPlaceholder': { day: 'you@example.com' }, // index.html:60, 79
+  'start.passwordPlaceholder': { day: 'At least 8 characters' }, // index.html:61, 80
   // The `[data-pw]` button labels (app.js:254)
   'start.showPassword': { day: 'Show password' },
   'start.hidePassword': { day: 'Hide password' },

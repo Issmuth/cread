@@ -56,7 +56,7 @@ function SearchDrawer({ q }: { readonly q: string }) {
     <>
       <Nav2 screen="drawer" title={title} />
       <QuerySection query={cards} placeholderHeight={lead.lineHeight ?? lead.fontSize}>
-        {(list) => <Lead text={t('drawer.searchLead', { n: list.length })} />}
+        {(list) => <Lead text={list.length === 1 ? t('drawer.searchLeadOne') : t('drawer.searchLead', { n: list.length })} />}
       </QuerySection>
       <Cards query={cards} drawer={title} />
     </>

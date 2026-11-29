@@ -117,8 +117,8 @@ describe('Sign_Up_Screen (21.1 to 21.5, 21.13, 21.14)', () => {
   it('opens with empty fields and the length hint for no characters', async () => {
     await open('/signup');
     expect(screen.getByTestId('signup-email', ALL).props.value).toBe('');
-    expect(screen.getByTestId('signup-email', ALL).props.placeholder).toBe('corvid@mail.example');
-    expect(screen.getByTestId('signup-password', ALL).props.placeholder).toBe('ravenquill9');
+    expect(screen.getByTestId('signup-email', ALL).props.placeholder).toBe('you@example.com');
+    expect(screen.getByTestId('signup-password', ALL).props.placeholder).toBe('At least 8 characters');
     expect(screen.getByText('0 characters. The minimum is 8.')).toBeTruthy();
     expect(screen.getByTestId('signup-create', ALL)).toBeDisabled();
   });

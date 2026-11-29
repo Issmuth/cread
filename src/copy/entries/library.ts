@@ -9,7 +9,8 @@ import { defineCopy } from '../define';
 export const library = defineCopy({
   // Library_Screen (#library)
   'library.title': { day: 'Library' }, // index.html:438
-  'library.searchPlaceholder': { day: 'Search 70,000 books' }, // index.html:439
+  // the Prototype's "Search 70,000 books" promised a catalogue the launch does not have (device review)
+  'library.searchPlaceholder': { day: 'Search the catalogue' }, // index.html:439
   'library.searchLabel': { day: 'Search books' }, // index.html:439 aria-label
   'library.faceoutLabel': { day: '{title}, {pct} percent read' }, // index.html:442-444 img alt
   'library.readingPlate': { day: 'Reading · {n}' }, // index.html:446
@@ -40,6 +41,7 @@ export const library = defineCopy({
   // Drawer_Screen (#drawer)
   'drawer.searchTitle': { day: '“{q}”' }, // app.js:552
   'drawer.searchLead': { day: '{n} cards match. Shortest first.' }, // app.js:552
+  'drawer.searchLeadOne': { day: '1 card matches.' },
   'drawer.empty': { day: 'Nothing is filed in this drawer yet.' }, // UI review: an empty drawer or search
   'drawer.cardHead': { day: '{drawer} · {mm} MIN' }, // index.html:505 .lc-head
   'drawer.cardBy': { day: '{author} · {year}' }, // index.html:505
