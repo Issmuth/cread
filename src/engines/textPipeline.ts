@@ -83,9 +83,9 @@ const ZWSP = '\u200B';
  */
 export function typeset(paragraph: string): string {
   return paragraph
-    .replace(/(?<!-)--(?!-)/g, `—${ZWSP}`)
-    .replace(/(^|[\s(“‘"'[])_(?=\S)/g, `$1${ZWSP}`)
-    .replace(/(?<=\S)_(?=$|[\s).,;:!?”’"'\]])/g, ZWSP);
+    .replace(/(?<!-)--(?!-)/g, `\u2014${ZWSP}`)
+    .replace(/(^|[\s(\u201c\u2018"'[])_(?=\S)/g, `$1${ZWSP}`)
+    .replace(/(?<=\S)_(?=$|[\s).,;:!?\u201d\u2019"'\]\u2014-])/g, ZWSP);
 }
 
 /** The reading text that every offset refers to. */

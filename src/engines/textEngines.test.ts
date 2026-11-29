@@ -146,6 +146,8 @@ describe('typeset (device review)', () => {
       ['(_Mem._, get recipe for this also.)', '(\u200BMem.\u200B, get recipe for this also.)'],
       ['going lippity--lippity--not very fast', 'going lippity—\u200Blippity—\u200Bnot very fast'],
       ['a snake_case name and ---- stay', 'a snake_case name and ---- stay'],
+      // a dated heading: the closing underscore before a dash goes too (the read-along finds it)
+      ['_4 May._--I found that', '\u200B4 May.\u200B\u2014\u200BI found that'],
     ];
     for (const [plain, printed] of cases) {
       expect(typeset(plain)).toBe(printed);
