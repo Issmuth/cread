@@ -97,6 +97,12 @@ export const profile = defineCopy({
   'settings.cardValue': { day: 'Name and photo' }, // index.html:1613
   'settings.email': { day: 'Email, password and data' }, // index.html:1614
   'settings.logOut': { day: 'Log out' }, // index.html:1615
+  // About and credits (launch task 3.5): the licences of what Cread ships
+  'settings.about': { day: 'About' },
+  'settings.version': { day: 'Version' },
+  'settings.credits': {
+    day: 'Books from Project Gutenberg, in the public domain. Definitions from Wiktionary, under CC BY-SA 4.0. Fonts under the SIL Open Font License; icons from Phosphor, under the MIT License.',
+  },
 
   // Places_Screen (51)
   'places.title': { day: 'Meet-up places' }, // index.html:1626

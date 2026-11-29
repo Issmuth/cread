@@ -8,6 +8,7 @@
  * - Daily goal, Reminder and Reader card open their screens in Edit_Mode (63.5).
  * - "Log out" clears the session and opens the Welcome_Screen; the theme and reading aids stay (63.6).
  */
+import Constants from 'expo-constants';
 import { memo, useState } from 'react';
 import { View } from 'react-native';
 
@@ -164,6 +165,14 @@ export function SettingsScreen() {
           />
           <SettingRow divider label={t('settings.logOut')} icon="caret-right" onPress={logOut} testID="settings-logout" />
         </Press>
+      </View>
+      {/* what Cread ships and under which licences (launch task 3.5) */}
+      <View style={block} testID="settings-about">
+        <BlockHead title={t('settings.about')} />
+        <Press>
+          <SettingRow label={t('settings.version')} value={Constants.expoConfig?.version ?? ''} testID="settings-version" />
+        </Press>
+        <FieldHint text={t('settings.credits')} testID="settings-credits" />
       </View>
     </CreadScreen>
   );

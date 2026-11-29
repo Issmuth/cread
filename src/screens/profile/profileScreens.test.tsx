@@ -173,6 +173,13 @@ describe('Seals_Screen (62)', () => {
 });
 
 describe('Settings_Screen (63)', () => {
+  it('credits what Cread ships, with its version (launch task 3.5)', async () => {
+    await open('/settings');
+    expect(screen.getByTestId('settings-version', ALL)).toBeTruthy();
+    expect(screen.getByText(/Definitions from Wiktionary, under CC BY-SA 4\.0/, ALL)).toBeTruthy();
+    expect(screen.getByText(/Books from Project Gutenberg/, ALL)).toBeTruthy();
+  });
+
   it('starts on the defaults and saves a notification toggle', async () => {
     await open('/settings');
     await screen.findByTestId('settings-kudos', ALL);
