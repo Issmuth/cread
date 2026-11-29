@@ -175,6 +175,12 @@ describe('Shelf_Screen (32)', () => {
 });
 
 describe('Drawer_Screen (33)', () => {
+  it('says a searched book is already on a shelf instead of offering it again (device review)', async () => {
+    await open('/drawer?q=crime');
+    expect(await screen.findByTestId('on-Crime and Punishment', ALL)).toBeTruthy();
+    expect(screen.queryByTestId('add-Crime and Punishment', ALL)).toBeNull();
+  });
+
   it('lists Short reads shortest first and adds a book to Up next', async () => {
     await open('/drawer?drawer=short');
     expect(await screen.findByText('38 stories under 20 minutes. Shortest first.', ALL)).toBeTruthy();
