@@ -44,7 +44,8 @@ export const reading = defineCopy({
   'dict.label': { day: 'Dictionary' }, // index.html:579 aria-label
   'dict.hear': { day: 'Hear the word' }, // index.html:580
   'dict.close': { day: 'Close dictionary' }, // index.html:580
-  'dict.here': { day: 'On this page:' }, // index.html:583
+  // the context is the word's use in its book, not always on the page open (backend decision I82)
+  'dict.here': { day: 'In the book:' }, // index.html:583 (On this page:)
   'dict.save': { day: 'Save word for review' }, // index.html:584
   'dict.saved': { day: 'Saved. Back tomorrow as a card' }, // app.js:164, 172
 
