@@ -139,6 +139,8 @@ export const profile = defineCopy({
   'account.passwordPlaceholder': { day: 'Leave empty to keep yours' }, // index.html:1654
   'account.passwordShort': { day: 'The minimum is 8.' }, // Requirement 65.3
   'account.save': { day: 'Save changes' }, // index.html:1655
+  // the shared demo account is locked on Staging so no reviewer locks the others out (backend I83)
+  'account.demoLocked': { day: 'This is the shared demo account, so its email and password stay as they are.' },
   'account.saved': { day: 'Saved' }, // index.html:1655 data-done
   'account.data': { day: 'Your data' }, // index.html:1657
   'account.export': { day: 'Export my notes and words' }, // index.html:1659

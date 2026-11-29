@@ -181,6 +181,25 @@ describe('DoneButton (10.1, 10.7 to 10.9, 10.11)', () => {
     await act(async () => calls[1].resolve());
     expect(screen.getByRole('button', { name: 'On your shelf' })).toBeDisabled();
   });
+
+  test("a screen words the failures it knows itself, and leaves the rest to the Copy_Table's line", async () => {
+    const calls = [deferred(), deferred()];
+    let made = 0;
+    const conflict = (): RepoError => Object.assign(new Error('locked'), { code: 'conflict' as const });
+    const describeError = (code: string) => (code === 'conflict' ? 'This is the shared demo account.' : undefined);
+    await render(
+      <ThemeProvider>
+        <DoneButton variant="coal" label="Save changes" doneLabel="Saved" run={() => calls[made++].promise} describeError={describeError} />
+      </ThemeProvider>,
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
+    await act(async () => calls[0].reject(conflict()));
+    expect(screen.getByText('This is the shared demo account.')).toBeOnTheScreen();
+    expect(announce()).toHaveBeenCalledWith('This is the shared demo account.');
+    await fireEvent.press(screen.getByRole('button', { name: 'Save changes' }));
+    await act(async () => calls[1].reject(unavailable()));
+    expect(screen.getByText('That did not go through.')).toBeOnTheScreen();
+  });
 });
 
 describe('ConfirmButton (10.2 to 10.4, 10.10, 72.7)', () => {

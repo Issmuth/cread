@@ -13,6 +13,7 @@ import { memo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { BlockHead, Button, DoneButton, errorCodeOf, Field, FieldHint, PasswordField, SettingDoneRow, SettingRow } from '@/components/controls';
+import { demoAccount } from '@/screens/start/providers';
 import { CreadScreen } from '@/components/frame';
 import { BottomSheet } from '@/components/sheets';
 import { errorCopy, useCopy } from '@/copy';
@@ -96,6 +97,9 @@ function SignIn() {
   const short = charCount(password) > 0 && !passwordLongEnough(password);
   const unconfirmed = account !== undefined && !account.confirmed && email.trim().toLowerCase() === account.email.toLowerCase();
 
+  // the shared demo account: Staging refuses changing its email or password (backend I83)
+  const isDemo = account !== undefined && account.email.toLowerCase() === demoAccount()?.email.toLowerCase();
+
   const save = async () => {
     const address = email.trim();
     setWrong(false);
@@ -165,6 +169,7 @@ function SignIn() {
         doneLabel={t('account.saved')}
         unavailable={short || badEmail || email.trim() === '' || current === ''}
         run={save}
+        describeError={(code) => (code === 'conflict' && isDemo ? t('account.demoLocked') : undefined)}
         style={{ marginTop: SAVE_MARGIN_TOP }}
         testID="account-save"
       />
