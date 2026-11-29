@@ -1,4 +1,4 @@
-import { QueryClient, type QueryKey } from '@tanstack/react-query';
+import { QueryClient, QueryObserver, type QueryKey } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
@@ -8,7 +8,7 @@ import type { Repositories } from '@/data/repositories';
 
 import { useReaderCard, useSaveCardMutation } from './hooks/account';
 import { useBuyFreezeMutation, useStreak } from './hooks/progress';
-import { INVALIDATES, invalidateAfter, MUTATION_NAMES, type MutationName } from './invalidation';
+import { COALESCE_MS, INVALIDATES, invalidateAfter, MUTATION_NAMES, type MutationName } from './invalidation';
 import { AREAS, keys, type Area } from './keys';
 import { installTestRepositories, queryWrapper, testQueryClient } from './testing';
 import { createMockBackend } from '@/data/mock/createMockBackend';
@@ -133,5 +133,29 @@ describe('a mutation shows on every query of the data at once (74.7, 75)', () =>
     expect(result.current.card.data).toMatchObject({ name: 'night_owl', face });
     expect(client.getQueryState(keys.profile.card())?.isInvalidated).toBe(false);
     client.clear();
+  });
+});
+
+describe('page turns refetch once they pause (found on a device)', () => {
+  test('five turns mark the reading queries stale at once and refetch the shown ones once', async () => {
+    jest.useFakeTimers();
+    const client = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity, staleTime: Infinity, retry: false } } });
+    let fetches = 0;
+    const observer = new QueryObserver(client, { queryKey: ['reading', 'probe'], queryFn: async () => ++fetches });
+    const stop = observer.subscribe(() => {});
+    await jest.advanceTimersByTimeAsync(0);
+    expect(fetches).toBe(1);
+    for (let i = 0; i < 5; i++) {
+      await invalidateAfter(client, 'reading.recordPageTurn');
+      await invalidateAfter(client, 'reading.savePosition');
+      await jest.advanceTimersByTimeAsync(COALESCE_MS / 2);
+    }
+    expect(client.getQueryState(['reading', 'probe'])?.isInvalidated).toBe(true);
+    expect(fetches).toBe(1);
+    await jest.advanceTimersByTimeAsync(COALESCE_MS);
+    expect(fetches).toBe(2);
+    stop();
+    client.clear();
+    jest.useRealTimers();
   });
 });

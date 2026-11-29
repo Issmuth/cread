@@ -157,6 +157,44 @@ export const INVALIDATES: Readonly<Record<MutationName, readonly QueryKey[]>> = 
 export const MUTATION_NAMES = Object.keys(table) as MutationName[];
 
 /** Invalidates every query the mutation changes; active queries refetch before this resolves. */
+/**
+ * Mutations a reader sends on every page turn. Refetching all they touch after each one sent about
+ * 19 requests a turn, as Today and the screens under the Reader_Screen stay mounted, and brisk
+ * reading met the server's per-reader limit (found on a device: the Finished_Screen's summary was
+ * refused with 429). Their queries are marked stale at once, so a screen opened later reads fresh
+ * data, and the shown ones refetch together once the turns pause for `COALESCE_MS`.
+ */
+const COALESCED: ReadonlySet<MutationName> = new Set<MutationName>(['reading.recordPageTurn', 'reading.savePosition']);
+export const COALESCE_MS = 2000;
+
+interface Pending {
+  readonly keys: Map<string, QueryKey>;
+  timer: ReturnType<typeof setTimeout> | null;
+}
+const pendingByClient = new WeakMap<QueryClient, Pending>();
+
+function coalesce(client: QueryClient, queryKeys: readonly QueryKey[]): void {
+  let pending = pendingByClient.get(client);
+  if (pending === undefined) {
+    pending = { keys: new Map(), timer: null };
+    pendingByClient.set(client, pending);
+  }
+  for (const queryKey of queryKeys) pending.keys.set(JSON.stringify(queryKey), queryKey);
+  if (pending.timer !== null) clearTimeout(pending.timer);
+  const due = pending;
+  due.timer = setTimeout(() => {
+    const keysNow = [...due.keys.values()];
+    due.keys.clear();
+    due.timer = null;
+    for (const queryKey of keysNow) void client.refetchQueries({ queryKey, type: 'active', stale: true });
+  }, COALESCE_MS);
+}
+
 export async function invalidateAfter(client: QueryClient, name: MutationName): Promise<void> {
+  if (COALESCED.has(name)) {
+    await Promise.all(INVALIDATES[name].map((queryKey) => client.invalidateQueries({ queryKey, refetchType: 'none' })));
+    coalesce(client, INVALIDATES[name]);
+    return;
+  }
   await Promise.all(INVALIDATES[name].map((queryKey) => client.invalidateQueries({ queryKey })));
 }
