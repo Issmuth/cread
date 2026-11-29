@@ -68,6 +68,8 @@ export const today = defineCopy({
   'quests.readGoal': { day: 'Read {n} pages' },
   'quests.passCheckpoint': { day: 'Pass one checkpoint' },
   'quests.readTogether': { day: 'Read {n} pages with {name}' },
+  // a reader with no friend yet: the server sends the quest with no partner (device review)
+  'quests.readTogetherFriend': { day: 'Read {n} pages with a friend' },
   'quests.together': { day: 'Together' },
   'quests.count': { day: '{progress}/{target}' },
 
