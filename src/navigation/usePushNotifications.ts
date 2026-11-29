@@ -11,6 +11,7 @@ import { AppState } from 'react-native';
 import { appHttpClient } from '@/data/registry';
 import { isNativePlatform } from '@/device/results';
 import { pushTargetOf, registerPush } from '@/device/push';
+import { useRepositoriesReady } from '@/query/ready';
 import { useSessionStore } from '@/state/session';
 
 import { useOpen } from './navigator';
@@ -18,18 +19,21 @@ import { useOpen } from './navigator';
 export function usePushNotifications(): void {
   const open = useOpen();
   const signedIn = useSessionStore((s) => s.signedIn);
+  // the Client_Adapter exists once the repositories are built, which may be after the first render: without
+  // waiting, a launch already signed in never registered (found on a device: no channel, no registration)
+  const ready = useRepositoriesReady();
 
   useEffect(() => {
     const http = appHttpClient();
-    if (http === null || !signedIn || !isNativePlatform()) return;
+    if (!ready || http === null || !signedIn || !isNativePlatform()) return;
     const register = () => void registerPush(http).catch(() => undefined);
     register();
     const sub = AppState.addEventListener('change', (state) => state === 'active' && register());
     return () => sub.remove();
-  }, [signedIn]);
+  }, [ready, signedIn]);
 
   useEffect(() => {
-    if (appHttpClient() === null || !signedIn || !isNativePlatform()) return;
+    if (!ready || appHttpClient() === null || !signedIn || !isNativePlatform()) return;
     const go = (response: NotificationResponse | null) => {
       const target = pushTargetOf(response?.notification.request.content.data);
       if (target !== null) open(target.screen, target.params);
@@ -38,5 +42,5 @@ export function usePushNotifications(): void {
     void getLastNotificationResponseAsync().then(go).catch(() => undefined);
     const sub = addNotificationResponseReceivedListener(go);
     return () => sub.remove();
-  }, [open, signedIn]);
+  }, [ready, open, signedIn]);
 }

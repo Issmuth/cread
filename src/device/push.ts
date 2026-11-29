@@ -9,12 +9,22 @@
  * The token needs the build's EAS project id (`extra.eas.projectId`); without one there is no token
  * and nothing is registered.
  */
-import { getExpoPushTokenAsync, getPermissionsAsync, IosAuthorizationStatus } from 'expo-notifications';
+import {
+  AndroidImportance,
+  getExpoPushTokenAsync,
+  getPermissionsAsync,
+  IosAuthorizationStatus,
+  setNotificationChannelAsync,
+} from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { SCREENS, type ScreenId } from '@/navigation/screens';
 
 import { isNativePlatform } from './results';
+
+/** The Android channel Expo's push service delivers to when a message names none. */
+export const PUSH_CHANNEL_ID = 'default';
+const PUSH_CHANNEL_NAME = 'Friends, races and clubs';
 
 /** What the app needs of the Client_Adapter to register a token. */
 export interface PushBackend {
@@ -43,6 +53,11 @@ export async function allowedPushToken(): Promise<string | null> {
   try {
     const status = await getPermissionsAsync();
     if (!(status.granted || status.ios?.status === IosAuthorizationStatus.PROVISIONAL)) return null;
+    // Expo delivers Android pushes on the `default` channel; without it Android files them under
+    // "Miscellaneous" (found on a device), so it is made with a name a reader recognises in Settings
+    if (Platform.OS === 'android') {
+      await setNotificationChannelAsync(PUSH_CHANNEL_ID, { name: PUSH_CHANNEL_NAME, importance: AndroidImportance.DEFAULT });
+    }
     return (await getExpoPushTokenAsync()).data;
   } catch {
     // no EAS project id, no Play services, or offline: try again on the next launch
