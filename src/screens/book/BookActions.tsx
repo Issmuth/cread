@@ -18,7 +18,7 @@ import type { CatalogueBook } from '@/domain';
 import type { BookPageView, BookSideAction } from '@/engines/bookPage';
 import { copyToClipboard } from '@/device';
 import { useOpen } from '@/navigation';
-import { useAddToUpNextMutation, useReadingState, useRemoveFromUpNextMutation, useSetDailyPartsMutation } from '@/query';
+import { useAddToReadingMutation, useAddToUpNextMutation, useReadingState, useRemoveFromUpNextMutation, useSetDailyPartsMutation } from '@/query';
 import { useDailyPartsStore } from '@/state/dailyParts';
 import { useOnboardingStore } from '@/state/onboarding';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -41,6 +41,7 @@ export const BookActions = memo(function BookActions({ book, page, view }: BookA
   const s = useTokens().size;
   const open = useOpen();
   const addUpNext = useAddToUpNextMutation();
+  const addToReading = useAddToReadingMutation();
   const offUpNext = useRemoveFromUpNextMutation();
   const [notBundled, setNotBundled] = useState(false);
   const [side] = useState<BookSideAction>(view.side);
@@ -56,7 +57,14 @@ export const BookActions = memo(function BookActions({ book, page, view }: BookA
   else main = t('book.startReading');
 
   // A Bundled_Book opens the Reader_Screen at the User's place (34.7); another stays here (34.8).
-  const go = () => (book.bundled ? open('reader', { book: book.id }) : setNotBundled(true));
+  // Starting one puts it on the Reading shelf first, so Today shows it as the current book (found on a
+  // device: a book started from its page stayed off every shelf); the reader opens either way.
+  const go = () => {
+    if (!book.bundled) return setNotBundled(true);
+    const read = () => open('reader', { book: book.id });
+    if (view.main === 'continue' || view.main === 'again') return read();
+    void addToReading.mutateAsync(book.id).then(read, read);
+  };
   const run = () => {
     if (side === 'addUpNext') return addUpNext.mutateAsync(book.id).then(() => undefined);
     if (side === 'offUpNext') return offUpNext.mutateAsync(book.id).then(() => undefined);

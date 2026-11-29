@@ -75,9 +75,11 @@ async function open(url: string) {
   return view;
 }
 
+let repos: Awaited<ReturnType<typeof installTestRepositories>>;
+
 beforeEach(async () => {
   client = testQueryClient();
-  await installTestRepositories();
+  repos = await installTestRepositories();
   useThemeStore.getState().reset();
   useAccessStore.getState().reset();
   // Spiders and drops stay still, so what is on screen is what is asserted.
@@ -217,6 +219,16 @@ describe('Book_Screen (34)', () => {
     // The button's confirmation and the state line now read the same
     expect(screen.getAllByText('On your Up next', ALL)).toHaveLength(2);
     expect(screen.getByTestId('book-state', ALL).props.children).toBe('On your Up next');
+  });
+
+  it('puts a book it starts on the Reading shelf, then opens the Reader (34.7, found on a device)', async () => {
+    const view = await open('/book?book=peterrabbit');
+    await fireEvent.press(await screen.findByText('Start reading', ALL));
+    await settle();
+    await settle();
+    expect(view.getPathname()).toBe('/reader');
+    const library = await repos.shelf.getLibrary('day');
+    expect(JSON.stringify(library.reading)).toContain('"peterrabbit"');
   });
 
   it('takes a book off Up next (34.5)', async () => {
