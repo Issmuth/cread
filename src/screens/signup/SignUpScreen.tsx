@@ -21,7 +21,7 @@ import { useSignInWithProviderMutation, useSignUpMutation } from '@/query';
 import { EmailField } from '@/screens/start/EmailField';
 import { FinePrint, Foot } from '@/screens/start/Foot';
 import { ObHead } from '@/screens/start/ObHead';
-import { offersAppleSignIn } from '@/screens/start/providers';
+import { offersAppleSignIn, offersGoogleSignIn } from '@/screens/start/providers';
 import { useSessionSubmit, type SubmitFailure } from '@/screens/start/useSessionSubmit';
 
 type SignUpControl = 'create' | AuthProvider;
@@ -94,9 +94,13 @@ export function SignUpScreen() {
         style={{ marginTop: CREATE_MARGIN_TOP }}
       />
       {errorLine('create')}
-      <OrDivider text={t('start.or')} />
-      <Button testID="signup-google" variant="ghost" label={t('signUp.google')} onPress={withProvider('google')} />
-      {errorLine('google')}
+      {offersGoogleSignIn() || offersAppleSignIn() ? <OrDivider text={t('start.or')} /> : null}
+      {offersGoogleSignIn() && (
+        <>
+          <Button testID="signup-google" variant="ghost" label={t('signUp.google')} onPress={withProvider('google')} />
+          {errorLine('google')}
+        </>
+      )}
       {offersAppleSignIn() && (
         <>
           <Button

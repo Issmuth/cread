@@ -21,6 +21,8 @@ export const start = defineCopy({
   'start.showPassword': { day: 'Show password' },
   'start.hidePassword': { day: 'Hide password' },
   'start.or': { day: 'or' }, // index.html:63, 83
+  // launch task 3.6: the shared demo account, on review builds
+  'start.demo': { day: 'Explore the demo', spooky: 'Explore the haunted demo' },
   // The Email field holds text that is not a Valid_Email_Address (21.13)
   'start.emailInvalid': { day: 'This is not an email address.' },
 

@@ -10,7 +10,7 @@ import { useCallback, useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { Candle, WELCOME_CANDLE } from '@/components/cards';
-import { Button, TextLink } from '@/components/controls';
+import { Button, FieldHint, TextLink } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { WELCOME_ALCOVE_SPINES, WelcomeAlcove } from '@/components/shelf';
 import { useCopy } from '@/copy';
@@ -18,6 +18,7 @@ import type { BookId, CatalogueBook, SpineSpec } from '@/domain';
 import { useOpen } from '@/navigation';
 import { useBooks } from '@/query';
 import { FinePrint, Foot } from '@/screens/start/Foot';
+import { useDemoLogIn } from '@/screens/start/useDemoLogIn';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -43,6 +44,7 @@ export function WelcomeScreen() {
   const spines = useMemo(() => (books.data === undefined ? [] : alcoveSpines(books.data)), [books.data]);
   const toSignUp = useCallback(() => open('signup'), [open]);
   const toLogIn = useCallback(() => open('login'), [open]);
+  const demo = useDemoLogIn();
 
   return (
     <CreadScreen testID="screen-welcome" layout="onboarding" spooky="welcome">
@@ -59,6 +61,8 @@ export function WelcomeScreen() {
       </ThemedText>
       <Foot>
         <Button testID="welcome-signup" variant="coal" label={t('welcome.createCard')} onPress={toSignUp} />
+        {demo.run !== null ? <Button testID="welcome-demo" variant="ghost" label={t('start.demo')} onPress={demo.run} /> : null}
+        {demo.error !== undefined ? <FieldHint text={demo.error} tone="bad" /> : null}
         <TextLink testID="welcome-login" label={t('welcome.logIn')} onPress={toLogIn} accessibilityRole="link" />
         <FinePrint text={t('welcome.fine')} />
       </Foot>

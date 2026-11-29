@@ -30,7 +30,8 @@ import {
 import { EmailField } from '@/screens/start/EmailField';
 import { Foot } from '@/screens/start/Foot';
 import { ObHead } from '@/screens/start/ObHead';
-import { offersAppleSignIn } from '@/screens/start/providers';
+import { offersAppleSignIn, offersGoogleSignIn } from '@/screens/start/providers';
+import { useDemoLogIn } from '@/screens/start/useDemoLogIn';
 import { useSessionSubmit, type SubmitFailure } from '@/screens/start/useSessionSubmit';
 import { useSessionStore } from '@/state/session';
 
@@ -90,6 +91,8 @@ export function LogInScreen() {
   const afterProvider = () => (useSessionStore.getState().onboardingDone ? openCleared('today') : open('card'));
   const withProvider = (p: AuthProvider) => () =>
     submit(p, () => provider.mutateAsync({ provider: p, from: 'logIn' }), afterProvider);
+  const google = offersGoogleSignIn();
+  const demo = useDemoLogIn();
 
   return (
     <CreadScreen testID="screen-login" layout="onboarding" spooky="login">
@@ -128,9 +131,13 @@ export function LogInScreen() {
         style={{ marginTop: LOG_IN_MARGIN_TOP }}
       />
       {errorUnder('logIn')}
-      <OrDivider text={t('start.or')} />
-      <Button testID="login-google" variant="ghost" label={t('signUp.google')} onPress={withProvider('google')} />
-      {errorUnder('google')}
+      {google || offersAppleSignIn() || demo.run !== null ? <OrDivider text={t('start.or')} /> : null}
+      {google && (
+        <>
+          <Button testID="login-google" variant="ghost" label={t('signUp.google')} onPress={withProvider('google')} />
+          {errorUnder('google')}
+        </>
+      )}
       {offersAppleSignIn() && (
         <>
           <Button
@@ -141,6 +148,12 @@ export function LogInScreen() {
             style={{ marginTop: GHOST_MARGIN_TOP }}
           />
           {errorUnder('apple')}
+        </>
+      )}
+      {demo.run !== null && (
+        <>
+          <Button testID="login-demo" variant="ghost" label={t('start.demo')} onPress={demo.run} style={{ marginTop: GHOST_MARGIN_TOP }} />
+          {demo.error !== undefined ? <FieldHint text={demo.error} tone="bad" /> : null}
         </>
       )}
       <DoneButton
