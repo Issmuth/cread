@@ -18,7 +18,7 @@
       "env": {
         "EXPO_PUBLIC_BACKEND": "http",
         "EXPO_PUBLIC_API_URL": "https://cread-staging.onrender.com",
-        "EXPO_PUBLIC_CORE_COMMIT": "234117c1778d951872df6cf18a34ee6290d64b00",
+        "EXPO_PUBLIC_CORE_COMMIT": "ef7ef20618d48568de92a0a50958bf6291314074",
         "EXPO_PUBLIC_DEMO_EMAIL": "corvid@mail.example",
         "EXPO_PUBLIC_DEMO_PASSWORD": "ravenquill9"
       }
