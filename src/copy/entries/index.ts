@@ -7,6 +7,7 @@
 import { mergeCopy } from '../define';
 
 import { club } from './club';
+import { emptyStates } from './emptyStates';
 import { errors } from './errors';
 import { exchange } from './exchange';
 import { gallery } from './gallery';
@@ -40,4 +41,5 @@ export const COPY = mergeCopy({
   exchange,
   profile,
   gallery,
+  emptyStates,
 });

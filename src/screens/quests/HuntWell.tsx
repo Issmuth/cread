@@ -13,6 +13,7 @@
 import { memo } from 'react';
 
 import { Button, Eyebrow, Pips } from '@/components/controls';
+import { EmptyNote } from '@/components/states';
 import { useCopy } from '@/copy';
 import type { WeeklyHunt } from '@/domain';
 import { useOpen } from '@/navigation';
@@ -32,6 +33,14 @@ export const HuntWell = memo(function HuntWell({ hunt }: { readonly hunt: Weekly
   const found = hunt.lines.filter((l) => l.found).length;
   const total = hunt.lines.length;
   const title = useBook(line?.bookId ?? '', { enabled: line !== undefined }).data?.title;
+  // a week whose lines are not chosen yet (readers' clues are still being gathered, decision I78)
+  if (total === 0)
+    return (
+      <Well block testID="quests-hunt">
+        <Eyebrow text={t('quests.huntEyebrow')} />
+        <EmptyNote icon="puzzle-piece" text={t('empty.hunt')} colour="wellGrooveBackground" ink="wellColor" testID="quests-hunt-empty" />
+      </Well>
+    );
   return (
     <Well block testID="quests-hunt">
       <Eyebrow text={t('quests.huntEyebrow')} />

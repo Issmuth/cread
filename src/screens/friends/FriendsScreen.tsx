@@ -14,6 +14,7 @@ import { Avatar } from '@/components/cards';
 import { BlockHead, Button, DoneButton, IconButton, ListRow } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import { useCopy } from '@/copy';
 import type { FriendListItem, FriendRequest, FriendStatus } from '@/domain';
 import { useOpen } from '@/navigation';
@@ -183,7 +184,10 @@ function FriendList({ friends }: { readonly friends: readonly FriendListItem[] }
             );
           })}
         </Press>
-      ) : null}
+      ) : (
+        // the screen's Find readers button is the way in, so the note only says what will be here
+        <EmptyNote icon="users-three" text={t('empty.friends')} testID="friends-empty" />
+      )}
     </View>
   );
 }

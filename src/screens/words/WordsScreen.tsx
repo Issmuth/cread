@@ -25,6 +25,7 @@ import { CardText, LibraryCard } from '@/components/cards';
 import { BlockHead, Button, FieldHint, ListRow, ProgressBar, RowIcon, usePressFeedback } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import { errorCopy, useCopy } from '@/copy';
 import type { BookId, DictionaryEntry, SavedWord } from '@/domain';
 import { isDue } from '@/engines/wordScheduler';
@@ -195,6 +196,7 @@ function SavedWords({ words, today, openBook }: { readonly words: readonly Saved
 export function WordsScreen() {
   const t = useCopy();
   const s = useTokens().size;
+  const open = useOpen();
   const saved = useSavedWords();
   const dictionary = useDictionary().data;
   const today = useTodaySummary().data;
@@ -204,7 +206,12 @@ export function WordsScreen() {
       <Nav2 screen="words" title={t('words.title')} />
       <QuerySection query={saved} placeholderHeight={s.flashHeight}>
         {(words) =>
-          dictionary === undefined || today === undefined ? null : (
+          dictionary === undefined || today === undefined ? null : words.length === 0 ? (
+            // nothing saved yet: how words arrive, not an empty review
+            <EmptyNote icon="note-pencil" text={t('empty.words')} testID="words-empty">
+              <Button variant="ghost" icon="books" label={t('empty.openLibrary')} onPress={() => open('library')} testID="words-empty-library" />
+            </EmptyNote>
+          ) : (
             <>
               <ReviewPass deck={dueDeck(words, today.date)} dictionary={dictionary} />
               <SavedWords words={words} today={today.date} openBook={today.currentBookId} />

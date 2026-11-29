@@ -13,6 +13,7 @@ import { Avatar } from '@/components/cards';
 import { RowIcon } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import type { IconName } from '@/components/vector';
 import { useCopy } from '@/copy';
 import { useOpen } from '@/navigation';
@@ -105,10 +106,12 @@ function InboxRow({ item, first, onRead }: { readonly item: InboxItem; readonly 
 }
 
 function InboxList({ items }: { readonly items: readonly InboxItem[] }) {
+  const t = useCopy();
   const { mutate } = useMarkInboxReadMutation();
   const onRead = useCallback((id: InboxItem['id']) => mutate([id]), [mutate]);
   // newest first; `sort` is stable, so items made at the same moment keep the repository's order
   const rows = [...items].sort((a, b) => b.createdAt - a.createdAt);
+  if (rows.length === 0) return <EmptyNote icon="bell" text={t('empty.inbox')} testID="inbox-empty" />;
   return (
     <View testID="inbox-rows">
       {rows.map((item, i) => (

@@ -13,8 +13,9 @@ import { memo, useEffect } from 'react';
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 
 import { Avatar } from '@/components/cards';
-import { BlockHead, FieldHint } from '@/components/controls';
+import { BlockHead, Button, FieldHint } from '@/components/controls';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import { errorCopy, useCopy } from '@/copy';
 import type { FeedItem } from '@/domain';
 import { feedWhen } from '@/engines/progressViews';
@@ -88,6 +89,7 @@ const FeedRow = memo(function FeedRow({ item, first, error, onClap }: FeedRowPro
 
 function FeedList({ items }: { readonly items: readonly FeedItem[] }) {
   const t = useCopy();
+  const open = useOpen();
   const kudos = useFeedKudosMutation();
   const focused = useScreenFocused();
   const failedOn = kudosFailedOn(kudos);
@@ -104,6 +106,13 @@ function FeedList({ items }: { readonly items: readonly FeedItem[] }) {
   }, [focused, reset]);
 
   const newest = [...items].sort((a, b) => b.at - a.at).slice(0, FEED_LIMIT);
+  // a reader with no friends yet: what will show here, and where to find them
+  if (newest.length === 0)
+    return (
+      <EmptyNote icon="hands-clapping" text={t('empty.feed')} testID="feed-empty">
+        <Button variant="ghost" icon="magnifying-glass" label={t('find.title')} onPress={() => open('find')} testID="feed-empty-find" />
+      </EmptyNote>
+    );
   return (
     <View style={{ padding: s.feedPadding }}>
       {newest.map((item, i) => (

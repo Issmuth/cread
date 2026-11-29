@@ -9,6 +9,7 @@ import { Button } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import { useCopy } from '@/copy';
 import type { Race } from '@/domain';
 import { isUser as isUserSummary } from '@/engines/progressViews';
@@ -64,6 +65,9 @@ function RaceList({ races }: { readonly races: readonly Race[] }) {
   // races others invited the User to (UI review)
   const invited = races.filter((r) => r.state !== 'finished' && r.invited.some(isUserSummary));
   const gate = checkpointRace(running);
+  // a reader in no race yet: the Start a race button above is the way in
+  if (running.length + waiting.length + finished.length + invited.length === 0)
+    return <EmptyNote icon="flag-checkered" text={t('empty.races')} testID="races-empty" />;
   return (
     <>
       <InvitedRows races={invited} books={books} />
