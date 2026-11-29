@@ -12,7 +12,7 @@
  *
  * The Reader_Menu_Screen's route opens this screen zoomed out (`startZoomed`).
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -115,10 +115,19 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
     setNoteId(null);
   };
   const tapPage = (e: GestureResponderEvent) => {
-    if (hunt.active) return;
+    // a hunt guesses on the lines, which the zoomed-out view cannot take: a tap there zooms back in
+    if (hunt.active) {
+      if (strip.zoomed) strip.setZoom(false);
+      return;
+    }
     if (sheetOpen || noteId !== null) closeAll();
     else strip.tap(e.nativeEvent.pageX);
   };
+  // a hunt opened over the zoomed-out menu shows the page to guess on (device review: taps did nothing)
+  const { zoomed, setZoom } = strip;
+  useEffect(() => {
+    if (hunt.active && zoomed) setZoom(false);
+  }, [hunt.active, zoomed, setZoom]);
   const writerName = (note: NoteView) => (note.writer.avatar.kind === 'self' ? t('contents.you') : note.writer.name);
 
   /** A page beside the shown one: the same marks, no touches. */
