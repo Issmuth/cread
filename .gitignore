@@ -42,3 +42,8 @@ example
 /ios
 /android
 __pycache__/
+
+# signing credentials (never commit)
+credentials.json
+/credentials/
+credentials-for-agent.json
