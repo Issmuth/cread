@@ -191,6 +191,16 @@ export function nextCheckpoint(
   return { mark, pagesTo: Math.max(0, mark.page - page) };
 }
 
+/**
+ * The reader foot's "Checkpoint in k pages": pages from the last Canonical_Page the screen shows to the
+ * next unpassed checkpoint from the first, 0 when the screen holds it (device review: the last screen
+ * of a book said "in 4 pages" with the checkpoint on it). Null when none is left.
+ */
+export function pagesToCheckpoint(checkpoints: readonly CheckpointMark[], firstShown: number, lastShown: number): number | null {
+  const next = nextCheckpoint(checkpoints, firstShown);
+  return next === null ? null : Math.max(0, next.mark.page - lastShown);
+}
+
 export type TurnOutcome =
   | { readonly kind: 'page' }
   | { readonly kind: 'checkpoint'; readonly id: string }

@@ -14,6 +14,10 @@ export const reading = defineCopy({
   // Reader_Screen (#reader)
   'reader.footCheckpoint': { day: 'Checkpoint in {k} pages' }, // index.html:576
   'reader.footCheckpointLabel': { day: 'Checkpoint in {k} pages. Go to the checkpoint' }, // index.html:576 aria-label
+  // counted to the end of the page on screen, so a checkpoint on it is here, not "in 4 pages" (device review)
+  'reader.footCheckpointHere': { day: 'Checkpoint on this page' },
+  'reader.footCheckpointOne': { day: 'Checkpoint in 1 page' },
+  'reader.footCheckpointGo': { day: 'Go to the checkpoint' },
   'reader.percent': { day: '{p}%' }, // index.html:576
   'reader.paceLabel': { day: 'You are at {p} percent. {ahead}, {behind}.' }, // index.html:577 aria-label
   'reader.paceAhead.0': { day: 'No reader is ahead' },

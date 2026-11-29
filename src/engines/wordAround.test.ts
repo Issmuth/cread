@@ -1,4 +1,4 @@
-import { offsetAtX, sentenceAround, wordAround } from './readerLayout';
+import { offsetAtX, pagesToCheckpoint, sentenceAround, wordAround } from './readerLayout';
 
 describe('wordAround (decision I84)', () => {
   const text = "The raven's cry, don't you hear it?";
@@ -41,5 +41,18 @@ describe('sentenceAround', () => {
     const long = `${'a '.repeat(200)}raven ${'b '.repeat(200)}`;
     const s = sentenceAround(long, 400, 405, 60);
     expect(s.startsWith('…') && s.endsWith('…') && s.includes('raven')).toBe(true);
+  });
+});
+
+describe('pagesToCheckpoint (device review)', () => {
+  const marks = [
+    { id: 'a', page: 20, passed: true },
+    { id: 'b', page: 40, passed: false },
+    { id: 'c', page: 58, passed: false },
+  ];
+  it('counts from the last page on screen, and is 0 when the screen holds the checkpoint', () => {
+    expect(pagesToCheckpoint(marks as never, 30, 31)).toBe(9);
+    expect(pagesToCheckpoint(marks as never, 54, 58)).toBe(0);
+    expect(pagesToCheckpoint(marks as never, 59, 60)).toBeNull();
   });
 });

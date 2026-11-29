@@ -37,6 +37,8 @@ const COUNT_KEYS = [
 
 export const ReadFoot = memo(function ReadFoot(props: ReadFootProps) {
   const { pagesTo, percent, paper, bottomInset, disabled, onCheckpoint, pace } = props;
+  const footText = (k: number) =>
+    k === 0 ? t('reader.footCheckpointHere') : k === 1 ? t('reader.footCheckpointOne') : t('reader.footCheckpoint', { k });
   const t = useCopy();
   const { size, colour, shadow } = useTokens();
   const ahead = pace?.filter((p) => p > percent).length ?? 0;
@@ -71,7 +73,7 @@ export const ReadFoot = memo(function ReadFoot(props: ReadFootProps) {
         {pagesTo !== null ? (
           <Pressable
             accessibilityRole="link"
-            accessibilityLabel={t('reader.footCheckpointLabel', { k: pagesTo })}
+            accessibilityLabel={`${footText(pagesTo)}. ${t('reader.footCheckpointGo')}`}
             accessibilityState={{ disabled }}
             disabled={disabled}
             onPress={onCheckpoint}
@@ -80,7 +82,7 @@ export const ReadFoot = memo(function ReadFoot(props: ReadFootProps) {
             style={[styles.link, { minHeight: size.readFootAMinHeight - size.paceHeight, marginBottom: size.paceHeight }]}
           >
             <ThemedText textStyle="readFoot" colour="readFootColor">
-              {t('reader.footCheckpoint', { k: pagesTo })}
+              {footText(pagesTo)}
             </ThemedText>
           </Pressable>
         ) : (

@@ -22,7 +22,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { CreadScreen } from '@/components/frame';
 import { useCopy } from '@/copy';
 import type { NoteView } from '@/domain';
-import { nextCheckpoint, pageAt, percentOf, sentenceAround } from '@/engines/readerLayout';
+import { nextCheckpoint, pageAt, pagesToCheckpoint, percentOf, sentenceAround } from '@/engines/readerLayout';
 import { useOpen } from '@/navigation';
 import { useNotesForBook, useDailyPart } from '@/query';
 import { useAidsStore } from '@/state/aids';
@@ -101,7 +101,10 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   const pagesInBook = book?.pages ?? 0;
   const page = book !== null && pages.position !== null ? pageAt(book.canonicalOffsets, pages.position) : 0;
   const percent = percentOf(page, pagesInBook);
+  // counted to the last Canonical_Page the screen shows: one ending in the checkpoint's page holds it (device review)
+  const lastShown = book !== null && shown !== null ? pageAt(book.canonicalOffsets, Math.max(shown.start, shown.end - 1)) : page;
   const next = nextCheckpoint(reading.marks, page);
+  const pagesTo = pagesToCheckpoint(reading.marks, page, lastShown);
   const race = reading.race;
   const pace = race === null ? null : race.readers.filter((r) => r.reader.avatar.kind !== 'self').map((r) => percentOf(r.furthestPage, pagesInBook));
   const shownNotes = notes.data?.shown ?? [];
@@ -217,7 +220,7 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
       ) : null}
       <Animated.View pointerEvents={strip.zoomed ? 'none' : 'box-none'} style={[StyleSheet.absoluteFill, footFade]}>
         <ReadFoot
-          pagesTo={next?.pagesTo ?? null}
+          pagesTo={pagesTo}
           percent={percent}
           paper={paper.background}
           bottomInset={insets.bottom}
