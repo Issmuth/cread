@@ -73,6 +73,20 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "expo-navigation-bar": {
+        "enforceContrast": false
+      },
+      "eas": {
+        "projectId": "c51f3e92-8303-40cd-9629-91b219fe14d1"
+      }
+    },
+    "owner": "cread-app"
   }
 }
