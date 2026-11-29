@@ -33,6 +33,7 @@ function client(
   token: string | null = 'tok-1',
   extra: {
     onSignedOut?: () => void;
+    onServerNow?: (serverNow: number) => void;
     providerToken?: () => Promise<string>;
     dailyGoal?: () => number | undefined;
     dailyPartTime?: () => string | undefined;
@@ -217,5 +218,21 @@ describe('Client_Adapter extensions (backend decisions I39, I56, I64, I67)', () 
     expect(await http.redeemInvite('abc def')).toEqual({ friend: 'r-2' });
     expect(sent[0]?.url).toBe('https://api.example/invites/abc%20def');
     expect(await http.sessionToken()).toBe('tok-1');
+  });
+});
+
+describe("the server's clock (found on a device)", () => {
+  it('hands on the x-cread-now of each reply, answered or refused, and ignores a missing one', async () => {
+    const seen: number[] = [];
+    const api = server(
+      json(200, { ok: true, value: [] }, { 'x-cread-now': '1807598460000' }),
+      json(409, { ok: false, error: { code: 'conflict', message: 'no' } }, { 'x-cread-now': '1807598520000' }),
+      json(200, { ok: true, value: [] }),
+    );
+    const { http } = client(api.fetch, 'tok-1', { onServerNow: (t) => void seen.push(t) });
+    await http.repositories.catalogue.getBooks([]);
+    await expect(http.repositories.profile.checkName('x')).rejects.toBeInstanceOf(RepoError);
+    await http.repositories.catalogue.getBooks([]);
+    expect(seen).toEqual([1807598460000, 1807598520000]);
   });
 });

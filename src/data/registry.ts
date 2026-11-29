@@ -17,7 +17,7 @@ import { secureTokenStore } from './http/secureTokenStore';
 import { withUploads } from './http/uploads';
 import { unregisterPush } from '@/device/push';
 
-import { createMockClock, type ClockMode, type MockClock } from './mock/clock';
+import { createMockClock, createServerFollowingClock, type ClockMode, type MockClock } from './mock/clock';
 import { createMockBackend, type MockBackend } from './mock/createMockBackend';
 import { DEFAULT_LATENCY } from './mock/latency';
 import type { Repositories } from './repositories';
@@ -28,9 +28,23 @@ let starting: Promise<Repositories> | null = null;
 let clock: MockClock | null = null;
 let backend: MockBackend | null = null;
 let http: HttpClient | null = null;
+const clockListeners = new Set<() => void>();
+
+/** Calls `listener` when the app clock jumps (the server's clock differs from the phone's); returns the unsubscribe. */
+export function onAppClockMoved(listener: () => void): () => void {
+  clockListeners.add(listener);
+  return () => clockListeners.delete(listener);
+}
+
+function serverNow(at: number): void {
+  if (serverClock?.observe(at) === true) for (const listener of clockListeners) listener();
+}
 
 /** The backend chosen for this build. */
 export const BACKEND: BackendConfig = backendConfig();
+
+/** Against the Cread_API, the clock follows the server's replies. */
+const serverClock = BACKEND.kind === 'http' ? createServerFollowingClock() : null;
 
 /** The Client_Adapter when the app talks to the Cread_API, for the Live_Channel, push and uploads; else null. */
 export function appHttpClient(): HttpClient | null {
@@ -59,6 +73,7 @@ function createAppHttpClient(config: Extract<BackendConfig, { kind: 'http' }>): 
     dailyPartTime: () => useDailyPartsStore.getState().morning,
     // a 401 sends the reader back to sign in; the session store's guard opens the Log_In_Screen
     onSignedOut: () => useSessionStore.setState({ signedIn: false }),
+    onServerNow: serverNow,
   });
 }
 
@@ -68,8 +83,8 @@ function createAppHttpClient(config: Extract<BackendConfig, { kind: 'http' }>): 
  * the Query_Layer's `useClock`.
  */
 export function appClock(): MockClock {
-  // the Cread_API runs on real time, so the screens do too
-  clock ??= createMockClock(BACKEND.kind === 'http' ? 'live' : undefined);
+  // against the Cread_API the screens read the server's clock: real time, or Staging's pinned Demo_Date
+  clock ??= serverClock ?? createMockClock();
   return clock;
 }
 

@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 
-import { appClock } from '@/data/registry';
+import { appClock, onAppClockMoved } from '@/data/registry';
 import type { Instant } from '@/domain';
 
 export interface ScreenClock {
@@ -29,6 +29,9 @@ const readers = new Set<() => void>();
 export function clockMoved(): void {
   for (const read of readers) read();
 }
+
+// the app clock jumps when it first meets the server's (Staging's pinned Demo_Date)
+onAppClockMoved(clockMoved);
 
 export function useNow(everyMs: number = NOW_REFRESH_MS): Instant {
   const [now, setNow] = useState(clockNow);

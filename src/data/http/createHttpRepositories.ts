@@ -35,6 +35,8 @@ export interface HttpRepositoriesOptions {
   readonly onSignedOut?: () => void;
   /** Called on `426`: this build is too old for the Cread_API. */
   readonly onUpgradeRequired?: () => void;
+  /** The server's clock from a reply's `x-cread-now`, so the app's screens read the same clock. */
+  readonly onServerNow?: (serverNow: number) => void;
   /** The native Google sign-in: resolves with the ID token, or rejects when the reader cancels. */
   readonly providerToken?: (provider: AuthProvider) => Promise<string>;
   /** Waits between read retries; tests pass their own. */
@@ -64,6 +66,8 @@ export interface HttpClient {
 }
 
 const TOKEN_HEADER = 'set-auth-token';
+/** The server's now on every RPC reply (backend dispatch). */
+const NOW_HEADER = 'x-cread-now';
 const RETRY_BASE_MS = 300;
 /** Calls that end with the reader signed out of this phone. */
 const SIGNS_OUT = new Set(['auth.deleteAccount']);
@@ -116,6 +120,8 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
     } catch {
       throw new RepoError('unavailable', 'The Cread service cannot be reached');
     }
+    const serverNow = Number(res.headers.get(NOW_HEADER));
+    if (Number.isSafeInteger(serverNow) && serverNow > 0) options.onServerNow?.(serverNow);
     if (res.status === 401) {
       await options.tokens.set(null);
       options.onSignedOut?.();

@@ -55,6 +55,38 @@ export function createLiveClock(deviceNow: () => Instant = Date.now): MockClock 
   };
 }
 
+/** A live clock that follows the Cread_API's: the device clock plus the offset its last reply showed. */
+export interface ServerFollowingClock extends MockClock {
+  readonly mode: 'live';
+  /** Takes the server's now from a reply; true when the clock moved by a minute or more. */
+  observe(serverNow: Instant): boolean;
+}
+
+/** One minute: a smaller drift is network time, not a different clock. */
+const CLOCK_MOVED_MS = 60_000;
+
+/**
+ * The app's clock against the Cread_API: the server stamps its now on every reply (`x-cread-now`), so
+ * the screens read the clock its data was written on. Staging pins it at the Demo_Date; anywhere else
+ * the offset is the phone's clock error (found on a device: real time on screens over Staging's pinned
+ * data printed "November seal" and "1 min ago" for April 2027).
+ */
+export function createServerFollowingClock(deviceNow: () => Instant = Date.now): ServerFollowingClock {
+  let offset = 0;
+  const now = () => deviceNow() + offset;
+  return {
+    mode: 'live',
+    now,
+    today: () => toISODate(now()),
+    observe(serverNow) {
+      const next = serverNow - deviceNow();
+      const moved = Math.abs(next - offset) >= CLOCK_MOVED_MS;
+      offset = next;
+      return moved;
+    },
+  };
+}
+
 /** Pinned in development builds, live in production builds (76.4). */
 export function defaultClockMode(isDev: boolean = __DEV__): ClockMode {
   return isDev ? 'pinned' : 'live';
