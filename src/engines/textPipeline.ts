@@ -72,6 +72,22 @@ export function splitParagraphs(text: string): string[] {
     .filter((p) => p.length > 0);
 }
 
+/** A zero-width space: no width, not a word character, and a place a line may break. */
+const ZWSP = '\u200B';
+
+/**
+ * Plain-text conventions as print shows them, each keeping the paragraph's length so every offset into
+ * a book (positions, checkpoints, hunt lines, notes) stays where it was (device review): Gutenberg's `--`
+ * is an em dash and a zero-width space a line may break at, and the underscores around an `_italic_`
+ * word become zero-width spaces, as the Reader has no italics.
+ */
+export function typeset(paragraph: string): string {
+  return paragraph
+    .replace(/(?<!-)--(?!-)/g, `—${ZWSP}`)
+    .replace(/(^|[\s(“‘"'[])_(?=\S)/g, `$1${ZWSP}`)
+    .replace(/(?<=\S)_(?=$|[\s).,;:!?”’"'\]])/g, ZWSP);
+}
+
 /** The reading text that every offset refers to. */
 export function joinParagraphs(paragraphs: readonly string[]): string {
   return paragraphs.join(PARAGRAPH_SEPARATOR);
@@ -148,10 +164,12 @@ export interface ProcessedBook {
  */
 export function processBook(raw: string, pages: number): ProcessedBook {
   const cleaned = stripGutenberg(raw);
-  const paragraphs = splitParagraphs(cleaned);
-  if (!roundTripMatches(cleaned, paragraphs)) {
+  const split = splitParagraphs(cleaned);
+  if (!roundTripMatches(cleaned, split)) {
     throw new Error('processBook: joined paragraphs do not match the cleaned text');
   }
+  // dashes and italics as print shows them, every offset unchanged
+  const paragraphs = split.map(typeset);
   const text = joinParagraphs(paragraphs);
   const canonicalOffsets = canonicalise(text, pages);
   const bad = canonicalViolations(canonicalOffsets);

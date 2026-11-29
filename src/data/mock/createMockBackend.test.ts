@@ -294,7 +294,7 @@ describe('ClubRepo read-along (UI review)', () => {
     const readAlong = await club.getReadAlong('readalong-dracula');
     const first = readAlong.entries[0];
     expect(first.at).toBeDefined();
-    expect(text.slice(first.at, (first.at ?? 0) + 16)).toBe('_3 May. Bistritz');
+    expect(text.slice(first.at, (first.at ?? 0) + 16)).toBe('\u200B3 May. Bistritz');
     // Each entry ends where the next dated heading starts.
     expect(first.end).toBe(readAlong.entries[1].at);
     await club.joinReadAlong('readalong-dracula');

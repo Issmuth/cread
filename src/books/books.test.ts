@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import path from 'path';
 
-import { joinParagraphs, processBook, roundTripMatches, stripGutenberg } from '../engines/textPipeline';
+import { joinParagraphs, processBook, roundTripMatches, splitParagraphs, stripGutenberg, typeset } from '../engines/textPipeline';
 import { canonicalViolations } from '../engines/pagination';
 import { BUNDLED_BOOKS, isBundledBookId, loadBundledBook } from './index';
 import { sourceFileName } from './manifest';
@@ -45,7 +45,11 @@ describe('bundled books', () => {
       expect(fresh.paragraphs).toEqual(book.paragraphs);
       expect(fresh.headings).toEqual(book.headings);
       expect(fresh.canonicalOffsets).toEqual(book.canonicalOffsets);
-      expect(roundTripMatches(stripGutenberg(raw), book.paragraphs)).toBe(true);
+      // the cleaned text round-trips, and the bundle is it typeset with every length kept
+      const split = splitParagraphs(stripGutenberg(raw));
+      expect(roundTripMatches(stripGutenberg(raw), split)).toBe(true);
+      expect(book.paragraphs).toEqual(split.map(typeset));
+      expect(book.paragraphs.map((p) => p.length)).toEqual(split.map((p) => p.length));
       expect(text).not.toMatch(/\*\*\* ?(START|END) OF (THE|THIS) PROJECT GUTENBERG/i);
     });
   });
