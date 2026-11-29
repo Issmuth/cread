@@ -4,12 +4,12 @@
  * at 25 %, 4 pt right at 75 %), and the margin note buttons beside the lines that hold a note.
  */
 import { memo, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 
 import type { NoteView } from '@/domain';
 import type { ScreenLine } from '@/engines/pagination';
-import { dictionaryMarks, noteAnchor, type LineMarks, type TextSpan } from '@/engines/readerLayout';
+import { noteAnchor, type LineMarks, type TextSpan } from '@/engines/readerLayout';
 import { useMotionPolicy } from '@/theme/useMotionPolicy';
 
 import type { ReaderBook } from '../reading/useReaderBook';
@@ -17,7 +17,7 @@ import { useReaderPicture } from '../reading/readerPicture';
 import { MarginNote } from './MarginNote';
 import type { ShownPage } from './pagination/pagerSet';
 import type { ReaderFit } from './pagination/usePageFit';
-import { PageLine } from './PageLine';
+import { PageLine, type PressedWord } from './PageLine';
 
 /** `@keyframes miss{25%{translate:-4px 0}75%{translate:4px 0}}` over `.3s`. */
 const MISS_SHIFT = 4;
@@ -28,16 +28,18 @@ export interface ReaderPageProps {
   readonly page: ShownPage;
   readonly fit: ReaderFit;
   readonly ink: string;
-  readonly words: readonly string[];
   readonly notes: readonly NoteView[];
   readonly openNote: string | null;
-  readonly selected: number | null;
+  /** The word being looked up, highlighted while its sheet is open (decision I84). */
+  readonly selected: PressedWord | null;
   readonly hunt: TextSpan | null;
   readonly huntFound: boolean;
   readonly hunting: boolean;
   readonly say: TextSpan | null;
   readonly writerName: (note: NoteView) => string;
-  readonly onWord: (word: string, start: number) => void;
+  readonly onWord: (word: PressedWord) => void;
+  /** A plain tap on a line, passed on to the page. */
+  readonly onTap?: (e: GestureResponderEvent) => void;
   readonly onNote: (id: string) => void;
   readonly onHit: () => void;
   readonly onMiss: () => void;
@@ -66,7 +68,7 @@ function paragraphIndex(starts: readonly number[], offset: number): number {
 }
 
 export const ReaderPage = memo(function ReaderPage(props: ReaderPageProps) {
-  const { book, page, fit, words, notes, hunt, say, onMiss } = props;
+  const { book, page, fit, notes, hunt, say, onMiss, selected } = props;
   const calm = useMotionPolicy();
   const picture = useReaderPicture();
   const shake = useSharedValue(0);
@@ -83,10 +85,7 @@ export const ReaderPage = memo(function ReaderPage(props: ReaderPageProps) {
     return out as readonly Paragraph[];
   }, [book.paragraphStarts, page.lines]);
 
-  const marks = useMemo<LineMarks>(
-    () => ({ words: dictionaryMarks(book.text, page.start, page.end, words), hunt, say }),
-    [book.text, page.start, page.end, words, hunt, say],
-  );
+  const marks = useMemo<LineMarks>(() => ({ words: selected === null ? [] : [selected], hunt, say }), [selected, hunt, say]);
 
   // one note button per line, for the first note pinned to it
   const ghosts = useMemo(() => {
@@ -127,10 +126,11 @@ export const ReaderPage = memo(function ReaderPage(props: ReaderPageProps) {
               marks={marks}
               fit={fit}
               ink={props.ink}
-              selected={props.selected}
+              selected={selected?.start ?? null}
               hunting={props.hunting}
               huntFound={props.huntFound}
               onWord={props.onWord}
+              onTap={props.onTap}
               onHit={props.onHit}
               onMiss={missIn(p.id)}
               onNext={props.onNext}

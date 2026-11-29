@@ -1,9 +1,11 @@
 /**
- * The Dictionary_Sheet (`#dict`, index.html:578-585; 38.2 to 38.4, 18.3, 18.4, 18.8): the word, the
- * "Hear the word" and "Close dictionary" icon buttons, the part of speech, the definition, "On this
- * page:" with the context, and "Save word for review", which saves the word with its book and
- * Canonical_Page and shows "Saved. Back tomorrow as a card" pressed in; a second press removes it.
- * Taps on the page above the sheet reach the page (37.5).
+ * The Dictionary_Sheet (`#dict`, index.html:578-585; 38.2 to 38.4, 18.3, 18.4, 18.8), opened by a long
+ * press on any word (decision I84): the word, the "Hear the word" and "Close dictionary" icon buttons,
+ * the part of speech and the definition (looked up when the sheet opens: "Looking it up…", or a line
+ * when there is none or the dictionary cannot be reached), "On this page:" with the sentence around the
+ * pressed word, and "Save word for review", which saves the word with its book and Canonical_Page and
+ * shows "Saved. Back tomorrow as a card" pressed in; a second press removes it. Any word can be saved,
+ * with a definition or not. Taps on the page above the sheet reach the page (37.5).
  */
 import { memo, useRef } from 'react';
 import { Pressable, StyleSheet, View, type HostInstance } from 'react-native';
@@ -14,8 +16,8 @@ import { BottomSheet } from '@/components/sheets';
 import { Icon } from '@/components/vector';
 import { useCopy } from '@/copy';
 import { speak, speechAvailable } from '@/device/speech';
-import type { BookId, DictionaryEntry } from '@/domain';
-import { useRemoveWordMutation, useSavedWords, useSaveWordMutation } from '@/query';
+import type { BookId } from '@/domain';
+import { errorCodeOf, useRemoveWordMutation, useSavedWords, useSaveWordMutation, useWordLookup } from '@/query';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -23,7 +25,10 @@ import { useTokens } from '@/theme/ThemeProvider';
 const SPACE = ' ';
 
 export interface DictionarySheetProps {
-  readonly entry: DictionaryEntry | null;
+  /** The word to look up, lower case; null while no word is pressed. */
+  readonly word: string | null;
+  /** The sentence the word stands in on the page. */
+  readonly context: string;
   readonly open: boolean;
   readonly bookId: BookId;
   /** The Canonical_Page of the looked-up word. */
@@ -31,19 +36,27 @@ export interface DictionarySheetProps {
   readonly onClose: () => void;
 }
 
-export const DictionarySheet = memo(function DictionarySheet({ entry, open, bookId, page, onClose }: DictionarySheetProps) {
+export const DictionarySheet = memo(function DictionarySheet({ word: pressed, context, open, bookId, page, onClose }: DictionarySheetProps) {
   const t = useCopy();
   const { size, colour, shadow } = useTokens();
   const saved = useSavedWords();
   const save = useSaveWordMutation();
   const remove = useRemoveWordMutation();
   const first = useRef<HostInstance>(null);
-  const word = entry?.word ?? '';
+  const word = pressed ?? '';
+  const lookup = useWordLookup(word, { enabled: pressed !== null });
+  const entry = lookup.data ?? null;
+  const definition =
+    entry !== null
+      ? entry.definition
+      : lookup.isError
+        ? t(errorCodeOf(lookup.error) === 'not_found' ? 'dict.none' : 'dict.offline')
+        : t('dict.looking');
   const isSaved = (saved.data ?? []).some((w) => w.word === word);
   const pending = save.isPending || remove.isPending;
 
   const toggle = () => {
-    if (entry === null || pending) return;
+    if (pressed === null || pending) return;
     if (isSaved) remove.mutate(word);
     else save.mutate({ word, bookId, page });
   };
@@ -66,7 +79,7 @@ export const DictionarySheet = memo(function DictionarySheet({ entry, open, book
         {entry?.pos ?? ''}
       </ThemedText>
       <ThemedText textStyle="dictDef" colour="wellColor" style={{ marginTop: size.dictDefMarginTop }}>
-        {entry?.definition ?? ''}
+        {definition}
       </ThemedText>
       <ShadowView
         style={{
@@ -83,7 +96,7 @@ export const DictionarySheet = memo(function DictionarySheet({ entry, open, book
             {t('dict.here')}
           </ThemedText>
           {SPACE}
-          {entry?.context ?? ''}
+          {context}
         </ThemedText>
       </ShadowView>
       {isSaved ? (

@@ -22,9 +22,9 @@ import { useShallow } from 'zustand/react/shallow';
 import { CreadScreen } from '@/components/frame';
 import { useCopy } from '@/copy';
 import type { NoteView } from '@/domain';
-import { nextCheckpoint, pageAt, percentOf } from '@/engines/readerLayout';
+import { nextCheckpoint, pageAt, percentOf, sentenceAround } from '@/engines/readerLayout';
 import { useOpen } from '@/navigation';
-import { useDictionary, useNotesForBook, useDailyPart } from '@/query';
+import { useNotesForBook, useDailyPart } from '@/query';
 import { useAidsStore } from '@/state/aids';
 import { readerPaper } from '@/theme/readingPaper';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -34,6 +34,7 @@ import { FocusVeil } from '../reading/FocusVeil';
 import { useReaderBook } from '../reading/useReaderBook';
 import { isUserReader, useReadingBook } from '../reading/useReadingBook';
 import { DictionarySheet } from './DictionarySheet';
+import type { PressedWord } from './PageLine';
 import { HuntBar } from './HuntBar';
 import { PageCard } from './PageCard';
 import type { ShownPage } from './pagination/pagerSet';
@@ -87,9 +88,9 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   const zoom = strip.zoom;
   const footFade = useAnimatedStyle(() => ({ opacity: 1 - zoom.get() }));
 
-  const dictionary = useDictionary();
   const notes = useNotesForBook(bookId ?? '', { enabled: bookId !== null });
-  const [word, setWord] = useState<{ word: string; start: number } | null>(null);
+  // the word long-pressed on the page, whose Word_Sheet is open (decision I84)
+  const [word, setWord] = useState<PressedWord | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [noteId, setNoteId] = useState<string | null>(null);
 
@@ -103,10 +104,7 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   const next = nextCheckpoint(reading.marks, page);
   const race = reading.race;
   const pace = race === null ? null : race.readers.filter((r) => r.reader.avatar.kind !== 'self').map((r) => percentOf(r.furthestPage, pagesInBook));
-  const entries = dictionary.data ?? [];
-  const words = entries.map((e) => e.word);
   const shownNotes = notes.data?.shown ?? [];
-  const entry = entries.find((e) => e.word === word?.word) ?? null;
 
   const closeAll = () => {
     setSheetOpen(false);
@@ -129,7 +127,6 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
           page={p}
           fit={fit}
           ink={paper.ink}
-          words={words}
           notes={shownNotes}
           openNote={null}
           selected={null}
@@ -184,18 +181,18 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
                     page={shown}
                     fit={fit}
                     ink={paper.ink}
-                    words={words}
                     notes={shownNotes}
                     openNote={noteId}
-                    selected={sheetOpen ? (word?.start ?? null) : null}
+                    selected={sheetOpen ? word : null}
                     hunt={hunt.line === null ? null : { start: hunt.line.start, end: hunt.line.end }}
                     huntFound={hunt.found}
                     hunting={hunt.active}
                     say={say}
                     writerName={writerName}
-                    onWord={(w, start) => {
+                    onTap={tapPage}
+                    onWord={(w) => {
                       setNoteId(null);
-                      setWord({ word: w, start });
+                      setWord(w);
                       setSheetOpen(true);
                     }}
                     onNote={(id) => {
@@ -234,7 +231,8 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
       {bookId !== null ? <MenuChrome bookId={bookId} page={page} pages={pagesInBook} zoom={strip.zoom} open={strip.zoomed} /> : null}
       {bookId !== null ? (
         <DictionarySheet
-          entry={entry}
+          word={word?.lookup ?? null}
+          context={book !== null && word !== null ? sentenceAround(book.text, word.start, word.end) : ''}
           open={sheetOpen && !hunt.active}
           bookId={bookId}
           page={book !== null && word !== null ? pageAt(book.canonicalOffsets, word.start) : 1}

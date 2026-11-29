@@ -381,3 +381,75 @@ export function linePieces(text: string, start: number, end: number, marks: Line
   }
   return out;
 }
+
+const isApostrophe = (ch: string | undefined): boolean => ch === "'" || ch === '’';
+
+/**
+ * The word at `offset` in `text`, for a long press (decision I84): its letters and digits, with an inner
+ * apostrophe ("don't", "o’clock"); a press just after a word takes that word, one on a mark just before
+ * a word the word it opens. `lookup` is the word to
+ * look up: lower case, without a possessive "'s".
+ */
+export function wordAround(text: string, offset: number): (TextSpan & { readonly word: string; readonly lookup: string }) | null {
+  let at = offset;
+  if (!isWordChar(text[at])) {
+    if (isWordChar(text[at - 1])) at -= 1;
+    // an opening mark (“, (, —) takes the word it opens
+    else if (isWordChar(text[at + 1])) at += 1;
+    else return null;
+  }
+  let start = at;
+  while (start > 0 && (isWordChar(text[start - 1]) || (isApostrophe(text[start - 1]) && isWordChar(text[start - 2])))) start--;
+  let end = at + 1;
+  while (end < text.length && (isWordChar(text[end]) || (isApostrophe(text[end]) && isWordChar(text[end + 1])))) end++;
+  const word = text.slice(start, end);
+  const lookup = word
+    .toLowerCase()
+    .replace(/['’]s$/, '')
+    .replace(/’/g, "'");
+  return { start, end, word, lookup };
+}
+
+/**
+ * The character offset at `x` along a line drawn as `pieces`: each piece is `width(text)` wide, a gap
+ * `gapWidth`. Measures prefixes of the piece under `x` to find the character there.
+ */
+export function offsetAtX(
+  text: string,
+  pieces: readonly Pick<LinePiece, 'start' | 'end' | 'kind'>[],
+  x: number,
+  width: (s: string) => number,
+  gapWidth: number,
+): number | null {
+  let left = 0;
+  for (const p of pieces) {
+    const content = text.slice(p.start, p.end);
+    const w = p.kind === 'gap' ? gapWidth : width(content);
+    if (x < left + w) {
+      if (p.kind === 'gap') return null;
+      // the first character whose right edge passes x
+      let lo = 0;
+      let hi = content.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (left + width(content.slice(0, mid + 1)) > x) hi = mid;
+        else lo = mid + 1;
+      }
+      return p.start + lo;
+    }
+    left += w;
+  }
+  return null;
+}
+
+/** The sentence around `[start, end)`, at most `max` characters, for the dictionary card's context. */
+export function sentenceAround(text: string, start: number, end: number, max = 220): string {
+  let s = start;
+  while (s > 0 && !/[.!?\n]/.test(text[s - 1] ?? '')) s--;
+  let e = end;
+  while (e < text.length && !/[.!?\n]/.test(text[e] ?? '')) e++;
+  const sentence = text.slice(s, Math.min(text.length, e + 1)).trim().replace(/\s+/g, ' ');
+  if (sentence.length <= max) return sentence;
+  const from = Math.max(0, start - s - Math.floor(max / 2));
+  return `…${sentence.slice(from, from + max - 2).trim()}…`;
+}

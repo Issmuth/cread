@@ -155,6 +155,32 @@ describe('turning on from the last page (17.5, 17.6, 37.8)', () => {
   });
 });
 
+describe('looking up any word with a long press (38.2, decision I84)', () => {
+  type Line = { props: { accessibilityLabel?: string; accessibilityActions?: readonly { name: string; label?: string }[] } };
+  // a line of the shown page: the pages beside it have no page turns and take no presses
+  const lookUps = (node: Line) =>
+    node.props.accessibilityActions?.some((a) => a.name === 'next') === true &&
+    node.props.accessibilityActions.some((a) => a.name.startsWith('word:'));
+
+  it('opens the Word_Sheet for a word from its screen-reader action, with the sentence it stands in', async () => {
+    await open('/reader?book=crime');
+    await settle(5);
+    const line = screen.container.queryAll(lookUps)[0] as unknown as Line | undefined;
+    if (line === undefined) throw new Error('No line with look-up actions');
+    const action = line.props.accessibilityActions!.find((a) => a.name.startsWith('word:'))!;
+    expect(action.label).toMatch(/^Look up /);
+    await fireEvent(line as never, 'accessibilityAction', { nativeEvent: { actionName: action.name } });
+    await settle(5);
+    const word = action.label!.replace(/^Look up /, '');
+    expect(screen.getByRole('header', { name: word.toLowerCase(), ...ALL })).toBeTruthy();
+    expect(screen.getByText('On this page:', ALL)).toBeTruthy();
+    expect(screen.getByText('Save word for review', ALL)).toBeTruthy();
+    // looked up on demand: a definition, or the line for a word the dictionary lacks
+    expect(screen.queryByText('Looking it up…')).toBeNull();
+  });
+  // the long press itself is tested on PageLine, measured: Jest has no fonts, so the page measures 0 wide
+});
+
 describe('Book_Search_Screen (39)', () => {
   it('lists the places up to the Furthest_Page and only counts the rest', async () => {
     await open('/booksearch?book=crime');

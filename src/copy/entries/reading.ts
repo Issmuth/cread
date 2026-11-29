@@ -31,6 +31,8 @@ export const reading = defineCopy({
   'reader.count.8': { day: 'eight' },
   'reader.count.9': { day: 'nine' },
   'reader.nextPage': { day: 'Next page' }, // 37.3
+  // any word opens the Word_Sheet with a long press; screen readers get one action per word (decision I84)
+  'reader.lookUp': { day: 'Look up {word}' },
   'reader.previousPage': { day: 'Previous page' }, // 37.3
   'reader.ghostLabel': { day: 'Margin note from {name}' }, // index.html:567 aria-label
   'reader.noteHead': { day: '{name} · on this line' }, // index.html:568
@@ -44,8 +46,11 @@ export const reading = defineCopy({
   'dict.label': { day: 'Dictionary' }, // index.html:579 aria-label
   'dict.hear': { day: 'Hear the word' }, // index.html:580
   'dict.close': { day: 'Close dictionary' }, // index.html:580
-  // the context is the word's use in its book, not always on the page open (backend decision I82)
-  'dict.here': { day: 'In the book:' }, // index.html:583 (On this page:)
+  // the context is the sentence around the long-pressed word (backend decision I84)
+  'dict.here': { day: 'On this page:' }, // index.html:583
+  'dict.looking': { day: 'Looking it up…' },
+  'dict.none': { day: 'No definition for this word yet. You can still save it.' },
+  'dict.offline': { day: 'The dictionary cannot be reached right now.' },
   'dict.save': { day: 'Save word for review' }, // index.html:584
   'dict.saved': { day: 'Saved. Back tomorrow as a card' }, // app.js:164, 172
 
