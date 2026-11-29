@@ -10,6 +10,7 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 import { Icon, type IconName } from '@/components/vector';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
+import type { ColourKey } from '@/theme/tokens';
 
 import { ShadowView } from './InsetShadow';
 
@@ -38,6 +39,8 @@ export const RowIcon = memo(function RowIcon({ icon }: { readonly icon: IconName
 export interface ListRowProps {
   readonly leading?: ReactNode;
   readonly title: string;
+  /** The title's colour, for a row on a dark panel (a Well's `wellColor`); the page's ink otherwise. */
+  readonly titleColour?: ColourKey;
   readonly detail?: string;
   /** An icon at the end (`.row>.i`, 18 pt). */
   readonly endIcon?: IconName;
@@ -53,6 +56,7 @@ export interface ListRowProps {
 export const ListRow = memo(function ListRow({
   leading,
   title,
+  titleColour,
   detail,
   endIcon,
   end,
@@ -74,7 +78,9 @@ export const ListRow = memo(function ListRow({
     <>
       <View style={[styles.lead, { width: s.rowicWidth }]}>{leading}</View>
       <View style={styles.text}>
-        <ThemedText textStyle="rowPB">{title}</ThemedText>
+        <ThemedText textStyle="rowPB" colour={titleColour}>
+          {title}
+        </ThemedText>
         {detail !== undefined ? (
           <ThemedText textStyle="rowSmall" colour="rowSmallColor" style={{ marginTop: s.rowSmallMarginTop }}>
             {detail}

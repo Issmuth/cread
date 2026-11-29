@@ -30,6 +30,8 @@ function Option({ book, divider }: { readonly book: CatalogueBook; readonly divi
     <ListRow
       leading={source !== undefined ? <Image source={source} resizeMode="cover" style={[COVER, { borderRadius: s.coverBorderRadius }]} /> : undefined}
       title={book.title}
+      // the Well is a dark panel: the page's ink made the titles near invisible (device review)
+      titleColour="wellColor"
       detail={t('today.pickDetail', { author: book.author, m: book.readMinutes })}
       endIcon="caret-right"
       divider={divider}
