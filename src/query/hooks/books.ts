@@ -147,10 +147,6 @@ export function useNoteKudosMutation() {
 
 // words
 
-export function useDictionary(options?: Opts<DictionaryEntry[]>) {
-  return useRepoQuery(keys.word.dictionary(), (r) => r.word.dictionary(), options);
-}
-
 export function useWordLookup(word: string, options?: Opts<DictionaryEntry>) {
   return useRepoQuery(keys.word.lookup(word), (r) => r.word.lookup(word), options);
 }

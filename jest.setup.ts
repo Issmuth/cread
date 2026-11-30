@@ -10,6 +10,9 @@
  */
 import { DEMO_DATE } from './jest/demoDate';
 
+// The tests run on the Mock_Backend (a development build that asks for it, `src/data/backendConfig.ts`).
+process.env.EXPO_PUBLIC_BACKEND = 'mock';
+
 jest.mock('expo-camera', () => require('./jest/mocks/deviceModules').createCameraModule());
 jest.mock('expo-image-picker', () =>
   require('./jest/mocks/deviceModules').createImagePickerModule()

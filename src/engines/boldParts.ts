@@ -30,10 +30,3 @@ export function boldParts(line: string): TextPart[] {
   }
   return parts;
 }
-
-/** The line as read without its marks (accessibility labels, speech). */
-export function plainText(line: string): string {
-  return boldParts(line)
-    .map((p) => p.text)
-    .join('');
-}

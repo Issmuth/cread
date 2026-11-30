@@ -13,7 +13,7 @@
  * Pure: no React or React Native import.
  */
 import type { Passage } from '../domain/checkpoints';
-import { LEAGUE_LADDER, type LeagueName, type LeagueRow, type Race, type RaceLength, type RaceReader } from '../domain/races';
+import { LEAGUE_LADDER, type LeagueName, type LeagueRow, type Race, type RaceReader } from '../domain/races';
 import type { Instant, ISODate } from '../domain/time';
 
 // standings
@@ -123,13 +123,6 @@ export function trackMarkers(
 }
 
 // lengths
-
-/** Days a race runs for each Length (48.2); `null` for no deadline. */
-export const RACE_LENGTH_DAYS: Readonly<Record<RaceLength, number | null>> = {
-  twoWeeks: 14,
-  fourWeeks: 28,
-  noDeadline: null,
-};
 
 /** "{⌈P / days⌉} pages a day" (48.2). */
 export function pagesPerDay(pages: number, days: number): number {

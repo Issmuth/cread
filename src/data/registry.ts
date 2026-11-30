@@ -1,6 +1,7 @@
 /**
- * The repository registry (74.4): chooses the Repository_Layer implementations once at start-up, the
- * Mock_Backend or the Cread_API through the Client_Adapter (backend Requirement 36.2, `./backendConfig`).
+ * The repository registry (74.4): chooses the Repository_Layer implementations once at start-up: the
+ * Cread_API through the Client_Adapter, or the Mock_Backend in a development build that asks for it
+ * (backend Requirement 36.2, `./backendConfig`).
  * Screens and components reach the repositories only through the Query_Layer, which reads them from
  * here (74.5).
  */
@@ -20,10 +21,23 @@ import { googleIdToken, googleSignOut } from '@/device/googleSignIn';
 import { RepoError } from './repositories/errors';
 
 import { createMockClock, createServerFollowingClock, type ClockMode, type MockClock } from './mock/clock';
-import { createMockBackend, type MockBackend } from './mock/createMockBackend';
+import type { MockBackend, MockBackendOptions } from './mock/createMockBackend';
 import { DEFAULT_LATENCY } from './mock/latency';
 import type { Repositories } from './repositories';
 import { appKeyValueStore } from './sqliteKeyValueStore';
+
+/**
+ * The Mock_Backend, loaded only in a development build that asks for it (`backendConfig`). The require
+ * sits behind `__DEV__`, so a release bundle leaves the Mock_Backend and its Seed_Data out.
+ */
+function createMockBackend(options: MockBackendOptions): Promise<MockBackend> {
+  if (__DEV__) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mock = require('./mock/createMockBackend') as typeof import('./mock/createMockBackend');
+    return mock.createMockBackend(options);
+  }
+  return Promise.reject(new RepoError('unavailable', 'The Mock_Backend is not in release builds'));
+}
 
 let current: Repositories | null = null;
 let starting: Promise<Repositories> | null = null;

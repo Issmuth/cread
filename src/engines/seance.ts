@@ -112,17 +112,6 @@ export function keyframeSteps(frames: readonly Keyframe[], durationMs: number): 
   return frames.slice(1).map(([at, value], i) => ({ value, ms: (at - frames[i][0]) * durationMs }));
 }
 
-/** The value of a linear keyframe animation at share `p` of its duration (0 to 1). */
-export function keyframeAt(frames: readonly Keyframe[], p: number): number {
-  const t = Math.min(1, Math.max(0, p));
-  for (let i = 1; i < frames.length; i++) {
-    const [a, va] = frames[i - 1];
-    const [b, vb] = frames[i];
-    if (t <= b) return b === a ? vb : va + ((t - a) / (b - a)) * (vb - va);
-  }
-  return frames[frames.length - 1][1];
-}
-
 /** `.spooky .stage::before`: one 700 pt fog tile, sliding by exactly one tile every 40 s. */
 export const STAGE_FOG_TILE = 700;
 export const STAGE_FOG_MS = 40_000;

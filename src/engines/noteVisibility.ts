@@ -6,10 +6,7 @@
  */
 import type { BookId } from '../domain/bundledBook';
 import type { ReaderId } from '../domain/exchange';
-import type { Audience, Note } from '../domain/notes';
-
-/** Who can read a note: the "Who can read it" choices of the Note_Screen (51.2). */
-export type NoteAudience = Audience;
+import type { Note } from '../domain/notes';
 
 /** The fields of a note the rule reads. The domain `Note` satisfies this shape. */
 export type VisibleNote = Pick<Note, 'bookId' | 'page' | 'author' | 'audience' | 'lastPage'>;

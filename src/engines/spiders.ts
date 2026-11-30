@@ -118,8 +118,6 @@ export interface SitterSpec {
   readonly home: { readonly x: number; readonly y: number };
 }
 
-export type SpiderSpec = DanglerSpec | CrawlerSpec | SitterSpec;
-
 export interface DanglerBrain {
   readonly behavior: 'dangler';
   readonly spec: DanglerSpec;
