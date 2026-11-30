@@ -19,7 +19,18 @@ CREATE TABLE IF NOT EXISTS query_cache (
 );
 `;
 
-export function createSqliteQueryCacheDb(open: () => SQLiteDatabase = () => openDatabaseSync('cread-cache.db')): QueryCacheDb {
+let shared: SQLiteDatabase | null = null;
+
+/**
+ * The one connection to `cread-cache.db`, shared by the offline copy and the reading outbox
+ * (`sqliteReadingOutbox.ts`): a second connection's sync calls can wait for ever on this one's lock.
+ */
+export function cacheDatabase(): SQLiteDatabase {
+  shared ??= openDatabaseSync('cread-cache.db');
+  return shared;
+}
+
+export function createSqliteQueryCacheDb(open: () => SQLiteDatabase = cacheDatabase): QueryCacheDb {
   let db: SQLiteDatabase | null = null;
   const handle = (): SQLiteDatabase => {
     if (db === null) {

@@ -36,7 +36,9 @@ function Board({ league }: { readonly league: League }) {
   const t = useCopy();
   const s = useTokens().size;
   const dismiss = useDismissWeekResultMutation();
-  const lines = useMemo(() => leagueLines(league.rows, league.size), [league]);
+  // a server from before the global ranking sends no size: its rows are the whole list
+  const size = (league.size as number | undefined) ?? league.rows.length;
+  const lines = useMemo(() => leagueLines(league.rows, size), [league.rows, size]);
   const ends = weekdayAndTime(league.weekEndsAt);
   return (
     <View testID="league-board">
@@ -62,7 +64,7 @@ function Board({ league }: { readonly league: League }) {
       </ThemedText>
       <LeagueList lines={lines} testID="league-table" />
       <ThemedText textStyle="lead2" colour="lead2Color" style={{ marginTop: s.lead2MarginBottom }} testID="league-size">
-        {league.size <= 1 ? t('league.sizeOne') : t('league.size', { n: league.size })}
+        {size <= 1 ? t('league.sizeOne') : t('league.size', { n: size })}
       </ThemedText>
     </View>
   );

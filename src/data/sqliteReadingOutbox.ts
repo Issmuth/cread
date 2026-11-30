@@ -1,10 +1,12 @@
 /**
  * The app's ReadingOutboxDb (`readingOutbox.ts`) on SQLite: the `reading_outbox` table of `cread-cache.db`,
- * beside the offline copy of the screens' data. Sync calls only, as `sqliteQueryCacheDb.ts` explains.
+ * beside the offline copy of the screens' data, on the same connection. Sync calls only, as
+ * `sqliteQueryCacheDb.ts` explains.
  */
-import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
+import type { SQLiteDatabase } from 'expo-sqlite';
 
 import type { OutboxRow, ReadingOutboxDb } from './readingOutbox';
+import { cacheDatabase } from './sqliteQueryCacheDb';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS reading_outbox (
@@ -17,12 +19,12 @@ CREATE TABLE IF NOT EXISTS reading_outbox (
 );
 `;
 
-export function createSqliteReadingOutbox(open: () => SQLiteDatabase = () => openDatabaseSync('cread-cache.db')): ReadingOutboxDb {
+export function createSqliteReadingOutbox(open: () => SQLiteDatabase = cacheDatabase): ReadingOutboxDb {
   let db: SQLiteDatabase | null = null;
   const handle = (): SQLiteDatabase => {
     if (db === null) {
       db = open();
-      db.execSync(`PRAGMA journal_mode = WAL;${SCHEMA}`);
+      db.execSync(SCHEMA);
     }
     return db;
   };
