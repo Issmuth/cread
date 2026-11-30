@@ -134,7 +134,7 @@ function SortedShelf({ books, finishedOn, done, view, sort }: SortedShelfProps) 
         style={{ marginBottom: s.lead2MarginBottom }}
         testID="shelf-note"
       >
-        {t('shelf.note', { n: sorted.length, order: t(SORT_ORDER[sort]) })}
+        {sorted.length === 1 ? t('shelf.noteOne') : t('shelf.note', { n: sorted.length, order: t(SORT_ORDER[sort]) })}
       </ThemedText>
       <ShelfPlanks books={sorted} view={view} sort={sort} done={done} />
     </>

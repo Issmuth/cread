@@ -35,6 +35,7 @@ export const library = defineCopy({
   'shelf.orderTitle': { day: 'by title, A to Z' }, // app.js:362 SORTS
   'shelf.sortLabel': { day: 'Sorted {order}. Change the order' }, // app.js:417
   'shelf.note': { day: '{n} books, {order}.' }, // app.js:411
+  'shelf.noteOne': { day: '1 book.' }, // a shelf of one has no order to name (device review, 30 Nov)
   'shelf.coverLabel': { day: '{title}, {author}' }, // app.js:389 img.alt
   'shelf.featuredLead': { day: 'Picked by the Cread librarians.' }, // where the featured books come from
 
