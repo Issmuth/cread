@@ -59,6 +59,7 @@ const tree = {
 };
 
 const ALL = { includeHiddenElements: true } as const;
+const FOOT = /^Checkpoint (in \d+ pages?|on this page)$/;
 
 async function settle(times = 3) {
   for (let i = 0; i < times; i++) {
@@ -86,8 +87,9 @@ beforeEach(async () => {
 describe('Reader_Screen (37)', () => {
   it('opens the book at its saved page with the next checkpoint and the percentage', async () => {
     await open('/reader?book=crime');
-    // the foot; the menu's own "Checkpoint in 8 pages" is hidden while reading
-    expect(await screen.findByText('Checkpoint in 8 pages')).toBeTruthy();
+    // the foot, counted to the end of the screen page (Jest's zero-width text packs more of the book on it);
+    // the menu's own count is hidden while reading
+    expect(await screen.findByText(FOOT)).toBeTruthy();
     expect(screen.getByText('26%', ALL)).toBeTruthy();
     expect(screen.getByLabelText(/^You are at 26 percent\. One reader is ahead, two are behind\.$/)).toBeTruthy();
   });
@@ -103,7 +105,7 @@ describe('the page strip and the zoomed-out menu (37.2, 39.1)', () => {
 
   it('zooms out to the menu with a tap in the middle and back in with a tap on the pages', async () => {
     await open('/reader?book=crime');
-    await screen.findByText('Checkpoint in 8 pages');
+    await screen.findByText(FOOT);
     expect(screen.queryByText('Contents')).toBeNull();
     await tapAt(width / 2);
     expect(screen.getByText('Contents')).toBeTruthy();
@@ -155,6 +157,33 @@ describe('turning on from the last page (17.5, 17.6, 37.8)', () => {
   });
 });
 
+describe('looking up any word with a long press (38.2, decision I84)', () => {
+  type Line = { props: { accessibilityLabel?: string; accessibilityActions?: readonly { name: string; label?: string }[] } };
+  // a line of the shown page: the pages beside it have no page turns and take no presses
+  const lookUps = (node: Line) =>
+    node.props.accessibilityActions?.some((a) => a.name === 'next') === true &&
+    node.props.accessibilityActions.some((a) => a.name.startsWith('word:'));
+
+  it('opens the Word_Sheet for a word from its screen-reader action, with the sentence it stands in', async () => {
+    await open('/reader?book=crime');
+    await settle(5);
+    const line = screen.container.queryAll(lookUps)[0] as unknown as Line | undefined;
+    if (line === undefined) throw new Error('No line with look-up actions');
+    const action = line.props.accessibilityActions!.find((a) => a.name.startsWith('word:'))!;
+    expect(action.label).toMatch(/^Look up /);
+    await fireEvent(line as never, 'accessibilityAction', { nativeEvent: { actionName: action.name } });
+    await settle(5);
+    const word = action.label!.replace(/^Look up /, '');
+    // its dictionary form, or as printed when the dictionary has no entry for it
+    expect(screen.getByRole('header', { name: new RegExp(`^${word}$`, 'i'), ...ALL })).toBeTruthy();
+    expect(screen.getByText('On this page:', ALL)).toBeTruthy();
+    expect(screen.getByText('Save word for review', ALL)).toBeTruthy();
+    // looked up on demand: a definition, or the line for a word the dictionary lacks
+    expect(screen.queryByText('Looking it up…')).toBeNull();
+  });
+  // the long press itself is tested on PageLine, measured: Jest has no fonts, so the page measures 0 wide
+});
+
 describe('Book_Search_Screen (39)', () => {
   it('lists the places up to the Furthest_Page and only counts the rest', async () => {
     await open('/booksearch?book=crime');
@@ -173,7 +202,9 @@ describe('Contents_Screen (40)', () => {
     expect(screen.getByText('Page 430 · the book is stamped on your card', ALL)).toBeTruthy();
     await fireEvent.press(screen.getByText('The last page', ALL));
     await settle();
-    expect(view.getPathnameWithParams()).toBe('/finished?book=crime');
+    // Crime and Punishment is not finished yet, so the row opens its last page.
+    expect(view.getPathname()).toBe('/reader');
+    expect(view.getPathnameWithParams()).toContain('book=crime');
   });
 
   it('opens on the notes panel with the locked count and the note link', async () => {

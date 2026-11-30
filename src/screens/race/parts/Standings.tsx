@@ -11,6 +11,7 @@ import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/cards';
 import { Icon } from '@/components/vector';
 import { useCopy } from '@/copy';
+import type { Race } from '@/domain';
 import { dayMonthShort, type RaceStanding } from '@/engines/raceViews';
 import { resolveFont } from '@/theme/fonts';
 import { ThemedText } from '@/theme/ThemedText';
@@ -18,9 +19,8 @@ import { useTokens } from '@/theme/ThemeProvider';
 
 import { useRacePicture } from './racePicture';
 
-/** The fixed columns of `.stand li`: the 18 pt rank and the 44 pt checkpoints. */
+/** The fixed rank column of `.stand li`, 18 pt. */
 const RANK_COLUMN = 18;
-const CHECKPOINT_COLUMN = 44;
 /** `.stand b { font-weight: 600 }`. */
 const NAME_WEIGHT = 600;
 
@@ -28,9 +28,11 @@ export interface StandingsProps {
   readonly standings: readonly RaceStanding[];
   /** The Race_End_Screen's final standings show finish dates (49.1). */
   readonly final?: boolean;
+  /** With Even start, the race whose distance the standings count race pages over (UI review). */
+  readonly race?: Race;
 }
 
-export const Standings = memo(function Standings({ standings, final = false }: StandingsProps) {
+export const Standings = memo(function Standings({ standings, final = false, race }: StandingsProps) {
   const t = useCopy();
   const tokens = useTokens();
   const s = tokens.size;
@@ -41,7 +43,15 @@ export const Standings = memo(function Standings({ standings, final = false }: S
       {standings.map(({ rank, entry, you }, i) => {
         const name = you ? t('races.you') : entry.reader.name;
         const finished = final && entry.finishedOn !== undefined ? entry.finishedOn : undefined;
-        const where = finished !== undefined ? dayMonthShort(finished) : t('races.page', { page: entry.racePosition });
+        // with Even start, race pages over the distance ("212 of 430"); else the page (UI review)
+        const even = race !== undefined && race.rules.evenStart && race.distance !== undefined;
+        const pagesRun = Math.max(0, entry.racePosition - (entry.startPage ?? 0));
+        const where =
+          finished !== undefined
+            ? dayMonthShort(finished)
+            : even
+              ? t('races.racePages', { n: pagesRun, d: race.distance ?? 0 })
+              : t('races.page', { page: entry.racePosition });
         const whereSaid =
           finished !== undefined ? t('races.finishedLabel', { date: where }) : t('races.pageLabel', { page: entry.racePosition });
         const held = entry.heldAt !== undefined;
@@ -70,18 +80,21 @@ export const Standings = memo(function Standings({ standings, final = false }: S
             >
               {name}
             </ThemedText>
-            <ThemedText textStyle="standPg" colour="wellColor">
-              {where}
-            </ThemedText>
-            <View style={[styles.checkpoints, { gap: s.standCGap, width: CHECKPOINT_COLUMN }]}>
-              <Icon
-                name={held ? 'lock-simple' : 'flag-checkered'}
-                size={tokens.text.standC.fontSize}
-                colour={held ? 'standHeldColor' : 'standCColor'}
-              />
-              <ThemedText textStyle="standC" colour={held ? 'standHeldColor' : 'standCColor'}>
-                {t('races.checkpoints', { passed: entry.checkpointsPassed, met: entry.checkpointsMet })}
+            {/* the place and the checkpoints in words, stacked so "5 of 7 passed" fits (UI review) */}
+            <View style={styles.figures}>
+              <ThemedText textStyle="standPg" colour="wellColor" numberOfLines={1}>
+                {where}
               </ThemedText>
+              <View style={[styles.checkpoints, { gap: s.standCGap }]}>
+                <Icon
+                  name={held ? 'lock-simple' : 'flag-checkered'}
+                  size={tokens.text.standC.fontSize}
+                  colour={held ? 'standHeldColor' : 'standCColor'}
+                />
+                <ThemedText textStyle="standC" colour={held ? 'standHeldColor' : 'standCColor'} numberOfLines={1}>
+                  {t('races.checkpoints', { passed: entry.checkpointsPassed, met: entry.checkpointsMet })}
+                </ThemedText>
+              </View>
             </View>
           </View>
         );
@@ -97,4 +110,5 @@ const styles = StyleSheet.create({
   name: { flex: 1, minWidth: 0 },
   // .stand .c { display: flex; align-items: center; justify-content: flex-end }
   checkpoints: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' },
+  figures: { alignItems: 'flex-end', flexShrink: 0 },
 });

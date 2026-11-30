@@ -56,9 +56,12 @@ function view(g: MockGraph, record: NoteRecord): NoteView {
     kudos: { ...record.kudos },
   };
 }
-/** The notes on a book the User may read, and the count and first chapter of those waiting (51.6, 50.4). */
-export function notesForReader(g: MockGraph, bookId: BookId): NotesForReader {
-  const notes = g.notes.filter((n) => n.bookId === bookId && !g.blocked.includes(n.author));
+/**
+ * The notes on a book the User may read, and the count and first chapter of those waiting (51.6, 50.4);
+ * `by`, when given, keeps only those readers' notes (a club's members).
+ */
+export function notesForReader(g: MockGraph, bookId: BookId, by?: readonly string[]): NotesForReader {
+  const notes = g.notes.filter((n) => n.bookId === bookId && !g.blocked.includes(n.author) && (by === undefined || by.includes(n.author)));
   const { shown, waiting } = partitionNotes(notes, userNoteReader(g));
   const first = waiting.reduce<NoteRecord | undefined>((low, n) => (!low || n.page < low.page ? n : low), undefined);
   return {

@@ -50,6 +50,7 @@ export const keys = {
   auth: {
     all: ['auth'],
     deletionSummary: () => ['auth', 'deletionSummary'],
+    email: () => ['auth', 'email'],
   },
   profile: {
     all: ['profile'],
@@ -80,6 +81,7 @@ export const keys = {
     friendsInBook: (bookId: BookId) => ['reading', 'friendsInBook', bookId],
     chapterDone: (bookId: BookId, chapter: number) => ['reading', 'chapterDone', bookId, chapter],
     finished: (bookId: BookId) => ['reading', 'finished', bookId],
+    dailyPart: (bookId: BookId) => ['reading', 'dailyPart', bookId],
   },
   streak: {
     all: ['streak'],
@@ -125,6 +127,7 @@ export const keys = {
   },
   club: {
     all: ['club'],
+    mates: () => ['club', 'mates'],
     mine: () => ['club', 'mine'],
     detail: (id: ClubId) => ['club', 'detail', id],
     open: () => ['club', 'open'],

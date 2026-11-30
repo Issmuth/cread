@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 
-import { appClock } from '@/data/registry';
+import { appClock, onAppClockMoved } from '@/data/registry';
 import type { Instant } from '@/domain';
 
 export interface ScreenClock {
@@ -22,11 +22,27 @@ export function useClock(): ScreenClock {
 /** One minute: every time the screens print moves by whole minutes at the finest. */
 export const NOW_REFRESH_MS = 60_000;
 
+/** Every mounted `useNow`, so a jump of the Mock_Clock reaches them at once. */
+const readers = new Set<() => void>();
+
+/** The Mock_Clock has jumped (the Screen_Gallery's Next day): every `useNow` reads it again now. */
+export function clockMoved(): void {
+  for (const read of readers) read();
+}
+
+// the app clock jumps when it first meets the server's (Staging's pinned Demo_Date)
+onAppClockMoved(clockMoved);
+
 export function useNow(everyMs: number = NOW_REFRESH_MS): Instant {
   const [now, setNow] = useState(clockNow);
   useEffect(() => {
-    const timer = setInterval(() => setNow(clockNow()), everyMs);
-    return () => clearInterval(timer);
+    const read = () => setNow(clockNow());
+    const timer = setInterval(read, everyMs);
+    readers.add(read);
+    return () => {
+      clearInterval(timer);
+      readers.delete(read);
+    };
   }, [everyMs]);
   return now;
 }

@@ -458,20 +458,3 @@ export function stepWax(wax: WaxSimState, dt: number): void {
     } else startRun(wax);
   }
 }
-
-/**
- * One frame of `dt` s for a candle. Motion off: nothing steps, and only the first such frame
- * reports a change. Motion on: sub-steps (69.7). Returns false when nothing changed.
- */
-export function advanceWax(wax: WaxSimState, dt: number, calm: boolean): boolean {
-  'worklet';
-  if (calm) {
-    if (wax.rested) return false;
-    wax.rested = true;
-    return true;
-  }
-  wax.rested = false;
-  const { n, h } = subSteps(dt);
-  for (let k = 0; k < n; k++) stepWax(wax, h);
-  return true;
-}

@@ -8,9 +8,13 @@ import { addDays, toISODate } from './calendarDay';
 
 /** XP price of one Freeze (28.7). */
 export const FREEZE_COST_XP = 200;
+/** The most Freezes the store holds, earned or bought (UI review). */
+export const MAX_FREEZES = 2;
+/** Every this many nights of streak earns a Freeze (UI review). */
+export const FREEZE_EARNED_EVERY = 7;
 
 export type FreezeRefusal = 'no_open_missed_day' | 'no_freeze_in_store';
-export type BuyRefusal = 'not_enough_xp';
+export type BuyRefusal = 'not_enough_xp' | 'store_full';
 
 export type StreakResult<R> = { ok: true; state: StreakState } | { ok: false; reason: R };
 
@@ -73,7 +77,9 @@ export function trackLongest(state: StreakState, now: Instant): StreakState {
 }
 
 /**
- * Marks today a Lit_Day once today's pages read reach the daily goal (28.1).
+ * Marks today a Lit_Day once today's pages read reach the daily goal (28.1). `now` may be a past
+ * moment, for pages read offline and synced later: that day is lit, and a Freeze that covered it
+ * goes back to the store.
  * A Lit_Day is never taken back, so a goal raised later the same day changes nothing.
  */
 export function recordPagesRead(
@@ -84,7 +90,27 @@ export function recordPagesRead(
 ): StreakState {
   const today = toISODate(now);
   if (pagesToday < dailyGoal || state.lit.includes(today)) return state;
-  return trackLongest({ ...state, lit: withDay(state.lit, today) }, now);
+  // a day read offline and synced later may have been covered by a Freeze meanwhile: it comes back
+  const wasFrozen = state.frozen.includes(today);
+  const unfrozen = wasFrozen
+    ? { ...state, frozen: state.frozen.filter((d) => d !== today), freezes: Math.min(MAX_FREEZES, state.freezes + 1) }
+    : state;
+  const lit = trackLongest({ ...unfrozen, lit: withDay(state.lit, today) }, now);
+  // every 7th night of a streak earns a Freeze, while the store has room (UI review)
+  const run = currentStreak(lit.lit, lit.frozen, today);
+  const earned = run > 0 && run % FREEZE_EARNED_EVERY === 0 && lit.freezes < MAX_FREEZES;
+  return earned ? { ...lit, freezes: lit.freezes + 1 } : lit;
+}
+
+/**
+ * A missed day with a Freeze in store is covered by itself (UI review): the Missed_Day screen only
+ * appears when none was left. Returns the state unchanged when there is nothing to cover.
+ */
+export function autoFreeze(state: StreakState, now: Instant): StreakState {
+  const day = openMissedDay(state.lit, state.frozen, now);
+  if (day === null || state.freezes < 1) return state;
+  const spent = spendFreeze(state, now);
+  return spent.ok ? { ...spent.state, autoFrozen: day } : state;
 }
 
 /**
@@ -104,8 +130,8 @@ export function spendFreeze(state: StreakState, now: Instant): StreakResult<Free
 }
 
 /** Whether "Buy for 200 XP" is enabled (28.8). */
-export function canBuyFreeze(xpBalance: number): boolean {
-  return xpBalance >= FREEZE_COST_XP;
+export function canBuyFreeze(xpBalance: number, freezes = 0): boolean {
+  return xpBalance >= FREEZE_COST_XP && freezes < MAX_FREEZES;
 }
 
 /**
@@ -113,7 +139,8 @@ export function canBuyFreeze(xpBalance: number): boolean {
  * league XP is not part of this state and is left alone. Refused below 200 XP.
  */
 export function buyFreeze(state: StreakState): StreakResult<BuyRefusal> {
-  if (!canBuyFreeze(state.xpBalance)) return { ok: false, reason: 'not_enough_xp' };
+  if (state.freezes >= MAX_FREEZES) return { ok: false, reason: 'store_full' };
+  if (!canBuyFreeze(state.xpBalance, state.freezes)) return { ok: false, reason: 'not_enough_xp' };
   return {
     ok: true,
     state: { ...state, xpBalance: state.xpBalance - FREEZE_COST_XP, freezes: state.freezes + 1 },
@@ -138,6 +165,7 @@ export function computeStreak(state: StreakState, now: Instant): StreakInfo {
     runBeforeOpen: open === null ? 0 : runEndingOn(litSet, frozenSet, addDays(open, -1)),
     lit: state.lit,
     frozen: state.frozen,
+    frozenAutomatically: state.autoFrozen !== undefined && state.autoFrozen === addDays(today, -1),
   };
 }
 

@@ -1,4 +1,4 @@
-import type { Club, ClubDetail, ClubId, NewClub, ReadAlong, ReadAlongId } from '@/domain';
+import type { Club, ClubDetail, ClubId, ISODate, NewClub, ReadAlong, ReadAlongId, ReaderSummary } from '@/domain';
 
 /** Clubs and read-alongs (Requirements 27.6, 50, 52 to 54). */
 export interface ClubRepo {
@@ -21,8 +21,15 @@ export interface ClubRepo {
   setNotifyNewNotes(id: ClubId, on: boolean): Promise<void>;
   /** Rejects `not_found` for an unknown read-along. */
   getReadAlong(id: ReadAlongId): Promise<ReadAlong>;
-  /** The read-along with the earliest start on or after today, or null when there is none (27.6). */
+  /**
+   * The read-along Today shows: one the User joined that is still running, else the one with the
+   * earliest start on or after today, or null when there is none (27.6, UI review).
+   */
   nextReadAlong(): Promise<ReadAlong | null>;
-  /** "Join the read-along" (54.2). */
+  /** "Join the read-along" (54.2); it also joins the host club (UI review). */
   joinReadAlong(id: ReadAlongId): Promise<ReadAlong>;
+  /** Members of the User's clubs who are not their friends, for race invites (UI review). */
+  mates(): Promise<ReaderSummary[]>;
+  /** Marks the entry of that date read, at the end of the entry in the reader (UI review). */
+  markEntryRead(id: ReadAlongId, date: ISODate): Promise<ReadAlong>;
 }

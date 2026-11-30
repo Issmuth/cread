@@ -8,6 +8,7 @@
  * - Daily goal, Reminder and Reader card open their screens in Edit_Mode (63.5).
  * - "Log out" clears the session and opens the Welcome_Screen; the theme and reading aids stay (63.6).
  */
+import Constants from 'expo-constants';
 import { memo, useState } from 'react';
 import { View } from 'react-native';
 
@@ -17,7 +18,7 @@ import { errorCopy, useCopy, type CopyKey } from '@/copy';
 import type { NotificationSettings, PrivacySettings } from '@/domain';
 import { speechAvailable } from '@/device/speech';
 import { useOpen, useOpenWithClearedHistory } from '@/navigation';
-import { useAccountSettings, useSavedPlaces, useSetNotificationMutation, useSetPrivacyMutation } from '@/query';
+import { appSignOut, useAccountSettings, useSavedPlaces, useSetNotificationMutation, useSetPrivacyMutation } from '@/query';
 import { useAccessStore, type AccessState } from '@/state/access';
 import { useOnboardingStore } from '@/state/onboarding';
 import { useSessionStore } from '@/state/session';
@@ -38,9 +39,10 @@ interface Toggle<K> {
 }
 
 const PRIVACY = [
-  { key: 'showPageToFriends', label: 'settings.showPage' },
-  { key: 'friendsSetCheckpoints', label: 'settings.friendsCheckpoints' },
-  { key: 'appearInLeague', label: 'settings.league' },
+  // each says what turning it off does (UI review)
+  { key: 'showPageToFriends', label: 'settings.showPage', detail: 'settings.showPageDetail' },
+  { key: 'friendsSetCheckpoints', label: 'settings.friendsCheckpoints', detail: 'settings.friendsCheckpointsDetail' },
+  { key: 'appearInLeague', label: 'settings.league', detail: 'settings.leagueDetail' },
   { key: 'showPaperShelf', label: 'settings.paperShelf', detail: 'settings.paperShelfDetail' },
 ] as const satisfies readonly Toggle<keyof PrivacySettings>[];
 
@@ -70,6 +72,8 @@ export function SettingsScreen() {
   const block = { marginTop: s.blockMarginTop };
 
   const logOut = () => {
+    // the server forgets the session and the phone's push token (backend Requirement 6.5)
+    void appSignOut();
     useSessionStore.getState().reset();
     openCleared('welcome');
   };
@@ -161,6 +165,14 @@ export function SettingsScreen() {
           />
           <SettingRow divider label={t('settings.logOut')} icon="caret-right" onPress={logOut} testID="settings-logout" />
         </Press>
+      </View>
+      {/* what Cread ships and under which licences (launch task 3.5) */}
+      <View style={block} testID="settings-about">
+        <BlockHead title={t('settings.about')} />
+        <Press>
+          <SettingRow label={t('settings.version')} value={Constants.expoConfig?.version ?? ''} testID="settings-version" />
+        </Press>
+        <FieldHint text={t('settings.credits')} testID="settings-credits" />
       </View>
     </CreadScreen>
   );

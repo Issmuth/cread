@@ -14,18 +14,39 @@ import type {
     FriendRequestId,
     FriendStatus,
     ReaderId,
+    ReaderStamp,
     ReaderSuggestion,
     ReaderSummary,
 } from '@/domain';
-import { daysBetween } from '@/engines/calendarDay';
-import { currentStreak } from '@/engines/streak';
+import { daysBetween, toISODate } from '@/engines/calendarDay';
+import { currentStreak, friendStreak } from '@/engines/streak';
 import type { FriendRepo } from '../../repositories';
 import { settleChats } from '../chatSim';
 import { fail, found, mutate, type MockContext } from '../context';
-import { friendIds, isFriend, readerSummary } from '../derive';
+import { friendIds, isFriend, rankedLeague, readerSummary } from '../derive';
 import type { FriendRequestRecord, MockGraph } from '../graph';
 import { callOffIn } from './swap';
 const INVITE_CODE_LENGTH = 8;
+/**
+ * A profile's stamps with the streak ones read from the days on the Mock_Clock, so a card agrees
+ * with the Streak_Screen after a missed day; a streak stamp at 0 days is dropped. The league stamp is
+ * the reader's place in this week's ranking.
+ */
+function liveStamps(g: MockGraph, id: ReaderId, stamps: readonly ReaderStamp[], now: number): ReaderStamp[] {
+  const days = g.readerDays[id] ?? { lit: [], frozen: [] };
+  return stamps.flatMap((stamp): ReaderStamp[] => {
+    if (stamp.kind === 'league') {
+      // their place in this week's ranking, read live
+      const rank = rankedLeague(g).findIndex((r) => r.readerId === id) + 1;
+      return rank > 0 ? [{ kind: 'league', rank }] : [];
+    }
+    const n =
+      stamp.kind === 'streak'
+        ? currentStreak(days.lit, days.frozen, toISODate(now))
+        : friendStreak(g.streak, days, now);
+    return n > 0 ? [{ ...stamp, days: n }] : [];
+  });
+}
 /** A new friend's row status: their streak, or the days since they last read. */
 function statusOf(g: MockGraph, id: ReaderId, today: string): FriendStatus {
   const days = g.readerDays[id];
@@ -54,11 +75,20 @@ export function createFriendRepo(ctx: MockContext): FriendRepo {
       const friends = new Set(friendIds(g));
       return g.friendRows
         .filter((r) => friends.has(r.readerId))
-        .map((r) => ({
-          reader: readerSummary(g, r.readerId),
-          status: r.status,
-          ...(r.readingBookId ? { readingBookId: r.readingBookId } : {}),
-        }));
+        .map((r) => {
+          // the latest book first, then how many others they have open (UI review)
+          const open = (g.readerReading[r.readerId] ?? [])
+            .filter((s) => s.furthestPage > 0 && s.finishedOn === undefined)
+            .sort((a, b) => (b.lastTurnAt ?? 0) - (a.lastTurnAt ?? 0));
+          const latest = open[0]?.bookId ?? r.readingBookId;
+          const others = Math.max(0, open.length - 1);
+          return {
+            reader: readerSummary(g, r.readerId),
+            status: r.status,
+            ...(latest ? { readingBookId: latest } : {}),
+            ...(others > 0 ? { otherBooks: others } : {}),
+          };
+        });
     },
     async requests(): Promise<FriendRequest[]> {
       const g = ctx.store.get();
@@ -99,7 +129,7 @@ export function createFriendRepo(ctx: MockContext): FriendRepo {
         reader: readerSummary(g, readerId),
         readerNo: found(reader.readerNo, `The reader number of "${readerId}"`),
         memberSince: found(reader.memberSince, `The membership date of "${readerId}"`),
-        stamps: record.stamps,
+        stamps: liveStamps(g, readerId, record.stamps, ctx.clock.now()),
         racesWon: record.racesWon,
         booksInCommon: record.booksInCommon,
         readingNow: record.readingNow,

@@ -16,6 +16,7 @@ import { IconButton } from '@/components/controls';
 import { frameMetrics } from '@/components/frame/frameLayout';
 import { useCopy } from '@/copy';
 import type { BookId } from '@/domain';
+import { trackMarkers } from '@/engines/raceViews';
 import { nextCheckpoint, percentOf } from '@/engines/readerLayout';
 import { useOpen } from '@/navigation';
 import { useNotesForBook, useSavedWords } from '@/query';
@@ -124,7 +125,7 @@ export const MenuChrome = memo(function MenuChrome({ bookId, page, pages, zoom, 
         {race !== null ? (
           <Track
             fillPct={percent}
-            checkpoints={race.markers.map((m) => percentOf(m.page, pages))}
+            checkpoints={trackMarkers(race, { pages }).map((page) => percentOf(page, pages))}
             pins={pins}
             // no `.rm .track` top margin: it spaced the track from the page above it in the column,
             // and here the foot is anchored to the bottom under the zoomed-out pages

@@ -17,6 +17,14 @@ export type ProviderEntry = 'signUp' | 'logIn';
 export interface AccountUpdate {
   email: string;
   newPassword?: string;
+  /** The password the account has now: no change is saved without it (UI review). */
+  currentPassword: string;
+}
+
+/** The account's email and whether its confirmation link has been used (UI review). */
+export interface AccountEmail {
+  email: string;
+  confirmed: boolean;
 }
 
 /** The six face colours of the Face picker, in picker order (22.6). Their colours are theme tokens. */

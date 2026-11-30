@@ -1,12 +1,12 @@
 /**
- * Seed_Data: the Cloth League week.
+ * Seed_Data: this week's global ranking (UI review: one league of every reader, no tiers).
  *
  * Source: design/index.html lines 966-982 (#league) and 886-888 (#race league block): Thornfield
  * 904, Ishmael_at_sea 861, PixelPioneer 790, Quillon 412, the User 388, Irisftw 371, Marlow_reads
  * 340, Clerval 322, Bartleby 96 and Havisham 71 XP at ranks 1, 2, 3, 6, 7, 8, 10, 11, 25 and 26;
  * "The week ends Monday at 09:00".
  *
- * The league holds 30 readers (49.5) but the Prototype shows only these ten. The other twenty
+ * The sample ranks 30 readers but the Prototype shows only these ten. The other twenty
  * ranks (4, 5, 9, 12 to 24, 27 to 30) are placeholder readers whose XP is spaced evenly between
  * the ranks the Prototype shows, so every printed rank and XP is kept. Their names are
  * placeholders and should be replaced if the design adds them.
@@ -60,5 +60,5 @@ export function seedLeague(time: SeedTime): LeagueRecord {
     const shown = SHOWN.find(([r]) => r === rank);
     return shown ? { readerId: shown[1], xp: shown[2] } : { readerId: fillerId(rank), xp: fillerXp(rank) };
   });
-  return { name: 'cloth', weekEndsAt: time.at(time.next(1), '09:00'), rows };
+  return { weekEndsAt: time.at(time.next(1), '09:00'), rows };
 }

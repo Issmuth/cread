@@ -7,6 +7,7 @@ import { initRepositories } from '@/data/registry';
 import { LaunchEffects } from '@/navigation/LaunchEffects';
 import { holdSplash, useSplashCap } from '@/navigation/splash';
 import { appQueryClient } from '@/query/client';
+import { startAppOfflineCache } from '@/query/startOffline';
 import { useStoresHydrated } from '@/state/hydration';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { startFontLoading, useFontsReady } from '@/theme/useFontsReady';
@@ -17,6 +18,9 @@ holdSplash();
 void startFontLoading();
 // The registry chooses the repositories once at start-up (74.4); every Query_Layer call awaits it.
 void initRepositories();
+// What the screens last showed comes back from the phone's SQLite copy before the first screen mounts,
+// so the app shows its data without a connection (UI review).
+startAppOfflineCache();
 
 // Route tree (Requirement 16): `(onboarding)/` holds screens 01 to 09 and `(full)/` the other
 // screens without the Tab_Bar, both directly in this root stack; `(tabs)/` holds the four tab

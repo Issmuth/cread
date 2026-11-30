@@ -14,6 +14,7 @@ import { backgroundStyle, BlockHead, Button, IconButton, ListRow } from '@/compo
 import { CreadScreen } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import { AddSlot, BrassPlate, Ledge, Niche, Spine } from '@/components/shelf';
 import { useCopy } from '@/copy';
 import type { PaperBook, PaperShelfOwner, SwapRequestView, SwapView } from '@/domain';
@@ -48,7 +49,7 @@ export function ExchangeScreen() {
   const [ownId, setOwnId] = useState<string | null>(null);
   const own = shelf.data?.find((b) => b.id === ownId) ?? null;
   return (
-    <CreadScreen testID="screen-exchange" layout="tabs" spooky="exchange" bar={<RouteTabBar current="library" />}>
+    <CreadScreen refreshable testID="screen-exchange" layout="tabs" spooky="exchange" bar={<RouteTabBar current="library" />}>
       <Nav2
         screen="exchange"
         title={t('exchange.title')}
@@ -269,13 +270,20 @@ function Browse() {
     <View style={{ marginTop: s.blockMarginTop }} testID="exchange-browse">
       <BlockHead title={t('exchange.browse')} action={{ label: t('exchange.findReaders'), onPress: () => open('find') }} />
       <QuerySection query={owners} placeholderHeight={ROWS_PLACEHOLDER}>
-        {(list) => (
-          <Press rows>
-            {list.map((o, i) => (
-              <OwnerRow key={o.reader.id} owner={o} mine={mine} divider={i > 0} />
-            ))}
-          </Press>
-        )}
+        {(list) =>
+          list.length === 0 ? (
+            // shelves come from friends and club members; the head finds readers, this finds clubs
+            <EmptyNote icon="books" title={t('empty.browseTitle')} text={t('empty.browse')} testID="exchange-browse-empty">
+              <Button variant="ghost" icon="magnifying-glass" label={t('club.find')} onPress={() => open('find')} testID="exchange-browse-clubs" />
+            </EmptyNote>
+          ) : (
+            <Press rows>
+              {list.map((o, i) => (
+                <OwnerRow key={o.reader.id} owner={o} mine={mine} divider={i > 0} />
+              ))}
+            </Press>
+          )
+        }
       </QuerySection>
       <XRule icon="lock-simple" text={t('exchange.privacy')} />
     </View>

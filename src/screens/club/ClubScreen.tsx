@@ -9,17 +9,18 @@
  * - "Leave a note at page {p}" opens the Note_Screen on the User's page in the club's book.
  */
 import { useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
-import { Button } from '@/components/controls';
+import { Button, PickChip } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import { useCopy } from '@/copy';
-import type { Club, ClubDetail, ClubId } from '@/domain';
+import type { Club, ClubDetail, ClubId, ReadAlongId } from '@/domain';
 import { useOpen } from '@/navigation';
-import { useBook, useClub, useMyClubs, useReadingState } from '@/query';
+import { useBook, useClub, useMyClubs, useReadAlong, useReadingState } from '@/query';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -27,19 +28,22 @@ import { LockedPanel } from '../reading/Press';
 import { ClubHead } from './ClubHead';
 import { ClubNotes } from './ClubNotes';
 import { ClubSheet } from './ClubSheet';
+import { ReadAlongEvent } from '../today/ReadAlongWell';
 import { ScheduleWell } from './ScheduleWell';
 
 /** About the head and the schedule well. */
 const PLACEHOLDER_HEIGHT = 320;
 /** `quiet.style.marginTop='18px'` (app.js:818). */
 const QUIET_MARGIN_TOP = 18;
+/** The gap between club chips (`.pick` gap). */
+const CHIP_GAP = 8;
 
 export function ClubScreen() {
   const clubs = useMyClubs();
   // a new `club` param (from the inbox or a new club) starts the choice again
   const param = useLocalSearchParams<{ club?: string }>().club;
   return (
-    <CreadScreen testID="screen-club" layout="tabs" spooky="club" bar={<RouteTabBar current="club" />}>
+    <CreadScreen refreshable testID="screen-club" layout="tabs" spooky="club" bar={<RouteTabBar current="club" />}>
       <QuerySection query={clubs} placeholderHeight={PLACEHOLDER_HEIGHT}>
         {(list) => (list.length === 0 ? <NoClub /> : <Clubs key={param ?? ''} clubs={list} param={param} />)}
       </QuerySection>
@@ -55,6 +59,8 @@ function Clubs({ clubs, param }: { readonly clubs: readonly Club[]; readonly par
   const detail = useClub(id);
   return (
     <>
+      {/* two or more clubs: the clubs as chips over the shown one (UI review); the caret sheet stays */}
+      {clubs.length > 1 ? <ClubChips clubs={clubs} shown={id} onPick={setShown} /> : null}
       <QuerySection query={detail} placeholderHeight={PLACEHOLDER_HEIGHT}>
         {(d) => <ShownClub detail={d} onPick={() => setSheet(true)} />}
       </QuerySection>
@@ -69,6 +75,43 @@ function Clubs({ clubs, param }: { readonly clubs: readonly Club[]; readonly par
         }}
       />
     </>
+  );
+}
+
+/**
+ * The User's clubs as chips (UI review). The row runs to the screen's edges and scrolls sideways, and
+ * keeps the shown club's chip in view (device check: the third chip was cut off at the gutter).
+ */
+function ClubChips({ clubs, shown, onPick }: { readonly clubs: readonly Club[]; readonly shown: ClubId; readonly onPick: (id: ClubId) => void }) {
+  const gutter = useTokens().size.screenPaddingHorizontal;
+  const scroll = useRef<ScrollViewInstance>(null);
+  const xs = useRef(new Map<ClubId, number>());
+  const [laidOut, setLaidOut] = useState(0);
+  useEffect(() => {
+    const x = xs.current.get(shown);
+    if (x !== undefined) scroll.current?.scrollTo({ x: Math.max(0, x - gutter), animated: true });
+  }, [shown, gutter, laidOut]);
+  return (
+    <ScrollView
+      ref={scroll}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={{ marginHorizontal: -gutter, flexGrow: 0 }}
+      contentContainerStyle={[styles.chips, { gap: CHIP_GAP, paddingHorizontal: gutter }]}
+      testID="club-chips"
+    >
+      {clubs.map((c) => (
+        <View
+          key={c.id}
+          onLayout={(e) => {
+            xs.current.set(c.id, e.nativeEvent.layout.x);
+            if (c.id === shown) setLaidOut((n) => n + 1);
+          }}
+        >
+          <PickChip label={c.name} selected={c.id === shown} onPress={() => onPick(c.id)} testID={`club-chip-${c.id}`} />
+        </View>
+      ))}
+    </ScrollView>
   );
 }
 
@@ -95,7 +138,12 @@ function ShownClub({ detail, onPick }: { readonly detail: ClubDetail; readonly o
         onPick={onPick}
         onMembers={() => open('members', { club: club.id })}
       />
-      <ScheduleWell detail={tracked ? detail : { ...detail, members: [] }} book={book} />
+      {/* a club that hosts a read-along keeps its schedule there; the week well would say it twice (device check) */}
+      {club.readAlongId !== undefined ? (
+        <ClubReadAlong id={club.readAlongId} />
+      ) : (
+        <ScheduleWell detail={tracked ? detail : { ...detail, members: [] }} book={book} />
+      )}
       {tracked ? (
         <ClubNotes
           notes={notes}
@@ -115,6 +163,16 @@ function ShownClub({ detail, onPick }: { readonly detail: ClubDetail; readonly o
   );
 }
 
+/** The read-along the club hosts, as on Today (UI review). */
+function ClubReadAlong({ id }: { readonly id: ReadAlongId }) {
+  const readAlong = useReadAlong(id).data;
+  return readAlong === undefined ? null : (
+    <View testID="club-readalong">
+      <ReadAlongEvent readAlong={readAlong} />
+    </View>
+  );
+}
+
 /** "You are not in a club yet" with "Find clubs to join" and "Start a club" (50.8). */
 function NoClub() {
   const t = useCopy();
@@ -123,10 +181,18 @@ function NoClub() {
   return (
     <View testID="club-none">
       <ThemedText textStyle="title" accessibilityRole="header" style={{ marginTop: s.titleMarginTop, marginBottom: s.titleMarginBottom }}>
-        {t('club.none')}
+        {t('club.title')}
       </ThemedText>
-      <Button variant="coal" icon="magnifying-glass" label={t('club.find')} onPress={() => open('find')} testID="club-none-find" />
-      <Button variant="ghost" icon="plus" label={t('club.start')} onPress={() => open('newclub')} style={{ marginTop: s.twin2MarginTop }} testID="club-none-start" />
+      {/* the empty club in the slip every empty state shares, with both ways in (UI review) */}
+      <EmptyNote icon="users-three" title={t('club.none')} text={t('club.noneLine')}>
+        <Button variant="coal" icon="magnifying-glass" label={t('club.find')} onPress={() => open('find')} testID="club-none-find" />
+        <Button variant="ghost" icon="plus" label={t('club.start')} onPress={() => open('newclub')} testID="club-none-start" />
+      </EmptyNote>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  // the chips sit under the status bar, above the club's head, and scroll sideways when they overflow
+  chips: { flexDirection: 'row', paddingTop: 12 },
+});

@@ -17,8 +17,7 @@ import { Avatar } from '@/components/cards';
 import { IconButton, hitSlopFor, usePressFeedback } from '@/components/controls';
 import { AnimatedShadowView } from '@/components/controls/InsetShadow';
 import { Icon } from '@/components/vector';
-import { useCopy, type CopyKey } from '@/copy';
-import type { LeagueName } from '@/domain';
+import { useCopy } from '@/copy';
 import { ordinal } from '@/engines/format';
 import { useOpen } from '@/navigation';
 import { useInboxUnreadCount, useLeagueStanding, useStreak } from '@/query';
@@ -27,12 +26,6 @@ import { useTokens } from '@/theme/ThemeProvider';
 
 import { useAvatarPicture } from './parts/readerPicture';
 
-const LEAGUE_NAMES = {
-  paper: 'today.league.paper',
-  cloth: 'today.league.cloth',
-  leather: 'today.league.leather',
-  gilt: 'today.league.gilt',
-} as const satisfies Readonly<Record<LeagueName, CopyKey>>;
 
 function StreakChip({ days }: { readonly days: number }) {
   const t = useCopy();
@@ -90,7 +83,7 @@ export const TodayTopBar = memo(function TodayTopBar() {
   const place =
     standing === undefined
       ? null
-      : { league: t(LEAGUE_NAMES[standing.league]), rank: ordinal(standing.rank), size: standing.size };
+      : { rank: ordinal(standing.rank), size: standing.size };
 
   return (
     <View style={[styles.bar, { marginBottom: s.topbarMarginBottom }]} testID="today-topbar">
@@ -99,13 +92,14 @@ export const TodayTopBar = memo(function TodayTopBar() {
         accessibilityRole="link"
         accessibilityLabel={place === null ? undefined : t('today.profileLabel', place)}
         hitSlop={hitSlopFor({ height: s.avWidth })}
-        onPress={() => open('profile')}
+        // the week's global ranking, under Compete (UI review)
+        onPress={() => open('league')}
         style={[styles.me, { gap: s.meGap }]}
       >
         <Avatar picture={picture({ kind: 'self' })} />
         {place !== null ? (
           <View>
-            <ThemedText textStyle="meB">{t('today.leagueTitle', { league: place.league })}</ThemedText>
+            <ThemedText textStyle="meB">{t('today.leagueTitle')}</ThemedText>
             <ThemedText textStyle="meSmall" colour="meSmallColor" style={{ marginTop: s.meSmallMarginTop }}>
               {t('today.leagueRank', { rank: place.rank, size: place.size })}
             </ThemedText>

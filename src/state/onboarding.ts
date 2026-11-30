@@ -4,6 +4,7 @@
  * `null` means "not answered yet"; screens show their stated preselection for it.
  */
 import { appKeyValueStore } from '@/data/sqliteKeyValueStore';
+import type { DailyGoal, ReadingComfort } from '@/domain/preferences';
 import type { ThemeName } from '@/theme/types';
 
 import type { StoreSchema } from './envelope';
@@ -18,10 +19,9 @@ export const FACE_COLOURS: readonly FaceColour[] = ['coal', 'oxblood', 'moss', '
 /** A face colour, or the Photo_Face with its Kept_Photo file. */
 export type Face = { kind: 'colour'; colour: FaceColour } | { kind: 'photo'; path: string };
 
-export type DailyGoal = 5 | 10 | 20 | 40;
+export type { DailyGoal, ReadingComfort } from '@/domain/preferences';
 export const DAILY_GOALS: readonly DailyGoal[] = [5, 10, 20, 40];
 
-export type ReadingComfort = 'classic' | 'open' | 'guided';
 export const READING_COMFORTS: readonly ReadingComfort[] = ['classic', 'open', 'guided'];
 
 /** On at a 24-hour "HH:MM" time, or off. */

@@ -2,6 +2,10 @@
  * The Streak_Screen's four rows (index.html:349-354, Requirements 28.7, 28.8, 28.10): Freezes with
  * "Buy for 200 XP", the Friend_Streak with PixelPioneer, the next Streak seal and "If you miss a day".
  * Only the first `li` is itself a `.row`, so no `.row+.row` rule draws between them.
+ *
+ * UI review: XP is one currency. The Freezes row names the XP the User has and, when buying would
+ * cost league places, the place it would leave them in; the store holds at most 2 (a 7-night streak
+ * earns one), so the button says so when it is full.
  */
 import { memo, useState } from 'react';
 
@@ -11,7 +15,9 @@ import { useCopy } from '@/copy';
 import type { StreakInfo } from '@/domain';
 import { nextStreakSeal } from '@/engines/progressViews';
 import { useOpen } from '@/navigation';
-import { useBuyFreezeMutation, useFriendProfile, useFriendStreak } from '@/query';
+import { useBuyFreezeMutation, useFriendProfile, useFriendStreak, useLeague } from '@/query';
+import { MAX_FREEZES } from '@/engines/streak';
+import { ordinal } from '@/engines/format';
 
 import { useAvatarPicture } from '../today/parts/readerPicture';
 import { Press } from '../today/parts/Well';
@@ -27,10 +33,21 @@ function FreezeRow({ streak }: { readonly streak: StreakInfo }) {
   // The count the confirmation names, fixed at the press: the store grows by one once it succeeds.
   const [doneCount, setDoneCount] = useState<number | null>(null);
   const f = streak.freezes;
-  const label = t('streak.buyFreeze');
+  const full = f >= MAX_FREEZES && doneCount === null;
+  const label = full ? t('streak.storeFull') : t('streak.buyFreeze');
+  // buying spends league XP too: the place it would leave the User in, when that is lower
+  const rows = useLeague().data?.rows ?? [];
+  const you = rows.find((r) => r.you);
+  const after = you === undefined ? null : 1 + rows.filter((r) => !r.you && r.xp > you.xp - FREEZE_PRICE_XP).length;
+  const drop = you !== undefined && after !== null && after > you.rank ? after : null;
+  const detail = full
+    ? t('streak.freezeCovers')
+    : drop !== null
+      ? t('streak.balanceDrop', { xp: streak.xpBalance, place: ordinal(drop) })
+      : t('streak.balance', { xp: streak.xpBalance });
   // A purchase may take the balance under 200; the bought button keeps its Done_State.
   const end =
-    streak.xpBalance >= FREEZE_PRICE_XP || doneCount !== null ? (
+    !full && (streak.xpBalance >= FREEZE_PRICE_XP || doneCount !== null) ? (
       <DoneButton
         size="small"
         variant="coal"
@@ -55,7 +72,7 @@ function FreezeRow({ streak }: { readonly streak: StreakInfo }) {
     <ListRow
       leading={<RowIcon icon="snowflake" />}
       title={f === 1 ? t('streak.freezeInStore') : t('streak.freezesInStore', { f })}
-      detail={t('streak.freezeCovers')}
+      detail={detail}
       end={end}
       testID="streak-freezes"
     />

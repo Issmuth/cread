@@ -10,8 +10,10 @@ export interface StreakState {
   freezes: number;
   /** Highest current streak ever reached (28.5). */
   longest: number;
-  /** XP the User can spend, kept apart from the weekly league XP. */
+  /** XP the User can spend: the one XP currency, so spending it also costs weekly league XP (UI review). */
   xpBalance: number;
+  /** The last missed day a stored Freeze covered by itself (UI review). */
+  autoFrozen?: ISODate;
 }
 
 /** One reader's days for the Friend_Streak: Lit_Days and frozen days. */
@@ -39,6 +41,8 @@ export interface StreakInfo {
   runBeforeOpen: number;
   lit: readonly ISODate[];
   frozen: readonly ISODate[];
+  /** A stored Freeze covered yesterday by itself: "A freeze kept your {s} nights" (UI review). */
+  frozenAutomatically: boolean;
 }
 
 /** What the Candle draws: wax height as a whole percent of the column, and the flame. */

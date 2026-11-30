@@ -40,8 +40,9 @@ export const nightWordings = defineCopy({
     spooky: 'Start with one to finish before midnight',
   }, // index.html:215
   'firstBook.lead': {
-    day: 'Three short stories. Each has one checkpoint.',
-    spooky: 'Three short horrors. Each has one checkpoint.',
+    // the books' own checkpoints are one every 20 pages, so a short story may have a few (device review)
+    day: 'Three short stories, each with a few checkpoints.',
+    spooky: 'Three short horrors, each with a few checkpoints.',
   }, // index.html:216
 
   // Tab_Bar

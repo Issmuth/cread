@@ -12,4 +12,9 @@ export interface ProfileRepo {
   getCard(): Promise<ReaderCard>;
   /** The Profile_Screen's card and counts (61.1, 61.3). */
   getMyProfile(): Promise<MyProfile>;
+  /**
+   * The end of onboarding, at the First_Book_Screen's "Start reading" or "Browse the library": the
+   * account counts as onboarded from here on every phone (backend decision I22). Idempotent.
+   */
+  finishOnboarding(): Promise<void>;
 }

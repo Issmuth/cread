@@ -19,6 +19,7 @@ import { useOnboardingStore } from '@/state/onboarding';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { CurrentBookWell } from './CurrentBookWell';
+import { PickBookWell } from './PickBookWell';
 import { FeedBlock } from './FeedBlock';
 import { QuestRows } from './parts/QuestRows';
 import { RaceBlock } from './RaceBlock';
@@ -54,10 +55,13 @@ export function TodayScreen() {
   const goal = useOnboardingStore((state) => state.dailyGoal);
   const bookId = today?.currentBookId ?? null;
   return (
-    <CreadScreen testID="screen-today" layout="tabs" spooky="today" bar={<RouteTabBar current="today" />}>
+    <CreadScreen refreshable testID="screen-today" layout="tabs" spooky="today" bar={<RouteTabBar current="today" />}>
       <TodayTopBar />
       {today !== undefined && bookId !== null ? (
         <CurrentBookWell bookId={bookId} pagesRead={today.pagesRead} goal={goal} pace={today.readingPace} />
+      ) : today !== undefined ? (
+        // nothing open: three short reads to start tonight (UI review)
+        <PickBookWell />
       ) : null}
       {bookId !== null ? <CurrentRace bookId={bookId} /> : null}
       <QuestsBlock />

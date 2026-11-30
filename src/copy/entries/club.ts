@@ -35,7 +35,13 @@ export const club = defineCopy({
   'club.leaveNote': { day: 'Leave a note at page {p}' }, // index.html:1026
   'club.noNotes': { day: 'No notes yet' }, // app.js:818
   'club.noNotesLine': { day: 'Notes appear here as members write them, each locked to its page.' }, // app.js:818
+  'club.title': { day: 'Club' },
   'club.none': { day: 'You are not in a club yet' }, // Requirement 50.8
+  // under it in the empty slip, and the screen's title over it (UI review)
+  'club.noneLine': {
+    day: 'A club reads together: read-alongs, a shared shelf and a place to meet. Join one or start your own.',
+    spooky: 'A coven reads together in the dark. Join one or gather your own.',
+  },
   // Club_Sheet (#clubSheet)
   'club.sheet': { day: 'Your clubs' }, // index.html:1031
   'club.reading': { day: 'reading {title}' }, // app.js:813 (the second part of `CLUBS[*].sub`)
@@ -94,7 +100,7 @@ export const club = defineCopy({
   'find.searchLabel': { day: 'Search readers' }, // index.html:1097 aria-label
   'find.know': { day: 'Readers you may know' }, // index.html:1099
   'find.inClub': { day: 'In {club} with you · {xp} XP' }, // index.html:1101
-  'find.inLeague': { day: '{rank} in your league · {xp} XP' }, // index.html:1102
+  'find.inLeague': { day: '{rank} this week · {xp} XP' }, // index.html:1102
   'find.found': { day: 'Readers named "{q}"' }, // Requirement 53.2: the search results
   'find.noneFound': { day: 'No reader has that name.' }, // Requirement 53.2: no result
   'find.copyLink': { day: 'Copy my invite link' }, // index.html:1104
@@ -132,10 +138,14 @@ export const club = defineCopy({
   'readAlong.starts': { day: 'Starts {day} {month} · in {d} days' }, // index.html:1157
   'readAlong.startsTomorrow': { day: 'Starts {day} {month} · tomorrow' }, // Requirement 54.1, one day ahead
   'readAlong.startsToday': { day: 'Starts {day} {month} · today' }, // Requirement 54.1, the starting day
+  'readAlong.running': { day: 'Started {day} {month} · day {n}' }, // a read-along under way (UI review)
   'readAlong.join': { day: 'Join the read-along' }, // index.html:1159
   'readAlong.joined': { day: 'You are in. First entry on {day} {month}' }, // Requirement 54.2
   'readAlong.entries': { day: 'First entries' }, // index.html:1162
   'readAlong.clubJoined': { day: '{n} of your club joined' }, // index.html:1162
+  'readAlong.clubReaders': { day: '{n} readers in {club}' }, // the host club's readers (UI review)
+  'readAlong.missed': { day: 'missed' }, // an entry past its date and not read yet (UI review)
+  'readAlong.read': { day: '{title}, read' }, // a read entry for screen readers
   'readAlong.entryAt': { day: '{place} · {m} min' }, // index.html:1164
   'readAlong.entryMin': { day: '{m} min' }, // index.html:1167
   'readAlong.locked': { day: '{title}, opens on {day} {month}' }, // Requirement 54.3: a locked entry for screen readers
@@ -147,6 +157,7 @@ export const club = defineCopy({
   'friend.head': { day: 'CREAD LENDING LIBRARY' }, // index.html:1183
   'friend.readerNo': { day: 'Reader no. {no}' }, // index.html:1184
   'friend.since': { day: 'Member since {date}' }, // index.html:1184
+  'friend.stampLeague': { day: '{rank} this week' },
   'friend.stampStreak': { day: '{d}-day streak' }, // index.html:1185
   'friend.stampWithYou': { day: '{d} days with you' }, // app.js:735
   'friend.race': { day: 'Start a race' }, // index.html:1187

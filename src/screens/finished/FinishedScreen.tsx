@@ -17,7 +17,6 @@
  *   .earned b{display:block;color:var(--ink);font-size:14.5px}
  */
 import { useLocalSearchParams } from 'expo-router';
-import { useEffect } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 
 import { CardText, LibraryCard, RuledArea, RuledRow, Stamp, WaxSeal } from '@/components/cards';
@@ -30,12 +29,13 @@ import type { BookId, CatalogueBook, FinishedSummary, SealId } from '@/domain';
 import { ordinal, stampDate } from '@/engines/format';
 import { isUser } from '@/engines/raceViews';
 import { useOpen } from '@/navigation';
-import { useBook, useFinishedSummary, useMarkFinishedMutation, useRaces, useTodaySummary } from '@/query';
+import { useBook, useFinishedSummary, useRaces } from '@/query';
 import { resolveFont } from '@/theme/fonts';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { coverSource } from '../library/parts/covers';
+import { NotFound } from '@/screens/notfound/NotFound';
 
 /** `b { font-weight: bold }` in `.earned b`. */
 const BOLD = 700;
@@ -172,13 +172,9 @@ function FinishedBody({ book, summary }: { readonly book: CatalogueBook; readonl
 function Finished({ bookId }: { readonly bookId: BookId }) {
   const s = useTokens().size;
   const book = useBook(bookId);
-  const mark = useMarkFinishedMutation();
-  const { mutate, isSuccess } = mark;
-  // 45.9: reaching the screen puts the book on the Finished shelf, then its card is read
-  useEffect(() => {
-    mutate(bookId);
-  }, [mutate, bookId]);
-  const summary = useFinishedSummary(bookId, { enabled: isSuccess });
+  // The reader puts the book on the Finished shelf before it opens this screen (45.9); showing the
+  // screen changes nothing, so a link to it cannot finish a book that was not read.
+  const summary = useFinishedSummary(bookId);
   return (
     <QuerySection query={summary} placeholderHeight={s.finCoverHeight + s.finPaddingBottom}>
       {(sum) => (book.data === undefined ? null : <FinishedBody book={book.data} summary={sum} />)}
@@ -188,15 +184,13 @@ function Finished({ bookId }: { readonly bookId: BookId }) {
 
 export function FinishedScreen() {
   const t = useCopy();
-  const params = useLocalSearchParams<{ book?: string }>();
-  const today = useTodaySummary({ enabled: params.book === undefined });
-  const bookId = params.book ?? today.data?.currentBookId ?? null;
+  const bookId = useLocalSearchParams<{ book?: string }>().book ?? null;
   return (
     <CreadScreen testID="screen-finished" layout="onboarding" spooky="finished">
       <ThemedText textStyle="obH2" accessibilityRole="header" style={[styles.center, { marginTop: TITLE_MARGIN_TOP }]}>
         {t('finished.title')}
       </ThemedText>
-      {bookId !== null ? <Finished bookId={bookId} /> : null}
+      {bookId !== null ? <Finished bookId={bookId} /> : <NotFound line={t('notFound.noBook')} />}
     </CreadScreen>
   );
 }

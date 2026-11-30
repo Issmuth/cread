@@ -1,0 +1,1831 @@
+{
+ "books": [
+  {
+   "id": "sleepyhollow",
+   "title": "The Legend of Sleepy Hollow",
+   "author": "Washington Irving",
+   "surname": "Irving",
+   "year": 1820,
+   "pages": 42,
+   "readMinutes": 63,
+   "description": "A schoolmaster courts a farmer's daughter in a Dutch valley, then rides home past the place where the Headless Horseman is seen.",
+   "spineTitle": "Sleepy Hollow",
+   "spineHeight": 140,
+   "colours": [
+    "#555442",
+    "#b4b194"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "timemachine",
+   "title": "The Time Machine",
+   "author": "H. G. Wells",
+   "surname": "Wells",
+   "year": 1895,
+   "pages": 104,
+   "readMinutes": 156,
+   "description": "A Victorian inventor travels to the year 802,701 and finds the human race split in two.",
+   "spineTitle": "Time Machine",
+   "spineHeight": 132,
+   "colours": [
+    "#947b5d",
+    "#3a2615"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "jekyll",
+   "title": "Strange Case of Dr Jekyll and Mr Hyde",
+   "author": "Robert Louis Stevenson",
+   "surname": "Stevenson",
+   "year": 1886,
+   "pages": 92,
+   "readMinutes": 138,
+   "description": "A London lawyer asks why his respectable friend has left everything to a brute called Hyde.",
+   "spineTitle": "Jekyll & Hyde",
+   "spineHeight": 138,
+   "colours": [
+    "#faf7d6",
+    "#89836c"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "carol",
+   "title": "A Christmas Carol",
+   "author": "Charles Dickens",
+   "surname": "Dickens",
+   "year": 1843,
+   "pages": 104,
+   "readMinutes": 156,
+   "description": "A miser is visited by three spirits on Christmas Eve and given one night to change.",
+   "spineTitle": "Christmas Carol",
+   "spineHeight": 144,
+   "colours": [
+    "#7a604a",
+    "#dec7a8"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "wallpaper",
+   "title": "The Yellow Wallpaper",
+   "author": "Charlotte Perkins Gilman",
+   "surname": "Gilman",
+   "year": 1892,
+   "pages": 28,
+   "readMinutes": 25,
+   "description": "A woman confined to a rented nursery for a rest cure begins to see someone moving behind the wallpaper.",
+   "spineTitle": "Yellow Wallpaper",
+   "spineHeight": 146,
+   "colours": [
+    "#b68545",
+    "#413928"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "dracula",
+   "title": "Dracula",
+   "author": "Bram Stoker",
+   "surname": "Stoker",
+   "year": 1897,
+   "pages": 418,
+   "readMinutes": 627,
+   "description": "Told in diaries and letters: a solicitor's visit to a Transylvanian count, and what follows him back to England.",
+   "spineTitle": "Dracula",
+   "spineHeight": 142,
+   "colours": [
+    "#eaca4a",
+    "#c62a00"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "janeeyre",
+   "title": "Jane Eyre",
+   "author": "Charlotte Brontë",
+   "surname": "Brontë",
+   "year": 1847,
+   "pages": 532,
+   "readMinutes": 798,
+   "description": "An orphan becomes governess at Thornfield Hall, where the master keeps something on the third floor.",
+   "spineTitle": "Jane Eyre",
+   "spineHeight": 130,
+   "colours": [
+    "#262626",
+    "#b1b2b6"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "frankenstein",
+   "title": "Frankenstein",
+   "author": "Mary Shelley",
+   "surname": "Shelley",
+   "year": 1818,
+   "pages": 280,
+   "readMinutes": 420,
+   "description": "A student builds a living man from the dead and runs from what he has made.",
+   "chapters": 24,
+   "spineTitle": "Frankenstein",
+   "spineHeight": 136,
+   "colours": [
+    "#eaebe5",
+    "#708445"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "usher",
+   "title": "The Fall of the House of Usher",
+   "author": "Edgar Allan Poe",
+   "surname": "Poe",
+   "year": 1839,
+   "pages": 24,
+   "readMinutes": 36,
+   "description": "A man visits a sick childhood friend in a cracked and failing house.",
+   "spineTitle": "House of Usher",
+   "spineHeight": 144,
+   "colours": [
+    "#ecedee",
+    "#383e44"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "crime",
+   "title": "Crime and Punishment",
+   "author": "Fyodor Dostoevsky",
+   "surname": "Dostoevsky",
+   "year": 1866,
+   "pages": 430,
+   "readMinutes": 645,
+   "description": "A poor former student in St Petersburg kills a pawnbroker to prove a theory, then cannot live with it.",
+   "spineTitle": "Crime and Punishment",
+   "spineHeight": 144,
+   "colours": [
+    "#b56a46",
+    "#f5eedc"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "mummy",
+   "title": "The Green Mummy",
+   "author": "Fergus Hume",
+   "surname": "Hume",
+   "year": 1908,
+   "pages": 295,
+   "readMinutes": 443,
+   "description": "A mummy bought for a museum arrives in its case with a freshly murdered man inside.",
+   "spineTitle": "Green Mummy",
+   "spineHeight": 134,
+   "colours": [
+    "#1a2826",
+    "#a0ab7d"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "pride",
+   "title": "Pride and Prejudice",
+   "author": "Jane Austen",
+   "surname": "Austen",
+   "year": 1813,
+   "pages": 476,
+   "readMinutes": 714,
+   "description": "The five Bennet sisters need husbands and their mother lets nobody forget it. Elizabeth, the second, would rather be right than married.",
+   "spineTitle": "Pride and Prejudice",
+   "spineHeight": 140,
+   "colours": [
+    "#585c50",
+    "#f5eedc"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "happyprince",
+   "title": "The Happy Prince and Other Tales",
+   "author": "Oscar Wilde",
+   "surname": "Wilde",
+   "year": 1888,
+   "pages": 64,
+   "readMinutes": 20,
+   "description": "A gilded statue asks a swallow to strip him of his gold and give it to the poor of the city.",
+   "spineTitle": "Happy Prince",
+   "spineHeight": 126,
+   "colours": [
+    "#bf712e",
+    "#572100"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "ripvanwinkle",
+   "title": "Rip Van Winkle",
+   "author": "Washington Irving",
+   "surname": "Irving",
+   "year": 1819,
+   "pages": 40,
+   "readMinutes": 35,
+   "description": "A villager falls asleep in the Catskills and wakes twenty years later in a different country.",
+   "spineTitle": "Rip Van Winkle",
+   "spineHeight": 136,
+   "colours": [
+    "#39342c",
+    "#9f978b"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "peterrabbit",
+   "title": "The Tale of Peter Rabbit",
+   "author": "Beatrix Potter",
+   "surname": "Potter",
+   "year": 1902,
+   "pages": 58,
+   "readMinutes": 5,
+   "description": "A disobedient rabbit goes into Mr McGregor's garden and only just gets out.",
+   "spineTitle": "Peter Rabbit",
+   "spineHeight": 112,
+   "colours": [
+    "#444844",
+    "#e4d6a8"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "amontillado",
+   "title": "The Cask of Amontillado",
+   "author": "Edgar Allan Poe",
+   "surname": "Poe",
+   "year": 1846,
+   "pages": 12,
+   "readMinutes": 10,
+   "description": "At carnival a man leads the friend who insulted him into the family vaults, promising rare wine.",
+   "spineTitle": "Amontillado",
+   "spineHeight": 128,
+   "colours": [
+    "#f3f0f1",
+    "#462425"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "reddeath",
+   "title": "The Masque of the Red Death",
+   "author": "Edgar Allan Poe",
+   "surname": "Poe",
+   "year": 1842,
+   "pages": 10,
+   "readMinutes": 12,
+   "description": "A prince shuts his court inside an abbey to wait out a plague, and gives a masked ball.",
+   "spineTitle": "Red Death",
+   "spineHeight": 124,
+   "colours": [
+    "#f3f0ee",
+    "#561c15"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "annakarenina",
+   "title": "Anna Karenina",
+   "author": "Leo Tolstoy",
+   "surname": "Tolstoy",
+   "year": 1878,
+   "pages": 864,
+   "readMinutes": 1296,
+   "description": "A married woman in St Petersburg falls for a cavalry officer, and society closes against her.",
+   "spineTitle": "Anna Karenina",
+   "spineHeight": 146,
+   "colours": [
+    "#3d4d6c",
+    "#a3a59e"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "beetle",
+   "title": "The Beetle",
+   "author": "Richard Marsh",
+   "surname": "Marsh",
+   "year": 1897,
+   "pages": 352,
+   "readMinutes": 528,
+   "description": "A shape-changing creature from Egypt stalks a London politician. It outsold Dracula the year both came out.",
+   "spineTitle": "The Beetle",
+   "spineHeight": 134,
+   "colours": [
+    "#77282e",
+    "#c49257"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "callwild",
+   "title": "The Call of the Wild",
+   "author": "Jack London",
+   "surname": "London",
+   "year": 1903,
+   "pages": 120,
+   "readMinutes": 180,
+   "description": "A house dog is stolen and sold as a sled dog in the Klondike gold rush.",
+   "spineTitle": "Call of the Wild",
+   "spineHeight": 132,
+   "colours": [
+    "#545e3f",
+    "#bcbb88"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "carmilla",
+   "title": "Carmilla",
+   "author": "J. Sheridan Le Fanu",
+   "surname": "Le Fanu",
+   "year": 1872,
+   "pages": 108,
+   "readMinutes": 162,
+   "description": "A lonely girl in a Styrian castle befriends a guest who sleeps all day.",
+   "spineTitle": "Carmilla",
+   "spineHeight": 130,
+   "colours": [
+    "#5a5358",
+    "#090006"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "dubliners",
+   "title": "Dubliners",
+   "author": "James Joyce",
+   "surname": "Joyce",
+   "year": 1914,
+   "pages": 224,
+   "readMinutes": 336,
+   "description": "Fifteen stories of ordinary Dublin lives, each ending on a small moment of seeing clearly.",
+   "spineTitle": "Dubliners",
+   "spineHeight": 134,
+   "colours": [
+    "#6b6b69",
+    "#121708"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "eightydays",
+   "title": "Around the World in Eighty Days",
+   "author": "Jules Verne",
+   "surname": "Verne",
+   "year": 1873,
+   "pages": 240,
+   "readMinutes": 360,
+   "description": "A London gentleman bets his fortune that he can circle the globe in eighty days.",
+   "spineTitle": "Eighty Days",
+   "spineHeight": 138,
+   "colours": [
+    "#47744e",
+    "#e3ce8c"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "emma",
+   "title": "Emma",
+   "author": "Jane Austen",
+   "surname": "Austen",
+   "year": 1815,
+   "pages": 474,
+   "readMinutes": 711,
+   "description": "A rich young woman in a country village arranges other people's marriages and gets every one wrong.",
+   "spineTitle": "Emma",
+   "spineHeight": 136,
+   "colours": [
+    "#ad8ea0",
+    "#1e1814"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "gatsby",
+   "title": "The Great Gatsby",
+   "author": "F. Scott Fitzgerald",
+   "surname": "Fitzgerald",
+   "year": 1925,
+   "pages": 180,
+   "readMinutes": 270,
+   "description": "A summer on Long Island with a millionaire who throws his parties for one woman across the bay.",
+   "spineTitle": "Great Gatsby",
+   "spineHeight": 138,
+   "colours": [
+    "#e7bb52",
+    "#766d3c"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "heartdark",
+   "title": "Heart of Darkness",
+   "author": "Joseph Conrad",
+   "surname": "Conrad",
+   "year": 1899,
+   "pages": 96,
+   "readMinutes": 144,
+   "description": "A riverboat captain goes up the Congo to bring back a trader who has gone too far.",
+   "spineTitle": "Heart of Darkness",
+   "spineHeight": 140,
+   "colours": [
+    "#748c53",
+    "#243313"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "hound",
+   "title": "The Hound of the Baskervilles",
+   "author": "Arthur Conan Doyle",
+   "surname": "Doyle",
+   "year": 1902,
+   "pages": 256,
+   "readMinutes": 384,
+   "description": "Holmes and Watson look into a family curse and a giant hound on Dartmoor.",
+   "spineTitle": "Baskervilles",
+   "spineHeight": 136,
+   "colours": [
+    "#a4170f",
+    "#e79b68"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "invisible",
+   "title": "The Invisible Man",
+   "author": "H. G. Wells",
+   "surname": "Wells",
+   "year": 1897,
+   "pages": 160,
+   "readMinutes": 240,
+   "description": "A scientist who has made himself invisible cannot find a way back.",
+   "spineTitle": "Invisible Man",
+   "spineHeight": 130,
+   "colours": [
+    "#87171e",
+    "#e0866c"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "junglebook",
+   "title": "The Jungle Book",
+   "author": "Rudyard Kipling",
+   "surname": "Kipling",
+   "year": 1894,
+   "pages": 212,
+   "readMinutes": 318,
+   "description": "A boy raised by wolves in the Indian jungle, and other animal tales.",
+   "spineTitle": "Jungle Book",
+   "spineHeight": 142,
+   "colours": [
+    "#514f2f",
+    "#b7a87a"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "kidnapped",
+   "title": "Kidnapped",
+   "author": "Robert Louis Stevenson",
+   "surname": "Stevenson",
+   "year": 1886,
+   "pages": 288,
+   "readMinutes": 432,
+   "description": "A young Scot is sold onto a ship by his uncle and escapes across the Highlands with a Jacobite.",
+   "spineTitle": "Kidnapped",
+   "spineHeight": 132,
+   "colours": [
+    "#d3a775",
+    "#7c4511"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "kinginyellow",
+   "title": "The King in Yellow",
+   "author": "Robert W. Chambers",
+   "surname": "Chambers",
+   "year": 1895,
+   "pages": 256,
+   "readMinutes": 384,
+   "description": "Stories about a play that drives everyone who reads it mad.",
+   "spineTitle": "King in Yellow",
+   "spineHeight": 142,
+   "colours": [
+    "#191616",
+    "#e6b266"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "littlewomen",
+   "title": "Little Women",
+   "author": "Louisa May Alcott",
+   "surname": "Alcott",
+   "year": 1868,
+   "pages": 528,
+   "readMinutes": 792,
+   "description": "Four sisters grow up in Massachusetts while their father is away at war.",
+   "spineTitle": "Little Women",
+   "spineHeight": 138,
+   "colours": [
+    "#c3c4be",
+    "#95608f"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "moonstone",
+   "title": "The Moonstone",
+   "author": "Wilkie Collins",
+   "surname": "Collins",
+   "year": 1868,
+   "pages": 528,
+   "readMinutes": 792,
+   "description": "A sacred Indian diamond vanishes from a Yorkshire house the night after a birthday party.",
+   "spineTitle": "The Moonstone",
+   "spineHeight": 144,
+   "colours": [
+    "#120e08",
+    "#bb3f14"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "moreau",
+   "title": "The Island of Doctor Moreau",
+   "author": "H. G. Wells",
+   "surname": "Wells",
+   "year": 1896,
+   "pages": 144,
+   "readMinutes": 216,
+   "description": "A shipwrecked man lands on an island where a surgeon is making animals into men.",
+   "spineTitle": "Dr Moreau",
+   "spineHeight": 128,
+   "colours": [
+    "#cb9156",
+    "#792909"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "northanger",
+   "title": "Northanger Abbey",
+   "author": "Jane Austen",
+   "surname": "Austen",
+   "year": 1817,
+   "pages": 256,
+   "readMinutes": 384,
+   "description": "A young reader of Gothic novels is invited to an abbey and expects the worst of it.",
+   "spineTitle": "Northanger Abbey",
+   "spineHeight": 146,
+   "colours": [
+    "#5d5c34",
+    "#ecaf5b"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "olivertwist",
+   "title": "Oliver Twist",
+   "author": "Charles Dickens",
+   "surname": "Dickens",
+   "year": 1838,
+   "pages": 554,
+   "readMinutes": 831,
+   "description": "A workhouse orphan runs away to London and falls in with a gang of pickpockets.",
+   "spineTitle": "Oliver Twist",
+   "spineHeight": 140,
+   "colours": [
+    "#64876e",
+    "#c3fdd5"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "otranto",
+   "title": "The Castle of Otranto",
+   "author": "Horace Walpole",
+   "surname": "Walpole",
+   "year": 1764,
+   "pages": 112,
+   "readMinutes": 168,
+   "description": "A giant helmet falls from the sky and kills a prince on his wedding day. The first Gothic novel.",
+   "spineTitle": "Otranto",
+   "spineHeight": 126,
+   "colours": [
+    "#684630",
+    "#d99b72"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "oz",
+   "title": "The Wonderful Wizard of Oz",
+   "author": "L. Frank Baum",
+   "surname": "Baum",
+   "year": 1900,
+   "pages": 154,
+   "readMinutes": 231,
+   "description": "A Kansas girl is carried by a cyclone to a land of witches and walks to the Emerald City to ask the way home.",
+   "spineTitle": "Wizard of Oz",
+   "spineHeight": 140,
+   "colours": [
+    "#918b67",
+    "#641f17"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "peterpan",
+   "title": "Peter Pan and Wendy",
+   "author": "J. M. Barrie",
+   "surname": "Barrie",
+   "year": 1911,
+   "pages": 208,
+   "readMinutes": 312,
+   "description": "Three London children fly to Neverland with a boy who will not grow up.",
+   "spineTitle": "Peter Pan",
+   "spineHeight": 136,
+   "colours": [
+    "#4f5027",
+    "#bba375"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "phantom",
+   "title": "The Phantom of the Opera",
+   "author": "Gaston Leroux",
+   "surname": "Leroux",
+   "year": 1910,
+   "pages": 304,
+   "readMinutes": 456,
+   "description": "Something lives under the Paris Opera, and it is teaching a young singer.",
+   "spineTitle": "The Phantom",
+   "spineHeight": 132,
+   "colours": [
+    "#e0cba7",
+    "#be2c30"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "scarlet",
+   "title": "The Scarlet Letter",
+   "author": "Nathaniel Hawthorne",
+   "surname": "Hawthorne",
+   "year": 1850,
+   "pages": 272,
+   "readMinutes": 408,
+   "description": "A woman in Puritan Boston is made to wear a red A, and will not name the father.",
+   "spineTitle": "Scarlet Letter",
+   "spineHeight": 142,
+   "colours": [
+    "#b83447",
+    "#f5eedc"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "sevenstars",
+   "title": "The Jewel of Seven Stars",
+   "author": "Bram Stoker",
+   "surname": "Stoker",
+   "year": 1903,
+   "pages": 288,
+   "readMinutes": 432,
+   "description": "An Egyptologist falls into a trance while trying to wake an ancient queen.",
+   "spineTitle": "Seven Stars",
+   "spineHeight": 134,
+   "colours": [
+    "#656051",
+    "#d2c27c"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "sherlock",
+   "title": "The Adventures of Sherlock Holmes",
+   "author": "Arthur Conan Doyle",
+   "surname": "Doyle",
+   "year": 1892,
+   "pages": 307,
+   "readMinutes": 461,
+   "description": "Twelve cases for the detective of Baker Street, from a king's blackmail to a speckled band.",
+   "spineTitle": "Sherlock Holmes",
+   "spineHeight": 144,
+   "colours": [
+    "#2d6082",
+    "#000216"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "treasure",
+   "title": "Treasure Island",
+   "author": "Robert Louis Stevenson",
+   "surname": "Stevenson",
+   "year": 1883,
+   "pages": 292,
+   "readMinutes": 438,
+   "description": "A boy finds a pirate's map and sails for the treasure with a one-legged cook.",
+   "spineTitle": "Treasure Island",
+   "spineHeight": 146,
+   "colours": [
+    "#5c4025",
+    "#e7ac4a"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "vampyre",
+   "title": "The Vampyre",
+   "author": "John Polidori",
+   "surname": "Polidori",
+   "year": 1819,
+   "pages": 32,
+   "readMinutes": 48,
+   "description": "A young Englishman travels with a cold, charming lord. The first vampire story in English.",
+   "spineTitle": "The Vampyre",
+   "spineHeight": 122,
+   "colours": [
+    "#410806",
+    "#9c634a"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "willows",
+   "title": "The Wind in the Willows",
+   "author": "Kenneth Grahame",
+   "surname": "Grahame",
+   "year": 1908,
+   "pages": 302,
+   "readMinutes": 453,
+   "description": "A mole, a water rat, a badger and a reckless toad along an English river.",
+   "spineTitle": "Wind in the Willows",
+   "spineHeight": 144,
+   "colours": [
+    "#2d3a34",
+    "#9a8858"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "womanwhite",
+   "title": "The Woman in White",
+   "author": "Wilkie Collins",
+   "surname": "Collins",
+   "year": 1860,
+   "pages": 672,
+   "readMinutes": 1008,
+   "description": "A drawing master meets a woman dressed in white on a moonlit road, newly escaped from an asylum.",
+   "spineTitle": "Woman in White",
+   "spineHeight": 142,
+   "colours": [
+    "#c1955e",
+    "#5a4222"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "donquixote",
+   "title": "Don Quixote",
+   "author": "Miguel de Cervantes",
+   "surname": "Cervantes",
+   "year": 1605,
+   "pages": 1072,
+   "readMinutes": 1608,
+   "description": "A country gentleman reads so many romances of chivalry that he rides out as a knight, with a farmer for his squire.",
+   "spineTitle": "Don Quixote",
+   "spineHeight": 146,
+   "colours": [
+    "#262022",
+    "#f8d882"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "greatexpectations",
+   "title": "Great Expectations",
+   "author": "Charles Dickens",
+   "surname": "Dickens",
+   "year": 1861,
+   "pages": 544,
+   "readMinutes": 816,
+   "description": "A blacksmith's boy is given money from an unnamed patron and sent to London to become a gentleman.",
+   "spineTitle": "Great Expectations",
+   "spineHeight": 140,
+   "colours": [
+    "#140909",
+    "#b2a27d"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "mrsdalloway",
+   "title": "Mrs Dalloway",
+   "author": "Virginia Woolf",
+   "surname": "Woolf",
+   "year": 1925,
+   "pages": 194,
+   "readMinutes": 291,
+   "description": "One June day in London as a society hostess prepares for her party, and a shell-shocked soldier crosses the same streets.",
+   "spineTitle": "Mrs Dalloway",
+   "spineHeight": 132,
+   "colours": [
+    "#cd996a",
+    "#35302d"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "twocities",
+   "title": "A Tale of Two Cities",
+   "author": "Charles Dickens",
+   "surname": "Dickens",
+   "year": 1859,
+   "pages": 448,
+   "readMinutes": 672,
+   "description": "A French aristocrat who gave up his name, the woman he loves and a dissolute lawyer, between London and revolutionary Paris.",
+   "spineTitle": "Two Cities",
+   "spineHeight": 142,
+   "colours": [
+    "#fffffb",
+    "#424089"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "ageofinnocence",
+   "title": "The Age of Innocence",
+   "author": "Edith Wharton",
+   "surname": "Wharton",
+   "year": 1920,
+   "pages": 368,
+   "readMinutes": 552,
+   "description": "A New York lawyer engaged to the right young woman falls for her scandalous cousin back from Europe.",
+   "spineTitle": "Age of Innocence",
+   "spineHeight": 138,
+   "colours": [
+    "#823b2d",
+    "#d2b457"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "montecristo",
+   "title": "The Count of Monte Cristo",
+   "author": "Alexandre Dumas",
+   "surname": "Dumas",
+   "year": 1844,
+   "pages": 1276,
+   "readMinutes": 1914,
+   "description": "A sailor betrayed on his wedding day escapes from an island prison after fourteen years, rich and patient.",
+   "spineTitle": "Monte Cristo",
+   "spineHeight": 148,
+   "colours": [
+    "#754256",
+    "#caad91"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "huckfinn",
+   "title": "Adventures of Huckleberry Finn",
+   "author": "Mark Twain",
+   "surname": "Twain",
+   "year": 1884,
+   "pages": 366,
+   "readMinutes": 549,
+   "description": "A boy fakes his own death and rafts down the Mississippi with Jim, a man escaping slavery.",
+   "spineTitle": "Huckleberry Finn",
+   "spineHeight": 136,
+   "colours": [
+    "#284035",
+    "#9e824a"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "lesmis",
+   "title": "Les Misérables",
+   "author": "Victor Hugo",
+   "surname": "Hugo",
+   "year": 1862,
+   "pages": 1463,
+   "readMinutes": 2195,
+   "description": "A convict released after nineteen years breaks parole, becomes a mayor, and is hunted by a policeman who never forgets.",
+   "spineTitle": "Les Misérables",
+   "spineHeight": 148,
+   "colours": [
+    "#f6f3e0",
+    "#3f5a7d"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "bovary",
+   "title": "Madame Bovary",
+   "author": "Gustave Flaubert",
+   "surname": "Flaubert",
+   "year": 1857,
+   "pages": 384,
+   "readMinutes": 576,
+   "description": "A doctor's wife in a Normandy town wants the life the novels promised her, and borrows to pay for it.",
+   "spineTitle": "Madame Bovary",
+   "spineHeight": 134,
+   "colours": [
+    "#626855",
+    "#e8dcc8"
+   ],
+   "pictured": false
+  },
+  {
+   "id": "mobydick",
+   "title": "Moby-Dick",
+   "author": "Herman Melville",
+   "surname": "Melville",
+   "year": 1851,
+   "pages": 635,
+   "readMinutes": 953,
+   "description": "Ishmael ships on the Pequod, whose captain means to hunt down the white whale that took his leg.",
+   "spineTitle": "Moby Dick",
+   "spineHeight": 144,
+   "colours": [
+    "#231f20",
+    "#85b8cc"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "persuasion",
+   "title": "Persuasion",
+   "author": "Jane Austen",
+   "surname": "Austen",
+   "year": 1817,
+   "pages": 272,
+   "readMinutes": 408,
+   "description": "Eight years after she was talked out of marrying a sailor, Anne Elliot meets him again, now a rich captain.",
+   "spineTitle": "Persuasion",
+   "spineHeight": 132,
+   "colours": [
+    "#d26274",
+    "#f5eedc"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "sense",
+   "title": "Sense and Sensibility",
+   "author": "Jane Austen",
+   "surname": "Austen",
+   "year": 1811,
+   "pages": 409,
+   "readMinutes": 614,
+   "description": "Two sisters, one guarded and one headlong, lose their home and fall in love on very different terms.",
+   "spineTitle": "Sense and Sensibility",
+   "spineHeight": 138,
+   "colours": [
+    "#f5a3c7",
+    "#a75585"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "karamazov",
+   "title": "The Brothers Karamazov",
+   "author": "Fyodor Dostoevsky",
+   "surname": "Dostoevsky",
+   "year": 1880,
+   "pages": 824,
+   "readMinutes": 1236,
+   "description": "Three brothers and a hated father in a provincial town, and the murder that tests what each believes.",
+   "spineTitle": "Brothers Karamazov",
+   "spineHeight": 146,
+   "colours": [
+    "#121518",
+    "#ded5b2"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "musketeers",
+   "title": "The Three Musketeers",
+   "author": "Alexandre Dumas",
+   "surname": "Dumas",
+   "year": 1844,
+   "pages": 625,
+   "readMinutes": 938,
+   "description": "A Gascon youth comes to Paris to join the King's Musketeers and duels three of them on his first day.",
+   "spineTitle": "Three Musketeers",
+   "spineHeight": 142,
+   "colours": [
+    "#492e41",
+    "#97735f"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "tomsawyer",
+   "title": "The Adventures of Tom Sawyer",
+   "author": "Mark Twain",
+   "surname": "Twain",
+   "year": 1876,
+   "pages": 274,
+   "readMinutes": 411,
+   "description": "A boy on the Mississippi whitewashes a fence, runs off to be a pirate and witnesses a murder in a graveyard.",
+   "spineTitle": "Tom Sawyer",
+   "spineHeight": 134,
+   "colours": [
+    "#d5c296",
+    "#8e714b"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "warandpeace",
+   "title": "War and Peace",
+   "author": "Leo Tolstoy",
+   "surname": "Tolstoy",
+   "year": 1869,
+   "pages": 1225,
+   "readMinutes": 1838,
+   "description": "Five aristocratic families through Napoleon's invasion of Russia, from the ballroom to Borodino.",
+   "spineTitle": "War and Peace",
+   "spineHeight": 148,
+   "colours": [
+    "#664137",
+    "#b5916e"
+   ],
+   "pictured": true
+  },
+  {
+   "id": "wuthering",
+   "title": "Wuthering Heights",
+   "author": "Emily Brontë",
+   "surname": "Brontë",
+   "year": 1847,
+   "pages": 416,
+   "readMinutes": 624,
+   "description": "A foundling taken in at a farmhouse on the Yorkshire moors, and the love for Catherine that outlasts them both.",
+   "spineTitle": "Wuthering Heights",
+   "spineHeight": 138,
+   "colours": [
+    "#015927",
+    "#f5eedc"
+   ],
+   "pictured": true
+  }
+ ],
+ "drawers": [
+  {
+   "id": "short",
+   "variant": "day",
+   "entries": [
+    {
+     "card": {
+      "title": "The Cask of Amontillado",
+      "author": "Edgar Allan Poe",
+      "year": 1846,
+      "pages": 5,
+      "readMinutes": 10,
+      "checkpoints": 1,
+      "bookId": "amontillado"
+     }
+    },
+    {
+     "card": {
+      "title": "The Gift of the Magi",
+      "author": "O. Henry",
+      "year": 1905,
+      "pages": 6,
+      "readMinutes": 11,
+      "checkpoints": 1
+     }
+    },
+    {
+     "card": {
+      "title": "The Masque of the Red Death",
+      "author": "Edgar Allan Poe",
+      "year": 1842,
+      "pages": 6,
+      "readMinutes": 12,
+      "checkpoints": 1,
+      "bookId": "reddeath"
+     }
+    },
+    {
+     "card": {
+      "title": "The Monkey's Paw",
+      "author": "W. W. Jacobs",
+      "year": 1902,
+      "pages": 10,
+      "readMinutes": 18,
+      "checkpoints": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "variant": "night",
+   "entries": [
+    {
+     "card": {
+      "title": "The Open Window",
+      "author": "Saki",
+      "year": 1914,
+      "pages": 4,
+      "readMinutes": 8,
+      "checkpoints": 1
+     }
+    },
+    {
+     "card": {
+      "title": "The Tell-Tale Heart",
+      "author": "Edgar Allan Poe",
+      "year": 1843,
+      "pages": 6,
+      "readMinutes": 12,
+      "checkpoints": 1
+     }
+    },
+    {
+     "card": {
+      "title": "The Signal-Man",
+      "author": "Charles Dickens",
+      "year": 1866,
+      "pages": 8,
+      "readMinutes": 16,
+      "checkpoints": 1
+     }
+    },
+    {
+     "card": {
+      "title": "The Monkey's Paw",
+      "author": "W. W. Jacobs",
+      "year": 1902,
+      "pages": 10,
+      "readMinutes": 18,
+      "checkpoints": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "gothic",
+   "variant": "day",
+   "entries": [
+    {
+     "bookId": "otranto"
+    },
+    {
+     "bookId": "vampyre"
+    },
+    {
+     "bookId": "frankenstein"
+    },
+    {
+     "bookId": "usher"
+    },
+    {
+     "bookId": "carmilla"
+    },
+    {
+     "bookId": "jekyll"
+    },
+    {
+     "bookId": "dracula"
+    },
+    {
+     "bookId": "beetle"
+    },
+    {
+     "bookId": "kinginyellow"
+    },
+    {
+     "bookId": "sevenstars"
+    },
+    {
+     "bookId": "phantom"
+    },
+    {
+     "bookId": "northanger"
+    },
+    {
+     "bookId": "wuthering"
+    }
+   ]
+  },
+  {
+   "id": "gothic",
+   "variant": "night",
+   "entries": [
+    {
+     "bookId": "otranto"
+    },
+    {
+     "bookId": "vampyre"
+    },
+    {
+     "bookId": "frankenstein"
+    },
+    {
+     "bookId": "usher"
+    },
+    {
+     "bookId": "carmilla"
+    },
+    {
+     "bookId": "jekyll"
+    },
+    {
+     "bookId": "dracula"
+    },
+    {
+     "bookId": "beetle"
+    },
+    {
+     "bookId": "kinginyellow"
+    },
+    {
+     "bookId": "sevenstars"
+    },
+    {
+     "bookId": "phantom"
+    },
+    {
+     "bookId": "northanger"
+    },
+    {
+     "bookId": "wuthering"
+    }
+   ]
+  },
+  {
+   "id": "russian",
+   "variant": "day",
+   "entries": [
+    {
+     "bookId": "crime"
+    },
+    {
+     "bookId": "annakarenina"
+    },
+    {
+     "bookId": "karamazov"
+    },
+    {
+     "bookId": "warandpeace"
+    }
+   ]
+  },
+  {
+   "id": "russian",
+   "variant": "night",
+   "entries": [
+    {
+     "bookId": "crime"
+    },
+    {
+     "bookId": "annakarenina"
+    },
+    {
+     "bookId": "karamazov"
+    },
+    {
+     "bookId": "warandpeace"
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "variant": "day",
+   "entries": [
+    {
+     "bookId": "sherlock"
+    },
+    {
+     "bookId": "hound"
+    },
+    {
+     "bookId": "moonstone"
+    },
+    {
+     "bookId": "womanwhite"
+    },
+    {
+     "bookId": "mummy"
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "variant": "night",
+   "entries": [
+    {
+     "bookId": "sherlock"
+    },
+    {
+     "bookId": "hound"
+    },
+    {
+     "bookId": "moonstone"
+    },
+    {
+     "bookId": "womanwhite"
+    },
+    {
+     "bookId": "mummy"
+    }
+   ]
+  },
+  {
+   "id": "adventure",
+   "variant": "day",
+   "entries": [
+    {
+     "bookId": "treasure"
+    },
+    {
+     "bookId": "kidnapped"
+    },
+    {
+     "bookId": "eightydays"
+    },
+    {
+     "bookId": "callwild"
+    },
+    {
+     "bookId": "junglebook"
+    },
+    {
+     "bookId": "heartdark"
+    },
+    {
+     "bookId": "moreau"
+    },
+    {
+     "bookId": "montecristo"
+    },
+    {
+     "bookId": "musketeers"
+    },
+    {
+     "bookId": "huckfinn"
+    },
+    {
+     "bookId": "tomsawyer"
+    },
+    {
+     "bookId": "mobydick"
+    },
+    {
+     "bookId": "donquixote"
+    }
+   ]
+  },
+  {
+   "id": "adventure",
+   "variant": "night",
+   "entries": [
+    {
+     "bookId": "treasure"
+    },
+    {
+     "bookId": "kidnapped"
+    },
+    {
+     "bookId": "eightydays"
+    },
+    {
+     "bookId": "callwild"
+    },
+    {
+     "bookId": "junglebook"
+    },
+    {
+     "bookId": "heartdark"
+    },
+    {
+     "bookId": "moreau"
+    },
+    {
+     "bookId": "montecristo"
+    },
+    {
+     "bookId": "musketeers"
+    },
+    {
+     "bookId": "huckfinn"
+    },
+    {
+     "bookId": "tomsawyer"
+    },
+    {
+     "bookId": "mobydick"
+    },
+    {
+     "bookId": "donquixote"
+    }
+   ]
+  },
+  {
+   "id": "poetry",
+   "variant": "day",
+   "entries": []
+  },
+  {
+   "id": "poetry",
+   "variant": "night",
+   "entries": []
+  }
+ ],
+ "featured": [
+  {
+   "variant": "day",
+   "theme": "This week: long journeys and the people who take them",
+   "bookIds": [
+    "annakarenina",
+    "gatsby",
+    "eightydays",
+    "callwild",
+    "northanger",
+    "junglebook",
+    "moonstone",
+    "peterpan",
+    "oz",
+    "kidnapped"
+   ]
+  },
+  {
+   "variant": "night",
+   "theme": "This week: what waits in the fog",
+   "bookIds": [
+    "hound",
+    "invisible",
+    "moreau",
+    "heartdark",
+    "womanwhite",
+    "moonstone",
+    "amontillado",
+    "reddeath",
+    "dubliners",
+    "northanger"
+   ]
+  }
+ ],
+ "firstBooks": [
+  {
+   "variant": "day",
+   "bookIds": [
+    "happyprince",
+    "ripvanwinkle",
+    "peterrabbit"
+   ]
+  },
+  {
+   "variant": "night",
+   "bookIds": [
+    "amontillado",
+    "reddeath",
+    "wallpaper"
+   ]
+  }
+ ],
+ "bundled": [
+  {
+   "id": "happyprince",
+   "gutenbergId": 902,
+   "pages": 64
+  },
+  {
+   "id": "ripvanwinkle",
+   "gutenbergId": 64636,
+   "pages": 40
+  },
+  {
+   "id": "peterrabbit",
+   "gutenbergId": 14838,
+   "pages": 58
+  },
+  {
+   "id": "amontillado",
+   "gutenbergId": 1063,
+   "pages": 12
+  },
+  {
+   "id": "reddeath",
+   "gutenbergId": 1064,
+   "pages": 10
+  },
+  {
+   "id": "wallpaper",
+   "gutenbergId": 1952,
+   "pages": 28
+  },
+  {
+   "id": "crime",
+   "gutenbergId": 2554,
+   "pages": 430
+  },
+  {
+   "id": "dracula",
+   "gutenbergId": 345,
+   "pages": 418
+  },
+  {
+   "id": "pride",
+   "gutenbergId": 1342,
+   "pages": 476
+  },
+  {
+   "id": "mummy",
+   "gutenbergId": 2868,
+   "pages": 295
+  }
+ ],
+ "seals": [
+  {
+   "id": "streak-7-days",
+   "family": "streak",
+   "emblem": "fire-simple",
+   "tone": "red",
+   "target": 7
+  },
+  {
+   "id": "streak-30-days",
+   "family": "streak",
+   "emblem": "trophy",
+   "tone": "gold",
+   "target": 30
+  },
+  {
+   "id": "streak-100-days",
+   "family": "streak",
+   "emblem": "castle-turret",
+   "tone": "ebony",
+   "target": 100
+  },
+  {
+   "id": "streak-a-year",
+   "family": "streak",
+   "emblem": "calendar-blank",
+   "tone": "silver",
+   "target": 365
+  },
+  {
+   "id": "books-5",
+   "family": "books",
+   "emblem": "book-open",
+   "tone": "navy",
+   "target": 5
+  },
+  {
+   "id": "books-gothic-1",
+   "family": "books",
+   "emblem": "skull",
+   "tone": "moss",
+   "target": 3
+  },
+  {
+   "id": "books-10",
+   "family": "books",
+   "emblem": "books",
+   "tone": "plum",
+   "target": 10
+  },
+  {
+   "id": "books-25",
+   "family": "books",
+   "emblem": "ranking",
+   "tone": "gold",
+   "target": 25
+  },
+  {
+   "id": "books-russian-novels-1",
+   "family": "books",
+   "emblem": "snowflake",
+   "tone": "silver",
+   "target": 3
+  },
+  {
+   "id": "books-short-reads-1",
+   "family": "books",
+   "emblem": "note-pencil",
+   "tone": "teal",
+   "target": 10
+  },
+  {
+   "id": "races-first-race",
+   "family": "races",
+   "emblem": "sword",
+   "tone": "gold",
+   "target": 1
+  },
+  {
+   "id": "races-3-won",
+   "family": "races",
+   "emblem": "flag-checkered",
+   "tone": "red",
+   "target": 3
+  },
+  {
+   "id": "races-ghost-racer",
+   "family": "races",
+   "emblem": "ghost",
+   "tone": "ivory",
+   "target": 1
+  },
+  {
+   "id": "races-photo-finish",
+   "family": "races",
+   "emblem": "eye",
+   "tone": "navy",
+   "target": 1
+  },
+  {
+   "id": "races-gilt-league",
+   "family": "races",
+   "emblem": "crown-simple",
+   "tone": "gold",
+   "target": 1
+  },
+  {
+   "id": "club-founder",
+   "family": "club",
+   "emblem": "users-three",
+   "tone": "plum",
+   "target": 1
+  },
+  {
+   "id": "club-first-note",
+   "family": "club",
+   "emblem": "chat-teardrop-text",
+   "tone": "teal",
+   "target": 1
+  },
+  {
+   "id": "club-kind-reader",
+   "family": "club",
+   "emblem": "hands-clapping",
+   "tone": "red",
+   "target": 50
+  },
+  {
+   "id": "club-by-the-calendar",
+   "family": "club",
+   "emblem": "bell",
+   "tone": "navy",
+   "target": 1
+  },
+  {
+   "id": "words-50",
+   "family": "words",
+   "emblem": "bookmark-simple",
+   "tone": "moss",
+   "target": 50
+  },
+  {
+   "id": "words-clean-run",
+   "family": "words",
+   "emblem": "check",
+   "tone": "ivory",
+   "target": 10
+  },
+  {
+   "id": "words-question-setter",
+   "family": "words",
+   "emblem": "puzzle-piece",
+   "tone": "plum",
+   "target": 10
+  },
+  {
+   "id": "exchange-first",
+   "family": "exchange",
+   "emblem": "arrows-down-up",
+   "tone": "moss",
+   "target": 1
+  },
+  {
+   "id": "exchange-well-travelled",
+   "family": "exchange",
+   "emblem": "share-network",
+   "tone": "teal",
+   "target": 5
+  }
+ ],
+ "hunt": [
+  {
+   "id": "hunt-1",
+   "bookId": "crime",
+   "start": 5108,
+   "end": 5282,
+   "clue": "Placeholder clue for hunt line 1.",
+   "missHint": "Not this one. Placeholder hint for hunt line 1."
+  },
+  {
+   "id": "hunt-2",
+   "bookId": "crime",
+   "start": 5283,
+   "end": 5349,
+   "clue": "Placeholder clue for hunt line 2.",
+   "missHint": "Not this one. Placeholder hint for hunt line 2."
+  },
+  {
+   "id": "hunt-3",
+   "bookId": "crime",
+   "start": 5350,
+   "end": 5451,
+   "clue": "A young man's room is compared to a piece of furniture.",
+   "missHint": "Not this one. Look for a room that is likened to furniture."
+  },
+  {
+   "id": "hunt-4",
+   "bookId": "crime",
+   "start": 5452,
+   "end": 5649,
+   "clue": "Placeholder clue for hunt line 4.",
+   "missHint": "Not this one. Placeholder hint for hunt line 4."
+  },
+  {
+   "id": "hunt-5",
+   "bookId": "crime",
+   "start": 5650,
+   "end": 5759,
+   "clue": "Placeholder clue for hunt line 5.",
+   "missHint": "Not this one. Placeholder hint for hunt line 5."
+  }
+ ],
+ "dictionary": [
+  {
+   "word": "garret",
+   "pos": "noun",
+   "definition": "A small room right under the roof of a house, usually the cheapest one to rent.",
+   "context": "his room is so small the narrator compares it to a cupboard."
+  },
+  {
+   "word": "lodged",
+   "pos": "verb",
+   "definition": "Lived in a rented room in someone else’s house.",
+   "context": "he rents the garret from the landlady on the floor below."
+  },
+  {
+   "word": "attendance",
+   "pos": "noun · older use",
+   "definition": "Household service: cleaning, laundry and meals carried up.",
+   "context": "it comes with the room, and it is part of what he owes for."
+  },
+  {
+   "word": "scowl",
+   "pos": "verb",
+   "definition": "To frown in an angry or bad-tempered way.",
+   "context": "the fear of meeting his landlady is what makes him do it."
+  }
+ ],
+ "venues": [
+  {
+   "name": "Central Library",
+   "street": "Mill Road",
+   "type": "library"
+  },
+  {
+   "name": "Corner Café",
+   "street": "Station Road",
+   "type": "café"
+  },
+  {
+   "name": "The Reading Room",
+   "street": "High Street",
+   "type": "café"
+  },
+  {
+   "name": "Hartley's Books",
+   "street": "Market Square",
+   "type": "bookshop"
+  },
+  {
+   "name": "Museum café",
+   "street": "Park Lane",
+   "type": "café"
+  },
+  {
+   "name": "Riverside Library",
+   "street": "Quay Street",
+   "type": "library"
+  }
+ ]
+}

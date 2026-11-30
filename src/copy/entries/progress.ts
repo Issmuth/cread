@@ -55,7 +55,8 @@ export const progress = defineCopy({
   'write.secondWrong': { day: 'Second wrong answer' }, // index.html:767 aria-label
   'write.found': { day: '<b>Checked against the text.</b> The answer is on page {q} and only one option matches it.' }, // index.html:768, app.js:559
   'write.notFound': { day: '<b>No answer on these pages.</b> Change the question or the pages before it can be set.' }, // app.js:559
-  'write.asked': { day: 'Asked by <b>{author}</b> to {readers}.' }, // index.html:769
+  // The author's face asks it on the stage, but the question is the User's (UI review): no "voice" wording
+  'write.asked': { day: 'Set by <b>you</b> for {readers}.' }, // index.html:769
   'write.and': { day: '{a} and {b}' }, // index.html:769 ("PixelPioneer and Marlow_reads")
   'write.list': { day: '{a}, {b}' }, // Copy_Table line (44.1, three readers or more behind)
   'write.set': { day: 'Set the checkpoint at page {b}' }, // index.html:770, app.js:560
@@ -69,6 +70,17 @@ export const progress = defineCopy({
   }, // Copy_Table line (44.8, one reader behind), app.js:836
   'write.another': { day: 'Write another' }, // app.js:837
   // Chapter_Done_Screen (#done)
+  // The morning Daily parts notification (UI review)
+  'dailyPart.notifyTitle': { day: 'Cread · {time}' },
+  'dailyPart.notifyBody': { day: "Today's part of {title} is waiting." }, // a morning notification: no night wording
+  // The end of a read-along entry (UI review), on the Chapter_Done_Screen
+  'entryDone.title': { day: 'Entry done' },
+  'entryDone.next': { day: 'The next entry opens on <b>{day} {month}</b>.' },
+  'entryDone.allRead': { day: 'You have read every entry that is open.' },
+  'entryDone.back': { day: 'Back to the read-along' },
+  // The end of today's daily part (UI review), on the Chapter_Done_Screen
+  'partDone.title': { day: "Today's part done", spooky: "Tonight's part done" },
+  'partDone.keepReading': { day: 'Keep reading' },
   'chapterDone.title': { day: 'Chapter {n} done' }, // index.html:782
   'chapterDone.lit': { day: 'Your candle is lit again. <b>{days}</b>' }, // index.html:783, {days} is chapterDone.litDays
   'chapterDone.litDayOne': { day: '1 day.', spooky: '1 night.' }, // Copy_Table line (45.2, a streak of one), index.html:783

@@ -2,9 +2,9 @@ import { ART, type ArtName } from './art';
 import { ICON_COUNT, ICONS, type IconName } from './icons';
 
 describe('Icon_Set data (Requirements 7.1, 7.7)', () => {
-  it('has the 43 symbols of the Prototype sheet', () => {
-    expect(Object.keys(ICONS)).toHaveLength(43);
-    expect(ICON_COUNT).toBe(43);
+  it('has the 46 symbols of the Prototype sheet', () => {
+    expect(Object.keys(ICONS)).toHaveLength(46);
+    expect(ICON_COUNT).toBe(46);
   });
 
   it('keeps known names, without the i- prefix, on the 256 x 256 viewBox', () => {

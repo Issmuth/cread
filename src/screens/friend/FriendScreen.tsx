@@ -17,6 +17,7 @@ import { BlockHead, Button, DoneButton, IconButton, ListRow, RowIcon, Stats } fr
 import { CreadScreen } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
+import { ordinal } from '@/engines/format';
 import { useCopy } from '@/copy';
 import type { FriendProfile, ReaderStamp, ReadingNowItem } from '@/domain';
 import { monthYear, readerNumber } from '@/engines/onboardingSetup';
@@ -31,6 +32,7 @@ import { useRacePicture } from '../race/parts/racePicture';
 import { SealGrid } from '../shared/SealGrid';
 import { Press } from '../today/parts/Well';
 import { FriendSheet } from './FriendSheet';
+import { NotFound } from '@/screens/notfound/NotFound';
 
 /** About the card and the buttons. */
 const PLACEHOLDER_HEIGHT = 300;
@@ -46,9 +48,13 @@ export function FriendScreen() {
   const profile = useFriendProfile(who, { enabled: who !== '' });
   return (
     <CreadScreen testID="screen-friend" layout="tabs" spooky="friend" bar={<RouteTabBar current="club" />}>
-      <QuerySection query={profile} placeholderHeight={PLACEHOLDER_HEIGHT}>
-        {(p) => <Friend profile={p} />}
-      </QuerySection>
+      {who === '' ? (
+        <NotFound />
+      ) : (
+        <QuerySection query={profile} placeholderHeight={PLACEHOLDER_HEIGHT}>
+          {(p) => <Friend profile={p} />}
+        </QuerySection>
+      )}
     </CreadScreen>
   );
 }
@@ -63,7 +69,7 @@ function Friend({ profile }: { readonly profile: FriendProfile }) {
   const { reader } = profile;
   const stampText = (stamp: ReaderStamp) =>
     stamp.kind === 'league'
-      ? t('races.leagueTitle', { league: t(`races.league.${stamp.league}`) })
+      ? t('friend.stampLeague', { rank: ordinal(stamp.rank) })
       : stamp.kind === 'streak'
         ? t('friend.stampStreak', { d: stamp.days })
         : t('friend.stampWithYou', { d: stamp.days });

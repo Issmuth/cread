@@ -13,7 +13,7 @@
  * Pure: no React or React Native import.
  */
 import type { Passage } from '../domain/checkpoints';
-import { LEAGUE_LADDER, type LeagueName, type LeagueRow, type Race, type RaceLength, type RaceReader } from '../domain/races';
+import { type LeagueRow, type Race, type RaceReader } from '../domain/races';
 import type { Instant, ISODate } from '../domain/time';
 
 // standings
@@ -80,73 +80,89 @@ export function passageSpan(passages: readonly Passage[]): Passage | null {
   };
 }
 
-// lengths
+// the track's checkpoints
 
-/** Days a race runs for each Length (48.2); `null` for no deadline. */
-export const RACE_LENGTH_DAYS: Readonly<Record<RaceLength, number | null>> = {
-  twoWeeks: 14,
-  fourWeeks: 28,
-  noDeadline: null,
-};
+/** The most Checkpoint markers a Track shows, so the groove stays readable at the design's size. */
+export const TRACK_MARKER_MAX = 10;
+/**
+ * The least distance between two shown markers, as a share of the book: a full-size diamond is about
+ * 13 pt across on a groove of about 340 pt, so 7 % leaves a clear gap (device review, 30 Nov: a
+ * checkpoint every 20 pages still packed ten diamonds edge to edge).
+ */
+export const TRACK_MARKER_GAP = 0.07;
+
+/** Whether a reader still has the Checkpoint on `page` ahead (or is held at it). */
+function stillAhead(r: Pick<RaceReader, 'racePosition' | 'heldAt' | 'finishedOn'>, page: number): boolean {
+  if (r.finishedOn !== undefined) return false;
+  return page > r.racePosition || r.heldAt === page;
+}
+
+export interface TrackMarkerOptions {
+  /** The book's pages; with it, shown markers keep `gap` of the book apart. */
+  readonly pages?: number;
+  readonly max?: number;
+  readonly gap?: number;
+  readonly you?: (r: RaceReader) => boolean;
+}
+
+/**
+ * The Checkpoint pages a Track shows: only those some racer still has ahead, at most `max`, and (given
+ * the book's pages) none closer than `gap` of the book to another. Every racer's next Checkpoint comes
+ * first (the User's before anyone's) and is shown even when close to another; then the ones a racer is
+ * closest to, where there is room. Returned in page order, each page once.
+ */
+export function trackMarkers(race: Pick<Race, 'readers' | 'markers'>, options: TrackMarkerOptions = {}): number[] {
+  const { pages, max = TRACK_MARKER_MAX, gap = TRACK_MARKER_GAP, you = isUser } = options;
+  const racers = race.readers.filter((r) => r.finishedOn === undefined);
+  const ahead = [...new Set(race.markers.map((m) => m.page))]
+    .filter((page) => racers.some((r) => stillAhead(r, page)))
+    .sort((a, b) => a - b);
+  const room = pages !== undefined && pages > 0 ? gap * pages : 0;
+  const chosen: number[] = [];
+  const clear = (page: number) => chosen.every((c) => Math.abs(c - page) >= room);
+  // each racer's next Checkpoint, the User's first
+  for (const r of [...racers.filter(you), ...racers.filter((r) => !you(r))]) {
+    const next = ahead.find((page) => stillAhead(r, page));
+    if (next !== undefined && chosen.length < max && !chosen.includes(next)) chosen.push(next);
+  }
+  // then the ones closest ahead of a racer, the ones being approached, where there is room
+  const approach = (page: number) =>
+    Math.min(...racers.filter((r) => stillAhead(r, page)).map((r) => page - r.racePosition));
+  for (const page of ahead.filter((p) => !chosen.includes(p)).sort((a, b) => approach(a) - approach(b) || a - b)) {
+    if (chosen.length >= max) break;
+    if (clear(page)) chosen.push(page);
+  }
+  return chosen.sort((a, b) => a - b);
+}
+
+// lengths
 
 /** "{⌈P / days⌉} pages a day" (48.2). */
 export function pagesPerDay(pages: number, days: number): number {
   return Math.ceil(pages / days);
 }
 
-// the league
+// the league: this week's global ranking
 
-/** "Top 10 move up to {next league}" (49.7). */
-export const LEAGUE_MOVE_UP = 10;
-/** "Bottom 5 drop to {previous league}" (49.7). */
-export const LEAGUE_DROP = 5;
-/** Ranks 1 to 3 always show (49.6). */
-export const LEAGUE_PODIUM = 3;
+/** The ranks always shown at the top of the Leaderboard. */
+export const LEAGUE_TOP = 10;
 
-export type LeagueLine =
-  | { readonly kind: 'row'; readonly row: LeagueRow }
-  | { readonly kind: 'gap'; readonly after: number }
-  | { readonly kind: 'up'; readonly to: LeagueName }
-  | { readonly kind: 'down'; readonly to: LeagueName };
-
-/** The league above and below `name` on the ladder Paper › Cloth › Leather › Gilt, where there is one. */
-export function ladderNeighbours(name: LeagueName): { readonly up: LeagueName | null; readonly down: LeagueName | null } {
-  const at = LEAGUE_LADDER.indexOf(name);
-  return { up: LEAGUE_LADDER[at + 1] ?? null, down: at > 0 ? LEAGUE_LADDER[at - 1] : null };
-}
-
-/** The ranks the League_Screen shows (49.6): 1 to 3, the User and the ranks next to them, friends, 10, 11, 25 and 26. */
-export function shownRanks(rows: readonly LeagueRow[]): Set<number> {
-  const size = rows.length;
-  const dropAt = size - LEAGUE_DROP;
-  const shown = new Set<number>([LEAGUE_MOVE_UP, LEAGUE_MOVE_UP + 1, dropAt, dropAt + 1]);
-  for (let r = 1; r <= LEAGUE_PODIUM; r++) shown.add(r);
-  for (const row of rows) {
-    if (row.you) [row.rank - 1, row.rank, row.rank + 1].forEach((r) => shown.add(r));
-    if (row.friend) shown.add(row.rank);
-  }
-  return shown;
-}
+export type LeagueLine = { readonly kind: 'row'; readonly row: LeagueRow } | { readonly kind: 'gap'; readonly after: number };
 
 /**
- * The League_Screen's list (49.5 to 49.7): the shown rows by rank, a "···" row wherever ranks are
- * skipped, and the move-up line after rank 10 and the drop line after rank 25 (when the ladder has a
- * league above or below).
+ * The Leaderboard's list (49.5): the rows the server sends (the top ten, the readers around the User and
+ * friends) by rank, with a "···" row wherever ranks are skipped, and one at the end when readers rank below.
  */
-export function leagueLines(rows: readonly LeagueRow[], name: LeagueName): LeagueLine[] {
-  const shown = shownRanks(rows);
-  const { up, down } = ladderNeighbours(name);
-  const dropAt = rows.length - LEAGUE_DROP;
+export function leagueLines(rows: readonly LeagueRow[], size: number): LeagueLine[] {
   const out: LeagueLine[] = [];
   let last = 0;
   for (const row of [...rows].sort((a, b) => a.rank - b.rank)) {
-    if (!shown.has(row.rank)) continue;
+    if (row.rank <= last) continue;
     if (row.rank > last + 1) out.push({ kind: 'gap', after: last });
     out.push({ kind: 'row', row });
-    if (row.rank === LEAGUE_MOVE_UP && up !== null) out.push({ kind: 'up', to: up });
-    if (row.rank === dropAt && down !== null) out.push({ kind: 'down', to: down });
     last = row.rank;
   }
+  if (last > 0 && last < size) out.push({ kind: 'gap', after: last });
   return out;
 }
 

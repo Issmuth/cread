@@ -55,7 +55,8 @@ const SWAP_REQUESTS: readonly QueryKey[] = [k.exchange.all, k.inbox.all];
 const SWAPS: readonly QueryKey[] = [...PAPER_SHELF, k.swap.all, k.chat.all, k.inbox.all, k.seal.all];
 
 /** Club membership: the Club_Sheet list and the Club_Screen (75.5), club places and club notes. */
-const CLUBS: readonly QueryKey[] = [k.club.all, k.place.all, k.note.all, k.profile.all];
+/** Joining a club also puts its book on the Reading shelf (UI review). */
+const CLUBS: readonly QueryKey[] = [k.club.all, k.place.all, k.note.all, k.profile.all, k.shelf.all, k.reading.all];
 
 /** Words saved or rated: the word list, the profile's "words due today" and word quests. */
 const WORDS: readonly QueryKey[] = [k.word.all, k.profile.all, k.quest.all];
@@ -75,6 +76,7 @@ const table = {
   'auth.deleteAccount': EVERY_AREA,
   // profile: the User's face and name (75.1)
   'profile.saveCard': [k.profile.all, ...READER_LISTS],
+  'profile.finishOnboarding': [],
   // shelf
   'shelf.addToReading': [k.shelf.all, k.reading.all, k.catalogue.all],
   'shelf.addToUpNext': [k.shelf.all, k.reading.all, k.catalogue.all],
@@ -83,6 +85,7 @@ const table = {
   // reading (75.6)
   'reading.recordPageTurn': READING_PROGRESS,
   'reading.savePosition': [k.reading.all],
+  'reading.setDailyParts': [k.reading.all],
   // streak
   'streak.spendFreeze': [k.streak.all, k.reading.all, k.quest.all, k.profile.all],
   'streak.buyFreeze': [k.streak.all, k.reading.all, k.quest.all, k.league.all, k.profile.all],
@@ -97,12 +100,15 @@ const table = {
   // races
   'race.create': RACES,
   'race.join': RACES,
+  'race.decline': RACES,
+  'league.dismissWeekResult': [k.league.all],
   // clubs (75.5)
   'club.join': CLUBS,
   'club.leave': CLUBS,
   'club.create': CLUBS,
   'club.setNotifyNewNotes': [k.club.all],
-  'club.joinReadAlong': [k.club.all],
+  'club.joinReadAlong': CLUBS,
+  'club.markEntryRead': [k.club.all],
   // friends; a block or unblock shows on the Account_Screen and every list of that reader (75.7)
   'friend.answerRequest': [k.profile.all, ...READER_LISTS],
   'friend.sendRequest': [k.friend.all],
@@ -115,7 +121,8 @@ const table = {
   'feed.setKudos': [k.feed.all],
   'feed.nudge': [k.feed.all, k.friend.all, k.inbox.all],
   // notes
-  'note.add': [k.note.all, k.club.all, k.quest.all],
+  // a last-page note turns the Finished_Screen's link into "Note left"
+  'note.add': [k.note.all, k.club.all, k.quest.all, k.reading.all],
   'note.setKudos': [k.note.all],
   // words
   'word.save': WORDS,
@@ -150,6 +157,44 @@ export const INVALIDATES: Readonly<Record<MutationName, readonly QueryKey[]>> = 
 export const MUTATION_NAMES = Object.keys(table) as MutationName[];
 
 /** Invalidates every query the mutation changes; active queries refetch before this resolves. */
+/**
+ * Mutations a reader sends on every page turn. Refetching all they touch after each one sent about
+ * 19 requests a turn, as Today and the screens under the Reader_Screen stay mounted, and brisk
+ * reading met the server's per-reader limit (found on a device: the Finished_Screen's summary was
+ * refused with 429). Their queries are marked stale at once, so a screen opened later reads fresh
+ * data, and the shown ones refetch together once the turns pause for `COALESCE_MS`.
+ */
+const COALESCED: ReadonlySet<MutationName> = new Set<MutationName>(['reading.recordPageTurn', 'reading.savePosition']);
+export const COALESCE_MS = 2000;
+
+interface Pending {
+  readonly keys: Map<string, QueryKey>;
+  timer: ReturnType<typeof setTimeout> | null;
+}
+const pendingByClient = new WeakMap<QueryClient, Pending>();
+
+function coalesce(client: QueryClient, queryKeys: readonly QueryKey[]): void {
+  let pending = pendingByClient.get(client);
+  if (pending === undefined) {
+    pending = { keys: new Map(), timer: null };
+    pendingByClient.set(client, pending);
+  }
+  for (const queryKey of queryKeys) pending.keys.set(JSON.stringify(queryKey), queryKey);
+  if (pending.timer !== null) clearTimeout(pending.timer);
+  const due = pending;
+  due.timer = setTimeout(() => {
+    const keysNow = [...due.keys.values()];
+    due.keys.clear();
+    due.timer = null;
+    for (const queryKey of keysNow) void client.refetchQueries({ queryKey, type: 'active', stale: true });
+  }, COALESCE_MS);
+}
+
 export async function invalidateAfter(client: QueryClient, name: MutationName): Promise<void> {
+  if (COALESCED.has(name)) {
+    await Promise.all(INVALIDATES[name].map((queryKey) => client.invalidateQueries({ queryKey, refetchType: 'none' })));
+    coalesce(client, INVALIDATES[name]);
+    return;
+  }
   await Promise.all(INVALIDATES[name].map((queryKey) => client.invalidateQueries({ queryKey })));
 }

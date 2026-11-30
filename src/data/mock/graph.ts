@@ -37,7 +37,6 @@ import type {
   Instant,
   ISODate,
   Kudos,
-  LeagueName,
   MemberStatus,
   Note,
   PageTurnLog,
@@ -71,7 +70,7 @@ import type {
 } from '@/domain';
 
 /** The current graph schema version (`GraphSchema.version`). */
-export const MOCK_GRAPH_VERSION = 1;
+export const MOCK_GRAPH_VERSION = 3;
 
 /** A reader: the User or an Other_Reader, with the card fields the Prototype gives. */
 export interface ReaderRecord extends ReaderSummary {
@@ -152,10 +151,12 @@ export interface LeagueRowRecord {
   xp: number;
 }
 
+/** This week's global ranking: every reader with their weekly XP (UI review: one league, no tiers). */
 export interface LeagueRecord {
-  name: LeagueName;
   weekEndsAt: Instant;
   rows: LeagueRowRecord[];
+  /** The week that just closed, until its results card is put away (UI review). */
+  lastWeek?: { rank: number; size: number };
 }
 
 /** A club member's chapter and status line (52.2); the page is the reader's `ReadingState`. */
@@ -279,7 +280,11 @@ export interface PlacesRecord {
 /** The parts of the quest board the Prototype gives as data (29.1). */
 export interface QuestsRecord {
   /** `progress` counts the pages read together on the local day `on`; another day counts from 0. */
-  readTogether: { partner: ReaderId; progress: number; target: number; on: ISODate };
+  /**
+   * The read-together quest: the partner's pages on `on` (`partnerProgress`); the User's are their
+   * pages that day, so both count toward the target (UI review). `progress` is the older total.
+   */
+  readTogether: { partner: ReaderId; progress: number; target: number; on: ISODate; partnerProgress?: number };
 }
 
 /** An account created on the device with "Create account" (21.4, 21.14, 76.7). */
@@ -317,6 +322,8 @@ export interface MockGraph {
   deviceAccounts: DeviceAccountRecord[];
   /** The email of the account last signed in on the device, or null before any sign-in. */
   signedInEmail: string | null;
+  /** An email changed on the Account_Screen whose confirmation link has not been used (UI review). */
+  unconfirmedEmail?: string;
   userId: ReaderId;
   readers: ReaderRecord[];
   /** Lower-case reader names the Name_Check reports as taken (22.4). */

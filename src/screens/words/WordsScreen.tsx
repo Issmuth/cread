@@ -25,12 +25,13 @@ import { CardText, LibraryCard } from '@/components/cards';
 import { BlockHead, Button, FieldHint, ListRow, ProgressBar, RowIcon, usePressFeedback } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import { errorCopy, useCopy } from '@/copy';
 import type { BookId, DictionaryEntry, SavedWord } from '@/domain';
 import { isDue } from '@/engines/wordScheduler';
 import { answerCard, currentWord, dueDeck, reviewDone, reviewProgress, startReview, turnCard, type Review } from '@/engines/wordReview';
 import { useOpen } from '@/navigation';
-import { errorCodeOf, useBooks, useDictionary, useRateWordMutation, useSavedWords, useTodaySummary } from '@/query';
+import { errorCodeOf, useBooks, useRateWordMutation, useSavedWords, useTodaySummary, useWordLookup } from '@/query';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { Nav2 } from '../library/parts/Nav2';
@@ -105,10 +106,9 @@ function FlashCard({ review, entry, onTurn }: { readonly review: Review; readonl
 interface ReviewPassProps {
   /** The words due when the screen opened; the pass keeps this deck while answers move words out of today. */
   readonly deck: readonly string[];
-  readonly dictionary: readonly DictionaryEntry[];
 }
 
-function ReviewPass({ deck, dictionary }: ReviewPassProps) {
+function ReviewPass({ deck }: ReviewPassProps) {
   const t = useCopy();
   const s = useTokens().size;
   const open = useOpen();
@@ -116,7 +116,9 @@ function ReviewPass({ deck, dictionary }: ReviewPassProps) {
   const [review, setReview] = useState(() => startReview(deck));
   const [error, setError] = useState<string | null>(null);
   const word = currentWord(review);
-  const entry = dictionary.find((e) => e.word === word);
+  // the card's word alone, looked up as it shows so it is ready when turned: the dictionary grows with
+  // every word readers look up, too big to load whole (decision I84)
+  const entry = useWordLookup(word ?? '', { enabled: word !== null }).data;
   const empty = review.deck.length === 0;
   const done = reviewDone(review);
   const { i, n, pct } = reviewProgress(review);
@@ -195,18 +197,23 @@ function SavedWords({ words, today, openBook }: { readonly words: readonly Saved
 export function WordsScreen() {
   const t = useCopy();
   const s = useTokens().size;
+  const open = useOpen();
   const saved = useSavedWords();
-  const dictionary = useDictionary().data;
   const today = useTodaySummary().data;
 
   return (
-    <CreadScreen testID="screen-words" spooky="words">
+    <CreadScreen refreshable testID="screen-words" spooky="words">
       <Nav2 screen="words" title={t('words.title')} />
       <QuerySection query={saved} placeholderHeight={s.flashHeight}>
         {(words) =>
-          dictionary === undefined || today === undefined ? null : (
+          today === undefined ? null : words.length === 0 ? (
+            // nothing saved yet: how words arrive, not an empty review
+            <EmptyNote icon="note-pencil" title={t('empty.wordsTitle')} text={t('empty.words')} testID="words-empty">
+              <Button variant="ghost" icon="books" label={t('empty.openLibrary')} onPress={() => open('library')} testID="words-empty-library" />
+            </EmptyNote>
+          ) : (
             <>
-              <ReviewPass deck={dueDeck(words, today.date)} dictionary={dictionary} />
+              <ReviewPass deck={dueDeck(words, today.date)} />
               <SavedWords words={words} today={today.date} openBook={today.currentBookId} />
             </>
           )

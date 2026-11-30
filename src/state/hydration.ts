@@ -48,8 +48,3 @@ const snapshot = () => storesHydrated();
 export function useStoresHydrated(): boolean {
   return useSyncExternalStore(subscribe, snapshot, snapshot);
 }
-
-/** Reloads every store from the KeyValueStore. */
-export async function rehydrateStores(): Promise<void> {
-  await Promise.all(PERSISTED_STORES.map((store) => store.persist.rehydrate()));
-}

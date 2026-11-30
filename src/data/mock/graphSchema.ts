@@ -7,16 +7,18 @@
  * graph without listing it here fails the typecheck.
  */
 import { MOCK_GRAPH_VERSION, type MockGraph } from './graph';
+import { catalogue, CATALOGUE_KEYS, coverOf, spineOf, type CatalogueKey } from './seed/books';
 import type { GraphSchema } from './persistence';
 
 export const MOCK_GRAPH_KEY = 'cread.mockBackend.graph';
 
-type Kind = 'array' | 'object' | 'string' | 'stringOrNull';
+type Kind = 'array' | 'object' | 'string' | 'stringOrNull' | 'optionalString';
 
 const KINDS: Readonly<Record<keyof MockGraph, Kind>> = {
   account: 'object',
   deviceAccounts: 'array',
   signedInEmail: 'stringOrNull',
+  unconfirmedEmail: 'optionalString',
   userId: 'string',
   readers: 'array',
   takenNames: 'array',
@@ -74,6 +76,8 @@ function hasKind(value: unknown, kind: Kind): boolean {
       return typeof value === 'string';
     case 'stringOrNull':
       return value === null || typeof value === 'string';
+    case 'optionalString':
+      return value === undefined || typeof value === 'string';
   }
 }
 
@@ -97,9 +101,37 @@ export function isMockGraph(value: unknown): value is MockGraph {
   );
 }
 
+/**
+ * The catalogue as Seed_Data now builds it, and paper copies of catalogue books with their Spines.
+ * The catalogue is reference data no write changes, so the Mock_Backend refreshes it on every load,
+ * as a backend serves its latest; a stored copy never shows art older than the build.
+ */
+export function refreshCatalogue(old: unknown): MockGraph {
+  const g = old as MockGraph;
+  const keys = new Set<string>(CATALOGUE_KEYS);
+  return {
+    ...g,
+    catalogue: catalogue(),
+    exchange: {
+      ...g.exchange,
+      paperBooks: g.exchange.paperBooks.map((b) =>
+        b.catalogueId !== undefined && keys.has(b.catalogueId)
+          ? { ...b, spine: spineOf(b.catalogueId as CatalogueKey), cover: coverOf(b.catalogueId as CatalogueKey) }
+          : b
+      ),
+    },
+  };
+}
+
 export const mockGraphSchema: GraphSchema<MockGraph> = {
   key: MOCK_GRAPH_KEY,
   version: MOCK_GRAPH_VERSION,
-  migrations: {},
+  migrations: {
+    // 1 → 2 (UI review, 27 Nov 2026): the catalogue gains the books of the user's photographs and
+    // every Spine its picture and a width from its pages.
+    1: refreshCatalogue,
+    // 2 → 3: a spine-less book's Spine shows a window of its cover (`CoverStrip`).
+    2: refreshCatalogue,
+  },
   isValid: isMockGraph,
 };

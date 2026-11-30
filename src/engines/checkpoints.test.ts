@@ -1,4 +1,4 @@
-import { BLANK, checkpointPassage, makeQuestion, makeQuestions, placeCheckpoints, verifyQuestion } from './checkpoints';
+import { BLANK, checkpointPassage, makeQuestion, makeQuestions, placeCheckpoints, sentencesIn, verifyQuestion } from './checkpoints';
 import { canonicalise, locate } from './pagination';
 import { CHECKPOINT_XP, passCheckpoint, raceGate, racePosition } from './raceGating';
 
@@ -95,5 +95,18 @@ describe('raceGating', () => {
     expect(passCheckpoint(128, cps, [20], 130)).toEqual({ ok: false, reason: 'not_a_checkpoint' });
     expect(passCheckpoint(30, cps, [20], 40)).toEqual({ ok: false, reason: 'not_reached' });
     expect(passCheckpoint(30, cps, [20], 20)).toEqual({ ok: false, reason: 'already_passed' });
+  });
+});
+
+describe('sentencesIn', () => {
+  it('runs a sentence on past a title or an initial, but not past "I."', () => {
+    const text = "'Now my dears,' said old Mrs. Rabbit, 'keep out of Mr. McGregor's garden.' J. Watson came. Taller than I. Then home.";
+    const spans = sentencesIn(text, 0, text.length).map((s) => text.slice(s.start, s.end));
+    expect(spans).toEqual([
+      "'Now my dears,' said old Mrs. Rabbit, 'keep out of Mr. McGregor's garden.'",
+      'J. Watson came.',
+      'Taller than I.',
+      'Then home.',
+    ]);
   });
 });

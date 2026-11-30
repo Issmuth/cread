@@ -29,6 +29,8 @@ import {
 } from './results';
 
 export const REMINDER_ID = 'cread.reminder';
+/** The morning Daily parts notification, kept apart from the Reminder_Notification. */
+export const DAILY_PART_ID = 'cread.dailyPart';
 /** Android channel. Its name, shown in the system settings, is the app name the notification title starts with. */
 export const REMINDER_CHANNEL_ID = 'reminder';
 const REMINDER_CHANNEL_NAME = 'Cread';
@@ -80,11 +82,11 @@ async function askNotificationPermission(): Promise<boolean> {
   }
 }
 
-/** Cancels the Reminder_Notification, leaving none scheduled (24.9). */
-export async function cancelReminder(): Promise<ReminderResult> {
+/** Cancels the Reminder_Notification (or the notification `id` names), leaving none scheduled (24.9). */
+export async function cancelReminder(id: string = REMINDER_ID): Promise<ReminderResult> {
   if (!remindersAvailable()) return UNAVAILABLE;
   try {
-    await cancelScheduledNotificationAsync(REMINDER_ID);
+    await cancelScheduledNotificationAsync(id);
     return { kind: 'ok' };
   } catch (error) {
     return failed(error);
@@ -93,17 +95,17 @@ export async function cancelReminder(): Promise<ReminderResult> {
 
 /**
  * Replaces any earlier Reminder_Notification with one that repeats every day at `content.time` in
- * the device's local time (24.8).
+ * the device's local time (24.8). `id` names another daily notification (the Daily parts one).
  */
-export async function scheduleReminder(content: ReminderContent): Promise<ReminderResult> {
+export async function scheduleReminder(content: ReminderContent, id: string = REMINDER_ID): Promise<ReminderResult> {
   if (!remindersAvailable()) return UNAVAILABLE;
   const at = parseClockTime(content.time);
   if (at === null) return failed(new Error(`Not a 24-hour time: ${content.time}`));
   if (!(await askNotificationPermission())) return DENIED;
   try {
-    await cancelScheduledNotificationAsync(REMINDER_ID);
+    await cancelScheduledNotificationAsync(id);
     await scheduleNotificationAsync({
-      identifier: REMINDER_ID,
+      identifier: id,
       content: { title: content.title, body: content.body },
       trigger: {
         type: SchedulableTriggerInputTypes.DAILY,

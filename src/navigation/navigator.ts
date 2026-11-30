@@ -50,7 +50,8 @@ export function openScreen(root: RootNavigation, screen: ScreenId, params: Scree
   const history = currentHistory(root);
   const at = findSameSubject(history, screen, params);
   if (at !== -1) {
-    for (let step = history.length - 1; step > at; step--) router.back();
+    // stop where nothing is left to go back to: another navigation (the signed-out guard) may have run first
+    for (let step = history.length - 1; step > at && router.canGoBack(); step--) router.back();
     const entry = history[at].params;
     if (positionChanged(screen, entry, params)) router.dismissTo(hrefOf(screen, { ...entry, ...params }));
     return;
@@ -59,8 +60,10 @@ export function openScreen(root: RootNavigation, screen: ScreenId, params: Scree
   if (tab !== undefined) {
     const current = history.at(-1)?.screen ?? null;
     // In the current tab, a stack entered above its root gets the root in place of the current screen.
-    if (current !== null && tabOf(current) === tab) router.dismissTo(hrefOf(screen));
-    else router.navigate(hrefOf(screen));
+    // The params go along: a tab root may be opened on something, such as the Club_Screen on a club
+    // just joined or made (device check: the club was dropped and the first club shown).
+    if (current !== null && tabOf(current) === tab) router.dismissTo(hrefOf(screen, params));
+    else router.navigate(hrefOf(screen, params));
     return;
   }
   router.push(hrefOf(screen, params));
@@ -70,9 +73,11 @@ export function openScreen(root: RootNavigation, screen: ScreenId, params: Scree
  * Opens `screen` with the Navigation_History cleared (16.12): back to the first entry, then that entry
  * is replaced, so no back press from `screen` reaches a screen shown before.
  */
-export function openWithClearedHistory(root: RootNavigation, screen: ScreenId, params: ScreenParams = {}): void {
-  const history = currentHistory(root);
-  for (let step = history.length - 1; step > 0; step--) router.back();
+export function openWithClearedHistory(_root: RootNavigation, screen: ScreenId, params: ScreenParams = {}): void {
+  // Pop the stack on show to its first screen, then put `screen` in that one's place. Stepping back
+  // entry by entry ran out of entries when another navigation had already moved (log out: the screen
+  // and the signed-out guard both clear), and the extra GO_BACK went unhandled (device review, 30 Nov).
+  if (router.canDismiss()) router.dismissAll();
   router.replace(hrefOf(screen, params));
 }
 

@@ -6,11 +6,13 @@
  * "A 300-page classic takes {d} days at this pace." for the selected one. "Set my goal" saves the
  * goal and opens the Comfort_Screen; in Edit_Mode "Save the goal" saves it and returns to Settings.
  */
+import { useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 
 import { Button, FieldHint, Options, sayOf, type OptionItem } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { useCopy, type CopyKey } from '@/copy';
+import { keys } from '@/query';
 import { classicDays } from '@/engines/onboardingSetup';
 import { useBack, useOpen } from '@/navigation';
 import { EDIT_RETURN, useEditMode } from '@/screens/setup/editMode';
@@ -57,11 +59,15 @@ export function GoalScreen() {
     [t],
   );
 
+  const client = useQueryClient();
   const save = () =>
     submit(
       'save',
       async () => {
         useOnboardingStore.getState().update({ dailyGoal: goalOf(goal) });
+        // the server lights today by the goal each call sends, so a lowered goal can light it now
+        for (const key of [keys.streak.all, keys.quest.all, keys.profile.all, keys.reading.all])
+          void client.invalidateQueries({ queryKey: key });
         return 'next';
       },
       () => (editing ? back() : open('comfort')),

@@ -50,8 +50,3 @@ export function usePressScale(progress: SharedValue<number>, activeScale: number
     transform: [{ scale: 1 + (activeScale - 1) * progress.value }],
   }));
 }
-
-/** Opacity that follows `progress` (`invert` for the resting layer of a cross-fade). */
-export function useFade(progress: SharedValue<number>, invert = false) {
-  return useAnimatedStyle(() => ({ opacity: invert ? 1 - progress.value : progress.value }));
-}

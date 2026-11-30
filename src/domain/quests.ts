@@ -13,6 +13,9 @@ export interface DailyQuest {
   target: number;
   /** The reader of a `readTogether` quest. */
   partner?: ReaderSummary;
+  /** A `readTogether` quest's pages by each side; both count toward the target (UI review). */
+  selfProgress?: number;
+  partnerProgress?: number;
 }
 
 /** A Hunt_Line: one sentence of a Bundled_Book, `[start, end)` in its reading text. */

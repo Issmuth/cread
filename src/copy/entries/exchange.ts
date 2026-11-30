@@ -130,6 +130,7 @@ export const exchange = defineCopy({
   'swapDone.propose': { day: 'Tap to propose a time and place' }, // index.html:1398
   'swapDone.meetSet': { day: '{weekday}, {time} · {place}' }, // app.js:511
   'swapDone.reminder': { day: 'Agreed in the chat. A reminder comes that morning' }, // app.js:511
+  'swapDone.meetPast': { day: 'Agreed in the chat. The day has passed' }, // a past Meet_Up (device check)
   'swapDone.message': { day: 'Message {name}' }, // index.html:1399
   'swapDone.theirs': { day: '<b>{name}</b> brings theirs.' }, // index.html:1402
   'swapDone.theirsSub': { day: 'Tap when it is in your hands' }, // index.html:1402
@@ -139,6 +140,14 @@ export const exchange = defineCopy({
   'swapDone.yoursSub': { day: 'Tap when it has changed hands' }, // index.html:1403
   'swapDone.gaveIt': { day: 'I gave it' }, // index.html:1403
   'swapDone.handedOver': { day: 'Handed over' }, // app.js:590
+  // UI review: each reader confirms only the book they received; a missed meet-up
+  'swapDone.yoursSubTheirs': { day: '{name} confirms when it is in their hands' },
+  'swapDone.waitingThem': { day: 'Waiting for {name}' },
+  'swapDone.theyHaveIt': { day: 'With {name}' },
+  'swapDone.didYouMeet': { day: 'Did you meet at {place}?' },
+  'swapDone.weMet': { day: 'We met' },
+  'swapDone.weDidNot': { day: "We didn't" },
+  'swapDone.newTime': { day: 'Propose a new time' },
   'swapDone.seal': { day: 'Wax seal: First exchange' }, // index.html:1405
   'swapDone.sealNew': { day: 'New wax seal: First exchange' }, // app.js:596
   'swapDone.sealWait': { day: 'Yours when both books have changed hands. Both shelves update then.' }, // index.html:1405

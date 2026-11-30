@@ -9,7 +9,7 @@ import {
     screenPages,
     type PageFit,
 } from './pagination';
-import { findHeadings, joinParagraphs, processBook, splitParagraphs, stripGutenberg } from './textPipeline';
+import { findHeadings, joinParagraphs, processBook, splitParagraphs, stripGutenberg, typeset } from './textPipeline';
 
 /** Fixed-width fake measurer: 10 units per character. */
 const fit = (over: Partial<PageFit> = {}): PageFit => ({
@@ -65,6 +65,14 @@ describe('textPipeline', () => {
     ]);
     for (const h of heads) expect(text.startsWith(h.title, h.offset)).toBe(true);
     expect(findHeadings(['Book did not matter.', 'Chapter In which'])).toEqual([]);
+  });
+
+  it('drops picture marks, captions over blank lines included, but keeps a caption chapter line', () => {
+    const raw = RAW.replace(
+      'CHAPTER I\r\n',
+      '[Illustration: THE TITLE\r\n\r\nChapter I.]\r\n\r\nThe [Illustration] cat sat.\r\n\r\n[Illustration]\r\n'
+    );
+    expect(splitParagraphs(stripGutenberg(raw)).slice(0, 3)).toEqual(['PART I', 'Chapter I.', 'The cat sat.']);
   });
 });
 
@@ -128,5 +136,22 @@ describe('bookSearch', () => {
     expect(early.hits.every((h) => h.page <= 1)).toBe(true);
     expect(early.hits.length + early.lockedCount).toBe(3);
     expect(search(book, '  ', 2).hits).toEqual([]);
+  });
+});
+
+describe('typeset (device review)', () => {
+  it('prints dashes and drops italic underscores, keeping every length', () => {
+    const cases = [
+      ['their lying--one can always forgive lying--lying is', 'their lying—\u200Bone can always forgive lying—\u200Blying is'],
+      ['(_Mem._, get recipe for this also.)', '(\u200BMem.\u200B, get recipe for this also.)'],
+      ['going lippity--lippity--not very fast', 'going lippity—\u200Blippity—\u200Bnot very fast'],
+      ['a snake_case name and ---- stay', 'a snake_case name and ---- stay'],
+      // a dated heading: the closing underscore before a dash goes too (the read-along finds it)
+      ['_4 May._--I found that', '\u200B4 May.\u200B\u2014\u200BI found that'],
+    ];
+    for (const [plain, printed] of cases) {
+      expect(typeset(plain)).toBe(printed);
+      expect(typeset(plain)).toHaveLength(plain.length);
+    }
   });
 });

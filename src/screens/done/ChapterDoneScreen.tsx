@@ -6,6 +6,11 @@
  * - With today's goal met the Candle stands lit at full height and the line reads "Your candle is
  *   lit again. {s} days." (spooky "nights"); otherwise "{k} pages left today" (45.2, 45.3).
  * - The race line shows while the book is in a race with a reader ahead (45.1).
+ * - With `readalong` and `entry` it is the end of a read-along entry (UI review): "Entry done", the
+ *   date the next entry opens, "Keep reading", and a link back to the read-along.
+ * - With `part=1` it is the end of today's daily part (UI review): "Today's part done", and "Keep
+ *   reading" opens the reader where the reader stopped; reading on is allowed, and tomorrow's part
+ *   starts wherever they stop.
  *
  *   .done-top{display:grid;justify-items:center;margin:30px 0 24px}  .done-top .candle{height:112px}
  *   .ticks2{list-style:none;padding:0;margin-top:16px}
@@ -23,7 +28,8 @@ import { Icon, type IconName } from '@/components/vector';
 import { useCopy } from '@/copy';
 import type { BookId, ChapterDoneSummary, DailyQuest, StreakInfo } from '@/domain';
 import { useOpen } from '@/navigation';
-import { useChapterDone, useQuestBoard, useStreak, useTodaySummary } from '@/query';
+import { useChapterDone, useQuestBoard, useReadAlong, useStreak, useTodaySummary } from '@/query';
+import { dayAndMonth } from '@/engines/progressViews';
 import { useClock } from '@/query/clock';
 import { useOnboardingStore } from '@/state/onboarding';
 import { ThemedText } from '@/theme/ThemedText';
@@ -61,13 +67,24 @@ function Tick({ icon, text, note, testID }: { readonly icon: IconName; readonly 
   );
 }
 
+/** The end of a read-along entry: the read-along and the entry's date. */
+interface EntryEnd {
+  readonly readAlongId: string;
+  readonly date: string;
+}
+
 interface BodyProps {
+  /** The end of today's daily part, not of a chapter. */
+  readonly part: boolean;
+  readonly entry: EntryEnd | null;
   readonly summary: ChapterDoneSummary;
   readonly streak: StreakInfo;
   readonly quests: readonly DailyQuest[];
 }
 
-function ChapterDoneBody({ summary, streak, quests }: BodyProps) {
+function ChapterDoneBody({ part, entry, summary, streak, quests }: BodyProps) {
+  const readAlong = useReadAlong(entry?.readAlongId ?? '', { enabled: entry !== null }).data;
+  const nextEntry = entry === null ? undefined : readAlong?.entries.find((e) => e.date > entry.date);
   const t = useCopy();
   const s = useTokens().size;
   const open = useOpen();
@@ -93,11 +110,15 @@ function ChapterDoneBody({ summary, streak, quests }: BodyProps) {
         <Candle state={candle} short dish testID="done-candle" />
       </CandleGutter>
       <ThemedText textStyle="obH2" colour="phoneDarkColor" accessibilityRole="header" style={styles.center} testID="done-title">
-        {t('chapterDone.title', { n })}
+        {entry !== null ? t('entryDone.title') : part ? t('partDone.title') : t('chapterDone.title', { n })}
       </ThemedText>
       <BoldText
         text={
-          met
+          entry !== null
+            ? nextEntry === undefined
+              ? t('entryDone.allRead')
+              : t('entryDone.next', dayAndMonth(nextEntry.date))
+            : met
             ? t('chapterDone.lit', { days: streak.current === 1 ? t('chapterDone.litDayOne') : t('chapterDone.litDays', { s: streak.current }) })
             : k === 1
               ? t('chapterDone.pageLeft')
@@ -140,39 +161,54 @@ function ChapterDoneBody({ summary, streak, quests }: BodyProps) {
         ) : null}
       </View>
       <View style={[styles.foot, { paddingTop: s.footPaddingTop, gap: s.footGap }]}>
-        <Button
-          variant="cream"
-          label={t('chapterDone.next', { n: n + 1 })}
-          onPress={() => open('reader', { book: summary.bookId, chapter: String(n + 1) })}
-          testID="done-next"
-        />
-        <TextLink label={t('chapterDone.stop')} colour="phoneDarkColor" accessibilityRole="link" onPress={() => open('today')} testID="done-stop" />
+        {part || entry !== null ? (
+          <Button variant="cream" label={t('partDone.keepReading')} onPress={() => open('reader', { book: summary.bookId })} testID="done-next" />
+        ) : (
+          <Button
+            variant="cream"
+            label={t('chapterDone.next', { n: n + 1 })}
+            onPress={() => open('reader', { book: summary.bookId, chapter: String(n + 1) })}
+            testID="done-next"
+          />
+        )}
+        {entry !== null ? (
+          <TextLink
+            label={t('entryDone.back')}
+            colour="phoneDarkColor"
+            accessibilityRole="link"
+            onPress={() => open('readalong', { readalong: entry.readAlongId })}
+            testID="done-stop"
+          />
+        ) : (
+          <TextLink label={t('chapterDone.stop')} colour="phoneDarkColor" accessibilityRole="link" onPress={() => open('today')} testID="done-stop" />
+        )}
       </View>
     </>
   );
 }
 
-function ChapterDone({ bookId, chapter }: { readonly bookId: BookId; readonly chapter: number }) {
+function ChapterDone({ bookId, chapter, part, entry }: { readonly bookId: BookId; readonly chapter: number; readonly part: boolean; readonly entry: EntryEnd | null }) {
   const s = useTokens().size;
   const summary = useChapterDone(bookId, chapter);
   const streak = useStreak().data;
   const quests = useQuestBoard().data?.daily ?? [];
   return (
     <QuerySection query={summary} placeholderHeight={s.doneTopCandleHeight} placeholderColour="coalDeep" textColour="cream2">
-      {(sum) => (streak === undefined ? null : <ChapterDoneBody summary={sum} streak={streak} quests={quests} />)}
+      {(sum) => (streak === undefined ? null : <ChapterDoneBody part={part} entry={entry} summary={sum} streak={streak} quests={quests} />)}
     </QuerySection>
   );
 }
 
 export function ChapterDoneScreen() {
-  const params = useLocalSearchParams<{ book?: string; chapter?: string }>();
+  const params = useLocalSearchParams<{ book?: string; chapter?: string; part?: string; readalong?: string; entry?: string }>();
+  const entry = params.readalong !== undefined && params.entry !== undefined ? { readAlongId: params.readalong, date: params.entry } : null;
   const today = useTodaySummary({ enabled: params.book === undefined });
   const bookId = params.book ?? today.data?.currentBookId ?? null;
   const n = Number(params.chapter);
   const chapter = Number.isInteger(n) && n >= 1 ? n : FIRST_CHAPTER;
   return (
     <CreadScreen testID="screen-done" layout="onboarding" dark spooky="done">
-      {bookId !== null ? <ChapterDone bookId={bookId} chapter={chapter} /> : null}
+      {bookId !== null ? <ChapterDone bookId={bookId} chapter={chapter} part={params.part === '1'} entry={entry} /> : null}
     </CreadScreen>
   );
 }

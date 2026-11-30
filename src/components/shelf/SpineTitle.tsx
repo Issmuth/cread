@@ -42,6 +42,12 @@ export interface SpineTitleProps {
   readonly w: number;
   readonly h: number;
   readonly paint: SpinePaint;
+  /**
+   * A label under the title, in this colour, edged with a hairline of the title's ink: for a title
+   * printed over a busy window of a cover (`CoverStrip.label`), as a binder pastes a label on a
+   * patterned spine.
+   */
+  readonly plate?: string;
 }
 
 interface Fit {
@@ -51,7 +57,7 @@ interface Fit {
   readonly perPt: number;
 }
 
-export const SpineTitle = memo(function SpineTitle({ title, w, h, paint }: SpineTitleProps) {
+export const SpineTitle = memo(function SpineTitle({ title, w, h, paint, plate }: SpineTitleProps) {
   const tokens = useTokens();
   const key = `${h}|${title}`;
   const [fit, setFit] = useState<Fit | null>(null);
@@ -84,40 +90,63 @@ export const SpineTitle = memo(function SpineTitle({ title, w, h, paint }: Spine
   };
 
   return (
-    <View
-      {...HIDDEN_FROM_SCREEN_READERS}
-      testID="spine-label"
-      pointerEvents="none"
-      style={[styles.box, { left: box.left, top: box.top, width: box.thickness, height: box.length }]}
-    >
+    <>
+      {plate !== undefined ? (
+        <View
+          testID="spine-plate"
+          pointerEvents="none"
+          style={[
+            styles.plate,
+            {
+              left: box.left - PLATE_PAD,
+              top: box.top - PLATE_PAD,
+              width: box.thickness + 2 * PLATE_PAD,
+              height: box.length + 2 * PLATE_PAD,
+              backgroundColor: plate,
+              borderColor: paint.title,
+            },
+          ]}
+        />
+      ) : null}
       <View
-        style={[
-          styles.rotor,
-          { width: box.length, height: box.thickness, left: (box.thickness - box.length) / 2, top: (box.length - box.thickness) / 2 },
-        ]}
+        {...HIDDEN_FROM_SCREEN_READERS}
+        testID="spine-label"
+        pointerEvents="none"
+        style={[styles.box, { left: box.left, top: box.top, width: box.thickness, height: box.length }]}
       >
-        <View testID="spine-title" style={[styles.run, { left: box.pad, height: box.thickness }]}>
-          <ThemedText textStyle={SPINE_TITLE_STYLE} allowFontScaling={false} numberOfLines={1} style={[styles.text, printed]}>
-            {title}
-          </ThemedText>
-        </View>
-        <View testID="spine-title-measure" style={[styles.run, styles.measure, { height: box.thickness }]}>
-          <ThemedText
-            textStyle={SPINE_TITLE_STYLE}
-            allowFontScaling={false}
-            numberOfLines={1}
-            onTextLayout={onTextLayout}
-            style={[styles.text, { fontSize: start, lineHeight: box.thickness }]}
-          >
-            {title}
-          </ThemedText>
+        <View
+          style={[
+            styles.rotor,
+            { width: box.length, height: box.thickness, left: (box.thickness - box.length) / 2, top: (box.length - box.thickness) / 2 },
+          ]}
+        >
+          <View testID="spine-title" style={[styles.run, { left: box.pad, height: box.thickness }]}>
+            <ThemedText textStyle={SPINE_TITLE_STYLE} allowFontScaling={false} numberOfLines={1} style={[styles.text, printed]}>
+              {title}
+            </ThemedText>
+          </View>
+          <View testID="spine-title-measure" style={[styles.run, styles.measure, { height: box.thickness }]}>
+            <ThemedText
+              textStyle={SPINE_TITLE_STYLE}
+              allowFontScaling={false}
+              numberOfLines={1}
+              onTextLayout={onTextLayout}
+              style={[styles.text, { fontSize: start, lineHeight: box.thickness }]}
+            >
+              {title}
+            </ThemedText>
+          </View>
         </View>
       </View>
-    </View>
+    </>
   );
 });
 
+/** How far a label reaches past the title's box on every side. */
+const PLATE_PAD = 1.5;
+
 const styles = StyleSheet.create({
+  plate: { position: 'absolute', borderRadius: 1.5, borderWidth: StyleSheet.hairlineWidth * 2, opacity: 0.94 },
   box: { position: 'absolute', overflow: 'hidden' },
   rotor: { position: 'absolute', transform: [{ rotate: '90deg' }] },
   run: { position: 'absolute', top: 0, width: RUN },

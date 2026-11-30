@@ -1,17 +1,16 @@
 /** How a reader is pictured on the reading screens: a member photo, the User's face or a letter. */
 import type { AvatarPicture, AvatarTone } from '@/components/cards';
-import { MEMBER_PHOTOS, type MemberPhotoKey } from '@/data/assets/memberPhotos';
+import { photoSourceOf } from '@/data/assets/memberPhotos';
 import type { FaceChoice, ReaderAvatar } from '@/domain';
 import { useReaderCard } from '@/query';
 
 /** The face drawn before the reader card has loaded: the first colour of the face picker. */
 const LOADING_FACE: FaceChoice = { kind: 'colour', colour: 'coal' };
 
-const isPhotoKey = (key: string): key is MemberPhotoKey => Object.prototype.hasOwnProperty.call(MEMBER_PHOTOS, key);
-
 export function pictureOf(avatar: ReaderAvatar, face: FaceChoice): AvatarPicture {
   if (avatar.kind === 'self') return { kind: 'face', choice: face };
-  if (avatar.kind === 'photo' && isPhotoKey(avatar.photo)) return { kind: 'photo', source: MEMBER_PHOTOS[avatar.photo] };
+  const source = avatar.kind === 'photo' ? photoSourceOf(avatar.photo) : null;
+  if (source !== null) return { kind: 'photo', source };
   if (avatar.kind === 'letter') {
     const tone: AvatarTone = avatar.tone ?? 'plain';
     return { kind: 'letter', letter: avatar.letter, tone };

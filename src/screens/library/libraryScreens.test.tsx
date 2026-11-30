@@ -75,9 +75,11 @@ async function open(url: string) {
   return view;
 }
 
+let repos: Awaited<ReturnType<typeof installTestRepositories>>;
+
 beforeEach(async () => {
   client = testQueryClient();
-  await installTestRepositories();
+  repos = await installTestRepositories();
   useThemeStore.getState().reset();
   useAccessStore.getState().reset();
   // Spiders and drops stay still, so what is on screen is what is asserted.
@@ -87,9 +89,10 @@ beforeEach(async () => {
 describe('Library_Screen (31)', () => {
   it('shows the three shelves, the paper bookcase and the catalogue by day', async () => {
     await open('/library');
-    expect(await screen.findByText('Reading · 3', ALL)).toBeTruthy();
+    // Dracula, Night Shift's book, is on Reading (UI review)
+    expect(await screen.findByText('Reading · 4', ALL)).toBeTruthy();
     expect(screen.getByText('Finished · 5', ALL)).toBeTruthy();
-    expect(screen.getByText('Up next · 9', ALL)).toBeTruthy();
+    expect(screen.getByText('Up next · 8', ALL)).toBeTruthy();
     expect(screen.getByText(/^On paper · \d+$/, ALL)).toBeTruthy();
     expect(screen.getByLabelText('Crime and Punishment, 26 percent read')).toBeTruthy();
     // The catalogue is on the Explore tab, not beside the User's shelves.
@@ -103,7 +106,7 @@ describe('Library_Screen (31)', () => {
   it('shows the night Up next shelf and wordings after dark (5.6)', async () => {
     useThemeStore.getState().update({ name: 'spooky' });
     await open('/library');
-    expect(await screen.findByText('Waiting · 10', ALL)).toBeTruthy();
+    expect(await screen.findByText('Waiting · 9', ALL)).toBeTruthy();
     expect(screen.getByText('Laid to rest · 5', ALL)).toBeTruthy();
     expect(screen.getByTestId('spine-frankenstein', ALL)).toBeTruthy();
     expect(screen.queryByTestId('spine-janeeyre', ALL)).toBeNull();
@@ -130,11 +133,13 @@ describe('Library_Screen (31)', () => {
     const view = await open('/library');
     await explore();
     expect(await screen.findByText('Featured · 10', ALL)).toBeTruthy();
+    expect(screen.getByText('This week: long journeys and the people who take them', ALL)).toBeTruthy();
     expect(screen.getByLabelText('The Great Gatsby, F. Scott Fitzgerald')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('plate-featured', ALL));
     await settle();
     expect(view.getPathnameWithParams()).toBe('/shelf?shelf=featured');
-    expect(await screen.findByText('Picked by the Cread librarians.', ALL)).toBeTruthy();
+    // the librarians' weekly picks, with the week's theme (UI review)
+    expect(await screen.findByText('Picked by the Cread librarians. This week: long journeys and the people who take them.', ALL)).toBeTruthy();
     expect(screen.getByText('10 books, the newest first.', ALL)).toBeTruthy();
     expect(screen.queryByTestId('shelf-add', ALL)).toBeNull();
     expect(screen.getByRole('button', { name: 'Covers', selected: true })).toBeTruthy();
@@ -170,6 +175,12 @@ describe('Shelf_Screen (32)', () => {
 });
 
 describe('Drawer_Screen (33)', () => {
+  it('says a searched book is already on a shelf instead of offering it again (device review)', async () => {
+    await open('/drawer?q=crime');
+    expect(await screen.findByTestId('on-Crime and Punishment', ALL)).toBeTruthy();
+    expect(screen.queryByTestId('add-Crime and Punishment', ALL)).toBeNull();
+  });
+
   it('lists Short reads shortest first and adds a book to Up next', async () => {
     await open('/drawer?drawer=short');
     expect(await screen.findByText('38 stories under 20 minutes. Shortest first.', ALL)).toBeTruthy();
@@ -216,8 +227,18 @@ describe('Book_Screen (34)', () => {
     expect(screen.getByTestId('book-state', ALL).props.children).toBe('On your Up next');
   });
 
+  it('puts a book it starts on the Reading shelf, then opens the Reader (34.7, found on a device)', async () => {
+    const view = await open('/book?book=peterrabbit');
+    await fireEvent.press(await screen.findByText('Start reading', ALL));
+    await settle();
+    await settle();
+    expect(view.getPathname()).toBe('/reader');
+    const library = await repos.shelf.getLibrary('day');
+    expect(JSON.stringify(library.reading)).toContain('"peterrabbit"');
+  });
+
   it('takes a book off Up next (34.5)', async () => {
-    await open('/book?book=dracula');
+    await open('/book?book=janeeyre');
     expect(await screen.findByText('On your Up next', ALL)).toBeTruthy();
     await fireEvent.press(screen.getByText('Off Up next', ALL));
     await settle();

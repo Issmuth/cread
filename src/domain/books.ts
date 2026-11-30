@@ -43,10 +43,41 @@ export interface SpineSpec {
   binding?: SpineBinding;
   orn?: SpineOrnament;
   lean?: boolean;
+  /**
+   * The picture on the Spine (UI review, 27 Nov 2026): the book's own spine image, or, where it has
+   * none, a strip of its cover with the title printed over it. Without either the Spine is plain
+   * cloth. Built by `makeSpine` (engines/bookArt) from whatever pictures a book comes with.
+   */
+  art?: SpineArt;
 }
 
-/** A cover: a bundled catalogue image, or a picture the User took or attached (57.8). */
-export type CoverRef = { kind: 'catalogue'; key: BookId; ext: CoverExt } | { kind: 'photo'; uri: string };
+/** A spine image: bundled with the app by catalogue key, or served by the backend at a URL. */
+export type SpineImageRef = { kind: 'catalogue'; key: BookId } | { kind: 'url'; uri: string };
+
+/**
+ * Where a spine-less book's Spine is cut from its cover, and how its title is inked: the window's
+ * centre `x`, `y` as shares of the cover's width and height, the plainest one at an edge; `zoom`, how
+ * much larger than the Spine's height the cover is drawn to fit that window (1 as is); `aspect`, the
+ * cover's width over its height; `cloth`, the window's colour; `ink`, a cover colour that reads on it;
+ * `label`, whether the title needs a label to read.
+ * `scripts/build-spines.py` works them out for bundled covers; a backend can do the same for its own.
+ */
+export interface CoverStrip {
+  x: number;
+  y: number;
+  zoom: number;
+  aspect: number;
+  cloth: Hex;
+  ink: Hex;
+  /** The window is too busy behind the title for it to read bare: it is printed on a label. */
+  label?: boolean;
+}
+
+/** A Spine's picture: its own spine image, or a strip of its cover (`strip` unknown: the left edge). */
+export type SpineArt = { kind: 'spine'; image: SpineImageRef } | { kind: 'cover'; cover: CoverRef; strip?: CoverStrip };
+
+/** A cover: a bundled catalogue image, a picture the User took or attached (57.8), or one the backend serves at a URL. */
+export type CoverRef = { kind: 'catalogue'; key: BookId; ext: CoverExt } | { kind: 'photo'; uri: string } | { kind: 'url'; uri: string };
 
 /** A Catalogue_Book: `META` and `BOOKS` in app.js. It may or may not be a Bundled_Book. */
 export interface CatalogueBook {
@@ -79,6 +110,13 @@ export interface FinishedBook {
 }
 
 /** The User's three shelves (31.1). */
+/** Cread's weekly featured shelf (UI review): the librarians' theme for the week and its books. */
+export interface FeaturedShelf {
+  /** One line naming the week's theme ("This week: voyages"). */
+  theme: string;
+  books: CatalogueBook[];
+}
+
 export interface Library {
   /** Most recently read first (27.6). */
   reading: BookId[];

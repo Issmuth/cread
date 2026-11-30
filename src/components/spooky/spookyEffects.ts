@@ -66,11 +66,6 @@ export function shelfDealt(books: readonly EffectTarget[]): void {
   pour(dealEffect(rarityGate, deals), books[Math.floor(Math.random() * books.length)]);
 }
 
-/** For the Test_Suite: forgets the deals counted so far. */
-export function resetShelfDeals(): void {
-  deals = 0;
-}
-
 /**
  * For a drawer or book: a ref for its box and an `onTouchStart` that bubbles up without claiming the
  * touch, so the press still reaches the control (67.16).

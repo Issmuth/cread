@@ -43,6 +43,7 @@ export const profile = defineCopy({
   'friends.withYou': { day: '{d} days running with you' }, // index.html:1514
   'friends.quiet': { day: 'Quiet for {d} days' }, // index.html:1515
   'friends.reading': { day: '{status} · reading {title}' }, // index.html:1513-1515
+  'friends.readingMore': { day: '{status} · reading {title} and {n} more' }, // a friend with several books open (UI review)
   'friends.findAll': { day: 'Find readers and clubs' }, // index.html:1518
 
   // Seals_Screen (49)
@@ -70,8 +71,11 @@ export const profile = defineCopy({
   'settings.privacy': { day: 'Privacy' }, // index.html:1579
   'settings.showPage': { day: 'Show my page to friends' }, // index.html:1581
   'settings.friendsCheckpoints': { day: 'Friends can set checkpoints for me' }, // index.html:1582
-  'settings.league': { day: 'Appear in the weekly league' }, // index.html:1583
+  'settings.league': { day: 'Appear on the weekly leaderboard' }, // index.html:1583
   'settings.paperShelf': { day: 'Show my paper shelf' }, // index.html:1584
+  'settings.showPageDetail': { day: 'Off: friends see you in races and clubs without your page' },
+  'settings.friendsCheckpointsDetail': { day: "Off: questions friends set skip you; the book's own still apply" },
+  'settings.leagueDetail': { day: "Off: you are hidden from other readers' leaderboard" },
   'settings.paperShelfDetail': { day: 'To friends and club members, never to anyone else' }, // index.html:1584
   'settings.exchange': { day: 'Exchange' }, // index.html:1588
   'settings.places': { day: 'Meet-up places' }, // index.html:1590
@@ -93,6 +97,12 @@ export const profile = defineCopy({
   'settings.cardValue': { day: 'Name and photo' }, // index.html:1613
   'settings.email': { day: 'Email, password and data' }, // index.html:1614
   'settings.logOut': { day: 'Log out' }, // index.html:1615
+  // About and credits (launch task 3.5): the licences of what Cread ships
+  'settings.about': { day: 'About' },
+  'settings.version': { day: 'Version' },
+  'settings.credits': {
+    day: 'Books from Project Gutenberg, in the public domain. Definitions from Wiktionary, under CC BY-SA 4.0. Fonts under the SIL Open Font License; icons from Phosphor, under the MIT License.',
+  },
 
   // Places_Screen (51)
   'places.title': { day: 'Meet-up places' }, // index.html:1626
@@ -122,10 +132,15 @@ export const profile = defineCopy({
   'account.title': { day: 'Account' }, // index.html:1652
   'account.email': { day: 'Email' }, // index.html:1653
   'account.confirmed': { day: 'Confirmed' }, // index.html:1653
+  'account.unconfirmed': { day: 'Check your inbox to confirm' }, // a changed email before its link is used (UI review)
+  'account.currentPassword': { day: 'Current password' }, // needed to save any change (UI review)
+  'account.currentWrong': { day: 'That is not your current password.' },
   'account.password': { day: 'New password' }, // index.html:1654
   'account.passwordPlaceholder': { day: 'Leave empty to keep yours' }, // index.html:1654
   'account.passwordShort': { day: 'The minimum is 8.' }, // Requirement 65.3
   'account.save': { day: 'Save changes' }, // index.html:1655
+  // the shared demo account is locked on Staging so no reviewer locks the others out (backend I83)
+  'account.demoLocked': { day: 'This is the shared demo account, so its email and password stay as they are.' },
   'account.saved': { day: 'Saved' }, // index.html:1655 data-done
   'account.data': { day: 'Your data' }, // index.html:1657
   'account.export': { day: 'Export my notes and words' }, // index.html:1659

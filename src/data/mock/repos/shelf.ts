@@ -27,6 +27,11 @@ export function createShelfRepo(ctx: MockContext): ShelfRepo {
         catalogueBook(g, bookId);
         // A new book goes first, as the shelf is most recently read first (27.6); Finished keeps it (25.7).
         if (!g.library.reading.includes(bookId)) g.library.reading.unshift(bookId);
+        // a book started is no longer waiting: it leaves Up next, day and night (UI review, 30 Nov)
+        g.library.upNext = {
+          day: g.library.upNext.day.filter((id) => id !== bookId),
+          night: g.library.upNext.night.filter((id) => id !== bookId),
+        };
         if (!g.reading.some((r) => r.bookId === bookId)) g.reading.push({ bookId, furthestPage: 0, positionOffset: 0 });
         g.borrowedOn[bookId] ??= ctx.clock.today();
       });

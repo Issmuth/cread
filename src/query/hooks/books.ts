@@ -4,6 +4,8 @@ import type {
     BookId,
     CatalogueBook,
     ChapterDoneSummary,
+    DailyPart,
+    FeaturedShelf,
     ContentVariant,
     DictionaryEntry,
     DrawerId,
@@ -20,6 +22,7 @@ import type {
     WordRating,
 } from '@/domain';
 
+import { appOutbox } from '../appOutbox';
 import { keys } from '../keys';
 import { useRepoMutation, useRepoQuery, type RepoQueryOptions as Opts } from '../repoHooks';
 
@@ -41,7 +44,7 @@ export function useFirstBookOptions(variant: ContentVariant, options?: Opts<Cata
   return useRepoQuery(keys.catalogue.firstBookOptions(variant), (r) => r.catalogue.firstBookOptions(variant), options);
 }
 
-export function useFeatured(variant: ContentVariant, options?: Opts<CatalogueBook[]>) {
+export function useFeatured(variant: ContentVariant, options?: Opts<FeaturedShelf>) {
   return useRepoQuery(keys.catalogue.featured(variant), (r) => r.catalogue.featured(variant), options);
 }
 
@@ -76,7 +79,8 @@ export function useRemoveFromUpNextMutation() {
 }
 
 export function useMarkFinishedMutation() {
-  return useRepoMutation('shelf.markFinished', (r, bookId: BookId) => r.shelf.markFinished(bookId));
+  // kept on the phone while offline, and sent when the server answers again (UI review)
+  return useRepoMutation('shelf.markFinished', (_r, bookId: BookId) => appOutbox().markFinished(bookId));
 }
 
 // reading progress
@@ -105,15 +109,26 @@ export function useFinishedSummary(bookId: BookId, options?: Opts<FinishedSummar
   return useRepoQuery(keys.reading.finished(bookId), (r) => r.reading.finishedSummary(bookId), options);
 }
 
+export function useDailyPart(bookId: BookId, options?: Opts<DailyPart | null>) {
+  return useRepoQuery(keys.reading.dailyPart(bookId), (r) => r.reading.dailyPart(bookId), options);
+}
+
+export function useSetDailyPartsMutation() {
+  return useRepoMutation('reading.setDailyParts', (r, v: { readonly bookId: BookId; readonly on: boolean }) =>
+    r.reading.setDailyParts(v.bookId, v.on),
+  );
+}
+
 export function useRecordPageTurnMutation() {
-  return useRepoMutation('reading.recordPageTurn', (r, v: { readonly bookId: BookId; readonly canonicalPage: number }) =>
-    r.reading.recordPageTurn(v.bookId, v.canonicalPage),
+  // kept on the phone while offline, counted on the day it was read once sent (UI review)
+  return useRepoMutation('reading.recordPageTurn', (_r, v: { readonly bookId: BookId; readonly canonicalPage: number }) =>
+    appOutbox().recordPageTurn(v.bookId, v.canonicalPage),
   );
 }
 
 export function useSavePositionMutation() {
-  return useRepoMutation('reading.savePosition', (r, v: { readonly bookId: BookId; readonly positionOffset: number }) =>
-    r.reading.savePosition(v.bookId, v.positionOffset),
+  return useRepoMutation('reading.savePosition', (_r, v: { readonly bookId: BookId; readonly positionOffset: number }) =>
+    appOutbox().savePosition(v.bookId, v.positionOffset),
   );
 }
 
@@ -134,10 +149,6 @@ export function useNoteKudosMutation() {
 }
 
 // words
-
-export function useDictionary(options?: Opts<DictionaryEntry[]>) {
-  return useRepoQuery(keys.word.dictionary(), (r) => r.word.dictionary(), options);
-}
 
 export function useWordLookup(word: string, options?: Opts<DictionaryEntry>) {
   return useRepoQuery(keys.word.lookup(word), (r) => r.word.lookup(word), options);

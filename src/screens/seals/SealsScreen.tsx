@@ -48,7 +48,7 @@ export function SealsScreen() {
   const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => scrollY.set(e.nativeEvent.contentOffset.y), [scrollY]);
   const scrollProps: FrameScrollProps = { onScroll, scrollEventThrottle: SCROLL_THROTTLE_MS };
   return (
-    <CreadScreen testID="screen-seals" spooky="seals" scrollProps={scrollProps}>
+    <CreadScreen refreshable testID="screen-seals" spooky="seals" scrollProps={scrollProps}>
       <QuerySection query={seals} placeholderHeight={PLACEHOLDER_HEIGHT}>
         {(list) => <Seals seals={list} scrollY={scrollY} />}
       </QuerySection>

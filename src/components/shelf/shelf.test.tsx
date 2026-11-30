@@ -20,7 +20,7 @@ import { Spine } from './Spine';
 import { WelcomeAlcove } from './WelcomeAlcove';
 
 const HIDDEN = { includeHiddenElements: true } as const;
-const COVER = require('../../../assets/covers/crime.png');
+const COVER = require('../../../assets/covers/crime.jpg');
 
 function flat(style: unknown): ViewStyle {
   return StyleSheet.flatten(style as StyleProp<ViewStyle>) ?? {};

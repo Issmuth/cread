@@ -28,6 +28,8 @@ interface DoneActionBase {
   readonly run: () => void | Promise<void>;
   /** The open state of the Bottom_Sheet holding the control; turning false resets Armed (10.4). */
   readonly open?: boolean;
+  /** Words a failure the screen knows better than the Copy_Table's line for its code; undefined keeps that line. */
+  readonly describeError?: (code: string) => string | undefined;
 }
 
 export type DoneOptions = DoneActionBase & { readonly confirm?: false; readonly confirmLabel?: undefined };
@@ -55,7 +57,7 @@ function isPromise(value: void | Promise<void>): value is Promise<void> {
 }
 
 export function useDoneAction(options: DoneActionOptions): DoneAction {
-  const { label, doneLabel, run, open = true } = options;
+  const { label, doneLabel, run, open = true, describeError } = options;
   const confirm = options.confirm === true;
   const confirmLabel = options.confirm === true ? options.confirmLabel : undefined;
   const t = useCopy();
@@ -64,9 +66,9 @@ export function useDoneAction(options: DoneActionOptions): DoneAction {
   const [state, setState] = useState<DoneState>(DONE_IDLE);
   const current = useRef<DoneState>(DONE_IDLE);
   const mounted = useRef(false);
-  const latest = useRef({ run, confirm, confirmLabel, t });
+  const latest = useRef({ run, confirm, confirmLabel, t, describeError });
   useEffect(() => {
-    latest.current = { run, confirm, confirmLabel, t };
+    latest.current = { run, confirm, confirmLabel, t, describeError };
   }, [run, confirm, confirmLabel, t]);
   useEffect(() => {
     mounted.current = true;
@@ -88,7 +90,8 @@ export function useDoneAction(options: DoneActionOptions): DoneAction {
     (reason: unknown) => {
       const after = send({ type: 'fail', code: errorCodeOf(reason) });
       if (after.kind === 'failed' && mounted.current) {
-        AccessibilityInfo.announceForAccessibility(latest.current.t(errorCopy(after.code, 'action')));
+        const { t: tr, describeError: own } = latest.current;
+        AccessibilityInfo.announceForAccessibility(own?.(after.code) ?? tr(errorCopy(after.code, 'action')));
       }
     },
     [send],
@@ -129,7 +132,7 @@ export function useDoneAction(options: DoneActionOptions): DoneAction {
     state: state.kind,
     label: doneLabelOf(state, { label, doneLabel, confirmLabel }),
     onPress,
-    error: state.kind === 'failed' ? t(errorCopy(state.code, 'action')) : undefined,
+    error: state.kind === 'failed' ? (describeError?.(state.code) ?? t(errorCopy(state.code, 'action'))) : undefined,
     disabled: state.kind === 'done',
     reset,
   };

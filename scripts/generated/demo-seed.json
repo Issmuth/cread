@@ -1,0 +1,3854 @@
+{
+ "account": {
+  "email": "corvid@mail.example",
+  "password": "ravenquill9",
+  "card": {
+   "name": "corvid_reads",
+   "readerNo": 4217,
+   "memberSince": "2027-03-30",
+   "admitted": "2027-03-30",
+   "face": {
+    "kind": "colour",
+    "colour": "coal"
+   }
+  }
+ },
+ "deviceAccounts": [],
+ "signedInEmail": null,
+ "userId": "corvid",
+ "readers": [
+  {
+   "id": "corvid",
+   "name": "corvid_reads",
+   "avatar": {
+    "kind": "self"
+   },
+   "readerNo": 4217,
+   "memberSince": "2027-03-30"
+  },
+  {
+   "id": "iris",
+   "name": "Irisftw",
+   "avatar": {
+    "kind": "photo",
+    "photo": "iris"
+   },
+   "readerNo": 1982,
+   "memberSince": "2026-01-01"
+  },
+  {
+   "id": "pixel",
+   "name": "PixelPioneer",
+   "avatar": {
+    "kind": "photo",
+    "photo": "pixel"
+   },
+   "readerNo": 3305,
+   "memberSince": "2026-06-01"
+  },
+  {
+   "id": "marlow",
+   "name": "Marlow_reads",
+   "avatar": {
+    "kind": "letter",
+    "letter": "M"
+   },
+   "readerNo": 2741,
+   "memberSince": "2026-10-01"
+  },
+  {
+   "id": "clerval",
+   "name": "Clerval",
+   "avatar": {
+    "kind": "letter",
+    "letter": "C",
+    "tone": "c"
+   }
+  },
+  {
+   "id": "ishmael",
+   "name": "Ishmael_at_sea",
+   "avatar": {
+    "kind": "letter",
+    "letter": "I",
+    "tone": "i"
+   }
+  },
+  {
+   "id": "quillon",
+   "name": "Quillon",
+   "avatar": {
+    "kind": "letter",
+    "letter": "Q",
+    "tone": "q"
+   }
+  },
+  {
+   "id": "thornfield",
+   "name": "Thornfield",
+   "avatar": {
+    "kind": "letter",
+    "letter": "T",
+    "tone": "t"
+   }
+  },
+  {
+   "id": "bartleby",
+   "name": "Bartleby",
+   "avatar": {
+    "kind": "letter",
+    "letter": "D",
+    "tone": "d"
+   }
+  },
+  {
+   "id": "havisham",
+   "name": "Havisham",
+   "avatar": {
+    "kind": "letter",
+    "letter": "T",
+    "tone": "t"
+   }
+  },
+  {
+   "id": "league-filler-04",
+   "name": "reader_04",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-05",
+   "name": "reader_05",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-09",
+   "name": "reader_09",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-12",
+   "name": "reader_12",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-13",
+   "name": "reader_13",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-14",
+   "name": "reader_14",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-15",
+   "name": "reader_15",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-16",
+   "name": "reader_16",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-17",
+   "name": "reader_17",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-18",
+   "name": "reader_18",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-19",
+   "name": "reader_19",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-20",
+   "name": "reader_20",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-21",
+   "name": "reader_21",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-22",
+   "name": "reader_22",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-23",
+   "name": "reader_23",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-24",
+   "name": "reader_24",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-27",
+   "name": "reader_27",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-28",
+   "name": "reader_28",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-29",
+   "name": "reader_29",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  },
+  {
+   "id": "league-filler-30",
+   "name": "reader_30",
+   "avatar": {
+    "kind": "letter",
+    "letter": "R"
+   }
+  }
+ ],
+ "takenNames": [
+  "irisftw",
+  "pixelpioneer",
+  "marlow_reads",
+  "clerval",
+  "thornfield",
+  "quillon",
+  "ishmael_at_sea",
+  "bartleby",
+  "havisham"
+ ],
+ "blocked": [],
+ "borrowHistory": {
+  "pride": [
+   {
+    "readerId": "iris",
+    "date": "2026-03-02",
+    "outcome": {
+     "kind": "finished",
+     "days": 19
+    }
+   },
+   {
+    "readerId": "pixel",
+    "date": "2026-07-14",
+    "outcome": {
+     "kind": "stopped",
+     "page": 212
+    }
+   },
+   {
+    "readerId": "corvid",
+    "date": "2027-04-11",
+    "outcome": {
+     "kind": "reading",
+     "page": 14
+    }
+   }
+  ]
+ },
+ "library": {
+  "reading": [
+   "crime",
+   "mummy",
+   "pride",
+   "dracula"
+  ],
+  "finished": [
+   {
+    "bookId": "sleepyhollow",
+    "finishedOn": "2027-03-30"
+   },
+   {
+    "bookId": "timemachine",
+    "finishedOn": "2027-03-31"
+   },
+   {
+    "bookId": "jekyll",
+    "finishedOn": "2027-04-03"
+   },
+   {
+    "bookId": "carol",
+    "finishedOn": "2027-04-06"
+   },
+   {
+    "bookId": "wallpaper",
+    "finishedOn": "2027-04-09"
+   }
+  ],
+  "upNext": {
+   "day": [
+    "janeeyre",
+    "sherlock",
+    "treasure",
+    "olivertwist",
+    "willows",
+    "scarlet",
+    "emma",
+    "littlewomen"
+   ],
+   "night": [
+    "frankenstein",
+    "usher",
+    "carmilla",
+    "vampyre",
+    "kinginyellow",
+    "phantom",
+    "beetle",
+    "sevenstars",
+    "otranto"
+   ]
+  }
+ },
+ "reading": [
+  {
+   "bookId": "crime",
+   "furthestPage": 112,
+   "positionOffset": 292077,
+   "lastTurnAt": 1807594860000
+  },
+  {
+   "bookId": "mummy",
+   "furthestPage": 160,
+   "positionOffset": 263396,
+   "lastTurnAt": 1807490460000
+  },
+  {
+   "bookId": "pride",
+   "furthestPage": 14,
+   "positionOffset": 19454,
+   "lastTurnAt": 1807466400000
+  },
+  {
+   "bookId": "dracula",
+   "furthestPage": 78,
+   "positionOffset": 154427,
+   "lastTurnAt": 1807526460000
+  },
+  {
+   "bookId": "sleepyhollow",
+   "furthestPage": 42,
+   "positionOffset": 0,
+   "finishedOn": "2027-03-30"
+  },
+  {
+   "bookId": "timemachine",
+   "furthestPage": 104,
+   "positionOffset": 0,
+   "finishedOn": "2027-03-31"
+  },
+  {
+   "bookId": "jekyll",
+   "furthestPage": 92,
+   "positionOffset": 0,
+   "finishedOn": "2027-04-03"
+  },
+  {
+   "bookId": "carol",
+   "furthestPage": 104,
+   "positionOffset": 0,
+   "finishedOn": "2027-04-06"
+  },
+  {
+   "bookId": "wallpaper",
+   "furthestPage": 28,
+   "positionOffset": 30113,
+   "finishedOn": "2027-04-09"
+  }
+ ],
+ "readerReading": {
+  "iris": [
+   {
+    "bookId": "crime",
+    "furthestPage": 158,
+    "positionOffset": 413125,
+    "lastTurnAt": 1807587660000
+   },
+   {
+    "bookId": "dracula",
+    "furthestPage": 100,
+    "positionOffset": 198545,
+    "lastTurnAt": 1807504860000
+   },
+   {
+    "bookId": "pride",
+    "furthestPage": 476,
+    "positionOffset": 710902,
+    "finishedOn": "2026-03-21"
+   }
+  ],
+  "pixel": [
+   {
+    "bookId": "crime",
+    "furthestPage": 70,
+    "positionOffset": 181565,
+    "lastTurnAt": 1807497660000
+   },
+   {
+    "bookId": "dracula",
+    "furthestPage": 74,
+    "positionOffset": 146400,
+    "lastTurnAt": 1807580460000
+   },
+   {
+    "bookId": "pride",
+    "furthestPage": 212,
+    "positionOffset": 315790
+   }
+  ],
+  "marlow": [
+   {
+    "bookId": "crime",
+    "furthestPage": 30,
+    "positionOffset": 76310,
+    "lastTurnAt": 1807383600000
+   },
+   {
+    "bookId": "dracula",
+    "furthestPage": 61,
+    "positionOffset": 120329,
+    "lastTurnAt": 1807297200000
+   }
+  ],
+  "ishmael": [
+   {
+    "bookId": "dracula",
+    "furthestPage": 85,
+    "positionOffset": 168460,
+    "lastTurnAt": 1807519260000
+   }
+  ],
+  "quillon": [
+   {
+    "bookId": "dracula",
+    "furthestPage": 61,
+    "positionOffset": 120329,
+    "lastTurnAt": 1807425660000
+   }
+  ]
+ },
+ "pageLog": [
+  {
+   "date": "2027-04-01",
+   "bookId": "crime",
+   "pages": 19
+  },
+  {
+   "date": "2027-04-02",
+   "bookId": "crime",
+   "pages": 19
+  },
+  {
+   "date": "2027-04-03",
+   "bookId": "crime",
+   "pages": 19
+  },
+  {
+   "date": "2027-04-04",
+   "bookId": "crime",
+   "pages": 19
+  },
+  {
+   "date": "2027-04-05",
+   "bookId": "crime",
+   "pages": 19
+  },
+  {
+   "date": "2027-04-06",
+   "bookId": "crime",
+   "pages": 19
+  },
+  {
+   "date": "2027-04-08",
+   "bookId": "crime",
+   "pages": 18
+  },
+  {
+   "date": "2027-04-09",
+   "bookId": "crime",
+   "pages": 18
+  },
+  {
+   "date": "2027-04-10",
+   "bookId": "crime",
+   "pages": 18
+  },
+  {
+   "date": "2027-04-11",
+   "bookId": "crime",
+   "pages": 18
+  },
+  {
+   "date": "2027-04-12",
+   "bookId": "crime",
+   "pages": 18
+  },
+  {
+   "date": "2027-04-13",
+   "bookId": "crime",
+   "pages": 8
+  }
+ ],
+ "activeMinutes": [
+  {
+   "date": "2027-04-01",
+   "minutes": 22.8
+  },
+  {
+   "date": "2027-04-02",
+   "minutes": 22.8
+  },
+  {
+   "date": "2027-04-03",
+   "minutes": 22.8
+  },
+  {
+   "date": "2027-04-04",
+   "minutes": 22.8
+  },
+  {
+   "date": "2027-04-05",
+   "minutes": 22.8
+  },
+  {
+   "date": "2027-04-06",
+   "minutes": 22.8
+  },
+  {
+   "date": "2027-04-08",
+   "minutes": 21.599999999999998
+  },
+  {
+   "date": "2027-04-09",
+   "minutes": 21.599999999999998
+  },
+  {
+   "date": "2027-04-10",
+   "minutes": 21.599999999999998
+  },
+  {
+   "date": "2027-04-11",
+   "minutes": 21.599999999999998
+  },
+  {
+   "date": "2027-04-12",
+   "minutes": 21.599999999999998
+  },
+  {
+   "date": "2027-04-13",
+   "minutes": 9.6
+  }
+ ],
+ "borrowedOn": {
+  "crime": "2027-03-30",
+  "pride": "2027-04-11"
+ },
+ "xpLog": [],
+ "hunt": {
+  "lines": [
+   {
+    "id": "hunt-1",
+    "bookId": "crime",
+    "start": 5108,
+    "end": 5282,
+    "clue": "Placeholder clue for hunt line 1.",
+    "missHint": "Not this one. Placeholder hint for hunt line 1.",
+    "found": true
+   },
+   {
+    "id": "hunt-2",
+    "bookId": "crime",
+    "start": 5283,
+    "end": 5349,
+    "clue": "Placeholder clue for hunt line 2.",
+    "missHint": "Not this one. Placeholder hint for hunt line 2.",
+    "found": true
+   },
+   {
+    "id": "hunt-3",
+    "bookId": "crime",
+    "start": 5350,
+    "end": 5451,
+    "clue": "A young man's room is compared to a piece of furniture.",
+    "missHint": "Not this one. Look for a room that is likened to furniture.",
+    "found": false
+   },
+   {
+    "id": "hunt-4",
+    "bookId": "crime",
+    "start": 5452,
+    "end": 5649,
+    "clue": "Placeholder clue for hunt line 4.",
+    "missHint": "Not this one. Placeholder hint for hunt line 4.",
+    "found": false
+   },
+   {
+    "id": "hunt-5",
+    "bookId": "crime",
+    "start": 5650,
+    "end": 5759,
+    "clue": "Placeholder clue for hunt line 5.",
+    "missHint": "Not this one. Placeholder hint for hunt line 5.",
+    "found": false
+   }
+  ],
+  "currentId": "hunt-3"
+ },
+ "streak": {
+  "lit": [
+   "2027-03-30",
+   "2027-03-31",
+   "2027-04-01",
+   "2027-04-02",
+   "2027-04-03",
+   "2027-04-04",
+   "2027-04-05",
+   "2027-04-06",
+   "2027-04-08",
+   "2027-04-09",
+   "2027-04-10",
+   "2027-04-11",
+   "2027-04-12"
+  ],
+  "frozen": [
+   "2027-04-07"
+  ],
+  "freezes": 2,
+  "longest": 14,
+  "xpBalance": 388
+ },
+ "readerDays": {
+  "pixel": {
+   "lit": [
+    "2027-04-04",
+    "2027-04-05",
+    "2027-04-06",
+    "2027-04-07",
+    "2027-04-08",
+    "2027-04-09",
+    "2027-04-10",
+    "2027-04-11",
+    "2027-04-12"
+   ],
+   "frozen": []
+  },
+  "iris": {
+   "lit": [
+    "2027-03-15",
+    "2027-03-16",
+    "2027-03-17",
+    "2027-03-18",
+    "2027-03-19",
+    "2027-03-20",
+    "2027-03-21",
+    "2027-03-22",
+    "2027-03-23",
+    "2027-03-24",
+    "2027-03-25",
+    "2027-03-26",
+    "2027-03-27",
+    "2027-03-28",
+    "2027-03-29",
+    "2027-03-30",
+    "2027-03-31",
+    "2027-04-01",
+    "2027-04-02",
+    "2027-04-03",
+    "2027-04-04",
+    "2027-04-05",
+    "2027-04-06",
+    "2027-04-07",
+    "2027-04-08",
+    "2027-04-09",
+    "2027-04-10",
+    "2027-04-11",
+    "2027-04-12",
+    "2027-04-13"
+   ],
+   "frozen": []
+  }
+ },
+ "friendships": [
+  [
+   "corvid",
+   "iris"
+  ],
+  [
+   "corvid",
+   "pixel"
+  ],
+  [
+   "corvid",
+   "marlow"
+  ],
+  [
+   "iris",
+   "clerval"
+  ]
+ ],
+ "friendRows": [
+  {
+   "readerId": "iris",
+   "status": {
+    "kind": "streak",
+    "days": 30
+   },
+   "readingBookId": "crime"
+  },
+  {
+   "readerId": "pixel",
+   "status": {
+    "kind": "friendStreak",
+    "days": 9
+   },
+   "readingBookId": "dracula"
+  },
+  {
+   "readerId": "marlow",
+   "status": {
+    "kind": "quiet",
+    "days": 3
+   },
+   "readingBookId": "dracula"
+  }
+ ],
+ "friendProfiles": [
+  {
+   "readerId": "iris",
+   "stamps": [
+    {
+     "kind": "league",
+     "rank": 0
+    },
+    {
+     "kind": "streak",
+     "days": 30
+    }
+   ],
+   "racesWon": {
+    "you": 2,
+    "them": 3
+   },
+   "booksInCommon": 3,
+   "readingNow": [
+    {
+     "bookId": "crime",
+     "via": {
+      "kind": "race",
+      "raceId": "race-crime",
+      "page": 158
+     },
+     "note": {
+      "kind": "ahead",
+      "pages": 46
+     }
+    },
+    {
+     "bookId": "dracula",
+     "via": {
+      "kind": "club",
+      "clubId": "nightshift",
+      "chapter": 8
+     },
+     "note": {
+      "kind": "club",
+      "clubName": "Night Shift"
+     }
+    }
+   ],
+   "paper": {
+    "openToSwap": 7,
+    "tag": {
+     "kind": "onYourUpNext",
+     "count": 2
+    }
+   },
+   "seals": [
+    {
+     "id": "streak-30-days",
+     "emblem": "fire-simple",
+     "tone": "gold",
+     "pressed": true
+    },
+    {
+     "id": "races-3-won",
+     "emblem": "sword",
+     "tone": "red",
+     "pressed": true
+    },
+    {
+     "id": "books-gothic-2",
+     "emblem": "skull",
+     "tone": "moss",
+     "pressed": true
+    },
+    {
+     "id": "club-founder",
+     "emblem": "users-three",
+     "tone": "plum",
+     "pressed": true
+    }
+   ],
+   "sealsPressed": 11
+  },
+  {
+   "readerId": "pixel",
+   "stamps": [
+    {
+     "kind": "league",
+     "rank": 0
+    },
+    {
+     "kind": "friendStreak",
+     "days": 9
+    }
+   ],
+   "racesWon": {
+    "you": 1,
+    "them": 0
+   },
+   "booksInCommon": 4,
+   "readingNow": [
+    {
+     "bookId": "crime",
+     "via": {
+      "kind": "race",
+      "raceId": "race-crime",
+      "page": 70
+     },
+     "note": {
+      "kind": "behind",
+      "pages": 42
+     }
+    },
+    {
+     "bookId": "dracula",
+     "via": {
+      "kind": "club",
+      "clubId": "nightshift",
+      "chapter": 6
+     },
+     "note": {
+      "kind": "club",
+      "clubName": "Night Shift"
+     }
+    }
+   ],
+   "paper": {
+    "openToSwap": 5,
+    "tag": {
+     "kind": "asksForYours",
+     "bookId": "paper-corvid-dracula"
+    }
+   },
+   "seals": [
+    {
+     "id": "streak-7-days",
+     "emblem": "fire-simple",
+     "tone": "red",
+     "pressed": true
+    },
+    {
+     "id": "races-first-race",
+     "emblem": "sword",
+     "tone": "gold",
+     "pressed": true
+    },
+    {
+     "id": "books-5",
+     "emblem": "book-open",
+     "tone": "navy",
+     "pressed": true
+    },
+    {
+     "id": "club-first-note",
+     "emblem": "chat-teardrop-text",
+     "tone": "teal",
+     "pressed": true
+    }
+   ],
+   "sealsPressed": 6
+  },
+  {
+   "readerId": "marlow",
+   "stamps": [
+    {
+     "kind": "league",
+     "rank": 0
+    }
+   ],
+   "racesWon": {
+    "you": 1,
+    "them": 0
+   },
+   "booksInCommon": 2,
+   "readingNow": [
+    {
+     "bookId": "crime",
+     "via": {
+      "kind": "race",
+      "raceId": "race-crime",
+      "page": 30
+     },
+     "note": {
+      "kind": "rereading"
+     }
+    },
+    {
+     "bookId": "dracula",
+     "via": {
+      "kind": "club",
+      "clubId": "nightshift",
+      "chapter": 5
+     },
+     "note": {
+      "kind": "quiet",
+      "days": 3
+     }
+    }
+   ],
+   "paper": {
+    "openToSwap": 7,
+    "tag": {
+     "kind": "youAsked"
+    }
+   },
+   "seals": [
+    {
+     "id": "streak-7-days",
+     "emblem": "fire-simple",
+     "tone": "red",
+     "pressed": true
+    },
+    {
+     "id": "books-5",
+     "emblem": "book-open",
+     "tone": "navy",
+     "pressed": true
+    }
+   ],
+   "sealsPressed": 2
+  }
+ ],
+ "friendRequests": [
+  {
+   "id": "fr-clerval",
+   "from": "clerval",
+   "at": 1807587660000,
+   "friendOf": "iris"
+  }
+ ],
+ "suggestions": [
+  {
+   "readerId": "quillon",
+   "reason": {
+    "kind": "club",
+    "clubId": "nightshift",
+    "clubName": "Night Shift"
+   },
+   "requested": false
+  },
+  {
+   "readerId": "thornfield",
+   "reason": {
+    "kind": "league",
+    "rank": 1
+   },
+   "requested": false
+  }
+ ],
+ "inbox": [
+  {
+   "id": "inbox-checkpoint-iris",
+   "from": {
+    "id": "iris",
+    "name": "Irisftw",
+    "avatar": {
+     "kind": "photo",
+     "photo": "iris"
+    }
+   },
+   "kind": "checkpoint",
+   "message": [
+    {
+     "text": "Irisftw",
+     "bold": true
+    },
+    {
+     "text": " set a checkpoint for you at page 120."
+    }
+   ],
+   "createdAt": 1807597860000,
+   "read": false,
+   "action": {
+    "kind": "open",
+    "style": "button",
+    "to": {
+     "screen": "checkpoint",
+     "checkpointId": "cp-crime-120-iris"
+    }
+   }
+  },
+  {
+   "id": "inbox-nudge-pixel",
+   "from": {
+    "id": "pixel",
+    "name": "PixelPioneer",
+    "avatar": {
+     "kind": "photo",
+     "photo": "pixel"
+    }
+   },
+   "kind": "nudge",
+   "message": [
+    {
+     "text": "PixelPioneer",
+     "bold": true
+    },
+    {
+     "text": " nudged you: \"Chapter 6 tonight?\""
+    }
+   ],
+   "createdAt": 1807594860000,
+   "read": false,
+   "action": {
+    "kind": "open",
+    "style": "button",
+    "to": {
+     "screen": "reader",
+     "bookId": "dracula"
+    }
+   }
+  },
+  {
+   "id": "inbox-swap-pixel",
+   "from": {
+    "id": "pixel",
+    "name": "PixelPioneer",
+    "avatar": {
+     "kind": "photo",
+     "photo": "pixel"
+    }
+   },
+   "kind": "swap_request",
+   "message": [
+    {
+     "text": "PixelPioneer",
+     "bold": true
+    },
+    {
+     "text": " asks to swap for your paper Dracula."
+    }
+   ],
+   "createdAt": 1807591260000,
+   "read": false,
+   "action": {
+    "kind": "answerSwap",
+    "requestId": "req-pixel-dracula"
+   }
+  },
+  {
+   "id": "inbox-race-iris",
+   "from": {
+    "id": "iris",
+    "name": "Irisftw",
+    "avatar": {
+     "kind": "photo",
+     "photo": "iris"
+    }
+   },
+   "kind": "race_invite",
+   "message": [
+    {
+     "text": "Irisftw",
+     "bold": true
+    },
+    {
+     "text": " invites you to race Pride and Prejudice."
+    }
+   ],
+   "detail": "4 weeks, even start",
+   "createdAt": 1807587660000,
+   "read": true,
+   "action": {
+    "kind": "joinRace",
+    "raceId": "race-pride",
+    "joined": false
+   }
+  },
+  {
+   "id": "inbox-friend-clerval",
+   "from": {
+    "id": "clerval",
+    "name": "Clerval",
+    "avatar": {
+     "kind": "letter",
+     "letter": "C",
+     "tone": "c"
+    }
+   },
+   "kind": "friend_request",
+   "message": [
+    {
+     "text": "Clerval",
+     "bold": true
+    },
+    {
+     "text": " wants to be friends."
+    }
+   ],
+   "createdAt": 1807587660000,
+   "read": true,
+   "action": {
+    "kind": "answerFriend",
+    "requestId": "fr-clerval"
+   }
+  },
+  {
+   "id": "inbox-lapsed-clerval",
+   "from": {
+    "id": "clerval",
+    "name": "Clerval",
+    "avatar": {
+     "kind": "letter",
+     "letter": "C",
+     "tone": "c"
+    }
+   },
+   "kind": "request_lapsed",
+   "message": [
+    {
+     "text": "Clerval",
+     "bold": true
+    },
+    {
+     "text": " did not answer your request for Heart of Darkness in 7 days."
+    }
+   ],
+   "detail": "Your request place is free again",
+   "createdAt": 1807511460000,
+   "read": true,
+   "action": {
+    "kind": "open",
+    "style": "icon",
+    "to": {
+     "screen": "exchange"
+    }
+   }
+  },
+  {
+   "id": "inbox-league-move",
+   "kind": "league_move",
+   "message": [
+    {
+     "text": "You moved up to "
+    },
+    {
+     "text": "7th",
+     "bold": true
+    },
+    {
+     "text": " in Cloth League."
+    }
+   ],
+   "createdAt": 1807510860000,
+   "read": true,
+   "action": {
+    "kind": "open",
+    "style": "icon",
+    "to": {
+     "screen": "league"
+    }
+   }
+  },
+  {
+   "id": "inbox-streak-claps",
+   "kind": "streak_claps",
+   "message": [
+    {
+     "text": "Irisftw",
+     "bold": true
+    },
+    {
+     "text": " and 2 others clapped for your 14-day streak."
+    }
+   ],
+   "createdAt": 1807510260000,
+   "read": true,
+   "action": {
+    "kind": "open",
+    "style": "icon",
+    "to": {
+     "screen": "streak"
+    }
+   }
+  },
+  {
+   "id": "inbox-club-notes",
+   "kind": "club_notes",
+   "message": [
+    {
+     "text": "5 club notes wait in chapter 7 of "
+    },
+    {
+     "text": "Dracula",
+     "bold": true
+    },
+    {
+     "text": "."
+    }
+   ],
+   "createdAt": 1807425660000,
+   "read": true,
+   "action": {
+    "kind": "open",
+    "style": "icon",
+    "to": {
+     "screen": "club",
+     "clubId": "nightshift"
+    }
+   }
+  }
+ ],
+ "feed": [
+  {
+   "id": "feed-pixel-mummy",
+   "from": "pixel",
+   "event": {
+    "kind": "finishedPart",
+    "part": 1,
+    "bookId": "mummy"
+   },
+   "pagesToday": 34,
+   "at": 1807591260000,
+   "kudos": {
+    "count": 3,
+    "given": false
+   }
+  },
+  {
+   "id": "feed-iris-streak",
+   "from": "iris",
+   "event": {
+    "kind": "streak",
+    "days": 30
+   },
+   "at": 1807587660000,
+   "kudos": {
+    "count": 7,
+    "given": false
+   }
+  },
+  {
+   "id": "feed-marlow-rereading",
+   "from": "marlow",
+   "event": {
+    "kind": "rereading",
+    "checkpointPage": 30
+   },
+   "at": 1807508460000,
+   "kudos": {
+    "count": 1,
+    "given": false
+   }
+  }
+ ],
+ "races": [
+  {
+   "id": "race-crime",
+   "bookId": "crime",
+   "startedBy": "corvid",
+   "length": "twoWeeks",
+   "rules": {
+    "evenStart": true,
+    "ghostPace": true
+   },
+   "state": "running",
+   "startedOn": "2027-04-04",
+   "endsOn": "2027-04-18",
+   "readers": [
+    {
+     "reader": {
+      "id": "iris",
+      "name": "Irisftw",
+      "avatar": {
+       "kind": "photo",
+       "photo": "iris"
+      }
+     },
+     "furthestPage": 158,
+     "racePosition": 158,
+     "checkpointsPassed": 7,
+     "checkpointsMet": 7,
+     "startPage": 0
+    },
+    {
+     "reader": {
+      "id": "corvid",
+      "name": "corvid_reads",
+      "avatar": {
+       "kind": "self"
+      }
+     },
+     "furthestPage": 112,
+     "racePosition": 112,
+     "checkpointsPassed": 5,
+     "checkpointsMet": 5,
+     "startPage": 0
+    },
+    {
+     "reader": {
+      "id": "pixel",
+      "name": "PixelPioneer",
+      "avatar": {
+       "kind": "photo",
+       "photo": "pixel"
+      }
+     },
+     "furthestPage": 70,
+     "racePosition": 60,
+     "checkpointsPassed": 2,
+     "checkpointsMet": 3,
+     "heldAt": 60,
+     "startPage": 0
+    },
+    {
+     "reader": {
+      "id": "marlow",
+      "name": "Marlow_reads",
+      "avatar": {
+       "kind": "letter",
+       "letter": "M"
+      }
+     },
+     "furthestPage": 30,
+     "racePosition": 30,
+     "checkpointsPassed": 1,
+     "checkpointsMet": 1,
+     "startPage": 0
+    }
+   ],
+   "invited": [],
+   "markers": [
+    {
+     "page": 20
+    },
+    {
+     "page": 40
+    },
+    {
+     "page": 60
+    },
+    {
+     "page": 80
+    },
+    {
+     "page": 100
+    },
+    {
+     "page": 120,
+     "setBy": "iris"
+    },
+    {
+     "page": 140
+    },
+    {
+     "page": 160
+    },
+    {
+     "page": 180
+    },
+    {
+     "page": 200
+    },
+    {
+     "page": 220
+    },
+    {
+     "page": 240
+    },
+    {
+     "page": 260
+    },
+    {
+     "page": 280
+    },
+    {
+     "page": 300
+    },
+    {
+     "page": 320
+    },
+    {
+     "page": 340
+    },
+    {
+     "page": 360
+    },
+    {
+     "page": 380
+    },
+    {
+     "page": 400
+    },
+    {
+     "page": 420
+    },
+    {
+     "page": 430
+    }
+   ]
+  },
+  {
+   "id": "race-timemachine",
+   "bookId": "timemachine",
+   "startedBy": "corvid",
+   "length": "twoWeeks",
+   "rules": {
+    "evenStart": true,
+    "ghostPace": true
+   },
+   "state": "finished",
+   "startedOn": "2027-03-22",
+   "endsOn": "2027-04-02",
+   "endedOn": "2027-04-02",
+   "readers": [
+    {
+     "reader": {
+      "id": "corvid",
+      "name": "corvid_reads",
+      "avatar": {
+       "kind": "self"
+      }
+     },
+     "furthestPage": 104,
+     "racePosition": 104,
+     "checkpointsPassed": 5,
+     "checkpointsMet": 5,
+     "finishedOn": "2027-03-31"
+    },
+    {
+     "reader": {
+      "id": "iris",
+      "name": "Irisftw",
+      "avatar": {
+       "kind": "photo",
+       "photo": "iris"
+      }
+     },
+     "furthestPage": 104,
+     "racePosition": 104,
+     "checkpointsPassed": 5,
+     "checkpointsMet": 5,
+     "finishedOn": "2027-04-01"
+    },
+    {
+     "reader": {
+      "id": "pixel",
+      "name": "PixelPioneer",
+      "avatar": {
+       "kind": "photo",
+       "photo": "pixel"
+      }
+     },
+     "furthestPage": 88,
+     "racePosition": 88,
+     "checkpointsPassed": 3,
+     "checkpointsMet": 5,
+     "heldAt": 88
+    },
+    {
+     "reader": {
+      "id": "marlow",
+      "name": "Marlow_reads",
+      "avatar": {
+       "kind": "letter",
+       "letter": "M"
+      }
+     },
+     "furthestPage": 40,
+     "racePosition": 40,
+     "checkpointsPassed": 2,
+     "checkpointsMet": 2
+    }
+   ],
+   "invited": [],
+   "markers": []
+  },
+  {
+   "id": "race-pride",
+   "bookId": "pride",
+   "startedBy": "iris",
+   "length": "fourWeeks",
+   "rules": {
+    "evenStart": true,
+    "ghostPace": false
+   },
+   "state": "waiting",
+   "readers": [
+    {
+     "reader": {
+      "id": "iris",
+      "name": "Irisftw",
+      "avatar": {
+       "kind": "photo",
+       "photo": "iris"
+      }
+     },
+     "furthestPage": 0,
+     "racePosition": 0,
+     "checkpointsPassed": 0,
+     "checkpointsMet": 0
+    }
+   ],
+   "invited": [
+    {
+     "id": "corvid",
+     "name": "corvid_reads",
+     "avatar": {
+      "kind": "self"
+     }
+    }
+   ],
+   "markers": []
+  }
+ ],
+ "raceResults": [
+  {
+   "raceId": "race-timemachine",
+   "place": 1,
+   "daysFirstToLast": 9,
+   "xpEarned": 120,
+   "checkpointsPassed": 5,
+   "questionsSet": 2,
+   "seal": {
+    "id": "races-first-race",
+    "emblem": "sword",
+    "tone": "gold",
+    "pressed": true
+   }
+  }
+ ],
+ "league": {
+  "weekEndsAt": 1808114400000,
+  "rows": [
+   {
+    "readerId": "thornfield",
+    "xp": 904
+   },
+   {
+    "readerId": "ishmael",
+    "xp": 861
+   },
+   {
+    "readerId": "pixel",
+    "xp": 790
+   },
+   {
+    "readerId": "league-filler-04",
+    "xp": 664
+   },
+   {
+    "readerId": "league-filler-05",
+    "xp": 538
+   },
+   {
+    "readerId": "quillon",
+    "xp": 412
+   },
+   {
+    "readerId": "corvid",
+    "xp": 388
+   },
+   {
+    "readerId": "iris",
+    "xp": 371
+   },
+   {
+    "readerId": "league-filler-09",
+    "xp": 356
+   },
+   {
+    "readerId": "marlow",
+    "xp": 340
+   },
+   {
+    "readerId": "clerval",
+    "xp": 322
+   },
+   {
+    "readerId": "league-filler-12",
+    "xp": 306
+   },
+   {
+    "readerId": "league-filler-13",
+    "xp": 290
+   },
+   {
+    "readerId": "league-filler-14",
+    "xp": 274
+   },
+   {
+    "readerId": "league-filler-15",
+    "xp": 257
+   },
+   {
+    "readerId": "league-filler-16",
+    "xp": 241
+   },
+   {
+    "readerId": "league-filler-17",
+    "xp": 225
+   },
+   {
+    "readerId": "league-filler-18",
+    "xp": 209
+   },
+   {
+    "readerId": "league-filler-19",
+    "xp": 193
+   },
+   {
+    "readerId": "league-filler-20",
+    "xp": 177
+   },
+   {
+    "readerId": "league-filler-21",
+    "xp": 161
+   },
+   {
+    "readerId": "league-filler-22",
+    "xp": 144
+   },
+   {
+    "readerId": "league-filler-23",
+    "xp": 128
+   },
+   {
+    "readerId": "league-filler-24",
+    "xp": 112
+   },
+   {
+    "readerId": "bartleby",
+    "xp": 96
+   },
+   {
+    "readerId": "havisham",
+    "xp": 71
+   },
+   {
+    "readerId": "league-filler-27",
+    "xp": 57
+   },
+   {
+    "readerId": "league-filler-28",
+    "xp": 43
+   },
+   {
+    "readerId": "league-filler-29",
+    "xp": 28
+   },
+   {
+    "readerId": "league-filler-30",
+    "xp": 14
+   }
+  ]
+ },
+ "clubs": {
+  "all": [
+   {
+    "id": "nightshift",
+    "name": "Night Shift",
+    "bookId": "dracula",
+    "memberCount": 6,
+    "week": "Chapters 5 to 8",
+    "due": {
+     "kind": "onPace",
+     "day": 0,
+     "onPace": 4
+    },
+    "founder": "iris",
+    "meeting": {
+     "place": {
+      "name": "Corner Café",
+      "street": "Station Road",
+      "type": "café"
+     },
+     "day": 0,
+     "time": "16:00"
+    },
+    "openToAnyone": false
+   },
+   {
+    "id": "russians",
+    "name": "Slow Russians",
+    "bookId": "annakarenina",
+    "memberCount": 12,
+    "week": "Part 1, chapters 1 to 12",
+    "due": {
+     "kind": "note",
+     "text": "10 pages a day · due Sunday"
+    },
+    "founder": "founder-russians",
+    "openToAnyone": true
+   },
+   {
+    "id": "sundays",
+    "name": "Short Story Sundays",
+    "bookId": "amontillado",
+    "memberCount": 48,
+    "tagline": "one story a week",
+    "week": "The Cask of Amontillado",
+    "due": {
+     "kind": "note",
+     "text": "Read it by Sunday evening"
+    },
+    "founder": "founder-sundays",
+    "openToAnyone": true
+   },
+   {
+    "id": "whitby",
+    "name": "Whitby Watch",
+    "bookId": "dracula",
+    "memberCount": 9,
+    "tagline": "Dracula by the calendar",
+    "readAlongId": "readalong-dracula",
+    "week": "Starts on 3 May",
+    "due": {
+     "kind": "note",
+     "text": "Entries open on the dates they were written"
+    },
+    "founder": "founder-whitby",
+    "openToAnyone": true
+   }
+  ],
+  "members": {
+   "nightshift": [
+    {
+     "readerId": "iris",
+     "chapter": 8,
+     "status": {
+      "kind": "founder"
+     }
+    },
+    {
+     "readerId": "ishmael",
+     "chapter": 7,
+     "status": {
+      "kind": "onPace"
+     }
+    },
+    {
+     "readerId": "pixel",
+     "chapter": 6,
+     "status": {
+      "kind": "onPace"
+     }
+    },
+    {
+     "readerId": "corvid",
+     "chapter": 6,
+     "status": {
+      "kind": "onPace"
+     }
+    },
+    {
+     "readerId": "marlow",
+     "chapter": 5,
+     "status": {
+      "kind": "quiet",
+      "days": 3
+     }
+    },
+    {
+     "readerId": "quillon",
+     "chapter": 5,
+     "status": {
+      "kind": "behind",
+      "chapters": 2
+     }
+    }
+   ]
+  },
+  "mine": [
+   "nightshift"
+  ],
+  "notifyNewNotes": {
+   "nightshift": true
+  }
+ },
+ "readAlongs": [
+  {
+   "id": "readalong-dracula",
+   "bookId": "dracula",
+   "title": "Dracula by the calendar",
+   "description": "The novel is diaries and letters. Each one unlocks on the date it was written.",
+   "startsOn": "2027-05-03",
+   "joined": false,
+   "clubJoined": 9,
+   "clubId": "whitby",
+   "clubName": "Whitby Watch",
+   "entries": [
+    {
+     "date": "2027-05-03",
+     "mark": "_3 May.",
+     "title": "Jonathan Harker's journal",
+     "place": "Bistritz",
+     "minutes": 14
+    },
+    {
+     "date": "2027-05-04",
+     "mark": "_4 May.",
+     "title": "Jonathan Harker's journal",
+     "place": "The road to the castle",
+     "minutes": 9
+    },
+    {
+     "date": "2027-05-05",
+     "mark": "_5 May.",
+     "title": "Jonathan Harker's journal",
+     "place": "The castle",
+     "minutes": 18
+    },
+    {
+     "date": "2027-05-07",
+     "mark": "_7 May.",
+     "title": "Jonathan Harker's journal",
+     "place": "",
+     "minutes": 11
+    },
+    {
+     "date": "2027-05-09",
+     "mark": "_9 May.",
+     "title": "Letter, Mina Murray to Lucy Westenra",
+     "place": "",
+     "minutes": 3
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "id": "note-dracula-iris-61",
+   "bookId": "dracula",
+   "page": 61,
+   "author": "iris",
+   "audience": "club",
+   "text": "Lucy gets three proposals in one day and apologises for it. Mina's replies are the dry ones.",
+   "createdAt": 1807252860000,
+   "kudos": {
+    "count": 4,
+    "given": false
+   }
+  },
+  {
+   "id": "note-dracula-pixel-74",
+   "bookId": "dracula",
+   "page": 74,
+   "author": "pixel",
+   "audience": "club",
+   "text": "The old sailor's graveyard speech reads like a joke. I do not trust it to stay one.",
+   "createdAt": 1807339260000,
+   "kudos": {
+    "count": 2,
+    "given": false
+   }
+  },
+  {
+   "id": "note-dracula-ch7-1",
+   "bookId": "dracula",
+   "page": 85,
+   "author": "ishmael",
+   "audience": "club",
+   "text": "",
+   "createdAt": 1807490460000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-dracula-ch7-2",
+   "bookId": "dracula",
+   "page": 85,
+   "author": "ishmael",
+   "audience": "club",
+   "text": "",
+   "createdAt": 1807486860000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-dracula-ch7-3",
+   "bookId": "dracula",
+   "page": 88,
+   "author": "iris",
+   "audience": "club",
+   "text": "",
+   "createdAt": 1807483260000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-dracula-ch7-4",
+   "bookId": "dracula",
+   "page": 92,
+   "author": "iris",
+   "audience": "club",
+   "text": "",
+   "createdAt": 1807479660000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-dracula-ch7-5",
+   "bookId": "dracula",
+   "page": 96,
+   "author": "iris",
+   "audience": "club",
+   "text": "",
+   "createdAt": 1807476060000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-iris-1",
+   "bookId": "crime",
+   "page": 1,
+   "author": "iris",
+   "audience": "race",
+   "text": "We learn about the rent before we learn his name. Watch what he owes people.",
+   "createdAt": 1806561660000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-you-34",
+   "bookId": "crime",
+   "page": 34,
+   "author": "corvid",
+   "audience": "race",
+   "text": "He counts the steps to her door. 730.",
+   "createdAt": 1806820860000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-pixel-61",
+   "bookId": "crime",
+   "page": 61,
+   "author": "pixel",
+   "audience": "race",
+   "text": "The letter from his mother is the cruellest page so far.",
+   "createdAt": 1807166460000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-past-1",
+   "bookId": "crime",
+   "page": 116,
+   "author": "iris",
+   "audience": "race",
+   "text": "",
+   "createdAt": 1807454460000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-past-2",
+   "bookId": "crime",
+   "page": 121,
+   "author": "iris",
+   "audience": "race",
+   "text": "",
+   "createdAt": 1807450860000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-past-3",
+   "bookId": "crime",
+   "page": 126,
+   "author": "iris",
+   "audience": "race",
+   "text": "",
+   "createdAt": 1807447260000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-past-4",
+   "bookId": "crime",
+   "page": 131,
+   "author": "iris",
+   "audience": "race",
+   "text": "",
+   "createdAt": 1807443660000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-past-5",
+   "bookId": "crime",
+   "page": 136,
+   "author": "iris",
+   "audience": "race",
+   "text": "",
+   "createdAt": 1807440060000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-past-6",
+   "bookId": "crime",
+   "page": 141,
+   "author": "iris",
+   "audience": "race",
+   "text": "",
+   "createdAt": 1807436460000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-past-7",
+   "bookId": "crime",
+   "page": 146,
+   "author": "iris",
+   "audience": "race",
+   "text": "",
+   "createdAt": 1807432860000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  },
+  {
+   "id": "note-crime-past-8",
+   "bookId": "crime",
+   "page": 151,
+   "author": "iris",
+   "audience": "race",
+   "text": "",
+   "createdAt": 1807429260000,
+   "kudos": {
+    "count": 0,
+    "given": false
+   }
+  }
+ ],
+ "noteDrafts": {
+  "club": {
+   "bookId": "dracula",
+   "page": 78,
+   "quote": "…the man must have tied up his own hands, fastening the knots with his teeth.",
+   "text": "The ship's log gets calmer the worse things are. That is what frightens me."
+  },
+  "book": {
+   "bookId": "crime",
+   "page": 112,
+   "quote": "His garret was under the roof of a high, five-storied house and was more like a cupboard than a room.",
+   "text": "He is hiding in a room that is too small to stand up in. Of course he cannot think straight."
+  },
+  "lastPage": {
+   "bookId": "crime",
+   "lastPage": true,
+   "quote": "That might be the subject of a new story, but our present story is ended.",
+   "text": "Six hundred pages of fever and it ends on a promise. I was not ready for it to be kind."
+  }
+ },
+ "checkpoints": {
+  "all": [
+   {
+    "id": "cp-crime-120-iris",
+    "bookId": "crime",
+    "page": 120,
+    "setBy": "iris",
+    "question": "The things are hidden under the stone. Whose room does Raskolnikov climb to next?",
+    "answers": [
+     "Sonia's",
+     "Razumikhin's",
+     "The police office"
+    ],
+    "rightIndex": 1,
+    "explanation": "Razumikhin's. His old friend from the university, who offers him work he is too ill to take.",
+    "answerPage": 117
+   }
+  ],
+  "answered": [
+   {
+    "id": "crime:auto:1",
+    "answer": 2,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "crime:auto:2",
+    "answer": 1,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "crime:auto:3",
+    "answer": 1,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "crime:auto:4",
+    "answer": 2,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "crime:auto:5",
+    "answer": 2,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "mummy:auto:1",
+    "answer": 0,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "mummy:auto:2",
+    "answer": 2,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "mummy:auto:3",
+    "answer": 1,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "mummy:auto:4",
+    "answer": 1,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "mummy:auto:5",
+    "answer": 0,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "mummy:auto:6",
+    "answer": 2,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "mummy:auto:7",
+    "answer": 1,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "dracula:auto:1",
+    "answer": 0,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "dracula:auto:2",
+    "answer": 2,
+    "right": true,
+    "at": 1807425660000
+   },
+   {
+    "id": "dracula:auto:3",
+    "answer": 0,
+    "right": true,
+    "at": 1807425660000
+   }
+  ],
+  "passages": {
+   "race-crime": [
+    {
+     "from": 104,
+     "to": 108,
+     "foundOn": 107
+    },
+    {
+     "from": 100,
+     "to": 103,
+     "foundOn": null
+    },
+    {
+     "from": 109,
+     "to": 112,
+     "foundOn": null
+    }
+   ]
+  },
+  "drafts": {
+   "race-crime": {
+    "raceId": "race-crime",
+    "bookId": "crime",
+    "question": "Where does he hide what he took?",
+    "rightAnswer": "Under a stone in a yard",
+    "wrongAnswers": [
+     "Behind the wallpaper",
+     "In the canal"
+    ]
+   }
+  }
+ },
+ "savedWords": [
+  {
+   "word": "garret",
+   "bookId": "crime",
+   "page": 1,
+   "savedOn": "2027-04-12",
+   "due": "2027-04-13"
+  },
+  {
+   "word": "attendance",
+   "bookId": "crime",
+   "page": 1,
+   "savedOn": "2027-04-12",
+   "due": "2027-04-13"
+  },
+  {
+   "word": "lodged",
+   "bookId": "crime",
+   "page": 1,
+   "savedOn": "2027-04-12",
+   "due": "2027-04-13"
+  },
+  {
+   "word": "scowl",
+   "bookId": "crime",
+   "page": 2,
+   "savedOn": "2027-04-12",
+   "due": "2027-04-13"
+  },
+  {
+   "word": "entail",
+   "bookId": "pride",
+   "page": 12,
+   "savedOn": "2027-04-11",
+   "due": "2027-04-18"
+  }
+ ],
+ "exchange": {
+  "paperBooks": [
+   {
+    "id": "paper-corvid-dracula",
+    "owner": "corvid",
+    "catalogueId": "dracula",
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "year": 1897,
+    "condition": "Good",
+    "edition": "Penguin Classics, 2003",
+    "openToSwap": true,
+    "addedOn": "2027-03-30",
+    "spine": {
+     "w": 30,
+     "h": 142,
+     "title": "Dracula",
+     "cloth": "#eccc49",
+     "titleColour": "#843f0c",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "dracula",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.847,
+       "y": 0.613,
+       "zoom": 1.5,
+       "aspect": 0.6567,
+       "cloth": "#eccc49",
+       "ink": "#843f0c"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "dracula",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-corvid-janeeyre",
+    "owner": "corvid",
+    "catalogueId": "janeeyre",
+    "title": "Jane Eyre",
+    "author": "Charlotte Brontë",
+    "year": 1847,
+    "condition": "Good",
+    "edition": "Oxford, 2008",
+    "openToSwap": true,
+    "addedOn": "2027-03-30",
+    "spine": {
+     "w": 33,
+     "h": 130,
+     "title": "Jane Eyre",
+     "cloth": "#262626",
+     "titleColour": "#b1b2b6",
+     "art": {
+      "kind": "spine",
+      "image": {
+       "kind": "catalogue",
+       "key": "janeeyre"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "janeeyre",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-corvid-sherlock",
+    "owner": "corvid",
+    "catalogueId": "sherlock",
+    "title": "The Adventures of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "year": 1892,
+    "condition": "Good",
+    "edition": "Wordsworth, 1992",
+    "openToSwap": true,
+    "addedOn": "2027-03-30",
+    "spine": {
+     "w": 28,
+     "h": 144,
+     "title": "Sherlock Holmes",
+     "cloth": "#255576",
+     "titleColour": "#adc7dc",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "sherlock",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.142,
+       "y": 0.585,
+       "zoom": 1.3,
+       "aspect": 0.6656,
+       "cloth": "#255576",
+       "ink": "#adc7dc"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "sherlock",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-corvid-treasure",
+    "owner": "corvid",
+    "catalogueId": "treasure",
+    "title": "Treasure Island",
+    "author": "Robert Louis Stevenson",
+    "year": 1883,
+    "condition": "Good",
+    "edition": "Puffin, 1994",
+    "openToSwap": true,
+    "addedOn": "2027-03-30",
+    "spine": {
+     "w": 27,
+     "h": 146,
+     "title": "Treasure Island",
+     "cloth": "#907046",
+     "titleColour": "#32281b",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "treasure",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.86,
+       "y": 0.42,
+       "zoom": 1.3,
+       "aspect": 0.6711,
+       "cloth": "#907046",
+       "ink": "#32281b",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "treasure",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-corvid-littlewomen",
+    "owner": "corvid",
+    "catalogueId": "littlewomen",
+    "title": "Little Women",
+    "author": "Louisa May Alcott",
+    "year": 1868,
+    "condition": "Good",
+    "edition": "Vintage, 2012",
+    "openToSwap": false,
+    "addedOn": "2027-03-30",
+    "spine": {
+     "w": 33,
+     "h": 138,
+     "title": "Little Women",
+     "cloth": "#c3c4be",
+     "titleColour": "#95608f",
+     "art": {
+      "kind": "spine",
+      "image": {
+       "kind": "catalogue",
+       "key": "littlewomen"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "littlewomen",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-corvid-gatsby",
+    "owner": "corvid",
+    "catalogueId": "gatsby",
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "year": 1925,
+    "condition": "Good",
+    "edition": "Penguin, 2000",
+    "openToSwap": true,
+    "addedOn": "2027-03-30",
+    "spine": {
+     "w": 24,
+     "h": 138,
+     "title": "Great Gatsby",
+     "cloth": "#e7bb52",
+     "titleColour": "#766d3c",
+     "art": {
+      "kind": "spine",
+      "image": {
+       "kind": "catalogue",
+       "key": "gatsby"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "gatsby",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-iris-emma",
+    "owner": "iris",
+    "catalogueId": "emma",
+    "title": "Emma",
+    "author": "Jane Austen",
+    "year": 1815,
+    "condition": "Good",
+    "edition": "Everyman, 1991",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 32,
+     "h": 136,
+     "title": "Emma",
+     "cloth": "#ad8ea0",
+     "titleColour": "#1e1814",
+     "art": {
+      "kind": "spine",
+      "image": {
+       "kind": "catalogue",
+       "key": "emma"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "emma",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-iris-olivertwist",
+    "owner": "iris",
+    "catalogueId": "olivertwist",
+    "title": "Oliver Twist",
+    "author": "Charles Dickens",
+    "year": 1838,
+    "condition": "Worn",
+    "edition": "Penguin, 1985",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 33,
+     "h": 140,
+     "title": "Oliver Twist",
+     "cloth": "#75a081",
+     "titleColour": "#39493c",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "olivertwist",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.21,
+       "y": 0.5,
+       "zoom": 1,
+       "aspect": 0.6533,
+       "cloth": "#75a081",
+       "ink": "#39493c",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "olivertwist",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-iris-moonstone",
+    "owner": "iris",
+    "catalogueId": "moonstone",
+    "title": "The Moonstone",
+    "author": "Wilkie Collins",
+    "year": 1868,
+    "condition": "Good",
+    "edition": "Oxford, 2008",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 33,
+     "h": 144,
+     "title": "The Moonstone",
+     "cloth": "#251508",
+     "titleColour": "#b79528",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "moonstone",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.156,
+       "y": 0.573,
+       "zoom": 1.5,
+       "aspect": 0.6067,
+       "cloth": "#251508",
+       "ink": "#b79528",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "moonstone",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-iris-annakarenina",
+    "owner": "iris",
+    "catalogueId": "annakarenina",
+    "title": "Anna Karenina",
+    "author": "Leo Tolstoy",
+    "year": 1878,
+    "condition": "Well loved",
+    "edition": "Vintage, 2001",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 38,
+     "h": 146,
+     "title": "Anna Karenina",
+     "cloth": "#3d4d6c",
+     "titleColour": "#a3a59e",
+     "art": {
+      "kind": "spine",
+      "image": {
+       "kind": "catalogue",
+       "key": "annakarenina"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "annakarenina",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-iris-hound",
+    "owner": "iris",
+    "catalogueId": "hound",
+    "title": "The Hound of the Baskervilles",
+    "author": "Arthur Conan Doyle",
+    "year": 1902,
+    "condition": "Good",
+    "edition": "Penguin, 2012",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 26,
+     "h": 136,
+     "title": "Baskervilles",
+     "cloth": "#9c0a0a",
+     "titleColour": "#d18955",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "hound",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.114,
+       "y": 0.538,
+       "zoom": 1.8,
+       "aspect": 0.6333,
+       "cloth": "#9c0a0a",
+       "ink": "#d18955",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "hound",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-iris-womanwhite",
+    "owner": "iris",
+    "catalogueId": "womanwhite",
+    "title": "The Woman in White",
+    "author": "Wilkie Collins",
+    "year": 1860,
+    "condition": "Worn",
+    "edition": "Wordsworth, 1993",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 35,
+     "h": 142,
+     "title": "Woman in White",
+     "cloth": "#c3965e",
+     "titleColour": "#403223",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "womanwhite",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.23,
+       "y": 0.5,
+       "zoom": 1,
+       "aspect": 0.6167,
+       "cloth": "#c3965e",
+       "ink": "#403223",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "womanwhite",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-iris-junglebook",
+    "owner": "iris",
+    "catalogueId": "junglebook",
+    "title": "The Jungle Book",
+    "author": "Rudyard Kipling",
+    "year": 1894,
+    "condition": "Good",
+    "edition": "Puffin, 1987",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 25,
+     "h": 142,
+     "title": "Jungle Book",
+     "cloth": "#595533",
+     "titleColour": "#cacaa4",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "junglebook",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.864,
+       "y": 0.545,
+       "zoom": 1.3,
+       "aspect": 0.65,
+       "cloth": "#595533",
+       "ink": "#cacaa4"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "junglebook",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-marlow-beetle",
+    "owner": "marlow",
+    "catalogueId": "beetle",
+    "title": "The Beetle",
+    "author": "Richard Marsh",
+    "year": 1897,
+    "condition": "Worn",
+    "edition": "Valancourt, 2008",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 29,
+     "h": 134,
+     "title": "The Beetle",
+     "cloth": "#77292e",
+     "titleColour": "#d2a6a7",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "beetle",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.789,
+       "y": 0.5,
+       "zoom": 1,
+       "aspect": 0.64,
+       "cloth": "#77292e",
+       "ink": "#d2a6a7",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "beetle",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-marlow-otranto",
+    "owner": "marlow",
+    "catalogueId": "otranto",
+    "title": "The Castle of Otranto",
+    "author": "Horace Walpole",
+    "year": 1764,
+    "condition": "Good",
+    "edition": "Oxford, 2014",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 22,
+     "h": 126,
+     "title": "Otranto",
+     "cloth": "#6c4930",
+     "titleColour": "#cec3bc",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "otranto",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.854,
+       "y": 0.535,
+       "zoom": 1.15,
+       "aspect": 0.6667,
+       "cloth": "#6c4930",
+       "ink": "#cec3bc",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "otranto",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-marlow-vampyre",
+    "owner": "marlow",
+    "catalogueId": "vampyre",
+    "title": "The Vampyre",
+    "author": "John Polidori",
+    "year": 1819,
+    "condition": "Good",
+    "edition": "Penguin, 2005",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 17,
+     "h": 122,
+     "title": "The Vampyre",
+     "cloth": "#420606",
+     "titleColour": "#c4754f",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "vampyre",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.868,
+       "y": 0.598,
+       "zoom": 1.8,
+       "aspect": 0.6667,
+       "cloth": "#420606",
+       "ink": "#c4754f"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "vampyre",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-marlow-carmilla",
+    "owner": "marlow",
+    "catalogueId": "carmilla",
+    "title": "Carmilla",
+    "author": "J. Sheridan Le Fanu",
+    "year": 1872,
+    "condition": "Well loved",
+    "edition": "Dover, 1990",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 21,
+     "h": 130,
+     "title": "Carmilla",
+     "cloth": "#514a4f",
+     "titleColour": "#fafafa",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "carmilla",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.174,
+       "y": 0.5,
+       "zoom": 1,
+       "aspect": 0.65,
+       "cloth": "#514a4f",
+       "ink": "#fafafa",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "carmilla",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-marlow-kinginyellow",
+    "owner": "marlow",
+    "catalogueId": "kinginyellow",
+    "title": "The King in Yellow",
+    "author": "Robert W. Chambers",
+    "year": 1895,
+    "condition": "Good",
+    "edition": "Dover, 2010",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 26,
+     "h": 142,
+     "title": "King in Yellow",
+     "cloth": "#dab79d",
+     "titleColour": "#6a4332",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "kinginyellow",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.88,
+       "y": 0.42,
+       "zoom": 1.3,
+       "aspect": 0.6897,
+       "cloth": "#dab79d",
+       "ink": "#6a4332",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "kinginyellow",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-marlow-phantom",
+    "owner": "marlow",
+    "catalogueId": "phantom",
+    "title": "The Phantom of the Opera",
+    "author": "Gaston Leroux",
+    "year": 1910,
+    "condition": "Worn",
+    "edition": "Penguin, 2012",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 28,
+     "h": 132,
+     "title": "The Phantom",
+     "cloth": "#d8b694",
+     "titleColour": "#993130",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "phantom",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.88,
+       "y": 0.36,
+       "zoom": 1.5,
+       "aspect": 0.6667,
+       "cloth": "#d8b694",
+       "ink": "#993130",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "phantom",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-marlow-scarlet",
+    "owner": "marlow",
+    "catalogueId": "scarlet",
+    "title": "The Scarlet Letter",
+    "author": "Nathaniel Hawthorne",
+    "year": 1850,
+    "condition": "Good",
+    "edition": "Bantam, 1986",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 27,
+     "h": 142,
+     "title": "Scarlet Letter",
+     "cloth": "#ae3544",
+     "titleColour": "#ecdfda",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "scarlet",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.134,
+       "y": 0.445,
+       "zoom": 1.3,
+       "aspect": 0.7017,
+       "cloth": "#ae3544",
+       "ink": "#ecdfda",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "scarlet",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-ishmael-kidnapped",
+    "owner": "ishmael",
+    "catalogueId": "kidnapped",
+    "title": "Kidnapped",
+    "author": "Robert Louis Stevenson",
+    "year": 1886,
+    "condition": "Good",
+    "edition": "Puffin, 1994",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 27,
+     "h": 132,
+     "title": "Kidnapped",
+     "cloth": "#bf7e2f",
+     "titleColour": "#241910",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "kidnapped",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.877,
+       "y": 0.338,
+       "zoom": 1.8,
+       "aspect": 0.65,
+       "cloth": "#bf7e2f",
+       "ink": "#241910",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "kidnapped",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-ishmael-eightydays",
+    "owner": "ishmael",
+    "catalogueId": "eightydays",
+    "title": "Around the World in Eighty Days",
+    "author": "Jules Verne",
+    "year": 1873,
+    "condition": "Worn",
+    "edition": "Penguin, 2004",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 26,
+     "h": 138,
+     "title": "Eighty Days",
+     "cloth": "#224e29",
+     "titleColour": "#c2b272",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "eightydays",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.106,
+       "y": 0.538,
+       "zoom": 1.8,
+       "aspect": 0.6873,
+       "cloth": "#224e29",
+       "ink": "#c2b272",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "eightydays",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-ishmael-sevenstars",
+    "owner": "ishmael",
+    "catalogueId": "sevenstars",
+    "title": "The Jewel of Seven Stars",
+    "author": "Bram Stoker",
+    "year": 1903,
+    "condition": "Good",
+    "edition": "Penguin, 2008",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 27,
+     "h": 134,
+     "title": "Seven Stars",
+     "cloth": "#595244",
+     "titleColour": "#cdc9b6",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "sevenstars",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.153,
+       "y": 0.545,
+       "zoom": 1.3,
+       "aspect": 0.63,
+       "cloth": "#595244",
+       "ink": "#cdc9b6"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "sevenstars",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-ishmael-peterpan",
+    "owner": "ishmael",
+    "catalogueId": "peterpan",
+    "title": "Peter Pan and Wendy",
+    "author": "J. M. Barrie",
+    "year": 1911,
+    "condition": "Well loved",
+    "edition": "Puffin, 1995",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 25,
+     "h": 136,
+     "title": "Peter Pan",
+     "cloth": "#4b4c24",
+     "titleColour": "#ae9358",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "peterpan",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.166,
+       "y": 0.473,
+       "zoom": 1.5,
+       "aspect": 0.7143,
+       "cloth": "#4b4c24",
+       "ink": "#ae9358",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "peterpan",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-pixel-willows",
+    "owner": "pixel",
+    "catalogueId": "willows",
+    "title": "The Wind in the Willows",
+    "author": "Kenneth Grahame",
+    "year": 1908,
+    "condition": "Worn",
+    "edition": "Methuen, 1971",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 28,
+     "h": 144,
+     "title": "Wind in the Willows",
+     "cloth": "#2d3934",
+     "titleColour": "#9b8448",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "willows",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.182,
+       "y": 0.5,
+       "zoom": 1,
+       "aspect": 0.64,
+       "cloth": "#2d3934",
+       "ink": "#9b8448",
+       "label": true
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "willows",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-pixel-invisible",
+    "owner": "pixel",
+    "catalogueId": "invisible",
+    "title": "The Invisible Man",
+    "author": "H. G. Wells",
+    "year": 1897,
+    "condition": "Good",
+    "edition": "Penguin, 2005",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 23,
+     "h": 130,
+     "title": "Invisible Man",
+     "cloth": "#85141b",
+     "titleColour": "#d1aba8",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "invisible",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.134,
+       "y": 0.545,
+       "zoom": 1.3,
+       "aspect": 0.6533,
+       "cloth": "#85141b",
+       "ink": "#d1aba8"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "invisible",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-pixel-moreau",
+    "owner": "pixel",
+    "catalogueId": "moreau",
+    "title": "The Island of Doctor Moreau",
+    "author": "H. G. Wells",
+    "year": 1896,
+    "condition": "Well loved",
+    "edition": "Signet, 1988",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 23,
+     "h": 128,
+     "title": "Dr Moreau",
+     "cloth": "#cb9157",
+     "titleColour": "#3c2e1f",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "moreau",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.104,
+       "y": 0.618,
+       "zoom": 1.8,
+       "aspect": 0.6757,
+       "cloth": "#cb9157",
+       "ink": "#3c2e1f"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "moreau",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-pixel-callwild",
+    "owner": "pixel",
+    "catalogueId": "callwild",
+    "title": "The Call of the Wild",
+    "author": "Jack London",
+    "year": 1903,
+    "condition": "Good",
+    "edition": "Puffin, 1994",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 22,
+     "h": 132,
+     "title": "Call of the Wild",
+     "cloth": "#4a5533",
+     "titleColour": "#c3c5bd",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "callwild",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.1,
+       "y": 0.278,
+       "zoom": 1.8,
+       "aspect": 0.66,
+       "cloth": "#4a5533",
+       "ink": "#c3c5bd"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "callwild",
+     "ext": "jpg"
+    }
+   },
+   {
+    "id": "paper-pixel-heartdark",
+    "owner": "pixel",
+    "catalogueId": "heartdark",
+    "title": "Heart of Darkness",
+    "author": "Joseph Conrad",
+    "year": 1899,
+    "condition": "Worn",
+    "edition": "Penguin, 1995",
+    "openToSwap": true,
+    "addedOn": "2027-04-01",
+    "spine": {
+     "w": 21,
+     "h": 140,
+     "title": "Heart of Darkness",
+     "cloth": "#779055",
+     "titleColour": "#1a1f14",
+     "art": {
+      "kind": "cover",
+      "cover": {
+       "kind": "catalogue",
+       "key": "heartdark",
+       "ext": "jpg"
+      },
+      "strip": {
+       "x": 0.884,
+       "y": 0.385,
+       "zoom": 1.3,
+       "aspect": 0.6873,
+       "cloth": "#779055",
+       "ink": "#1a1f14"
+      }
+     }
+    },
+    "cover": {
+     "kind": "catalogue",
+     "key": "heartdark",
+     "ext": "jpg"
+    }
+   }
+  ],
+  "requests": [
+   {
+    "id": "req-pixel-dracula",
+    "from": "pixel",
+    "to": "corvid",
+    "book": "paper-corvid-dracula",
+    "madeAt": 1807591260000,
+    "message": "Chapter 6 with Night Shift got me. I want this one on paper."
+   },
+   {
+    "id": "req-corvid-kidnapped",
+    "from": "corvid",
+    "to": "ishmael",
+    "book": "paper-ishmael-kidnapped",
+    "madeAt": 1807425660000
+   },
+   {
+    "id": "req-corvid-beetle",
+    "from": "corvid",
+    "to": "marlow",
+    "book": "paper-marlow-beetle",
+    "madeAt": 1807166460000
+   }
+  ],
+  "swaps": [],
+  "nextSwapNo": 7,
+  "owners": [
+   {
+    "readerId": "iris",
+    "swapsDone": 3
+   },
+   {
+    "readerId": "marlow",
+    "swapsDone": 1
+   },
+   {
+    "readerId": "ishmael",
+    "swapsDone": 0
+   },
+   {
+    "readerId": "pixel",
+    "swapsDone": 0
+   }
+  ],
+  "openings": [
+   {
+    "requestId": "req-pixel-dracula",
+    "no": "0007",
+    "entries": [
+     {
+      "kind": "message",
+      "from": "pixel",
+      "text": "Deal! I'm at Night Shift on Sunday. Could you bring it then?",
+      "afterMin": 0
+     },
+     {
+      "kind": "message",
+      "from": "corvid",
+      "text": "Sunday works. Before or after the meeting?",
+      "afterMin": 3
+     },
+     {
+      "kind": "proposal",
+      "from": "pixel",
+      "weekday": 0,
+      "time": "15:00",
+      "place": {
+       "name": "Corner Café",
+       "street": "Station Road",
+       "type": "café"
+      },
+      "note": "Corner Café, before Night Shift",
+      "afterMin": 3
+     }
+    ]
+   }
+  ]
+ },
+ "chat": {
+  "chats": [],
+  "replies": [
+   "See you then.",
+   "I will wrap it up, the spine is fragile.",
+   "Deal."
+  ],
+  "repliesSent": 0,
+  "pending": []
+ },
+ "places": {
+  "venues": [
+   {
+    "name": "Central Library",
+    "street": "Mill Road",
+    "type": "library"
+   },
+   {
+    "name": "Corner Café",
+    "street": "Station Road",
+    "type": "café"
+   },
+   {
+    "name": "The Reading Room",
+    "street": "High Street",
+    "type": "café"
+   },
+   {
+    "name": "Hartley's Books",
+    "street": "Market Square",
+    "type": "bookshop"
+   },
+   {
+    "name": "Museum café",
+    "street": "Park Lane",
+    "type": "café"
+   },
+   {
+    "name": "Riverside Library",
+    "street": "Quay Street",
+    "type": "library"
+   }
+  ],
+  "clubPlaces": [
+   {
+    "clubId": "nightshift",
+    "clubName": "Night Shift",
+    "place": {
+     "name": "Corner Café",
+     "street": "Station Road",
+     "type": "café"
+    },
+    "day": 0,
+    "time": "16:00"
+   }
+  ],
+  "saved": [
+   {
+    "place": {
+     "name": "The library steps",
+     "street": "Central Library, Mill Road",
+     "type": "library"
+    },
+    "savedOn": "2027-03-12"
+   }
+  ]
+ },
+ "seals": [
+  {
+   "id": "streak-7-days",
+   "family": "streak",
+   "emblem": "fire-simple",
+   "tone": "red",
+   "progress": 7,
+   "target": 7,
+   "pressed": true
+  },
+  {
+   "id": "streak-30-days",
+   "family": "streak",
+   "emblem": "trophy",
+   "tone": "gold",
+   "progress": 14,
+   "target": 30,
+   "pressed": false
+  },
+  {
+   "id": "streak-100-days",
+   "family": "streak",
+   "emblem": "castle-turret",
+   "tone": "ebony",
+   "progress": 14,
+   "target": 100,
+   "pressed": false
+  },
+  {
+   "id": "streak-a-year",
+   "family": "streak",
+   "emblem": "calendar-blank",
+   "tone": "silver",
+   "progress": 14,
+   "target": 365,
+   "pressed": false
+  },
+  {
+   "id": "books-5",
+   "family": "books",
+   "emblem": "book-open",
+   "tone": "navy",
+   "progress": 5,
+   "target": 5,
+   "pressed": true
+  },
+  {
+   "id": "books-gothic-1",
+   "family": "books",
+   "emblem": "skull",
+   "tone": "moss",
+   "progress": 3,
+   "target": 3,
+   "pressed": true
+  },
+  {
+   "id": "books-10",
+   "family": "books",
+   "emblem": "books",
+   "tone": "plum",
+   "progress": 5,
+   "target": 10,
+   "pressed": false
+  },
+  {
+   "id": "books-25",
+   "family": "books",
+   "emblem": "ranking",
+   "tone": "gold",
+   "progress": 5,
+   "target": 25,
+   "pressed": false
+  },
+  {
+   "id": "books-russian-novels-1",
+   "family": "books",
+   "emblem": "snowflake",
+   "tone": "silver",
+   "progress": 0,
+   "target": 3,
+   "pressed": false
+  },
+  {
+   "id": "books-short-reads-1",
+   "family": "books",
+   "emblem": "note-pencil",
+   "tone": "teal",
+   "progress": 4,
+   "target": 10,
+   "pressed": false
+  },
+  {
+   "id": "races-first-race",
+   "family": "races",
+   "emblem": "sword",
+   "tone": "gold",
+   "progress": 1,
+   "target": 1,
+   "pressed": true
+  },
+  {
+   "id": "races-3-won",
+   "family": "races",
+   "emblem": "flag-checkered",
+   "tone": "red",
+   "progress": 1,
+   "target": 3,
+   "pressed": false
+  },
+  {
+   "id": "races-ghost-racer",
+   "family": "races",
+   "emblem": "ghost",
+   "tone": "ivory",
+   "progress": 0,
+   "target": 1,
+   "pressed": false
+  },
+  {
+   "id": "races-photo-finish",
+   "family": "races",
+   "emblem": "eye",
+   "tone": "navy",
+   "progress": 0,
+   "target": 1,
+   "pressed": false
+  },
+  {
+   "id": "races-gilt-league",
+   "family": "races",
+   "emblem": "crown-simple",
+   "tone": "gold",
+   "progress": 0,
+   "target": 1,
+   "pressed": false
+  },
+  {
+   "id": "club-founder",
+   "family": "club",
+   "emblem": "users-three",
+   "tone": "plum",
+   "progress": 0,
+   "target": 1,
+   "pressed": false
+  },
+  {
+   "id": "club-first-note",
+   "family": "club",
+   "emblem": "chat-teardrop-text",
+   "tone": "teal",
+   "progress": 0,
+   "target": 1,
+   "pressed": false
+  },
+  {
+   "id": "club-kind-reader",
+   "family": "club",
+   "emblem": "hands-clapping",
+   "tone": "red",
+   "progress": 31,
+   "target": 50,
+   "pressed": false
+  },
+  {
+   "id": "club-by-the-calendar",
+   "family": "club",
+   "emblem": "bell",
+   "tone": "navy",
+   "progress": 0,
+   "target": 1,
+   "pressed": false
+  },
+  {
+   "id": "words-50",
+   "family": "words",
+   "emblem": "bookmark-simple",
+   "tone": "moss",
+   "progress": 4,
+   "target": 50,
+   "pressed": false
+  },
+  {
+   "id": "words-clean-run",
+   "family": "words",
+   "emblem": "check",
+   "tone": "ivory",
+   "progress": 6,
+   "target": 10,
+   "pressed": false
+  },
+  {
+   "id": "words-question-setter",
+   "family": "words",
+   "emblem": "puzzle-piece",
+   "tone": "plum",
+   "progress": 2,
+   "target": 10,
+   "pressed": false
+  },
+  {
+   "id": "exchange-first",
+   "family": "exchange",
+   "emblem": "arrows-down-up",
+   "tone": "moss",
+   "progress": 0,
+   "target": 1,
+   "pressed": false
+  },
+  {
+   "id": "exchange-well-travelled",
+   "family": "exchange",
+   "emblem": "share-network",
+   "tone": "teal",
+   "progress": 0,
+   "target": 5,
+   "pressed": false
+  }
+ ],
+ "settings": {
+  "privacy": {
+   "showPageToFriends": true,
+   "friendsSetCheckpoints": true,
+   "appearInLeague": true,
+   "showPaperShelf": true
+  },
+  "notifications": {
+   "nudges": true,
+   "checkpoints": true,
+   "kudos": false,
+   "swaps": true
+  }
+ },
+ "quests": {
+  "readTogether": {
+   "partner": "pixel",
+   "progress": 41,
+   "target": 60,
+   "partnerProgress": 33,
+   "on": "2027-04-13"
+  }
+ },
+ "totals": {
+  "pagesRead": 612,
+  "checkpointsPassedPct": 91
+ },
+ "demoInstant": 1807598460000,
+ "zone": "Africa/Addis_Ababa"
+}

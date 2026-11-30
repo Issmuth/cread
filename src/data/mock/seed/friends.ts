@@ -33,7 +33,7 @@ export const FRIEND_ROWS: FriendRowRecord[] = [
 export const FRIEND_PROFILES: FriendProfileRecord[] = [
   {
     readerId: R.iris,
-    stamps: [{ kind: 'league', league: 'cloth' }, { kind: 'streak', days: 30 }],
+    stamps: [{ kind: 'league', rank: 0 }, { kind: 'streak', days: 30 }],
     racesWon: { you: 2, them: 3 },
     booksInCommon: 3,
     readingNow: [
@@ -51,7 +51,7 @@ export const FRIEND_PROFILES: FriendProfileRecord[] = [
   },
   {
     readerId: R.pixel,
-    stamps: [{ kind: 'league', league: 'cloth' }, { kind: 'friendStreak', days: 9 }],
+    stamps: [{ kind: 'league', rank: 0 }, { kind: 'friendStreak', days: 9 }],
     racesWon: { you: 1, them: 0 },
     booksInCommon: 4,
     readingNow: [
@@ -69,7 +69,7 @@ export const FRIEND_PROFILES: FriendProfileRecord[] = [
   },
   {
     readerId: R.marlow,
-    stamps: [{ kind: 'league', league: 'cloth' }],
+    stamps: [{ kind: 'league', rank: 0 }],
     racesWon: { you: 1, them: 0 },
     booksInCommon: 2,
     readingNow: [

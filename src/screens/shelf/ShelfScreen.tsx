@@ -49,7 +49,7 @@ export function ShelfScreen() {
   const [view, setView] = useState<ShelfView>(featured ? 'covers' : 'spines');
   const [sort, setSort] = useState<ShelfSort>('newest');
   return (
-    <CreadScreen testID="screen-shelf" layout="tabs" spooky="shelf" bar={<RouteTabBar current="library" />}>
+    <CreadScreen refreshable testID="screen-shelf" layout="tabs" spooky="shelf" bar={<RouteTabBar current="library" />}>
       <Nav2
         screen="shelf"
         title={t(TITLE[shelf])}
@@ -67,13 +67,13 @@ export function ShelfScreen() {
       />
       {featured ? (
         <ThemedText textStyle="lead2" colour="lead2Color" style={{ marginBottom: s.lead2MarginBottom }} testID="shelf-lead">
-          {t('shelf.featuredLead')}
+          {picks.data !== undefined ? `${t('shelf.featuredLead')} ${picks.data.theme}.` : t('shelf.featuredLead')}
         </ThemedText>
       ) : null}
       <ShelfTools view={view} sort={sort} onView={setView} onSort={setSort} />
       {featured ? (
         <QuerySection query={picks} placeholderHeight={3 * (s.nicheHeight + s.nicheNextLedgeHeight)}>
-          {(list) => <SortedShelf books={list} finishedOn={undefined} done={false} view={view} sort={sort} />}
+          {(shelf) => <SortedShelf books={shelf.books} finishedOn={undefined} done={false} view={view} sort={sort} />}
         </QuerySection>
       ) : (
         <QuerySection query={library} placeholderHeight={3 * (s.nicheHeight + s.nicheNextLedgeHeight)}>
@@ -134,7 +134,7 @@ function SortedShelf({ books, finishedOn, done, view, sort }: SortedShelfProps) 
         style={{ marginBottom: s.lead2MarginBottom }}
         testID="shelf-note"
       >
-        {t('shelf.note', { n: sorted.length, order: t(SORT_ORDER[sort]) })}
+        {sorted.length === 1 ? t('shelf.noteOne') : t('shelf.note', { n: sorted.length, order: t(SORT_ORDER[sort]) })}
       </ThemedText>
       <ShelfPlanks books={sorted} view={view} sort={sort} done={done} />
     </>

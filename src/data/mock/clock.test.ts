@@ -1,6 +1,6 @@
 import { DEMO_NOW } from '../../../jest/demoDate';
 
-import { createLiveClock, createMockClock, createPinnedClock, defaultClockMode, demoInstant } from './clock';
+import { createLiveClock, createMockClock, createPinnedClock, defaultClockMode, demoInstant, createServerFollowingClock } from './clock';
 
 const HOUR = 3_600_000;
 
@@ -44,5 +44,21 @@ describe('Mock_Clock', () => {
     expect(createMockClock('pinned').mode).toBe('pinned');
     expect(createMockClock('live').mode).toBe('live');
     expect(createMockClock().mode).toBe(defaultClockMode());
+  });
+});
+
+describe('createServerFollowingClock (found on a device)', () => {
+  it("reads the device clock plus the server's offset, and says when that moved by a minute", () => {
+    let device = 1_000_000;
+    const clock = createServerFollowingClock(() => device);
+    expect(clock.now()).toBe(1_000_000);
+    // Staging pinned months ahead: the clock jumps to it
+    expect(clock.observe(1807598460000)).toBe(true);
+    expect(clock.now()).toBe(1807598460000);
+    device += 5_000;
+    expect(clock.now()).toBe(1807598465000);
+    // network time is not a move
+    expect(clock.observe(1807598466000)).toBe(false);
+    expect(clock.mode).toBe('live');
   });
 });

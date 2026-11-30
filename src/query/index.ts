@@ -4,6 +4,9 @@
  */
 export { appQueryClient, createQueryClient, STALE_TIME_MS } from './client';
 export { errorCodeOf } from './errors';
+export { useOffline } from './offline';
+/** Log-out against the Cread_API (push token and session); nothing with the Mock_Backend. */
+export { appSignOut } from '@/data/registry';
 export * from './hooks/account';
 export * from './hooks/books';
 export * from './hooks/exchange';

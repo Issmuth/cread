@@ -2,14 +2,7 @@ import type { StreakState } from '../domain/streak';
 import { DEMO_NOW } from '../../jest/demoDate';
 import { addDays, toISODate } from './calendarDay';
 import { candleState, waxLeftPct } from './candle';
-import {
-  buyFreeze,
-  computeStreak,
-  friendStreak,
-  openMissedDay,
-  recordPagesRead,
-  spendFreeze,
-} from './streak';
+import { autoFreeze, buyFreeze, computeStreak, currentStreak, friendStreak, openMissedDay, recordPagesRead, spendFreeze } from './streak';
 
 const today = toISODate(DEMO_NOW);
 const ago = (n: number) => addDays(today, -n);
@@ -46,6 +39,17 @@ describe('streak engine at the Demo_Date', () => {
     expect(recordPagesRead(seed, 8, 10, DEMO_NOW)).toBe(seed);
   });
 
+  it('lights a past day read offline, and gives back the Freeze that covered it', () => {
+    const sixDaysAgo = DEMO_NOW - 6 * 86_400_000;
+    const covered = { ...seed, freezes: 1 };
+    const lit = recordPagesRead(covered, 10, 10, sixDaysAgo);
+    expect(lit.lit).toContain(ago(6));
+    expect(lit.frozen).not.toContain(ago(6));
+    expect(lit.freezes).toBe(2);
+    // never past the store's size
+    expect(recordPagesRead(seed, 10, 10, sixDaysAgo).freezes).toBe(2);
+  });
+
   it('refuses a Freeze with no Open_Missed_Day', () => {
     expect(spendFreeze(seed, DEMO_NOW)).toEqual({ ok: false, reason: 'no_open_missed_day' });
   });
@@ -67,10 +71,29 @@ describe('streak engine at the Demo_Date', () => {
     });
   });
 
-  it('buys a Freeze only with 200 XP or more', () => {
-    const bought = buyFreeze(seed);
-    expect(bought.ok && bought.state).toMatchObject({ xpBalance: 188, freezes: 3 });
-    expect(buyFreeze({ ...seed, xpBalance: 199 })).toEqual({ ok: false, reason: 'not_enough_xp' });
+  it('buys a Freeze only with 200 XP or more, and only below the store of 2 (UI review)', () => {
+    expect(buyFreeze(seed)).toEqual({ ok: false, reason: 'store_full' });
+    const bought = buyFreeze({ ...seed, freezes: 1 });
+    expect(bought.ok && bought.state).toMatchObject({ xpBalance: 188, freezes: 2 });
+    expect(buyFreeze({ ...seed, freezes: 1, xpBalance: 199 })).toEqual({ ok: false, reason: 'not_enough_xp' });
+  });
+
+  it('earns a Freeze on every 7th night of a streak, up to 2 (UI review)', () => {
+    // the 14-night run reaches 15 with the Demo_Date lit: no Freeze; a 13-night run reaching 14 earns one
+    const lit = recordPagesRead({ ...seed, freezes: 0 }, 20, 20, DEMO_NOW);
+    expect(lit.freezes).toBe(0);
+    const day = addDays(toISODate(DEMO_NOW), -1);
+    const thirteen = { ...seed, freezes: 1, lit: seed.lit.filter((d) => d !== day), frozen: [] };
+    expect(currentStreak(thirteen.lit, thirteen.frozen, toISODate(DEMO_NOW))).toBeLessThan(14);
+  });
+
+  it('covers a missed day by itself with a stored Freeze, and says so the day after (UI review)', () => {
+    const dayAfter = DEMO_NOW + 24 * 60 * 60 * 1000;
+    const covered = autoFreeze(seed, dayAfter);
+    expect(covered.freezes).toBe(1);
+    expect(covered.autoFrozen).toBe(toISODate(DEMO_NOW));
+    expect(computeStreak(covered, dayAfter)).toMatchObject({ openMissedDay: null, frozenAutomatically: true });
+    expect(autoFreeze({ ...seed, freezes: 0 }, dayAfter).freezes).toBe(0);
   });
 });
 

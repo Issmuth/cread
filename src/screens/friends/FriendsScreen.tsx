@@ -14,6 +14,7 @@ import { Avatar } from '@/components/cards';
 import { BlockHead, Button, DoneButton, IconButton, ListRow } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import { useCopy } from '@/copy';
 import type { FriendListItem, FriendRequest, FriendStatus } from '@/domain';
 import { useOpen } from '@/navigation';
@@ -34,7 +35,7 @@ export function FriendsScreen() {
   const s = useTokens().size;
   const open = useOpen();
   return (
-    <CreadScreen testID="screen-friends" spooky="friends">
+    <CreadScreen refreshable testID="screen-friends" spooky="friends">
       <Nav2
         screen="friends"
         title={t('friends.title')}
@@ -168,7 +169,13 @@ function FriendList({ friends }: { readonly friends: readonly FriendListItem[] }
                 key={f.reader.id}
                 leading={<Avatar picture={picture(f.reader.avatar)} />}
                 title={f.reader.name}
-                detail={title !== undefined ? t('friends.reading', { status, title }) : status}
+                detail={
+                  title === undefined
+                    ? status
+                    : (f.otherBooks ?? 0) > 0
+                      ? t('friends.readingMore', { status, title, n: f.otherBooks ?? 0 })
+                      : t('friends.reading', { status, title })
+                }
                 endIcon="caret-right"
                 onPress={() => open('friend', { who: f.reader.id })}
                 divider={i > 0}
@@ -177,7 +184,10 @@ function FriendList({ friends }: { readonly friends: readonly FriendListItem[] }
             );
           })}
         </Press>
-      ) : null}
+      ) : (
+        // the screen's Find readers button is the way in, so the note only says what will be here
+        <EmptyNote icon="users-three" title={t('empty.friendsTitle')} text={t('empty.friends')} testID="friends-empty" />
+      )}
     </View>
   );
 }

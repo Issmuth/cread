@@ -44,7 +44,9 @@ const QuestRow = memo(function QuestRow({ quest, first }: { readonly quest: Dail
       ? t('quests.readGoal', { n: quest.target })
       : quest.kind === 'passCheckpoint'
         ? t('quests.passCheckpoint')
-        : t('quests.readTogether', { n: quest.target, name: partner?.name ?? '' });
+        : partner === undefined
+          ? t('quests.readTogetherFriend', { n: quest.target })
+          : t('quests.readTogether', { n: quest.target, name: partner.name });
   const ic = { width: s.questIcWidth, height: s.questIcHeight, borderRadius: s.questIcBorderRadius };
   return (
     <View
@@ -62,7 +64,11 @@ const QuestRow = memo(function QuestRow({ quest, first }: { readonly quest: Dail
           partner !== undefined ? (
             <Avatar picture={picture(partner.avatar)} size={s.questIcWidth} style={{ borderRadius: s.questIcImgBorderRadius }} />
           ) : (
-            <View style={ic} />
+            <ShadowView
+              style={[styles.ic, ic, { backgroundColor: tokens.colour.questIcBackground, boxShadow: [...tokens.shadow.questIc] }]}
+            >
+              <Icon name="users-three" size={tokens.text.questIc.fontSize} colour="questIcColor" />
+            </ShadowView>
           )
         ) : (
           <ShadowView
@@ -76,6 +82,12 @@ const QuestRow = memo(function QuestRow({ quest, first }: { readonly quest: Dail
           {quest.kind === 'readTogether' ? (
             <ThemedText textStyle="questTag" colour="questTagColor" style={{ marginLeft: s.questTagMarginLeft }}>
               {t('quests.together')}
+            </ThemedText>
+          ) : null}
+          {quest.kind === 'readTogether' && partner !== undefined && quest.selfProgress !== undefined && quest.partnerProgress !== undefined ? (
+            // both readers' pages count: show whose are whose (UI review)
+            <ThemedText textStyle="questTag" colour="questNColor" style={{ marginLeft: s.questTagMarginLeft }} testID="quest-together-split">
+              {t('quests.togetherSplit', { you: quest.selfProgress, name: partner.name, them: quest.partnerProgress })}
             </ThemedText>
           ) : null}
         </View>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "284519532500",
+    "project_id": "cread-4e7b2",
+    "storage_bucket": "cread-4e7b2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:284519532500:android:cdd471dd844f92d671f841",
+        "android_client_info": {
+          "package_name": "com.issmuth.cread"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBreqvQp8ojcziJz-5XntBJtJhTu0laGo0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

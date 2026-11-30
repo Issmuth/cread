@@ -127,6 +127,18 @@ describe('Checkpoint_Screen (43)', () => {
     await settle();
     expect(view.getPathnameWithParams()).toBe('/reader?book=crime');
   });
+
+  it('shows the answer picked when the Checkpoint comes masked, as the Cread_API sends it (backend decision I51)', async () => {
+    const get = repos.checkpoint.get.bind(repos.checkpoint);
+    // the right answer and the explanation stay hidden, before and after the pass
+    repos.checkpoint.get = async (id) => ({ ...(await get(id)), rightIndex: 0, explanation: '' });
+    await open(url);
+    await fireEvent.press(await screen.findByLabelText("B Razumikhin's"));
+    await settle();
+    // the picked answer's button and the line under it; the masked index's answer on its button only
+    expect(screen.getAllByText("Razumikhin's", ALL)).toHaveLength(2);
+    expect(screen.getAllByText("Sonia's", ALL)).toHaveLength(1);
+  });
 });
 
 describe('Write_Screen (44)', () => {
@@ -134,7 +146,7 @@ describe('Write_Screen (44)', () => {
     await open('/write?race=race-crime');
     await settle(10);
     expect(await screen.findByText('Pages 104 to 108', ALL)).toBeTruthy();
-    expect(screen.getByText('Asked by Fyodor Dostoevsky to PixelPioneer and Marlow_reads.', ALL)).toBeTruthy();
+    expect(screen.getByText('Set by you for PixelPioneer and Marlow_reads.', ALL)).toBeTruthy();
     expect(screen.getByText('Checked against the text.', ALL)).toBeTruthy();
     expect(screen.getByText('Set the checkpoint at page 108', ALL)).toBeTruthy();
     await fireEvent.press(screen.getByText('Change', ALL));
@@ -179,7 +191,9 @@ describe('Chapter_Done_Screen (45.1 to 45.5)', () => {
 });
 
 describe('Finished_Screen (45.6 to 45.10)', () => {
-  it('stamps the card and moves the book to Finished', async () => {
+  it('shows the card of a book the reader finished', async () => {
+    // The reader marks the book finished on the last page turn, then opens this screen.
+    await repos.shelf.markFinished('crime');
     await open('/finished?book=crime');
     await settle();
     expect(await screen.findByText('You finished it', ALL)).toBeTruthy();
@@ -193,6 +207,14 @@ describe('Finished_Screen (45.6 to 45.10)', () => {
     await fireEvent.press(screen.getByText('Share my card', ALL));
     await settle();
     expect(screen.getByText('Card copied to share', ALL)).toBeTruthy();
+  });
+
+  it('finishes nothing by being opened', async () => {
+    await open('/finished?book=pride');
+    await settle();
+    const library = await repos.shelf.getLibrary('day');
+    expect(library.finished.some((f) => f.bookId === 'pride')).toBe(false);
+    expect(library.reading).toContain('pride');
   });
 });
 
@@ -226,6 +248,7 @@ describe('after dark (43.8, 5.2)', () => {
     await fireEvent.press(screen.getByLabelText('C The police office'));
     await settle();
     expect(screen.getByText('Not that. Page 117 has it. Read it again and come back to me.', ALL)).toBeTruthy();
+    await repos.shelf.markFinished('crime');
     for (const url of ['/write?race=race-crime', '/done?book=crime&chapter=2', '/finished?book=crime', '/words']) {
       await open(url);
       expect(screen.getByTestId(`screen-${url.slice(1).split('?')[0]}`, ALL)).toBeTruthy();

@@ -19,6 +19,8 @@ export const gallery = defineCopy({
   'gallery.failures': { day: 'Failing calls' }, // Requirement 84.3, the failure share
   'gallery.pct': { day: '{n}%' }, // Requirement 84.3
   'gallery.reset': { day: 'Reset to Seed_Data' }, // Requirement 84.3
+  'gallery.now': { day: 'The Mock_Clock reads {date}, {time}.' }, // where Next day has taken the pinned clock (device check)
+  'gallery.nextDay': { day: 'Next day' }, // the pinned clock moves on a day and friends live it (UI review)
   'gallery.resetDone': { day: 'Back to Seed_Data' }, // Requirement 84.3
   'gallery.row': { day: '{nn} · {name}' }, // Requirement 84.1, number and name
   'gallery.open': { day: 'Open {name} in the {theme} theme' }, // Requirement 84.2

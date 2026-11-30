@@ -39,6 +39,10 @@ export function useJoinRaceMutation() {
   return useRepoMutation('race.join', (r, id: RaceId) => r.race.join(id));
 }
 
+export function useDeclineRaceMutation() {
+  return useRepoMutation('race.decline', (r, id: RaceId) => r.race.decline(id));
+}
+
 // checkpoints
 
 export function useCheckpoint(id: CheckpointId, options?: Opts<Checkpoint>) {

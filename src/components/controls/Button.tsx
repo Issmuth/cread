@@ -185,5 +185,6 @@ const styles = StyleSheet.create({
   // .btn-sm { display: inline-grid }
   small: {},
   face: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-  label: { textAlign: 'center' },
+  // A label too long for one line wraps inside the button instead of pushing the icon past its edge.
+  label: { textAlign: 'center', flexShrink: 1 },
 });

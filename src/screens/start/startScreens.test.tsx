@@ -12,7 +12,7 @@ import { WelcomeScreen } from '@/screens/welcome/WelcomeScreen';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { router, Stack } from 'expo-router';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
-import { Text } from 'react-native';
+import { Platform, Text } from 'react-native';
 
 import { installTestRepositories, testQueryClient } from '@/query/testing';
 import { useAccessStore } from '@/state/access';
@@ -117,8 +117,8 @@ describe('Sign_Up_Screen (21.1 to 21.5, 21.13, 21.14)', () => {
   it('opens with empty fields and the length hint for no characters', async () => {
     await open('/signup');
     expect(screen.getByTestId('signup-email', ALL).props.value).toBe('');
-    expect(screen.getByTestId('signup-email', ALL).props.placeholder).toBe('corvid@mail.example');
-    expect(screen.getByTestId('signup-password', ALL).props.placeholder).toBe('ravenquill9');
+    expect(screen.getByTestId('signup-email', ALL).props.placeholder).toBe('you@example.com');
+    expect(screen.getByTestId('signup-password', ALL).props.placeholder).toBe('At least 8 characters');
     expect(screen.getByText('0 characters. The minimum is 8.')).toBeTruthy();
     expect(screen.getByTestId('signup-create', ALL)).toBeDisabled();
   });
@@ -174,6 +174,21 @@ describe('Sign_Up_Screen (21.1 to 21.5, 21.13, 21.14)', () => {
     await press('signup-apple');
     expect(view.getPathname()).toBe('/card');
     expect(useSessionStore.getState()).toMatchObject({ signedIn: true, onboardingDone: false });
+  });
+});
+
+describe('Sign in with Apple on Android (36.9)', () => {
+  const os = Platform.OS;
+  afterEach(() => Object.defineProperty(Platform, 'OS', { value: os, configurable: true }));
+
+  it('shows Google alone on the Sign_Up_Screen and the Log_In_Screen', async () => {
+    Object.defineProperty(Platform, 'OS', { value: 'android', configurable: true });
+    await open('/signup');
+    expect(screen.queryByTestId('signup-google')).toBeTruthy();
+    expect(screen.queryByTestId('signup-apple')).toBeNull();
+    await open('/login');
+    expect(screen.queryByTestId('login-google')).toBeTruthy();
+    expect(screen.queryByTestId('login-apple')).toBeNull();
   });
 });
 

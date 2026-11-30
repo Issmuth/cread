@@ -9,7 +9,8 @@ import { defineCopy } from '../define';
 export const library = defineCopy({
   // Library_Screen (#library)
   'library.title': { day: 'Library' }, // index.html:438
-  'library.searchPlaceholder': { day: 'Search 70,000 books' }, // index.html:439
+  // the Prototype's "Search 70,000 books" promised a catalogue the launch does not have (device review)
+  'library.searchPlaceholder': { day: 'Search the catalogue' }, // index.html:439
   'library.searchLabel': { day: 'Search books' }, // index.html:439 aria-label
   'library.faceoutLabel': { day: '{title}, {pct} percent read' }, // index.html:442-444 img alt
   'library.readingPlate': { day: 'Reading · {n}' }, // index.html:446
@@ -34,12 +35,16 @@ export const library = defineCopy({
   'shelf.orderTitle': { day: 'by title, A to Z' }, // app.js:362 SORTS
   'shelf.sortLabel': { day: 'Sorted {order}. Change the order' }, // app.js:417
   'shelf.note': { day: '{n} books, {order}.' }, // app.js:411
+  'shelf.noteOne': { day: '1 book.' }, // a shelf of one has no order to name (device review, 30 Nov)
   'shelf.coverLabel': { day: '{title}, {author}' }, // app.js:389 img.alt
   'shelf.featuredLead': { day: 'Picked by the Cread librarians.' }, // where the featured books come from
 
   // Drawer_Screen (#drawer)
   'drawer.searchTitle': { day: '“{q}”' }, // app.js:552
   'drawer.searchLead': { day: '{n} cards match. Shortest first.' }, // app.js:552
+  'drawer.searchLeadOne': { day: '1 card matches.' },
+  'drawer.emptyTitle': { day: 'An empty drawer', spooky: 'An empty drawer' },
+  'drawer.empty': { day: 'Nothing is filed in this drawer yet.' }, // UI review: an empty drawer or search
   'drawer.cardHead': { day: '{drawer} · {mm} MIN' }, // index.html:505 .lc-head
   'drawer.cardBy': { day: '{author} · {year}' }, // index.html:505
   'drawer.cardFootOne': { day: '{pages} pages · {c} checkpoint' }, // index.html:505 .ic-foot
@@ -66,7 +71,10 @@ export const library = defineCopy({
   'book.notBundled': { day: "This book's text is not in this build yet." }, // Requirement 34.8
   'book.startRace': { day: 'Start a race' }, // index.html:531
   'book.dailyParts': { day: 'Daily parts' }, // app.js:702
-  'book.dailyPartsDone': { day: 'On: a part each morning' }, // app.js:702
+  // The Daily parts switch (UI review): a part the size of the daily goal, each morning
+  'book.dailyPartsDetail': { day: '{n} pages each morning at {time}, from where you stopped' },
+  'book.contents': { day: 'Contents' }, // the reading book's second button
+  'book.shareText': { day: 'I finished {title} by {author} on Cread.' }, // the Book_Screen's "Share my card"
   'book.offUpNext': { day: 'Off Up next' }, // app.js:702
   'book.offUpNextDone': { day: 'Taken off Up next' }, // app.js:702
   'book.shareCard': { day: 'Share my card' }, // app.js:702

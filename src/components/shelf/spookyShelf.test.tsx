@@ -54,8 +54,9 @@ describe('the Spooky_Theme Niche (68.4, 68.5, 8.9)', () => {
         <Spine book={CAROL} done />
       </Niche>,
     );
-    expect(screen.getByTestId('niche-bookend', HIDDEN).props).toMatchObject({ width: 34 });
-    expect(screen.getByTestId('niche-skull', HIDDEN).props).toMatchObject({ width: 92 });
+    // the bookend and skull are one image now (b4d443f)
+    expect(screen.getByTestId('niche-end', HIDDEN)).toBeTruthy();
+    expect(screen.getByTestId('niche-shelf-skull', HIDDEN)).toBeTruthy();
   });
 
   test('a Covers plank is never ended', async () => {

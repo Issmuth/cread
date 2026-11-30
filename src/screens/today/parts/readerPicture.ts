@@ -3,19 +3,18 @@
  * the reader card (`.av.face`, 22.10) or a tinted letter avatar.
  */
 import type { AvatarPicture } from '@/components/cards';
-import { MEMBER_PHOTOS, type MemberPhotoKey } from '@/data/assets/memberPhotos';
+import { photoSourceOf } from '@/data/assets/memberPhotos';
 import type { FaceChoice, ReaderAvatar } from '@/domain';
 import { useReaderCard } from '@/query';
 
 /** Drawn until the reader card has loaded: the first colour of the face picker. */
 const LOADING_FACE: FaceChoice = { kind: 'colour', colour: 'coal' };
 
-const isPhotoKey = (key: string): key is MemberPhotoKey => Object.prototype.hasOwnProperty.call(MEMBER_PHOTOS, key);
-
 export function avatarPicture(avatar: ReaderAvatar, face: FaceChoice): AvatarPicture {
   if (avatar.kind === 'self') return { kind: 'face', choice: face };
   if (avatar.kind === 'photo') {
-    return isPhotoKey(avatar.photo) ? { kind: 'photo', source: MEMBER_PHOTOS[avatar.photo] } : { kind: 'letter', letter: '' };
+    const source = photoSourceOf(avatar.photo);
+    return source !== null ? { kind: 'photo', source } : { kind: 'letter', letter: '' };
   }
   return { kind: 'letter', letter: avatar.letter, tone: avatar.tone ?? 'plain' };
 }

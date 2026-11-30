@@ -147,7 +147,8 @@ describe('Friends_Screen (61.4 to 61.6)', () => {
 
   it('says each friend\'s status and book', async () => {
     await open('/friends');
-    expect(await screen.findByText('30-day streak · reading Crime and Punishment', ALL)).toBeTruthy();
+    // the latest book, then how many others are open (UI review)
+    expect(await screen.findByText('30-day streak · reading Crime and Punishment and 1 more', ALL)).toBeTruthy();
   });
 });
 
@@ -172,6 +173,13 @@ describe('Seals_Screen (62)', () => {
 });
 
 describe('Settings_Screen (63)', () => {
+  it('credits what Cread ships, with its version (launch task 3.5)', async () => {
+    await open('/settings');
+    expect(screen.getByTestId('settings-version', ALL)).toBeTruthy();
+    expect(screen.getByText(/Definitions from Wiktionary, under CC BY-SA 4\.0/, ALL)).toBeTruthy();
+    expect(screen.getByText(/Books from Project Gutenberg/, ALL)).toBeTruthy();
+  });
+
   it('starts on the defaults and saves a notification toggle', async () => {
     await open('/settings');
     await screen.findByTestId('settings-kudos', ALL);
@@ -245,9 +253,28 @@ describe('Account_Screen (65)', () => {
     expect(screen.getByTestId('account-save', ALL).props.accessibilityState?.disabled).toBe(true);
     await fireEvent.changeText(screen.getByTestId('account-password', ALL), 'a much longer one');
     await settle();
+    // nothing is saved without the current password (UI review)
+    expect(screen.getByTestId('account-save', ALL).props.accessibilityState?.disabled).toBe(true);
+    await fireEvent.changeText(screen.getByTestId('account-current', ALL), 'not it at all');
+    await settle();
+    await press('account-save');
+    await settle();
+    expect(screen.getByText('That is not your current password.', ALL)).toBeTruthy();
+    await fireEvent.changeText(screen.getByTestId('account-current', ALL), 'ravenquill9');
+    await settle();
     await press('account-save');
     await settle();
     expect(screen.getByText('Saved', ALL)).toBeTruthy();
+  });
+
+  it('holds a changed email unconfirmed until its link is used', async () => {
+    await open('/account');
+    await fireEvent.changeText(screen.getByTestId('account-email', ALL), 'raven@mail.example');
+    await fireEvent.changeText(screen.getByTestId('account-current', ALL), 'ravenquill9');
+    await settle();
+    await press('account-save');
+    await settle();
+    expect(await screen.findByText('Check your inbox to confirm', ALL)).toBeTruthy();
   });
 
   it('exports and shows no blocked readers', async () => {

@@ -40,6 +40,8 @@ export interface Club {
   founder: ReaderId;
   meeting?: ClubMeeting;
   openToAnyone: boolean;
+  /** The read-along the club hosts, shown on its Club_Screen (UI review). */
+  readAlongId?: ReadAlongId;
 }
 
 /** A member's line on the Members_Screen, "Chapter {c} · {status}" (52.2). */
@@ -92,6 +94,13 @@ export interface ReadAlongEntry {
   title: string;
   place: string;
   minutes: number;
+  /** The heading that opens the entry in the book's text ("_3 May."), for finding its place. */
+  mark?: string;
+  /** The entry's first and last-plus-one character offsets in the reading text, when the book is bundled. */
+  at?: number;
+  end?: number;
+  /** The User has read the entry (a missed entry stays open and shows "missed" until read). */
+  read?: boolean;
 }
 
 export interface ReadAlong {
@@ -101,7 +110,10 @@ export interface ReadAlong {
   description: string;
   startsOn: ISODate;
   joined: boolean;
-  /** "{n} of your club joined". */
+  /** Readers in the host club ("9 readers in Whitby Watch"). */
   clubJoined: number;
+  /** The club that hosts it: joining the read-along joins the club (UI review). */
+  clubId?: ClubId;
+  clubName?: string;
   entries: ReadAlongEntry[];
 }

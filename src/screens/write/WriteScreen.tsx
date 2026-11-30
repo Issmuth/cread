@@ -190,7 +190,7 @@ function WriteForm({ race, book, passages, opening }: FormProps) {
       </View>
       <View style={[styles.asked, { gap: s.askedGap, marginTop: s.askedMarginTop, marginBottom: s.askedMarginBottom }]}>
         {portrait !== undefined ? <Avatar picture={{ kind: 'photo', source: portrait }} /> : null}
-        <BoldText text={t('write.asked', { author: book.author, readers })} textStyle="asked" style={styles.askedText} testID="write-asked" />
+        <BoldText text={t('write.asked', { readers })} textStyle="asked" style={styles.askedText} testID="write-asked" />
       </View>
       <Button
         variant="coal"

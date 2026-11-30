@@ -26,6 +26,10 @@ export interface RaceReader {
   /** The page of the Checkpoint holding the reader, while one does (the lock icon). */
   heldAt?: number;
   finishedOn?: ISODate;
+  /** The page the reader was on when they joined: with Even start, race pages count from here (UI review). */
+  startPage?: number;
+  /** The day the reader joined; later than the race's start for a late joiner (Ghost pace). */
+  joinedOn?: ISODate;
 }
 
 /** A Checkpoint marker on a Track. `setBy` is unset for an automatic Checkpoint. */
@@ -52,6 +56,18 @@ export interface Race {
   /** Readers invited who have not joined yet. */
   invited: ReaderSummary[];
   markers: TrackMarker[];
+  /**
+   * The race pages every racer must cover (UI review). With Even start it is the pages left for the
+   * racer who started furthest back, and pages count from each racer's own start; otherwise the book.
+   */
+  distance?: number;
+  /** The first racer to cover the distance with every friend-set Checkpoint passed. */
+  winner?: ReaderId;
+  /**
+   * Ghost pace, for a User who joined late: the race pages the leader had covered after as many days
+   * as the User has been in the race (UI review).
+   */
+  ghost?: number;
 }
 
 /** "Send {n} invitations" (48.7). */
@@ -73,14 +89,15 @@ export interface RaceResult {
   seal?: SealBadge;
 }
 
-/** The ladder Paper › Cloth › Leather › Gilt, lowest first (49.4). */
-export type LeagueName = 'paper' | 'cloth' | 'leather' | 'gilt';
-export const LEAGUE_LADDER: readonly LeagueName[] = ['paper', 'cloth', 'leather', 'gilt'];
-
-/** The User's place this week, "7th of 30 this week" (27.1). */
+/**
+ * The league is one global ranking of every reader by the XP they earned this week (UI review: races are
+ * between friends and club members; the league is the whole library). The week ends for everyone at once,
+ * Monday 00:00 UTC; there are no tiers.
+ */
+/** The User's place this week, "12th of 340 this week" (27.1). */
 export interface LeagueStanding {
-  league: LeagueName;
   rank: number;
+  /** Readers ranked this week, the User counted even with no XP yet. */
   size: number;
 }
 
@@ -92,9 +109,21 @@ export interface LeagueRow {
   friend: boolean;
 }
 
-/** All readers of the User's league ranked by weekly XP (49.5). */
+/**
+ * This week's ranking as the Leaderboard shows it (49.5): the top ten, the readers around the User and
+ * the User's friends, by rank; ranks between them are skipped.
+ */
 export interface League {
-  name: LeagueName;
   rows: LeagueRow[];
+  /** Readers ranked this week. */
+  size: number;
   weekEndsAt: Instant;
+  /** The week that just closed, until its results card is put away (UI review). */
+  lastWeek?: LeagueWeekResult;
+}
+
+/** How the User's last week ended: their place among the readers ranked that week. */
+export interface LeagueWeekResult {
+  rank: number;
+  size: number;
 }

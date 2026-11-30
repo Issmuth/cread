@@ -12,7 +12,7 @@
  *
  * The Reader_Menu_Screen's route opens this screen zoomed out (`startZoomed`).
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -22,9 +22,9 @@ import { useShallow } from 'zustand/react/shallow';
 import { CreadScreen } from '@/components/frame';
 import { useCopy } from '@/copy';
 import type { NoteView } from '@/domain';
-import { nextCheckpoint, pageAt, percentOf } from '@/engines/readerLayout';
+import { nextCheckpoint, pageAt, pagesToCheckpoint, percentOf, sentenceAround } from '@/engines/readerLayout';
 import { useOpen } from '@/navigation';
-import { useDictionary, useNotesForBook } from '@/query';
+import { useNotesForBook, useDailyPart } from '@/query';
 import { useAidsStore } from '@/state/aids';
 import { readerPaper } from '@/theme/readingPaper';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -34,6 +34,7 @@ import { FocusVeil } from '../reading/FocusVeil';
 import { useReaderBook } from '../reading/useReaderBook';
 import { isUserReader, useReadingBook } from '../reading/useReadingBook';
 import { DictionarySheet } from './DictionarySheet';
+import type { PressedWord } from './PageLine';
 import { HuntBar } from './HuntBar';
 import { PageCard } from './PageCard';
 import type { ShownPage } from './pagination/pagerSet';
@@ -45,7 +46,7 @@ import { useFocusBand } from './useFocusBand';
 import { useHunt } from './useHunt';
 import { usePageStrip } from './usePageStrip';
 import { useReadAloud } from './useReadAloud';
-import { useOpenAt, useReaderTarget, useTurns } from './useReaderController';
+import { useOpenAt, useReadAlongEntry, useReaderTarget, useTurns } from './useReaderController';
 
 const ignore = () => undefined;
 
@@ -67,7 +68,9 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   useOpenAt({ book, target, saved: reading.state.data?.positionOffset ?? null, huntStart, pages });
 
   const furthest = reading.state.data?.furthestPage ?? null;
-  const turns = useTurns({ book, pages, furthest, checkpoints: reading.marks, hunting: hunt.active });
+  const part = useDailyPart(bookId ?? '', { enabled: bookId !== null }).data ?? null;
+  const readAlongEntry = useReadAlongEntry();
+  const turns = useTurns({ book, pages, furthest, checkpoints: reading.marks, hunting: hunt.active, part, entry: readAlongEntry });
   const band = useFocusBand(pages.shown?.lines ?? [], fit, aids.lineFocus);
   const strip = usePageStrip({
     forward: turns.forward,
@@ -85,9 +88,9 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   const zoom = strip.zoom;
   const footFade = useAnimatedStyle(() => ({ opacity: 1 - zoom.get() }));
 
-  const dictionary = useDictionary();
   const notes = useNotesForBook(bookId ?? '', { enabled: bookId !== null });
-  const [word, setWord] = useState<{ word: string; start: number } | null>(null);
+  // the word long-pressed on the page, whose Word_Sheet is open (decision I84)
+  const [word, setWord] = useState<PressedWord | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [noteId, setNoteId] = useState<string | null>(null);
 
@@ -98,13 +101,13 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   const pagesInBook = book?.pages ?? 0;
   const page = book !== null && pages.position !== null ? pageAt(book.canonicalOffsets, pages.position) : 0;
   const percent = percentOf(page, pagesInBook);
+  // counted to the last Canonical_Page the screen shows: one ending in the checkpoint's page holds it (device review)
+  const lastShown = book !== null && shown !== null ? pageAt(book.canonicalOffsets, Math.max(shown.start, shown.end - 1)) : page;
   const next = nextCheckpoint(reading.marks, page);
+  const pagesTo = pagesToCheckpoint(reading.marks, page, lastShown);
   const race = reading.race;
   const pace = race === null ? null : race.readers.filter((r) => r.reader.avatar.kind !== 'self').map((r) => percentOf(r.furthestPage, pagesInBook));
-  const entries = dictionary.data ?? [];
-  const words = entries.map((e) => e.word);
   const shownNotes = notes.data?.shown ?? [];
-  const entry = entries.find((e) => e.word === word?.word) ?? null;
 
   const closeAll = () => {
     setSheetOpen(false);
@@ -112,10 +115,19 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
     setNoteId(null);
   };
   const tapPage = (e: GestureResponderEvent) => {
-    if (hunt.active) return;
+    // a hunt guesses on the lines, which the zoomed-out view cannot take: a tap there zooms back in
+    if (hunt.active) {
+      if (strip.zoomed) strip.setZoom(false);
+      return;
+    }
     if (sheetOpen || noteId !== null) closeAll();
     else strip.tap(e.nativeEvent.pageX);
   };
+  // a hunt opened over the zoomed-out menu shows the page to guess on (device review: taps did nothing)
+  const { zoomed, setZoom } = strip;
+  useEffect(() => {
+    if (hunt.active && zoomed) setZoom(false);
+  }, [hunt.active, zoomed, setZoom]);
   const writerName = (note: NoteView) => (note.writer.avatar.kind === 'self' ? t('contents.you') : note.writer.name);
 
   /** A page beside the shown one: the same marks, no touches. */
@@ -127,7 +139,6 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
           page={p}
           fit={fit}
           ink={paper.ink}
-          words={words}
           notes={shownNotes}
           openNote={null}
           selected={null}
@@ -182,18 +193,18 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
                     page={shown}
                     fit={fit}
                     ink={paper.ink}
-                    words={words}
                     notes={shownNotes}
                     openNote={noteId}
-                    selected={sheetOpen ? (word?.start ?? null) : null}
+                    selected={sheetOpen ? word : null}
                     hunt={hunt.line === null ? null : { start: hunt.line.start, end: hunt.line.end }}
                     huntFound={hunt.found}
                     hunting={hunt.active}
                     say={say}
                     writerName={writerName}
-                    onWord={(w, start) => {
+                    onTap={tapPage}
+                    onWord={(w) => {
                       setNoteId(null);
-                      setWord({ word: w, start });
+                      setWord(w);
                       setSheetOpen(true);
                     }}
                     onNote={(id) => {
@@ -218,7 +229,7 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
       ) : null}
       <Animated.View pointerEvents={strip.zoomed ? 'none' : 'box-none'} style={[StyleSheet.absoluteFill, footFade]}>
         <ReadFoot
-          pagesTo={next?.pagesTo ?? null}
+          pagesTo={pagesTo}
           percent={percent}
           paper={paper.background}
           bottomInset={insets.bottom}
@@ -232,7 +243,9 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
       {bookId !== null ? <MenuChrome bookId={bookId} page={page} pages={pagesInBook} zoom={strip.zoom} open={strip.zoomed} /> : null}
       {bookId !== null ? (
         <DictionarySheet
-          entry={entry}
+          word={word?.lookup ?? null}
+          printed={word?.word}
+          context={book !== null && word !== null ? sentenceAround(book.text, word.start, word.end) : ''}
           open={sheetOpen && !hunt.active}
           bookId={bookId}
           page={book !== null && word !== null ? pageAt(book.canonicalOffsets, word.start) : 1}

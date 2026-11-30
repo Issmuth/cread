@@ -27,6 +27,7 @@ import { resolveFont } from '@/theme/fonts';
 import { AID_FAMILY, paperSwatch } from '@/theme/readingPaper';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
+import { DAILY_PART_TIMES, type DailyPartTime } from '@/state/dailyParts';
 
 /** `.aid { grid-template-columns: 96px 1fr }`. */
 const LABEL_COLUMN = 96;
@@ -53,9 +54,14 @@ export interface AidsPanelProps {
   readonly aids: AidsState;
   readonly onChange: (patch: Partial<AidsState>) => void;
   readonly onReadAloud: (on: boolean) => void;
+  /** Today's book with Daily parts: when set, the panel shows the Daily parts row for it (UI review). */
+  readonly parts?: { readonly on: boolean; readonly morning: DailyPartTime; readonly onChange: (choice: DailyPartChoice) => void };
 }
 
-export const AidsPanel = memo(function AidsPanel({ aids, onChange, onReadAloud }: AidsPanelProps) {
+/** The Daily parts row: off, or on with the morning time of the notification. */
+export type DailyPartChoice = 'off' | DailyPartTime;
+
+export const AidsPanel = memo(function AidsPanel({ aids, onChange, onReadAloud, parts }: AidsPanelProps) {
   const t = useCopy();
   const tokens = useTokens();
   const { size, colour, shadow } = tokens;
@@ -132,6 +138,16 @@ export const AidsPanel = memo(function AidsPanel({ aids, onChange, onReadAloud }
           options={AID_PAPERS.map((p) => ({ value: p, label: t(`readingAids.${p}`), swatch: paperSwatch(tokens, p) }))}
         />
       </Aid>
+      {parts !== undefined ? (
+        <Aid label={t('readingAids.dailyParts')} divider>
+          <Segmented<DailyPartChoice>
+            accessibilityLabel={t('readingAids.dailyParts')}
+            value={parts.on ? parts.morning : 'off'}
+            onChange={parts.onChange}
+            options={[{ value: 'off', label: t('readingAids.partsOff') }, ...DAILY_PART_TIMES.map((time) => ({ value: time, label: time }))]}
+          />
+        </Aid>
+      ) : null}
       <View
         style={[
           styles.twin,

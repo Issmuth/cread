@@ -1,18 +1,15 @@
 /**
  * `QuerySection`: one section of a screen drawn from one query. While the query loads, the section's
- * frame holds a `LoadingTray` in a theme colour (74.8); if it fails, the frame holds the line
- * "This did not load." and a "Try again" text link that refetches the query (74.9). Data already
- * shown stays on screen while it refetches in the background.
+ * frame holds a `LoadingTray` in a theme colour (74.8); if it fails, the frame holds a `FailedNote`
+ * (offline, missing or failed, with "Try again" where a second try can help, 74.9). Data already
+ * shown, or kept on the phone from before (`src/query/offline.ts`), stays on screen while it
+ * refetches, and stays when that refetch fails.
  */
 import type { UseQueryResult } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useState, type ReactNode } from 'react';
 
-import { TextLink } from '@/components/controls/TextLink';
+import { FailedNote } from '@/components/states/FailedNote';
 import { LoadingTray } from '@/components/states/LoadingTray';
-import { errorCopy, useCopy } from '@/copy';
-import { errorCodeOf } from '@/query/errors';
-import { ThemedText } from '@/theme/ThemedText';
 import type { ColourKey } from '@/theme/tokens';
 
 type SectionQuery<T> = Pick<UseQueryResult<T, Error>, 'data' | 'error' | 'status' | 'fetchStatus' | 'refetch'>;
@@ -33,6 +30,9 @@ export interface QuerySectionProps<T> {
 
 const bare = (content: ReactNode) => content;
 
+/** Sections whose placeholder is shorter than this get the one-row failure slip. */
+const COMPACT_BELOW = 120;
+
 export function QuerySection<T>({
   query,
   frame = bare,
@@ -42,21 +42,30 @@ export function QuerySection<T>({
   children,
   testID,
 }: QuerySectionProps<T>) {
-  const t = useCopy();
+  // the last error, kept while a retry runs (state adjusted during render, as React allows)
+  const [lastError, setLastError] = useState<Error | null>(null);
+  const kept = query.data !== undefined ? null : query.status === 'error' ? query.error : query.fetchStatus === 'fetching' ? lastError : null;
+  if (kept !== lastError) setLastError(kept);
 
   if (query.data !== undefined) return <>{frame(children(query.data))}</>;
 
-  if (query.status === 'error' && query.fetchStatus !== 'fetching') {
-    const code = errorCodeOf(query.error);
+  // A failed section stays failed while it tries again (the offline retries run often): a query with no
+  // data goes back to `pending` and drops its error when it refetches, so the section keeps the last one.
+  const failure = kept;
+  if (failure !== null) {
     return (
       <>
         {frame(
-          <View testID={testID && `${testID}-failed`} style={styles.failed}>
-            <ThemedText textStyle="note" colour={textColour} accessibilityLiveRegion="polite" accessibilityRole="alert">
-              {t(errorCopy(code, 'load'))}
-            </ThemedText>
-            <TextLink label={t('error.tryAgain')} colour={textColour} onPress={() => void query.refetch()} />
-          </View>,
+          <FailedNote
+            error={failure}
+            onRetry={() => void query.refetch()}
+            retrying={query.fetchStatus === 'fetching'}
+            colour={placeholderColour}
+            ink={textColour}
+            // a section only a line or two tall gets the one-row slip
+            compact={placeholderHeight < COMPACT_BELOW}
+            testID={testID && `${testID}-failed`}
+          />,
         )}
       </>
     );
@@ -68,7 +77,3 @@ export function QuerySection<T>({
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  failed: { alignItems: 'center' },
-});

@@ -6,7 +6,7 @@
  * the reset and sign-in links and the export succeed after the delay (76.9). Deleting the account
  * puts back a fresh Seed_Data graph without the deleted device account (77.1).
  */
-import type { AccountDeletionSummary, AccountUpdate, AuthProvider, ProviderEntry, Session } from '@/domain';
+import type { AccountDeletionSummary, AccountEmail, AccountUpdate, AuthProvider, ProviderEntry, Session } from '@/domain';
 import { computeStreak } from '@/engines/streak';
 import { isValidEmail } from '@/engines/format';
 
@@ -103,10 +103,19 @@ export function createAuthRepo(ctx: MockContext): AuthRepo {
         const target =
           normaliseEmail(g.account.email) === was ? g.account : g.deviceAccounts.find((a) => normaliseEmail(a.email) === was);
         if (!target) fail('not_found', 'The signed-in account was not found');
+        // nothing changes without the password the account has now (UI review)
+        if (update.currentPassword !== target.password) fail('invalid_input', 'The current password is wrong');
+        if (normaliseEmail(email) !== was) g.unconfirmedEmail = email;
         target.email = email;
         if (update.newPassword !== undefined) target.password = update.newPassword;
         g.signedInEmail = email;
       });
+    },
+
+    async accountEmail(): Promise<AccountEmail> {
+      const g = ctx.store.get();
+      const email = currentEmail(g);
+      return { email, confirmed: g.unconfirmedEmail === undefined || normaliseEmail(g.unconfirmedEmail) !== normaliseEmail(email) };
     },
 
     async requestExport(): Promise<void> {},

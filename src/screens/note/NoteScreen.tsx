@@ -30,9 +30,12 @@ import { useReaderBook, type ReaderBook } from '../reading/useReaderBook';
 import { PassageThumb } from '../shared/PassageThumb';
 import { Scrap } from '../shared/Scrap';
 import { Press } from '../today/parts/Well';
+import { NotFoundScreen } from '@/screens/notfound/NotFound';
 
 /** `<textarea rows="4">`. */
 const NOTE_ROWS = 4;
+/** The longest margin note the Cread_API keeps (backend Requirement 31.3). */
+export const NOTE_MAX_LENGTH = 500;
 /** `style="margin-top:22px"` on "Leave the note" (index.html:1051). */
 const POST_MARGIN_TOP = 22;
 
@@ -43,6 +46,14 @@ function chapterAt(book: ReaderBook, page: number): number {
 }
 
 export function NoteScreen() {
+  const t = useCopy();
+  const bookId = useLocalSearchParams<{ book?: string }>().book ?? '';
+  // A note is always on a page of a book; without one there is nothing to write on.
+  if (bookId === '') return <NotFoundScreen line={t('notFound.noBook')} />;
+  return <NoteForm />;
+}
+
+function NoteForm() {
   const t = useCopy();
   const tokens = useTokens();
   const s = tokens.size;
@@ -123,6 +134,7 @@ export function NoteScreen() {
         value={note}
         onChangeText={setNote}
         multiline
+        maxLength={NOTE_MAX_LENGTH}
         numberOfLines={NOTE_ROWS}
         hint={lastPage ? t('note.lockFinish') : t('note.lock', { p: page })}
         hintIcon="lock-simple"

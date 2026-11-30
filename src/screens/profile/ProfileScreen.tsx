@@ -12,11 +12,13 @@ import { memo, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Avatar, CardText, LibraryCard, Stamp } from '@/components/cards';
-import { BlockHead, FieldHint, IconButton, ListRow, RowIcon, Stats } from '@/components/controls';
+import { BlockHead, FieldHint, IconButton, ListRow, RowIcon, Stats, ToggleRow } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
+import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
 import { BrassPlate, Ledge, Niche, Spine } from '@/components/shelf';
 import { Icon } from '@/components/vector';
+import { ordinal } from '@/engines/format';
 import { useCopy } from '@/copy';
 import { cropToSquare192, pickPhoto, saveKeptPhoto } from '@/device';
 import type { CatalogueBook, Library, MyProfile, Seal } from '@/domain';
@@ -24,10 +26,11 @@ import { monthYear, readerNumber } from '@/engines/onboardingSetup';
 import { useOpen } from '@/navigation';
 import { useBooks, useLibrary, useMyProfile, useSaveCardMutation, useSeals } from '@/query';
 import { useOnboardingStore } from '@/state/onboarding';
+import { useUiStore } from '@/state/ui';
+import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { useContentVariant } from '../library/parts/covers';
-import { Nav2 } from '../library/parts/Nav2';
 import { SealGrid } from '../shared/SealGrid';
 import { Press } from '../today/parts/Well';
 
@@ -46,7 +49,8 @@ export function profileSeals(seals: readonly Seal[]): Seal[] {
 export function ProfileScreen() {
   const profile = useMyProfile();
   return (
-    <CreadScreen testID="screen-profile" spooky="profile">
+    // the reader's own tab (UI review, 30 Nov): over the Tab_Bar, reachable from every tab screen
+    <CreadScreen refreshable testID="screen-profile" layout="tabs" spooky="profile" bar={<RouteTabBar current="reader" />}>
       <QuerySection query={profile} placeholderHeight={PLACEHOLDER_HEIGHT}>
         {(p) => <Profile profile={p} />}
       </QuerySection>
@@ -62,12 +66,15 @@ function Profile({ profile }: { readonly profile: MyProfile }) {
   const n = profile.suggestions;
   return (
     <>
-      <Nav2
-        screen="profile"
-        title={t('profile.title')}
-        trailing={<IconButton icon="gear-six" variant="pb" accessibilityLabel={t('profile.settings')} onPress={() => open('settings')} testID="profile-settings" />}
-      />
+      {/* a tab root: the title and Settings, no way back (as Races and Club) */}
+      <View style={[styles.head, { marginTop: s.clubHeadMarginTop, marginBottom: s.clubHeadMarginBottom }]}>
+        <ThemedText textStyle="title" accessibilityRole="header" style={{ margin: s.clubHeadTitleMargin }}>
+          {t('profile.title')}
+        </ThemedText>
+        <IconButton icon="gear-six" variant="pb" accessibilityLabel={t('profile.settings')} onPress={() => open('settings')} testID="profile-settings" />
+      </View>
       <MeCard profile={profile} />
+      <PhotoTone face={profile.card.face} />
       <Stats
         items={[
           { value: String(profile.booksFinished), label: t('profile.booksFinished') },
@@ -121,7 +128,7 @@ const MeCard = memo(function MeCard({ profile }: { readonly profile: MyProfile }
         </View>
       </View>
       <View style={[styles.stamps, { right: s.meCardStampsRight, bottom: s.meCardStampsBottom, gap: s.meCardStampsGap }]}>
-        <Stamp text={t('races.leagueTitle', { league: t(`races.league.${profile.league.league}`) })} ink="blue" inRow />
+        <Stamp text={t('friend.stampLeague', { rank: ordinal(profile.league.rank) })} ink="blue" inRow />
         <Stamp text={t('friend.stampStreak', { d: profile.streak })} inRow />
       </View>
     </LibraryCard>
@@ -192,6 +199,28 @@ const PhotoButton = memo(function PhotoButton({ name, face }: { readonly name: s
   );
 });
 
+/**
+ * Whether a photo face is toned after dark, as on the Card_Screen (`card-photo-tone`): the same switch
+ * here, where the photo is changed, so it can be untinted without going back to the card (UI review).
+ * It shows for a photo only and applies at once.
+ */
+function PhotoTone({ face }: { readonly face: MyProfile['card']['face'] }) {
+  const t = useCopy();
+  const s = useTokens().size;
+  const toned = useUiStore((st) => st.keptPhotoToned);
+  if (face.kind !== 'photo') return null;
+  return (
+    <ToggleRow
+      testID="profile-photo-tone"
+      label={t('card.photoTone')}
+      detail={t('card.photoToneDetail')}
+      value={toned}
+      onChange={(next) => useUiStore.getState().update({ keptPhotoToned: next })}
+      style={{ marginTop: s.twin2MarginTop, paddingHorizontal: 0 }}
+    />
+  );
+}
+
 /** "Finished": the finished Spines over the plate "{n} books" (61.3). */
 function Finished() {
   const library = useLibrary(useContentVariant());
@@ -225,6 +254,7 @@ function FinishedBooks({ library }: { readonly library: Library }) {
 }
 
 const styles = StyleSheet.create({
+  head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   row: { flexDirection: 'row', alignItems: 'center' },
   text: { flex: 1, minWidth: 0 },
   // .me-card .stamps { position: absolute; display: flex }

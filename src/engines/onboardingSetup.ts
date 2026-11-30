@@ -6,8 +6,7 @@
  */
 import type { NameCheckResult } from '@/domain/account';
 import type { ISODate } from '@/domain/time';
-import type { AidsState } from '@/state/aids';
-import type { DailyGoal, ReadingComfort } from '@/state/onboarding';
+import type { AidsState, DailyGoal, ReadingComfort } from '@/domain/preferences';
 
 // ---------- reader name (22.1 to 22.5, 22.14, 26.8) ----------
 

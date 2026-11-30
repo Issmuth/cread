@@ -80,7 +80,7 @@ export function QuestsScreen() {
   const s = useTokens().size;
   const board = useQuestBoard();
   return (
-    <CreadScreen testID="screen-quests" spooky="quests">
+    <CreadScreen refreshable testID="screen-quests" spooky="quests">
       <Nav2 screen="quests" title={t('quests.title')} />
       <QuerySection query={board} placeholderHeight={3 * s.questIcHeight}>
         {(b) => <QuestsBody board={b} />}

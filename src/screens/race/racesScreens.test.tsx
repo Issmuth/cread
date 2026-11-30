@@ -1,7 +1,7 @@
 /**
  * The race screens on Seed_Data (Requirements 47 to 49): the Races_Screen's wells, waiting rows,
  * checkpoint panel, finished races and league block; the New_Race_Screen's form and send; the
- * Race_End_Screen's rematch; and the League_Screen's ladder and lines. The route tree mirrors
+ * Race_End_Screen's rematch; and the Leaderboard. The route tree mirrors
  * `src/app/` with stand-ins for the screens these open.
  */
 // The screens load first, so they take jest.setup.ts's Reanimated stand-in.
@@ -82,15 +82,21 @@ beforeEach(async () => {
 });
 
 describe('Races_Screen (47)', () => {
-  it('shows the running race, the checkpoint panel, finished races and the league block', async () => {
+  it('shows the running race, the checkpoint panel and finished races, with the Leaderboard a tab away', async () => {
     await open('/race');
     expect(await screen.findByText('Crime and Punishment', ALL)).toBeTruthy();
-    expect(screen.getByText('Pages count only after the checkpoint before them is passed.', ALL)).toBeTruthy();
+    expect(
+      screen.getByText('Every page counts for your goal and streak. In the race, pages past a checkpoint count once you answer it.', ALL),
+    ).toBeTruthy();
     // the seed's waiting race was started by Irisftw, not the User: no waiting row (47.2)
     expect(screen.queryByTestId('race-waiting', ALL)).toBeNull();
     expect(screen.getByTestId('race-setcp', ALL)).toBeTruthy();
     expect(screen.getByTestId('race-finished', ALL)).toBeTruthy();
-    expect(screen.getByTestId('race-league', ALL)).toBeTruthy();
+    // the league is not on the Races tab: it is the Leaderboard tab (UI review)
+    expect(screen.queryByTestId('league-board', ALL)).toBeNull();
+    await fireEvent.press(screen.getByText('Leaderboard', ALL));
+    expect(await screen.findByTestId('league-board', ALL)).toBeTruthy();
+    expect(screen.queryByTestId('race-start', ALL)).toBeNull();
   });
 
   it('opens the New_Race_Screen from "Start a race"', async () => {
@@ -149,12 +155,17 @@ describe('Race_End_Screen and League_Screen (49)', () => {
     expect(screen.getByText('Send 3 invitations', ALL)).toBeTruthy();
   });
 
-  it('draws the ladder, the lead, the crown and the promotion and drop lines', async () => {
+  it('opens Compete on the Leaderboard: the lead, the crown, the gaps and the count, with no tiers', async () => {
     await open('/league');
-    expect(await screen.findByText('The week ends Monday at 09:00. XP comes from pages that count and checkpoints passed.', ALL)).toBeTruthy();
+    expect(
+      await screen.findByText(
+        'Every reader, ranked by XP earned this week. It ends Monday at 09:00. Every page you read and every checkpoint you pass earn XP.',
+        ALL,
+      ),
+    ).toBeTruthy();
     expect(screen.getByTestId('league-crown', ALL)).toBeTruthy();
-    expect(screen.getByText('Top 10 move up to Leather', ALL)).toBeTruthy();
-    expect(screen.getByText('Bottom 5 drop to Paper', ALL)).toBeTruthy();
     expect(screen.getAllByTestId('league-gap', ALL).length).toBeGreaterThan(0);
+    expect(screen.getByText('30 readers ranked this week', ALL)).toBeTruthy();
+    expect(screen.queryByText(/League|move up|drop to/, ALL)).toBeNull();
   });
 });

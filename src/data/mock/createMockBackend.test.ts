@@ -24,19 +24,20 @@ describe('createMockBackend', () => {
     for (const name of REPO_NAMES) expect([name, missingMethods(name, repositories[name])]).toEqual([name, []]);
   });
 
-  it('serves Seed_Data: 3 unread inbox items, 7th of 30 in the Cloth League', async () => {
+  it('serves Seed_Data: 3 unread inbox items, 7th of 30 this week', async () => {
     const { repositories } = await backend();
     expect(await repositories.inbox.unreadCount()).toBe(3);
-    expect(await repositories.league.getStanding()).toEqual({ league: 'cloth', rank: 7, size: 30 });
+    expect(await repositories.league.getStanding()).toEqual({ rank: 7, size: 30 });
   });
 
   it('keeps changes in the KeyValueStore across launches (76.5)', async () => {
     const kv = createMemoryKeyValueStore();
     const first = await backend(createPinnedClock(DEMO_NOW), kv);
-    await first.repositories.streak.buyFreeze();
+    // the seeded store is full (2), so a change that persists: turn Daily parts on
+    await first.repositories.reading.setDailyParts('crime', true);
     await first.store.flush();
     const second = await backend(createPinnedClock(DEMO_NOW), kv);
-    expect((await second.repositories.streak.getStreak()).freezes).toBe(3);
+    expect((await second.repositories.reading.getState('crime')).dailyParts).toBe(true);
   });
 
   it('computes the 24 seals to the Seed_Data progress (62.5)', async () => {
@@ -97,12 +98,17 @@ describe('ProfileRepo Name_Check (22.4, 22.5, 26.8)', () => {
 });
 
 describe('StreakRepo freezes (28.4, 28.6, 28.7)', () => {
-  it('buys a Freeze for 200 XP while the balance allows, leaving league XP alone', async () => {
-    const { streak, league } = (await backend()).repositories;
-    await expect(streak.buyFreeze()).resolves.toEqual({ freezes: 3, xpBalance: 188 });
+  it('buys a Freeze for 200 XP of the one XP currency, only below a store of 2 (UI review)', async () => {
+    const clock = createPinnedClock(DEMO_NOW);
+    const { streak, league } = (await backend(clock)).repositories;
+    // the seeded store is full
     await expect(streak.buyFreeze()).rejects.toMatchObject({ code: 'limit_reached' });
+    // a day later the missed Demo_Date is covered by itself, leaving room for one
+    clock.advance(DAY);
+    expect(await streak.getStreak()).toMatchObject({ freezes: 1, openMissedDay: null, frozenAutomatically: true });
+    await expect(streak.buyFreeze()).resolves.toEqual({ freezes: 2, xpBalance: 188 });
     const me = (await league.getLeague()).rows.find((r) => r.you);
-    expect(me?.xp).toBe(388);
+    expect(me?.xp).toBe(188);
   });
 
   it('spends a Freeze only on the Open_Missed_Day', async () => {
@@ -256,5 +262,151 @@ describe('PlaceRepo search (60.12, 64.3)', () => {
     await place.save(cafe);
     await place.save(cafe);
     expect((await place.saved()).map((p) => p.place.name)).toEqual(['The library steps', 'Corner Café']);
+  });
+});
+
+describe('ReadingRepo daily parts (UI review)', () => {
+  it('cuts today\'s part from where the day began, the daily goal long, and marks it read', async () => {
+    const { repositories } = await backend();
+    const { reading } = repositories;
+    expect(await reading.dailyPart('crime')).toBeNull();
+    await reading.setDailyParts('crime', true);
+    expect((await reading.getState('crime')).dailyParts).toBe(true);
+    // Crime and Punishment stands at page 112 with 8 of today's pages read in it: the day began at 104.
+    const part = await reading.dailyPart('crime');
+    expect(part).toMatchObject({ bookId: 'crime', from: 105, to: 124, read: 8, done: false });
+    await reading.recordPageTurn('crime', 124);
+    expect(await reading.dailyPart('crime')).toMatchObject({ from: 105, to: 124, read: 20, done: true });
+    // Reading on does not move today's part; tomorrow's starts where the reader stops.
+    await reading.recordPageTurn('crime', 130);
+    expect(await reading.dailyPart('crime')).toMatchObject({ from: 105, to: 124, done: true });
+    await reading.setDailyParts('crime', false);
+    expect(await reading.dailyPart('crime')).toBeNull();
+  });
+});
+
+describe('ClubRepo read-along (UI review)', () => {
+  it('places each entry in the text, keeps a joined read-along on Today while it runs, and marks entries read', async () => {
+    const clock = createPinnedClock(DEMO_NOW);
+    const { repositories } = await backend(clock);
+    const { club } = repositories;
+    const text = loadBundledBook('dracula').paragraphs.join(PARAGRAPH_SEPARATOR);
+    const readAlong = await club.getReadAlong('readalong-dracula');
+    const first = readAlong.entries[0];
+    expect(first.at).toBeDefined();
+    expect(text.slice(first.at, (first.at ?? 0) + 16)).toBe('\u200B3 May. Bistritz');
+    // Each entry ends where the next dated heading starts.
+    expect(first.end).toBe(readAlong.entries[1].at);
+    await club.joinReadAlong('readalong-dracula');
+    // 4 May: the read-along has started; the joined one is still Today's.
+    clock.advance(21 * DAY);
+    expect((await club.nextReadAlong())?.id).toBe('readalong-dracula');
+    const read = await club.markEntryRead('readalong-dracula', first.date);
+    expect(read.entries[0].read).toBe(true);
+  });
+});
+
+describe('Privacy switches (UI review)', () => {
+  it('skips friend-set checkpoints while "Friends can set checkpoints for me" is off', async () => {
+    const { repositories } = await backend();
+    const pages = async () => (await repositories.checkpoint.forBook('crime')).map((c) => c.checkpoint.setBy ?? 'auto');
+    expect(await pages()).toContain('iris');
+    await repositories.settings.setPrivacy('friendsSetCheckpoints', false);
+    expect(await pages()).not.toContain('iris');
+  });
+});
+
+describe('RaceRepo race rules (UI review)', () => {
+  it('derives the standings from the book\'s checkpoints and covers one distance with Even start', async () => {
+    const { race } = (await backend()).repositories;
+    const crime = await race.get('race-crime');
+    expect(crime.distance).toBe(430);
+    const pixel = crime.readers.find((r) => r.reader.name === 'PixelPioneer');
+    expect(pixel).toMatchObject({ heldAt: 60, racePosition: 60, checkpointsPassed: 2, checkpointsMet: 3 });
+    const me = crime.readers.find((r) => r.reader.avatar.kind === 'self');
+    expect(me).toMatchObject({ racePosition: 112, checkpointsPassed: 5, checkpointsMet: 5 });
+  });
+
+  it('closes a race at its end date, ranks the rest by race pages and records the result', async () => {
+    const clock = createPinnedClock(DEMO_NOW);
+    const { race } = (await backend(clock)).repositories;
+    clock.advance(7 * DAY);
+    const crime = (await race.list()).find((r) => r.id === 'race-crime');
+    expect(crime?.state).toBe('finished');
+    // Irisftw is furthest on, so Corvid (112 race pages) is second
+    await expect(race.result('race-crime')).resolves.toMatchObject({ raceId: 'race-crime', place: 2 });
+  });
+
+  it('declines an invite', async () => {
+    const { race } = (await backend()).repositories;
+    await race.decline('race-pride');
+    const pride = await race.get('race-pride');
+    expect(pride.invited.some((r) => r.avatar.kind === 'self')).toBe(false);
+  });
+});
+
+describe('LeagueRepo week end (UI review)', () => {
+  it('closes the week: the top 10 move up, XP starts again, the result waits until put away', async () => {
+    const clock = createPinnedClock(DEMO_NOW);
+    const { league, inbox } = (await backend(clock)).repositories;
+    const before = await league.getLeague();
+    clock.set(before.weekEndsAt);
+    const after = await league.getLeague();
+    expect(after.lastWeek).toEqual({ rank: 7, size: 30 });
+    expect(after.rows.every((r) => r.xp === 0)).toBe(true);
+    expect(after.weekEndsAt).toBeGreaterThan(before.weekEndsAt);
+    expect((await inbox.list()).some((i) => i.kind === 'league_move' && !i.read)).toBe(true);
+    await league.dismissWeekResult();
+    expect((await league.getLeague()).lastWeek).toBeUndefined();
+  });
+
+  it('shows the top ten, the readers around the User and friends, by rank', async () => {
+    const { league } = (await backend(createPinnedClock(DEMO_NOW))).repositories;
+    const view = await league.getLeague();
+    expect(view.size).toBe(30);
+    const ranks = view.rows.map((r) => r.rank);
+    expect(ranks.slice(0, 10)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+    expect(view.rows.find((r) => r.you)?.rank).toBe(7);
+    expect(ranks).not.toContain(20);
+  });
+});
+
+describe('Mock dev "Next day" (UI review)', () => {
+  it('moves the pinned clock on a day; friends read and pass checkpoints; invited friends join', async () => {
+    const clock = createPinnedClock(DEMO_NOW);
+    const { repositories, dev } = await backend(clock);
+    // Irisftw read Crime and Punishment last, so her day moves her in the race
+    const irisBefore = (await repositories.race.get('race-crime')).readers.find((r) => r.reader.name === 'Irisftw');
+    const created = await repositories.race.create({ bookId: 'pride', readers: ['marlow'], length: 'twoWeeks', rules: { evenStart: true, ghostPace: true } });
+    await dev.nextDay();
+    expect(clock.today()).toBe('2027-04-14');
+    const irisAfter = (await repositories.race.get('race-crime')).readers.find((r) => r.reader.name === 'Irisftw');
+    expect(irisAfter?.heldAt).toBeUndefined();
+    expect(irisAfter?.racePosition ?? 0).toBeGreaterThan(irisBefore?.racePosition ?? 0);
+    const joined = await repositories.race.get(created.id);
+    expect(joined.state).toBe('running');
+    expect(joined.readers.some((r) => r.reader.name === 'Marlow_reads')).toBe(true);
+  });
+});
+
+describe('ReadingRepo finishedSummary', () => {
+  it('counts a book borrowed and finished on one day as 1 day', async () => {
+    const { repositories, store } = await backend();
+    const g = store.get();
+    const { bookId, finishedOn } = g.library.finished[0];
+    await store.update((graph) => ({ ...graph, borrowedOn: { ...graph.borrowedOn, [bookId]: finishedOn } }));
+    expect((await repositories.reading.finishedSummary(bookId)).days).toBe(1);
+  });
+});
+
+describe('CatalogueRepo drawers', () => {
+  it('files catalogue books in the drawers the Prototype leaves unfilled, shortest first', async () => {
+    const { repositories } = await backend();
+    const gothic = await repositories.catalogue.drawer('gothic', 'day');
+    expect(gothic.map((c) => c.bookId)).toContain('dracula');
+    expect(gothic.map((c) => c.pages)).toEqual([...gothic.map((c) => c.pages)].sort((a, b) => a - b));
+    expect(await repositories.catalogue.drawer('poetry', 'night')).toEqual([]);
+    expect((await repositories.catalogue.drawer('short', 'day')).map((c) => c.title)[0]).toBe('The Cask of Amontillado');
   });
 });

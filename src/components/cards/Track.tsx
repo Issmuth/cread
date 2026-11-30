@@ -79,6 +79,9 @@ export const Track = memo(function Track({
     grooveLook(tokens, setting),
   ];
 
+  // The callers pass at most ten Checkpoints, the ones racers still have ahead (`trackMarkers`), so
+  // every diamond keeps the design's size (UI review).
+  const side = size.grooveCpmWidth;
   // two checkpoints can fall on the same percentage of the track
   const markers: ReactNode = checkpoints.map((at, i) => (
     <View
@@ -89,10 +92,10 @@ export const Track = memo(function Track({
         styles.marker,
         {
           left: `${at}%`,
-          width: size.grooveCpmWidth,
-          height: size.grooveCpmHeight,
-          marginLeft: -size.grooveCpmWidth / 2,
-          marginTop: -size.grooveCpmHeight / 2,
+          width: side,
+          height: side,
+          marginLeft: -side / 2,
+          marginTop: -side / 2,
           backgroundColor: colour.grooveCpmBackground,
           boxShadow: [...shadow.grooveCpm],
           transform: [{ rotate: `${size.grooveCpmRotate}deg` }],

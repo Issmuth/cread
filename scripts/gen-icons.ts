@@ -17,7 +17,7 @@ const SOURCE = path.resolve(ROOT, '..', 'design', 'index.html');
 const OUT_DIR = path.join(ROOT, 'src', 'components', 'vector', 'generated');
 const OUT = path.join(OUT_DIR, 'icons.ts');
 const CHECK = process.argv.includes('--check');
-const EXPECTED = 43;
+const EXPECTED = 46;
 
 interface IconEntry {
   name: string;

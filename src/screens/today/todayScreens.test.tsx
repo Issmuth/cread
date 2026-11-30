@@ -93,7 +93,7 @@ beforeEach(async () => {
 describe('Today_Screen (27)', () => {
   it('shows the top bar, the current book and the day so far', async () => {
     await open('/today');
-    expect(await screen.findByText('Cloth League', ALL)).toBeTruthy();
+    expect(await screen.findByText('Leaderboard', ALL)).toBeTruthy();
     expect(screen.getByText('7th of 30 this week', ALL)).toBeTruthy();
     expect(screen.getByLabelText('Inbox, 3 new')).toBeTruthy();
     expect(screen.getByLabelText('14 day streak')).toBeTruthy();
@@ -112,7 +112,7 @@ describe('Today_Screen (27)', () => {
     expect(screen.getByText('34 pages today · 2 h ago', ALL)).toBeTruthy();
     expect(screen.getByText('Read-along · starts 3 May', ALL)).toBeTruthy();
     expect(screen.getByText('Dracula by the calendar', ALL)).toBeTruthy();
-    expect(screen.getByText('3 open · 5 finished', ALL)).toBeTruthy();
+    expect(screen.getByText('4 open · 5 finished', ALL)).toBeTruthy();
   });
 
   it('meets the goal once enough pages are read', async () => {
@@ -143,12 +143,11 @@ describe('Streak_Screen (28.9, 28.10, 28.17)', () => {
     expect(screen.getByText('16 days to go', ALL)).toBeTruthy();
   });
 
-  it('buys a freeze for 200 XP', async () => {
+  it('holds at most 2 freezes: a full store cannot buy (UI review)', async () => {
     await open('/streak');
-    await fireEvent.press(await screen.findByText('Buy for 200 XP', ALL));
-    await settle();
-    expect(screen.getByText('3 in store', ALL)).toBeTruthy();
-    expect((await repos.streak.getStreak()).freezes).toBe(3);
+    expect(await screen.findByText('Store full', ALL)).toBeTruthy();
+    expect(screen.getByText('2 freezes in store', ALL)).toBeTruthy();
+    expect((await repos.streak.getStreak()).freezes).toBe(2);
   });
 });
 
@@ -181,15 +180,20 @@ describe('Quests_Screen (29)', () => {
 });
 
 describe('Inbox_Screen (30)', () => {
-  it('lists the seeded items newest first and marks them read', async () => {
+  it('lists the seeded items newest first; a row stays unread until tapped or used', async () => {
     await open('/inbox');
     expect(await screen.findByText('Answer it', ALL)).toBeTruthy();
     expect(screen.getByText('10 min ago', ALL)).toBeTruthy();
     expect(screen.getByText('4 weeks, even start · 3 h ago', ALL)).toBeTruthy();
     expect(screen.getByText('Your request place is free again · yesterday', ALL)).toBeTruthy();
-    expect(screen.getByLabelText('Open the league')).toBeTruthy();
+    expect(screen.getByLabelText('Open the leaderboard')).toBeTruthy();
     await settle();
-    expect(await repos.inbox.unreadCount()).toBe(0);
+    // Opening the Inbox reads nothing; the three unread rows carry their dot (UI review).
+    expect(await repos.inbox.unreadCount()).toBe(3);
+    expect(screen.getAllByTestId(/^inbox-.*-unread$/, ALL)).toHaveLength(3);
+    await fireEvent.press(screen.getByText('Answer it', ALL));
+    await settle();
+    expect(await repos.inbox.unreadCount()).toBe(2);
   });
 
   it('joins a race in place', async () => {

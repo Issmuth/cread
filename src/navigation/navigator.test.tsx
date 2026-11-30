@@ -212,6 +212,9 @@ describe('the Lapsed_Screen launch check (28.15)', () => {
       rng: rng(7),
     });
     clock.advance(24 * 3_600_000);
+    // with a Freeze in store the missed day is covered by itself (UI review): the screen shows only
+    // when none is left
+    await backend.store.update((g) => ({ ...g, streak: { ...g.streak, freezes: 0 } }));
     await installTestRepositories(backend.repositories);
   }
 

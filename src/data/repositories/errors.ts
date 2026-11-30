@@ -38,3 +38,21 @@ export function isRepoErrorCode(value: unknown): value is RepoErrorCode {
 export function isRepoError(error: unknown): error is RepoErrorShape {
   return error instanceof Error && isRepoErrorCode((error as { code?: unknown }).code);
 }
+
+/** The message of a call that never reached the Cread_API: no connection, or the server is down. */
+const UNREACHABLE = 'The Cread service cannot be reached';
+
+/**
+ * An `unavailable` error for a call that never reached the Cread_API (the fetch itself failed), marked
+ * `offline` so the screens can say the phone has no connection and show what they kept (UI review).
+ */
+export function unreachableError(): RepoError {
+  const error = new RepoError('unavailable', UNREACHABLE);
+  (error as RepoError & { offline: boolean }).offline = true;
+  return error;
+}
+
+/** True for an error of a call that never reached the server. */
+export function isOfflineError(error: unknown): boolean {
+  return isRepoError(error) && (error as { offline?: unknown }).offline === true;
+}

@@ -41,7 +41,7 @@ const DATA_SPOOKY: readonly PrototypePair[] = [
     'Something waits where you left off. Ten minutes keep your candle lit.'
   ),
   pair('firstBook.title', 'Start with one you can finish tonight', 'Start with one to finish before midnight'),
-  pair('firstBook.lead', 'Three short stories. Each has one checkpoint.', 'Three short horrors. Each has one checkpoint.'),
+  pair('firstBook.lead', 'Three short stories, each with a few checkpoints.', 'Three short horrors, each with a few checkpoints.'),
   pair('today.currentBookEyebrow', 'Your current book', "Tonight's reading"),
   pair('today.shelfPlate', '3 open · 5 finished', '3 open · 5 laid to rest', { o: 3, f: 5 }),
   pair('streak.days', '14 days', '14 nights', { s: 14 }),
@@ -185,7 +185,8 @@ describe('defineCopy and mergeCopy', () => {
 describe('errorCopy', () => {
   it('maps codes and contexts to error lines', () => {
     expect(errorCopy('unavailable', 'action')).toBe('error.actionFailed');
-    expect(errorCopy('not_found', 'load')).toBe('error.loadFailed');
+    expect(errorCopy('not_found', 'load')).toBe('error.notFound');
+    expect(errorCopy('unavailable', 'load')).toBe('error.loadFailed');
     expect(errorCopy('unavailable', 'kudos')).toBe('error.kudosFailed');
     expect(errorCopy('invalid_input', 'logIn')).toBe('error.logInRejected');
     expect(errorCopy('unavailable', 'logIn')).toBe('error.actionFailed');

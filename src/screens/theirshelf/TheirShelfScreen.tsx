@@ -27,6 +27,7 @@ import { useTokens } from '@/theme/ThemeProvider';
 import { BookPanel, PickShelf, Thumbs } from '../exchange/parts';
 import { Nav2 } from '../library/parts/Nav2';
 import { useRacePicture } from '../race/parts/racePicture';
+import { NotFoundScreen } from '@/screens/notfound/NotFound';
 
 /** About the reader row, the Niche and the panel. */
 const PLACEHOLDER_HEIGHT = 420;
@@ -37,6 +38,7 @@ export function TheirShelfScreen() {
   const shelf = useTheirShelf(who, { enabled: who !== '' });
   const outgoing = useOutgoingRequests();
   const name = shelf.data?.owner.reader.name ?? '';
+  if (who === '') return <NotFoundScreen line={t('notFound.noReader')} />;
   return (
     <CreadScreen testID="screen-theirshelf" layout="tabs" spooky="theirshelf" bar={<RouteTabBar current="library" />}>
       <Nav2 screen="theirshelf" title={t('theirShelf.title', { name })} />

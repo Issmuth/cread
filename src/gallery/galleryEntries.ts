@@ -58,8 +58,9 @@ async function prototypeSwap(repos: Repositories): Promise<Params> {
 }
 
 const FIXED: Partial<Record<ScreenId, Params>> = {
-  // index.html:798-805: "You finished it" for Crime and Punishment
-  finished: { book: 'crime' },
+  // index.html:798-805 shows "You finished it" for Crime and Punishment, which the User is still
+  // reading; opening the screen finishes nothing, so the gallery shows a book already finished.
+  finished: { book: 'timemachine' },
   note: { book: 'dracula', page: '78', club: CLUB_NIGHT_SHIFT },
   club: { club: CLUB_NIGHT_SHIFT },
   members: { club: CLUB_NIGHT_SHIFT },

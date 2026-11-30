@@ -40,7 +40,8 @@ export function seedSwapRequests(time: SeedTime): SwapRequestRecord[] {
       to: USER_ID,
       book: PAPER_MY_DRACULA,
       madeAt: time.hoursAgo(2),
-      message: 'Chapter 6 of the read-along got me. I want this one on paper.',
+      // Night Shift is on chapter 6 of Dracula; the read-along has not started (UI review)
+      message: 'Chapter 6 with Night Shift got me. I want this one on paper.',
     },
     {
       id: REQUEST_ISHMAEL_KIDNAPPED,

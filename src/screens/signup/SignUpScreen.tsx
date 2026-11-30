@@ -21,6 +21,7 @@ import { useSignInWithProviderMutation, useSignUpMutation } from '@/query';
 import { EmailField } from '@/screens/start/EmailField';
 import { FinePrint, Foot } from '@/screens/start/Foot';
 import { ObHead } from '@/screens/start/ObHead';
+import { offersAppleSignIn, offersGoogleSignIn } from '@/screens/start/providers';
 import { useSessionSubmit, type SubmitFailure } from '@/screens/start/useSessionSubmit';
 
 type SignUpControl = 'create' | AuthProvider;
@@ -81,8 +82,9 @@ export function SignUpScreen() {
         showLabel={t('start.showPassword')}
         hideLabel={t('start.hidePassword')}
         hint={hint}
-        hintTone={long ? 'ok' : 'bad'}
-        hintIcon={long ? 'check' : 'x'}
+        // an untouched field is not an error: the count shows plain until the first character (UI review)
+        hintTone={long ? 'ok' : n === 0 ? 'plain' : 'bad'}
+        hintIcon={long ? 'check' : n === 0 ? undefined : 'x'}
       />
       <Button
         testID="signup-create"
@@ -93,17 +95,25 @@ export function SignUpScreen() {
         style={{ marginTop: CREATE_MARGIN_TOP }}
       />
       {errorLine('create')}
-      <OrDivider text={t('start.or')} />
-      <Button testID="signup-google" variant="ghost" label={t('signUp.google')} onPress={withProvider('google')} />
-      {errorLine('google')}
-      <Button
-        testID="signup-apple"
-        variant="ghost"
-        label={t('signUp.apple')}
-        onPress={withProvider('apple')}
-        style={{ marginTop: APPLE_MARGIN_TOP }}
-      />
-      {errorLine('apple')}
+      {offersGoogleSignIn() || offersAppleSignIn() ? <OrDivider text={t('start.or')} /> : null}
+      {offersGoogleSignIn() && (
+        <>
+          <Button testID="signup-google" variant="ghost" label={t('signUp.google')} onPress={withProvider('google')} />
+          {errorLine('google')}
+        </>
+      )}
+      {offersAppleSignIn() && (
+        <>
+          <Button
+            testID="signup-apple"
+            variant="ghost"
+            label={t('signUp.apple')}
+            onPress={withProvider('apple')}
+            style={{ marginTop: APPLE_MARGIN_TOP }}
+          />
+          {errorLine('apple')}
+        </>
+      )}
       <Foot>
         <FinePrint text={t('signUp.fine')} />
         <TextLink testID="signup-login" label={t('signUp.logInInstead')} onPress={() => open('login')} accessibilityRole="link" />

@@ -51,6 +51,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="(library)" />
       <Tabs.Screen name="(races)" />
       <Tabs.Screen name="(club)" />
+      <Tabs.Screen name="(reader)" />
     </Tabs>
   );
 }

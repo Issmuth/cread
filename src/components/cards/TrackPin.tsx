@@ -25,16 +25,21 @@ import { Avatar, type AvatarPicture } from './Avatar';
 export const PIN_MS = 600;
 const PIN_EASE = Easing.bezier(0.3, 1.3, 0.5, 1);
 
+/** How faint the Ghost pace pin is. */
+const GHOST_OPACITY = 0.38;
+
 export interface TrackPinSpec {
   readonly key: string;
   /** Centre of the pin as a share of the Track's width, 0 to 100. */
   readonly at: number;
   /** The User's pin: `ember` border, drawn over the others. */
   readonly me?: boolean;
+  /** Ghost pace: the leader's earlier place, drawn faint under the others (UI review). */
+  readonly ghost?: boolean;
   readonly picture: AvatarPicture;
 }
 
-export const TrackPin = memo(function TrackPin({ at, me = false, picture }: Omit<TrackPinSpec, 'key'>) {
+export const TrackPin = memo(function TrackPin({ at, me = false, ghost = false, picture }: Omit<TrackPinSpec, 'key'>) {
   const { size, colour, shadow } = useTokens();
   const calm = useMotionPolicy();
   const left = useSharedValue(at);
@@ -49,7 +54,7 @@ export const TrackPin = memo(function TrackPin({ at, me = false, picture }: Omit
   return (
     <Animated.View
       {...HIDDEN_FROM_SCREEN_READERS}
-      testID={me ? 'track-pin-me' : 'track-pin'}
+      testID={me ? 'track-pin-me' : ghost ? 'track-pin-ghost' : 'track-pin'}
       style={[
         styles.pin,
         {
@@ -62,7 +67,8 @@ export const TrackPin = memo(function TrackPin({ at, me = false, picture }: Omit
           borderColor: ring,
           backgroundColor: colour.pinBackground,
           boxShadow: [...shadow.pin],
-          zIndex: me ? 2 : undefined,
+          zIndex: me ? 2 : ghost ? 0 : undefined,
+          opacity: ghost ? GHOST_OPACITY : 1,
         },
         moving,
       ]}

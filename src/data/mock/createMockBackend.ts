@@ -9,10 +9,10 @@ import type { Rng } from '@/engines/rng';
 
 import type { Repositories } from '../repositories';
 import { RepoError } from '../repositories/errors';
-import { createMockClock, type MockClock } from './clock';
+import { createMockClock, type MockClock, type PinnedClock } from './clock';
 import type { MockContext } from './context';
 import type { MockGraph } from './graph';
-import { mockGraphSchema } from './graphSchema';
+import { mockGraphSchema, refreshCatalogue } from './graphSchema';
 import { assertLatencyConfig, createLatency, defaultLatencyConfig, type LatencyConfig } from './latency';
 import { loadGraphStore, type GraphErrorLogger, type GraphStore } from './persistence';
 import { createAuthRepo } from './repos/auth';
@@ -24,7 +24,7 @@ import { createExchangeRepo } from './repos/exchange';
 import { createFeedRepo } from './repos/feed';
 import { createFriendRepo } from './repos/friend';
 import { createInboxRepo } from './repos/inbox';
-import { createLeagueRepo } from './repos/league';
+import { closeWeeks, createLeagueRepo } from './repos/league';
 import { createNoteRepo } from './repos/note';
 import { createPlaceRepo } from './repos/place';
 import { createProfileRepo } from './repos/profile';
@@ -38,6 +38,7 @@ import { createStreakRepo } from './repos/streak';
 import { createSwapRepo } from './repos/swap';
 import { createWordRepo } from './repos/word';
 import { buildSeedGraph } from './seed';
+import { DAY_MS, liveADay } from './nextDay';
 
 /** The daily goal Seed_Data prints ("8/20", design/index.html line 261) when no Local_Store is given. */
 export const SEED_DAILY_GOAL = 20;
@@ -69,6 +70,8 @@ export interface MockBackend {
   readonly dev: {
     setFailureShare(share: number): void;
     reset(): Promise<void>;
+    /** "Next day" (UI review): a pinned clock moves on a day and the other readers live it. */
+    nextDay(): Promise<void>;
   };
 }
 
@@ -77,6 +80,8 @@ export async function createMockBackend(options: MockBackendOptions): Promise<Mo
   const rng = options.rng ?? Math.random;
   const seed = () => buildSeedGraph(clock, { yearOn: options.yearOn === true });
   const store = await loadGraphStore(mockGraphSchema, { kv: options.kv, seed, log: options.log });
+  // the catalogue and its art are reference data: always as this build has them
+  await store.update(refreshCatalogue);
   const ctx: MockContext = { store, clock, deviceNow: options.deviceNow ?? Date.now, rng, seed, dailyGoal: options.dailyGoal ?? (() => SEED_DAILY_GOAL) };
 
   // a copy, so the Screen_Gallery can change the failure share of this backend alone
@@ -120,6 +125,19 @@ export async function createMockBackend(options: MockBackendOptions): Promise<Mo
     },
     reset: async () => {
       await store.update(() => seed());
+    },
+    nextDay: async () => {
+      if (!('advance' in clock)) return;
+      (clock as PinnedClock).advance(DAY_MS);
+      const now = clock.now();
+      const today = clock.today();
+      await store.update((g) => {
+        const next = structuredClone(g);
+        // a week that ended this morning closes before the day's reading earns XP in the next one
+        closeWeeks(next, now);
+        liveADay(next, now, today, rng);
+        return next;
+      });
     },
   };
 

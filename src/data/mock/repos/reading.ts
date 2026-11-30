@@ -10,14 +10,17 @@ import { isBundledBookId, loadBundledBook } from '@/books';
 import type {
     BookId,
     ChapterDoneSummary,
+    DailyPart,
     DailyQuestKind,
     FinishedSummary,
+    Instant,
     ReaderPosition,
     ReadingState,
     SealBadge,
     TodaySummary,
 } from '@/domain';
-import { daysBetween, nextLocalMidnight, startOfLocalDay } from '@/engines/calendarDay';
+import { daysBetween, nextLocalMidnight, startOfLocalDay, toISODate } from '@/engines/calendarDay';
+import { turnMoment } from '@/engines/offlineReading';
 import { locate } from '@/engines/pagination';
 import { recordPagesRead } from '@/engines/streak';
 
@@ -97,13 +100,14 @@ function raceLine(g: MockGraph, bookId: BookId, pagesToday: number): ChapterDone
 
 export function createReadingRepo(ctx: MockContext): ReadingRepo {
   return {
-    async recordPageTurn(bookId: BookId, canonicalPage: number): Promise<ReadingState> {
+    async recordPageTurn(bookId: BookId, canonicalPage: number, readAt?: Instant): Promise<ReadingState> {
       const book = catalogueBook(ctx.store.get(), bookId);
       if (!Number.isInteger(canonicalPage) || canonicalPage < 1 || canonicalPage > book.pages) {
         fail('invalid_input', `Page ${canonicalPage} is outside "${bookId}"`);
       }
-      const now = ctx.clock.now();
-      const today = ctx.clock.today();
+      // a turn kept offline counts on the day it was read (UI review)
+      const now = turnMoment(readAt, ctx.clock.now());
+      const today = toISODate(now);
       return mutate(ctx, (g) => {
         const state = stateIn(g, bookId);
         state.lastTurnAt = now;
@@ -118,9 +122,6 @@ export function createReadingRepo(ctx: MockContext): ReadingRepo {
             m.minutes += added * pace;
           });
           g.totals.pagesRead += added;
-          const together = g.quests.readTogether;
-          together.progress = (together.on === today ? together.progress : 0) + added;
-          together.on = today;
           g.streak = recordPagesRead(g.streak, pagesOn(g, today), ctx.dailyGoal(), now);
           const passed = answeredPages(g, bookId);
           restandUser(g, bookId, canonicalPage, passed, passed);
@@ -167,6 +168,30 @@ export function createReadingRepo(ctx: MockContext): ReadingRepo {
         xpEarned: xpBetween(g, startOfLocalDay(now), nextLocalMidnight(now)),
         readingPace: readingPace(g, today),
       };
+    },
+
+    async setDailyParts(bookId: BookId, on: boolean): Promise<ReadingState> {
+      catalogueBook(ctx.store.get(), bookId);
+      return mutate(ctx, (g) => {
+        const state = stateIn(g, bookId);
+        state.dailyParts = on;
+        return { ...state };
+      });
+    },
+
+    async dailyPart(bookId: BookId): Promise<DailyPart | null> {
+      const g = ctx.store.get();
+      const book = catalogueBook(g, bookId);
+      const state = g.reading.find((r) => r.bookId === bookId);
+      if (state?.dailyParts !== true) return null;
+      // The part starts where the reader stood when today began: today's pages in this book come off.
+      const today = ctx.clock.today();
+      const readToday = g.pageLog.filter((l) => l.date === today && l.bookId === bookId).reduce((n, l) => n + l.pages, 0);
+      const start = Math.max(0, state.furthestPage - readToday);
+      const from = Math.min(book.pages, start + 1);
+      const to = Math.min(book.pages, start + Math.max(1, ctx.dailyGoal()));
+      const read = Math.max(0, Math.min(state.furthestPage, to) - start);
+      return { bookId, from, to, read, done: state.furthestPage >= to };
     },
 
     async friendsInBook(bookId: BookId): Promise<ReaderPosition[]> {
@@ -221,7 +246,8 @@ export function createReadingRepo(ctx: MockContext): ReadingRepo {
         borrowedOn,
         finishedOn: finished.finishedOn,
         pages: book.pages,
-        days: Math.max(0, daysBetween(borrowedOn, finished.finishedOn)),
+        // a book borrowed and finished on one day took 1 day, not 0
+        days: Math.max(1, daysBetween(borrowedOn, finished.finishedOn)),
         checkpointsPassed: checkpoints.filter((c) => c.passed).length,
         checkpoints: checkpoints.length,
         ...(race && me ? { racePlace: 1 + race.readers.filter((x) => x.racePosition > me.racePosition).length } : {}),

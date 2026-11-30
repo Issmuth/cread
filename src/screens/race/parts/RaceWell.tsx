@@ -12,9 +12,9 @@ import { Track, type TrackPinSpec } from '@/components/cards';
 import { ShadowView } from '@/components/controls/InsetShadow';
 import { Icon } from '@/components/vector';
 import { useCopy } from '@/copy';
-import type { CatalogueBook, Race } from '@/domain';
+import type { CatalogueBook, Race, RaceReader } from '@/domain';
 import { ordinal } from '@/engines/format';
-import { isUser, placeOf, raceStandings, trackShare } from '@/engines/raceViews';
+import { isUser, placeOf, raceStandings, trackMarkers, trackShare } from '@/engines/raceViews';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -44,12 +44,22 @@ export const RaceWell = memo(function RaceWell({ race, book, line, final = false
   const place = placeOf(standings);
   const pages = book?.pages ?? 0;
   const me = standings.find((r) => r.you)?.entry;
-  const pins: TrackPinSpec[] = race.readers.map((r) => ({
-    key: r.reader.id,
-    at: trackShare(r.racePosition, pages),
-    me: isUser(r),
-    picture: picture(r.reader.avatar),
-  }));
+  // positions in race pages over the distance (UI review): with Even start, from each racer's start
+  const distance = race.distance ?? pages;
+  const racePages = (r: RaceReader) => (race.rules.evenStart ? Math.max(0, r.racePosition - (r.startPage ?? 0)) : r.racePosition);
+  const leader = standings[0]?.entry;
+  const pins: TrackPinSpec[] = [
+    ...race.readers.map((r) => ({
+      key: r.reader.id,
+      at: trackShare(racePages(r), distance),
+      me: isUser(r),
+      picture: picture(r.reader.avatar),
+    })),
+    // Ghost pace: where the leader was after as many days as the User has raced
+    ...(race.ghost !== undefined && leader !== undefined
+      ? [{ key: 'ghost', at: trackShare(race.ghost, distance), ghost: true, picture: picture(leader.reader.avatar) }]
+      : []),
+  ];
 
   return (
     <Well accessibilityLabel={accessibilityLabel} style={style} testID={testID}>
@@ -57,9 +67,10 @@ export const RaceWell = memo(function RaceWell({ race, book, line, final = false
       {!final ? (
         <Track
           setting="well"
-          fillPct={trackShare(me?.racePosition ?? 0, pages)}
+          fillPct={trackShare(me === undefined ? 0 : racePages(me), distance)}
           pins={pins}
-          checkpoints={race.markers.map((m) => trackShare(m.page, pages))}
+          // only the Checkpoints someone still has ahead, at most ten (UI review)
+          checkpoints={trackMarkers(race, { pages }).map((page) => trackShare(page, pages))}
           accessibilityLabel={t('races.trackLabel', {
             place: place === null ? '' : ordinal(place),
             n: race.readers.length,
@@ -70,7 +81,7 @@ export const RaceWell = memo(function RaceWell({ race, book, line, final = false
           testID="race-track"
         />
       ) : null}
-      <Standings standings={standings} final={final} />
+      <Standings standings={standings} final={final} race={race} />
       {!final ? (
         <ShadowView
           style={[

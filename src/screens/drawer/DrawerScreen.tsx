@@ -10,6 +10,7 @@ import { CreadScreen } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
 import { IndexCards } from '@/components/shelf';
+import { EmptyNote } from '@/components/states';
 import { useCopy } from '@/copy';
 import type { DrawerId, IndexCard } from '@/domain';
 import { useCatalogueSearch, useDrawer } from '@/query';
@@ -56,7 +57,7 @@ function SearchDrawer({ q }: { readonly q: string }) {
     <>
       <Nav2 screen="drawer" title={title} />
       <QuerySection query={cards} placeholderHeight={lead.lineHeight ?? lead.fontSize}>
-        {(list) => <Lead text={t('drawer.searchLead', { n: list.length })} />}
+        {(list) => <Lead text={list.length === 1 ? t('drawer.searchLeadOne') : t('drawer.searchLead', { n: list.length })} />}
       </QuerySection>
       <Cards query={cards} drawer={title} />
     </>
@@ -76,15 +77,21 @@ function Lead({ text }: { readonly text: string }) {
 const CARD_PLACEHOLDER = 160;
 
 function Cards({ query, drawer }: { readonly query: ReturnType<typeof useDrawer>; readonly drawer: string }) {
+  const t = useCopy();
   return (
     <QuerySection query={query} placeholderHeight={CARD_PLACEHOLDER}>
-      {(list: IndexCard[]) => (
-        <IndexCards testID="drawer-cards">
-          {list.map((card) => (
-            <DrawerCard key={`${card.title}|${card.author}`} card={card} drawer={drawer} />
-          ))}
-        </IndexCards>
-      )}
+      {(list: IndexCard[]) =>
+        // a drawer with no cards says so rather than leaving the screen blank (UI review)
+        list.length === 0 ? (
+          <EmptyNote icon="books" title={t('drawer.emptyTitle')} text={t('drawer.empty')} testID="drawer-empty" />
+        ) : (
+          <IndexCards testID="drawer-cards">
+            {list.map((card) => (
+              <DrawerCard key={`${card.title}|${card.author}`} card={card} drawer={drawer} />
+            ))}
+          </IndexCards>
+        )
+      }
     </QuerySection>
   );
 }

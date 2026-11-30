@@ -9,13 +9,14 @@ import type {
   CatalogueBook,
   ContentVariant,
   DrawerId,
+  FeaturedShelf,
   IndexCard,
 } from '@/domain';
 import { checkpointCount } from '@/engines/checkpoints';
 
 import type { CatalogueRepo } from '../../repositories';
 import { fail, type MockContext } from '../context';
-import { FEATURED } from '../seed/library';
+import { DRAWER_BOOKS, FEATURED, FEATURED_THEME } from '../seed/library';
 import { catalogueBook, readerSummary } from '../derive';
 import type { MockGraph } from '../graph';
 
@@ -79,13 +80,18 @@ export function createCatalogueRepo(ctx: MockContext): CatalogueRepo {
       return g.firstBooks[variant].map((id) => catalogueBook(g, id));
     },
 
-    async featured(variant: ContentVariant): Promise<CatalogueBook[]> {
+    async featured(variant: ContentVariant): Promise<FeaturedShelf> {
       const g = ctx.store.get();
-      return FEATURED[variant].map((id) => catalogueBook(g, id));
+      return { theme: FEATURED_THEME[variant], books: FEATURED[variant].map((id) => catalogueBook(g, id)) };
     },
 
     async drawer(id: DrawerId, variant: ContentVariant): Promise<IndexCard[]> {
-      return shortestFirst([...(ctx.store.get().drawers[id]?.[variant] ?? [])]);
+      const g = ctx.store.get();
+      const seeded = g.drawers[id]?.[variant];
+      if (seeded !== undefined) return shortestFirst([...seeded]);
+      // the drawers the Prototype leaves unfilled hold their catalogue books, the same by day and night
+      const ids = id === 'short' ? [] : DRAWER_BOOKS[id];
+      return shortestFirst(g.catalogue.filter((b) => ids.includes(b.id)).map(indexCard));
     },
 
     async search(query: string): Promise<IndexCard[]> {

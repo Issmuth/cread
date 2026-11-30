@@ -56,6 +56,10 @@ export function useLeague(options?: Opts<League>) {
   return useRepoQuery(keys.league.table(), (r) => r.league.getLeague(), options);
 }
 
+export function useDismissWeekResultMutation() {
+  return useRepoMutation('league.dismissWeekResult', (r, _: void) => r.league.dismissWeekResult());
+}
+
 // seals
 
 export function useSeals(options?: Opts<Seal[]>) {

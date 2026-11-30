@@ -1,5 +1,6 @@
 /** Clubs and read-alongs, friends, and the feed's nudges (kudos are in `./feed`). */
 import type {
+  ISODate,
   BlockedReader,
   Club,
   ClubDetail,
@@ -63,6 +64,16 @@ export function useSetClubNotifyMutation() {
 
 export function useJoinReadAlongMutation() {
   return useRepoMutation('club.joinReadAlong', (r, id: ReadAlongId) => r.club.joinReadAlong(id));
+}
+
+export function useClubMates(options?: Opts<ReaderSummary[]>) {
+  return useRepoQuery(keys.club.mates(), (r) => r.club.mates(), options);
+}
+
+export function useMarkEntryReadMutation() {
+  return useRepoMutation('club.markEntryRead', (r, v: { readonly id: ReadAlongId; readonly date: ISODate }) =>
+    r.club.markEntryRead(v.id, v.date),
+  );
 }
 
 // friends

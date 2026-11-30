@@ -8,7 +8,9 @@
 import { memo, useMemo } from 'react';
 import { View } from 'react-native';
 
+import { Button } from '@/components/controls';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import { AddSlot, bookmarkPercent, BrassPlate, Faceout, Ledge, Niche, Spine } from '@/components/shelf';
 import { useCopy } from '@/copy';
 import type { CatalogueBook, Library } from '@/domain';
@@ -19,18 +21,26 @@ import { useTokens } from '@/theme/ThemeProvider';
 import { coverSource, useContentVariant } from './parts/covers';
 import { ADD_DRAWER } from './parts/drawers';
 
-export const LibraryBookcase = memo(function LibraryBookcase() {
+export const LibraryBookcase = memo(function LibraryBookcase({ onExplore }: { readonly onExplore: () => void }) {
   const library = useLibrary(useContentVariant());
   const s = useTokens().size;
   const height = s.nicheHeight + 2 * s.nicheShortHeight + 3 * s.nicheNextLedgeHeight;
   return (
     <QuerySection query={library} placeholderHeight={height} testID="library-shelves">
-      {(lib) => <Shelves library={lib} placeholderHeight={height} />}
+      {(lib) => <Shelves library={lib} placeholderHeight={height} onExplore={onExplore} />}
     </QuerySection>
   );
 });
 
-function Shelves({ library, placeholderHeight }: { readonly library: Library; readonly placeholderHeight: number }) {
+function Shelves({
+  library,
+  placeholderHeight,
+  onExplore,
+}: {
+  readonly library: Library;
+  readonly placeholderHeight: number;
+  readonly onExplore: () => void;
+}) {
   const ids = useMemo(
     () => [...library.reading, ...library.finished.map((f) => f.bookId), ...library.upNext],
     [library],
@@ -38,8 +48,26 @@ function Shelves({ library, placeholderHeight }: { readonly library: Library; re
   const books = useBooks(ids);
   return (
     <QuerySection query={books} placeholderHeight={placeholderHeight}>
-      {(list) => <Bookcase library={library} books={list} />}
+      {(list) => (
+        <>
+          {/* a reader with no books yet is told where they come from, over the empty bookcase (UI review) */}
+          {ids.length === 0 ? <EmptyShelf onExplore={onExplore} /> : null}
+          <Bookcase library={library} books={list} />
+        </>
+      )}
     </QuerySection>
+  );
+}
+
+function EmptyShelf({ onExplore }: { readonly onExplore: () => void }) {
+  const t = useCopy();
+  const s = useTokens().size;
+  return (
+    <View style={{ marginBottom: s.blockMarginTop / 2 }}>
+      <EmptyNote icon="books" title={t('empty.shelfTitle')} text={t('empty.shelf')} testID="library-empty">
+        <Button variant="coal" icon="magnifying-glass" label={t('empty.explore')} onPress={onExplore} testID="library-empty-explore" />
+      </EmptyNote>
+    </View>
   );
 }
 

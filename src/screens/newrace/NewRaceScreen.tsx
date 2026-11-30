@@ -19,10 +19,11 @@ import { QuerySection } from '@/components/QuerySection';
 import { errorCopy, useCopy } from '@/copy';
 import type { CatalogueBook, FriendListItem, RaceLength, RaceRules, ReaderId } from '@/domain';
 import { useOpen } from '@/navigation';
-import { useBook, useCreateRaceMutation, useFriends } from '@/query';
+import { useBook, useClubMates, useCreateRaceMutation, useFriends, useTodaySummary } from '@/query';
 
 import { FIRST_BOOK } from '../book/BookScreen';
 import { Nav2 } from '../library/parts/Nav2';
+import { BookPickerSheet } from './BookPickerSheet';
 import { BookPick, FieldLabel, RaceRulesPanel, ReaderChips } from './NewRaceParts';
 import { readersOf } from './newRaceParams';
 
@@ -41,7 +42,9 @@ export function pagesPerDay(pages: number, days: number): number {
 export function NewRaceScreen() {
   const t = useCopy();
   const params = useLocalSearchParams<{ book?: string; readers?: string }>();
-  const book = useBook(params.book ?? FIRST_BOOK);
+  // the book the User is reading, unless a Book_Screen named one (UI review)
+  const current = useTodaySummary({ enabled: params.book === undefined }).data?.currentBookId ?? undefined;
+  const book = useBook(params.book ?? current ?? FIRST_BOOK);
   const friends = useFriends();
   return (
     <CreadScreen testID="screen-newrace" spooky="newrace">
@@ -50,7 +53,7 @@ export function NewRaceScreen() {
       <QuerySection query={book} placeholderHeight={BOOK_PLACEHOLDER}>
         {(b) => (
           <QuerySection query={friends} placeholderHeight={READERS_PLACEHOLDER}>
-            {(list) => <NewRaceForm book={b} friends={list} initial={readersOf(params.readers)} />}
+            {(list) => <NewRaceForm key={b.id} initialBook={b} friends={list} initial={readersOf(params.readers)} />}
           </QuerySection>
         )}
       </QuerySection>
@@ -59,16 +62,26 @@ export function NewRaceScreen() {
 }
 
 interface NewRaceFormProps {
-  readonly book: CatalogueBook;
+  readonly initialBook: CatalogueBook;
   readonly friends: readonly FriendListItem[];
   readonly initial: readonly ReaderId[];
 }
 
-function NewRaceForm({ book, friends, initial }: NewRaceFormProps) {
+function NewRaceForm({ initialBook, friends, initial }: NewRaceFormProps) {
   const t = useCopy();
   const open = useOpen();
   const create = useCreateRaceMutation();
-  const known = useMemo(() => new Set(friends.map((f) => f.reader.id)), [friends]);
+  // the book can change in the picker sheet without losing the rest of the form (UI review)
+  const [bookId, setBookId] = useState(initialBook.id);
+  const [picking, setPicking] = useState(false);
+  const book = useBook(bookId).data ?? initialBook;
+  // friends first, then members of the User's clubs who are not friends (UI review)
+  const mates = useClubMates().data;
+  const invitable = useMemo(
+    () => [...friends.map((f) => ({ reader: f.reader })), ...(mates ?? []).map((reader) => ({ reader }))],
+    [friends, mates],
+  );
+  const known = useMemo(() => new Set(invitable.map((f) => f.reader.id)), [invitable]);
   const [chosen, setChosen] = useState<ReadonlySet<ReaderId>>(() => new Set(initial.filter((id) => known.has(id))));
   const [length, setLength] = useState<RaceLength>('fourWeeks');
   const [rules, setRules] = useState<RaceRules>(DEFAULT_RULES);
@@ -99,7 +112,7 @@ function NewRaceForm({ book, friends, initial }: NewRaceFormProps) {
     setError(null);
     try {
       // the chips' order, as the Prototype reads the pressed chips
-      const readers = friends.map((f) => f.reader.id).filter((id) => chosen.has(id));
+      const readers = invitable.map((f) => f.reader.id).filter((id) => chosen.has(id));
       await create.mutateAsync({ bookId: book.id, readers, length, rules });
       open('race');
     } catch (reason) {
@@ -111,9 +124,17 @@ function NewRaceForm({ book, friends, initial }: NewRaceFormProps) {
 
   return (
     <>
-      <BookPick book={book} />
+      <BookPick book={book} onChange={() => setPicking(true)} />
+      <BookPickerSheet
+        open={picking}
+        onClose={() => setPicking(false)}
+        onPick={(id) => {
+          setBookId(id);
+          setPicking(false);
+        }}
+      />
       <FieldLabel text={t('newRace.readers')} />
-      <ReaderChips friends={friends} chosen={chosen} onToggle={toggle} />
+      <ReaderChips friends={invitable} chosen={chosen} onToggle={toggle} />
       <FieldLabel text={t('newRace.length')} />
       <Options options={lengths} value={length} onChange={setLength} style={{ marginTop: 0 }} testID="newrace-length" />
       <FieldLabel text={t('newRace.rules')} />

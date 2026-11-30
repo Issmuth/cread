@@ -10,6 +10,7 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 import { Icon, type IconName } from '@/components/vector';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
+import type { ColourKey } from '@/theme/tokens';
 
 import { ShadowView } from './InsetShadow';
 
@@ -38,7 +39,11 @@ export const RowIcon = memo(function RowIcon({ icon }: { readonly icon: IconName
 export interface ListRowProps {
   readonly leading?: ReactNode;
   readonly title: string;
+  /** The title's colour, for a row on a dark panel (a Well's `wellColor`); the page's ink otherwise. */
+  readonly titleColour?: ColourKey;
   readonly detail?: string;
+  /** The detail line's colour on a dark panel; `rowSmallColor` (dark on paper) otherwise. */
+  readonly detailColour?: ColourKey;
   /** An icon at the end (`.row>.i`, 18 pt). */
   readonly endIcon?: IconName;
   /** A control at the end, e.g. a small button. */
@@ -53,7 +58,9 @@ export interface ListRowProps {
 export const ListRow = memo(function ListRow({
   leading,
   title,
+  titleColour,
   detail,
+  detailColour,
   endIcon,
   end,
   onPress,
@@ -74,9 +81,15 @@ export const ListRow = memo(function ListRow({
     <>
       <View style={[styles.lead, { width: s.rowicWidth }]}>{leading}</View>
       <View style={styles.text}>
-        <ThemedText textStyle="rowPB">{title}</ThemedText>
+        <ThemedText textStyle="rowPB" colour={titleColour}>
+          {title}
+        </ThemedText>
         {detail !== undefined ? (
-          <ThemedText textStyle="rowSmall" colour="rowSmallColor" style={{ marginTop: s.rowSmallMarginTop }}>
+          <ThemedText
+            textStyle="rowSmall"
+            colour={detailColour ?? 'rowSmallColor'}
+            style={[{ marginTop: s.rowSmallMarginTop }, detailColour !== undefined && styles.detailOnDark]}
+          >
             {detail}
           </ThemedText>
         ) : null}
@@ -106,6 +119,8 @@ export const ListRow = memo(function ListRow({
 });
 
 const styles = StyleSheet.create({
+  // a step back from the title on a dark panel, as `rowSmallColor` is on paper
+  detailOnDark: { opacity: 0.72 },
   // display: grid; grid-template-columns: 36px 1fr auto; align-items: center
   row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch' },
   lead: { alignItems: 'center', justifyContent: 'center', flexGrow: 0, flexShrink: 0 },
