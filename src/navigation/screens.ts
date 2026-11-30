@@ -76,7 +76,8 @@ export const SCREENS = {
   swapdone: { number: 45, place: 'library' },
   swapchat: { number: 46, place: 'full' },
   // You (g-you)
-  profile: { number: 47, place: 'full' },
+  // the reader's own tab, Your card (UI review, 30 Nov)
+  profile: { number: 47, place: 'reader' },
   friends: { number: 48, place: 'full' },
   seals: { number: 49, place: 'full' },
   settings: { number: 50, place: 'full' },
@@ -113,4 +114,5 @@ export const TAB_ROOT = {
   library: 'library',
   races: 'race',
   club: 'club',
+  reader: 'profile',
 } as const satisfies { readonly [T in TabId]: TabScreenId<T> };

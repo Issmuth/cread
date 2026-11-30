@@ -171,10 +171,10 @@ describe('CreadScreen (19.1, 19.2, 19.3, 2.6)', () => {
 });
 
 describe('TabBar (16.3, 16.4, 16.7, 19.9)', () => {
-  test('four tabs in order, the current one selected and labelled visibly', async () => {
+  test('five tabs in order, the current one selected and labelled visibly', async () => {
     await draw(<TabBar current="library" onSelect={jest.fn()} />);
     const tabs = screen.getAllByRole('tab');
-    expect(tabs.map((tab) => tab.props.accessibilityLabel)).toEqual(['Today', 'Library', 'Races', 'Club']);
+    expect(tabs.map((tab) => tab.props.accessibilityLabel)).toEqual(['Today', 'Library', 'Races', 'Club', 'You']);
     expect(screen.getByRole('tab', { name: 'Library' })).toBeSelected();
     expect(screen.getByRole('tab', { name: 'Today' })).not.toBeSelected();
     expect(screen.getByText('Library')).toBeTruthy();

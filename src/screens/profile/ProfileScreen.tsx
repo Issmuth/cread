@@ -14,6 +14,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Avatar, CardText, LibraryCard, Stamp } from '@/components/cards';
 import { BlockHead, FieldHint, IconButton, ListRow, RowIcon, Stats, ToggleRow } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
+import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
 import { BrassPlate, Ledge, Niche, Spine } from '@/components/shelf';
 import { Icon } from '@/components/vector';
@@ -25,10 +26,10 @@ import { useOpen } from '@/navigation';
 import { useBooks, useLibrary, useMyProfile, useSaveCardMutation, useSeals } from '@/query';
 import { useOnboardingStore } from '@/state/onboarding';
 import { useUiStore } from '@/state/ui';
+import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { useContentVariant } from '../library/parts/covers';
-import { Nav2 } from '../library/parts/Nav2';
 import { SealGrid } from '../shared/SealGrid';
 import { Press } from '../today/parts/Well';
 
@@ -47,7 +48,8 @@ export function profileSeals(seals: readonly Seal[]): Seal[] {
 export function ProfileScreen() {
   const profile = useMyProfile();
   return (
-    <CreadScreen refreshable testID="screen-profile" spooky="profile">
+    // the reader's own tab (UI review, 30 Nov): over the Tab_Bar, reachable from every tab screen
+    <CreadScreen refreshable testID="screen-profile" layout="tabs" spooky="profile" bar={<RouteTabBar current="reader" />}>
       <QuerySection query={profile} placeholderHeight={PLACEHOLDER_HEIGHT}>
         {(p) => <Profile profile={p} />}
       </QuerySection>
@@ -63,11 +65,13 @@ function Profile({ profile }: { readonly profile: MyProfile }) {
   const n = profile.suggestions;
   return (
     <>
-      <Nav2
-        screen="profile"
-        title={t('profile.title')}
-        trailing={<IconButton icon="gear-six" variant="pb" accessibilityLabel={t('profile.settings')} onPress={() => open('settings')} testID="profile-settings" />}
-      />
+      {/* a tab root: the title and Settings, no way back (as Races and Club) */}
+      <View style={[styles.head, { marginTop: s.clubHeadMarginTop, marginBottom: s.clubHeadMarginBottom }]}>
+        <ThemedText textStyle="title" accessibilityRole="header" style={{ margin: s.clubHeadTitleMargin }}>
+          {t('profile.title')}
+        </ThemedText>
+        <IconButton icon="gear-six" variant="pb" accessibilityLabel={t('profile.settings')} onPress={() => open('settings')} testID="profile-settings" />
+      </View>
       <MeCard profile={profile} />
       <PhotoTone face={profile.card.face} />
       <Stats
@@ -249,6 +253,7 @@ function FinishedBooks({ library }: { readonly library: Library }) {
 }
 
 const styles = StyleSheet.create({
+  head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   row: { flexDirection: 'row', alignItems: 'center' },
   text: { flex: 1, minWidth: 0 },
   // .me-card .stamps { position: absolute; display: flex }

@@ -35,7 +35,7 @@ describe('screen table', () => {
     expect(onboarding).toEqual(['welcome', 'signup', 'login', 'card', 'goal', 'comfort', 'room', 'reminder', 'firstbook']);
   });
 
-  it('marks the tab of exactly the 19 tab screens (16.5) and none on the other 33 (16.6)', () => {
+  it('marks the tab of exactly the 20 tab screens (16.5) and none on the other 32 (16.6)', () => {
     const byTab = (tab: string) => SCREEN_IDS.filter((id) => tabOf(id) === tab);
     expect(byTab('today')).toEqual(['today']);
     expect(byTab('library')).toEqual([
@@ -50,7 +50,9 @@ describe('screen table', () => {
     ]);
     expect(byTab('races')).toEqual(['race', 'raceend', 'league']);
     expect(byTab('club')).toEqual(['club', 'note', 'members', 'find', 'newclub', 'readalong', 'friend']);
-    expect(SCREEN_IDS.filter((id) => tabOf(id) === null)).toHaveLength(33);
+    // Your card is the reader's own tab (UI review, 30 Nov)
+    expect(byTab('reader')).toEqual(['profile']);
+    expect(SCREEN_IDS.filter((id) => tabOf(id) === null)).toHaveLength(32);
   });
 
   it('roots each tab at its tab screen (16.7)', () => {
@@ -74,6 +76,7 @@ describe('route tree', () => {
       '(tabs)/(club)/_layout.tsx',
       '(tabs)/(library)/_layout.tsx',
       '(tabs)/(races)/_layout.tsx',
+      '(tabs)/(reader)/_layout.tsx',
       '(tabs)/(today)/_layout.tsx',
       '(tabs)/_layout.tsx',
       '_layout.tsx',

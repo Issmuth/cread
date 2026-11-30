@@ -6,6 +6,8 @@ export const shared = defineCopy({
   'tabs.library': { day: 'Library' },
   'tabs.races': { day: 'Races' },
   'tabs.club': { day: 'Club' },
+  // the reader's own tab, Your card (UI review, 30 Nov)
+  'tabs.reader': { day: 'You' },
 
   // The `.icon-btn` back control's accessibility label (`aria-label="Back"` throughout index.html)
   'common.back': { day: 'Back' },
