@@ -11,6 +11,7 @@ import { AccessibilityInfo } from 'react-native';
 
 import type { Session } from '@/domain';
 import type { RepoErrorCode } from '@/domain/errors';
+import { isSignInCancelled } from '@/device/googleSignIn';
 import { errorCodeOf } from '@/query';
 import { useSessionStore } from '@/state/session';
 
@@ -51,6 +52,8 @@ export function useSessionSubmit<W extends string>(describe: (failure: SubmitFai
       },
       (reason: unknown) => {
         busy.current = false;
+        // closing Google's account chooser is not a failure (device review: it showed "That did not go through.")
+        if (isSignInCancelled(reason)) return;
         const failed: SubmitFailure<W> = { where, code: errorCodeOf(reason) };
         setFailure(failed);
         AccessibilityInfo.announceForAccessibility(latest.current(failed));

@@ -9,7 +9,17 @@ import { RepoError } from '@/data/repositories/errors';
 
 let configuredFor: string | null = null;
 
-/** Resolves with the ID token, or rejects: `invalid_input` when the reader cancels, else the module's error. */
+/** The reader closed Google's account chooser: nothing failed, so the screen says nothing. */
+export class SignInCancelled extends Error {
+  constructor() {
+    super('Sign-in was cancelled');
+    this.name = 'SignInCancelled';
+  }
+}
+
+export const isSignInCancelled = (reason: unknown): boolean => reason instanceof Error && reason.name === 'SignInCancelled';
+
+/** Resolves with the ID token, or rejects: `SignInCancelled` when the reader cancels, else the module's error. */
 export async function googleIdToken(webClientId: string): Promise<string> {
   const { GoogleSignin } = await import('@react-native-google-signin/google-signin');
   if (configuredFor !== webClientId) {
@@ -18,7 +28,7 @@ export async function googleIdToken(webClientId: string): Promise<string> {
   }
   await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
   const result = await GoogleSignin.signIn();
-  if (result.type !== 'success') throw new RepoError('invalid_input', 'Google sign-in was cancelled');
+  if (result.type !== 'success') throw new SignInCancelled();
   const token = result.data.idToken;
   if (token === null) throw new RepoError('unavailable', 'Google gave no ID token');
   return token;
