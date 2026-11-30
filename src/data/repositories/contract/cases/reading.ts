@@ -99,6 +99,17 @@ export const READING_CASES: ContractCaseTable = {
       expect((await ctx.repo().todaySummary()).pagesRead).toBe(today.pagesRead + 1);
     });
 
+    it('counts a turn kept offline on the day it was read (UI review)', async () => {
+      const before = await ctx.repo().getState(SEED.books.bundled);
+      const today = await ctx.repo().todaySummary();
+      // noon of the day before the seed's today, in the phone's zone
+      const [y, m, d] = SEED.today.split('-').map(Number);
+      const yesterdayNoon = new Date(y, m - 1, d - 1, 12).getTime();
+      const after = await ctx.repo().recordPageTurn(SEED.books.bundled, before.furthestPage + 2, yesterdayNoon);
+      expect(after.furthestPage).toBe(before.furthestPage + 2);
+      expect((await ctx.repo().todaySummary()).pagesRead).toBe(today.pagesRead);
+    });
+
     it('refuses a page outside the book with invalid_input', async () => {
       await expectRepoError(ctx.repo().recordPageTurn(SEED.books.bundled, SEED.books.crimePages + 50), 'invalid_input');
     });

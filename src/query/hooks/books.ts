@@ -22,6 +22,7 @@ import type {
     WordRating,
 } from '@/domain';
 
+import { appOutbox } from '../appOutbox';
 import { keys } from '../keys';
 import { useRepoMutation, useRepoQuery, type RepoQueryOptions as Opts } from '../repoHooks';
 
@@ -78,7 +79,8 @@ export function useRemoveFromUpNextMutation() {
 }
 
 export function useMarkFinishedMutation() {
-  return useRepoMutation('shelf.markFinished', (r, bookId: BookId) => r.shelf.markFinished(bookId));
+  // kept on the phone while offline, and sent when the server answers again (UI review)
+  return useRepoMutation('shelf.markFinished', (_r, bookId: BookId) => appOutbox().markFinished(bookId));
 }
 
 // reading progress
@@ -118,14 +120,15 @@ export function useSetDailyPartsMutation() {
 }
 
 export function useRecordPageTurnMutation() {
-  return useRepoMutation('reading.recordPageTurn', (r, v: { readonly bookId: BookId; readonly canonicalPage: number }) =>
-    r.reading.recordPageTurn(v.bookId, v.canonicalPage),
+  // kept on the phone while offline, counted on the day it was read once sent (UI review)
+  return useRepoMutation('reading.recordPageTurn', (_r, v: { readonly bookId: BookId; readonly canonicalPage: number }) =>
+    appOutbox().recordPageTurn(v.bookId, v.canonicalPage),
   );
 }
 
 export function useSavePositionMutation() {
-  return useRepoMutation('reading.savePosition', (r, v: { readonly bookId: BookId; readonly positionOffset: number }) =>
-    r.reading.savePosition(v.bookId, v.positionOffset),
+  return useRepoMutation('reading.savePosition', (_r, v: { readonly bookId: BookId; readonly positionOffset: number }) =>
+    appOutbox().savePosition(v.bookId, v.positionOffset),
   );
 }
 

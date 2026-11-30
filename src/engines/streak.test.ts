@@ -39,6 +39,17 @@ describe('streak engine at the Demo_Date', () => {
     expect(recordPagesRead(seed, 8, 10, DEMO_NOW)).toBe(seed);
   });
 
+  it('lights a past day read offline, and gives back the Freeze that covered it', () => {
+    const sixDaysAgo = DEMO_NOW - 6 * 86_400_000;
+    const covered = { ...seed, freezes: 1 };
+    const lit = recordPagesRead(covered, 10, 10, sixDaysAgo);
+    expect(lit.lit).toContain(ago(6));
+    expect(lit.frozen).not.toContain(ago(6));
+    expect(lit.freezes).toBe(2);
+    // never past the store's size
+    expect(recordPagesRead(seed, 10, 10, sixDaysAgo).freezes).toBe(2);
+  });
+
   it('refuses a Freeze with no Open_Missed_Day', () => {
     expect(spendFreeze(seed, DEMO_NOW)).toEqual({ ok: false, reason: 'no_open_missed_day' });
   });

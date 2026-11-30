@@ -2,6 +2,7 @@ import type {
   BookId,
   ChapterDoneSummary,
   DailyPart,
+  Instant,
   FinishedSummary,
   ReaderPosition,
   ReadingState,
@@ -12,9 +13,11 @@ import type {
 export interface ReadingRepo {
   /**
    * The first turn past the end of a Canonical_Page: records the new Furthest_Page and adds the page to
-   * today's pages read (37.9). Rejects `invalid_input` for a page outside the book.
+   * today's pages read (37.9). Rejects `invalid_input` for a page outside the book. `readAt` is when
+   * the page was read, for a turn kept on the phone while offline: its pages count on that day, taken
+   * within the last 7 days and never later than now (`turnMoment`); the page turn's moment otherwise.
    */
-  recordPageTurn(bookId: BookId, canonicalPage: number): Promise<ReadingState>;
+  recordPageTurn(bookId: BookId, canonicalPage: number, readAt?: Instant): Promise<ReadingState>;
   /** Saves the character offset of the shown Screen_Page (37.10). */
   savePosition(bookId: BookId, positionOffset: number): Promise<ReadingState>;
   getState(bookId: BookId): Promise<ReadingState>;

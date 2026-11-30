@@ -13,12 +13,14 @@ import type {
     DailyPart,
     DailyQuestKind,
     FinishedSummary,
+    Instant,
     ReaderPosition,
     ReadingState,
     SealBadge,
     TodaySummary,
 } from '@/domain';
-import { daysBetween, nextLocalMidnight, startOfLocalDay } from '@/engines/calendarDay';
+import { daysBetween, nextLocalMidnight, startOfLocalDay, toISODate } from '@/engines/calendarDay';
+import { turnMoment } from '@/engines/offlineReading';
 import { locate } from '@/engines/pagination';
 import { recordPagesRead } from '@/engines/streak';
 
@@ -98,13 +100,14 @@ function raceLine(g: MockGraph, bookId: BookId, pagesToday: number): ChapterDone
 
 export function createReadingRepo(ctx: MockContext): ReadingRepo {
   return {
-    async recordPageTurn(bookId: BookId, canonicalPage: number): Promise<ReadingState> {
+    async recordPageTurn(bookId: BookId, canonicalPage: number, readAt?: Instant): Promise<ReadingState> {
       const book = catalogueBook(ctx.store.get(), bookId);
       if (!Number.isInteger(canonicalPage) || canonicalPage < 1 || canonicalPage > book.pages) {
         fail('invalid_input', `Page ${canonicalPage} is outside "${bookId}"`);
       }
-      const now = ctx.clock.now();
-      const today = ctx.clock.today();
+      // a turn kept offline counts on the day it was read (UI review)
+      const now = turnMoment(readAt, ctx.clock.now());
+      const today = toISODate(now);
       return mutate(ctx, (g) => {
         const state = stateIn(g, bookId);
         state.lastTurnAt = now;

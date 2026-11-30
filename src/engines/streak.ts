@@ -77,7 +77,9 @@ export function trackLongest(state: StreakState, now: Instant): StreakState {
 }
 
 /**
- * Marks today a Lit_Day once today's pages read reach the daily goal (28.1).
+ * Marks today a Lit_Day once today's pages read reach the daily goal (28.1). `now` may be a past
+ * moment, for pages read offline and synced later: that day is lit, and a Freeze that covered it
+ * goes back to the store.
  * A Lit_Day is never taken back, so a goal raised later the same day changes nothing.
  */
 export function recordPagesRead(
@@ -88,7 +90,12 @@ export function recordPagesRead(
 ): StreakState {
   const today = toISODate(now);
   if (pagesToday < dailyGoal || state.lit.includes(today)) return state;
-  const lit = trackLongest({ ...state, lit: withDay(state.lit, today) }, now);
+  // a day read offline and synced later may have been covered by a Freeze meanwhile: it comes back
+  const wasFrozen = state.frozen.includes(today);
+  const unfrozen = wasFrozen
+    ? { ...state, frozen: state.frozen.filter((d) => d !== today), freezes: Math.min(MAX_FREEZES, state.freezes + 1) }
+    : state;
+  const lit = trackLongest({ ...unfrozen, lit: withDay(state.lit, today) }, now);
   // every 7th night of a streak earns a Freeze, while the store has room (UI review)
   const run = currentStreak(lit.lit, lit.frozen, today);
   const earned = run > 0 && run % FREEZE_EARNED_EVERY === 0 && lit.freezes < MAX_FREEZES;
