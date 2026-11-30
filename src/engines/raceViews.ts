@@ -80,6 +80,48 @@ export function passageSpan(passages: readonly Passage[]): Passage | null {
   };
 }
 
+// the track's checkpoints
+
+/** The most Checkpoint markers a Track shows, so the groove stays readable at the design's size. */
+export const TRACK_MARKER_MAX = 10;
+
+/** Whether a reader still has the Checkpoint on `page` ahead (or is held at it). */
+function stillAhead(r: Pick<RaceReader, 'racePosition' | 'heldAt' | 'finishedOn'>, page: number): boolean {
+  if (r.finishedOn !== undefined) return false;
+  return page > r.racePosition || r.heldAt === page;
+}
+
+/**
+ * The Checkpoint pages a Track shows: only those some racer still has ahead, and at most `max` of
+ * them. Every racer's next Checkpoint comes first (the User's before anyone's), then the ones a racer
+ * is closest to; the rest are left off. Returned in page order, each page once.
+ */
+export function trackMarkers(
+  race: Pick<Race, 'readers' | 'markers'>,
+  max: number = TRACK_MARKER_MAX,
+  you: (r: RaceReader) => boolean = isUser
+): number[] {
+  const racers = race.readers.filter((r) => r.finishedOn === undefined);
+  const pages = [...new Set(race.markers.map((m) => m.page))]
+    .filter((page) => racers.some((r) => stillAhead(r, page)))
+    .sort((a, b) => a - b);
+  if (pages.length <= max) return pages;
+  const chosen = new Set<number>();
+  // each racer's next Checkpoint, the User's first
+  for (const r of [...racers.filter(you), ...racers.filter((r) => !you(r))]) {
+    const next = pages.find((page) => stillAhead(r, page));
+    if (next !== undefined && chosen.size < max) chosen.add(next);
+  }
+  // then the ones closest ahead of a racer: the ones being approached
+  const approach = (page: number) =>
+    Math.min(...racers.filter((r) => stillAhead(r, page)).map((r) => page - r.racePosition));
+  for (const page of pages.filter((p) => !chosen.has(p)).sort((a, b) => approach(a) - approach(b) || a - b)) {
+    if (chosen.size >= max) break;
+    chosen.add(page);
+  }
+  return [...chosen].sort((a, b) => a - b);
+}
+
 // lengths
 
 /** Days a race runs for each Length (48.2); `null` for no deadline. */

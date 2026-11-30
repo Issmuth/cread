@@ -14,8 +14,8 @@
  * Liquid_Element (`LiquidTube`) whose column runs in from empty when the screen first shows (68.8)
  * and stands at its length under the Motion_Policy (71.4). `role="img"`.
  */
-import { memo, useCallback, useState, type ReactNode } from 'react';
-import { StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { memo, type ReactNode } from 'react';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { backgroundStyle } from '@/components/controls/background';
 import { ShadowView } from '@/components/controls/InsetShadow';
@@ -53,22 +53,6 @@ export function pinOrder(pins: readonly TrackPinSpec[]): TrackPinSpec[] {
   return [...pins.filter((p) => p.me !== true), ...pins.filter((p) => p.me === true)];
 }
 
-/** The smallest a checkpoint diamond gets, and its share of the gap to its neighbour. */
-const MIN_MARKER = 4;
-const MARKER_SHARE = 0.55;
-
-/** The diamond's side: the design's, or smaller so neighbours keep a gap on a `width` pt track. */
-export function markerSide(checkpoints: readonly number[], width: number | null, design: number): number {
-  if (width === null || checkpoints.length < 2) return design;
-  const sorted = [...checkpoints].sort((a, b) => a - b);
-  let gap = Infinity;
-  for (let i = 1; i < sorted.length; i++) {
-    const d = ((sorted.at(i) ?? 0) - (sorted.at(i - 1) ?? 0)) * (width / 100);
-    if (d > 0) gap = Math.min(gap, d);
-  }
-  return gap === Infinity ? design : Math.max(MIN_MARKER, Math.min(design, gap * MARKER_SHARE));
-}
-
 export const Track = memo(function Track({
   fillPct,
   pins,
@@ -95,11 +79,9 @@ export const Track = memo(function Track({
     grooveLook(tokens, setting),
   ];
 
-  // Every checkpoint of a long book (22 in Crime and Punishment) crowds the groove at the design's
-  // 9 pt: the diamonds shrink to the gap between neighbours so they never touch (UI review).
-  const [width, setWidth] = useState<number | null>(null);
-  const onLayout = useCallback((e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width), []);
-  const side = markerSide(checkpoints, width, size.grooveCpmWidth);
+  // The callers pass at most ten Checkpoints, the ones racers still have ahead (`trackMarkers`), so
+  // every diamond keeps the design's size (UI review).
+  const side = size.grooveCpmWidth;
   // two checkpoints can fall on the same percentage of the track
   const markers: ReactNode = checkpoints.map((at, i) => (
     <View
@@ -128,7 +110,6 @@ export const Track = memo(function Track({
       accessibilityRole="image"
       accessibilityLabel={accessibilityLabel}
       testID={testID}
-      onLayout={onLayout}
       style={[{ height: setting === 'stakes' ? size.stakesTrackHeight : size.trackHeight }, styles.track, style]}
     >
       <View {...HIDDEN_FROM_SCREEN_READERS} style={StyleSheet.absoluteFill} pointerEvents="none">

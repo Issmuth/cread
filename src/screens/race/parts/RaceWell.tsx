@@ -14,7 +14,7 @@ import { Icon } from '@/components/vector';
 import { useCopy } from '@/copy';
 import type { CatalogueBook, Race, RaceReader } from '@/domain';
 import { ordinal } from '@/engines/format';
-import { isUser, placeOf, raceStandings, trackShare } from '@/engines/raceViews';
+import { isUser, placeOf, raceStandings, trackMarkers, trackShare } from '@/engines/raceViews';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -69,7 +69,8 @@ export const RaceWell = memo(function RaceWell({ race, book, line, final = false
           setting="well"
           fillPct={trackShare(me === undefined ? 0 : racePages(me), distance)}
           pins={pins}
-          checkpoints={race.markers.map((m) => trackShare(m.page, pages))}
+          // only the Checkpoints someone still has ahead, at most ten (UI review)
+          checkpoints={trackMarkers(race).map((page) => trackShare(page, pages))}
           accessibilityLabel={t('races.trackLabel', {
             place: place === null ? '' : ordinal(place),
             n: race.readers.length,

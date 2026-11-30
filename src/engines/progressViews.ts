@@ -7,6 +7,7 @@ import type { DailyQuest, Race, RaceReader, ReaderSummary, StreakInfo } from '..
 import type { Instant, ISODate } from '../domain/time';
 import { nextLocalMidnight } from './calendarDay';
 import { relativeTime } from './format';
+import { trackMarkers } from './raceViews';
 
 const HOUR = 3_600_000;
 
@@ -174,7 +175,8 @@ export function trackShares(race: Race, pages: number): TrackShares {
   return {
     fill: me === undefined ? 0 : share(me.racePosition),
     pins: race.readers.map((r) => ({ reader: r.reader, at: share(r.racePosition), me: isUser(r.reader) })),
-    checkpoints: race.markers.map((m) => share(m.page)),
+    // only the Checkpoints someone still has ahead, at most ten (UI review)
+    checkpoints: trackMarkers(race).map(share),
   };
 }
 
