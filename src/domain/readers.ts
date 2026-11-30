@@ -4,7 +4,7 @@ import type { BookId } from './bundledBook';
 import type { ReaderId } from './exchange';
 import type { ClubId, FriendRequestId, RaceId } from './ids';
 import type { PaperShelfTag } from './paper';
-import type { LeagueName, LeagueStanding } from './races';
+import type { LeagueStanding } from './races';
 import type { SealBadge } from './seals';
 import type { Instant, ISODate } from './time';
 
@@ -33,9 +33,9 @@ export interface ReaderPosition {
   page: number;
 }
 
-/** A Stamp on another reader's Library_Card ("Cloth League", "30-day streak", "9 days with you"). */
+/** A Stamp on another reader's Library_Card ("12th this week", "30-day streak", "9 days with you"). */
 export type ReaderStamp =
-  | { kind: 'league'; league: LeagueName }
+  | { kind: 'league'; rank: number }
   | { kind: 'streak'; days: number }
   | { kind: 'friendStreak'; days: number };
 

@@ -13,7 +13,7 @@ export const SEED = {
     memberSince: '2027-03-30',
   },
   today: '2027-04-13',
-  league: { league: 'cloth', rank: 7, size: 30 },
+  league: { rank: 7, size: 30 },
   streak: { current: 14, freezes: 2, xpBalance: 388 },
   library: {
     reading: ['crime', 'mummy', 'pride', 'dracula'],

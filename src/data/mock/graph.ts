@@ -37,7 +37,6 @@ import type {
   Instant,
   ISODate,
   Kudos,
-  LeagueName,
   MemberStatus,
   Note,
   PageTurnLog,
@@ -152,12 +151,12 @@ export interface LeagueRowRecord {
   xp: number;
 }
 
+/** This week's global ranking: every reader with their weekly XP (UI review: one league, no tiers). */
 export interface LeagueRecord {
-  name: LeagueName;
   weekEndsAt: Instant;
   rows: LeagueRowRecord[];
   /** The week that just closed, until its results card is put away (UI review). */
-  lastWeek?: { rank: number; from: LeagueName; to: LeagueName };
+  lastWeek?: { rank: number; size: number };
 }
 
 /** A club member's chapter and status line (52.2); the page is the reader's `ReadingState`. */

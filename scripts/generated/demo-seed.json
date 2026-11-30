@@ -782,7 +782,7 @@
    "stamps": [
     {
      "kind": "league",
-     "league": "cloth"
+     "rank": 0
     },
     {
      "kind": "streak",
@@ -860,7 +860,7 @@
    "stamps": [
     {
      "kind": "league",
-     "league": "cloth"
+     "rank": 0
     },
     {
      "kind": "friendStreak",
@@ -938,7 +938,7 @@
    "stamps": [
     {
      "kind": "league",
-     "league": "cloth"
+     "rank": 0
     }
    ],
    "racesWon": {
@@ -1594,7 +1594,6 @@
   }
  ],
  "league": {
-  "name": "cloth",
   "weekEndsAt": 1808114400000,
   "rows": [
    {
@@ -3737,8 +3736,8 @@
    "family": "races",
    "emblem": "crown-simple",
    "tone": "gold",
-   "progress": 2,
-   "target": 4,
+   "progress": 0,
+   "target": 1,
    "pressed": false
   },
   {

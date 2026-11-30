@@ -67,7 +67,8 @@ export function seedSeals(): Seal[] {
     seal('races', SEAL.racesWon3, 'flag-checkered', 'red', 1, 3, false),
     seal('races', SEAL.ghostRacer, 'ghost', 'ivory', 0, 1, false),
     seal('races', SEAL.photoFinish, 'eye', 'navy', 0, 1, false),
-    seal('races', SEAL.giltLeague, 'crown-simple', 'gold', 2, 4, false),
+    // Top ten: a week finished in the leaderboard's top ten (UI review: one league, no tiers)
+    seal('races', SEAL.giltLeague, 'crown-simple', 'gold', 0, 1, false),
     seal('club', SEAL.clubFounder, 'users-three', 'plum', 0, 1, false),
     seal('club', SEAL.firstNote, 'chat-teardrop-text', 'teal', 0, 1, false),
     seal('club', SEAL.kindReader, 'hands-clapping', 'red', 31, 50, false),

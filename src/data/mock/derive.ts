@@ -121,7 +121,7 @@ export function dailyQuests(g: MockGraph, now: Instant, dailyGoal: number): Dail
 
 /** "7th of 30 this week" (27.1). */
 export function leagueStanding(g: MockGraph): LeagueStanding {
-  return { league: g.league.name, rank: userRank(g), size: g.league.rows.length };
+  return { rank: userRank(g), size: g.league.rows.length };
 }
 
 /** Adds XP the User earned now: to the XP_Balance, the weekly league XP and the day's log. */

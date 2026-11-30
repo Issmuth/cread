@@ -24,10 +24,10 @@ describe('createMockBackend', () => {
     for (const name of REPO_NAMES) expect([name, missingMethods(name, repositories[name])]).toEqual([name, []]);
   });
 
-  it('serves Seed_Data: 3 unread inbox items, 7th of 30 in the Cloth League', async () => {
+  it('serves Seed_Data: 3 unread inbox items, 7th of 30 this week', async () => {
     const { repositories } = await backend();
     expect(await repositories.inbox.unreadCount()).toBe(3);
-    expect(await repositories.league.getStanding()).toEqual({ league: 'cloth', rank: 7, size: 30 });
+    expect(await repositories.league.getStanding()).toEqual({ rank: 7, size: 30 });
   });
 
   it('keeps changes in the KeyValueStore across launches (76.5)', async () => {
@@ -352,8 +352,7 @@ describe('LeagueRepo week end (UI review)', () => {
     const before = await league.getLeague();
     clock.set(before.weekEndsAt);
     const after = await league.getLeague();
-    expect(after.lastWeek).toEqual({ rank: 7, from: 'cloth', to: 'leather' });
-    expect(after.name).toBe('leather');
+    expect(after.lastWeek).toEqual({ rank: 7, size: 30 });
     expect(after.rows.every((r) => r.xp === 0)).toBe(true);
     expect(after.weekEndsAt).toBeGreaterThan(before.weekEndsAt);
     expect((await inbox.list()).some((i) => i.kind === 'league_move' && !i.read)).toBe(true);
@@ -361,15 +360,15 @@ describe('LeagueRepo week end (UI review)', () => {
     expect((await league.getLeague()).lastWeek).toBeUndefined();
   });
 
-  it('a week with no XP earns no move up, however ties rank it', async () => {
-    const clock = createPinnedClock(DEMO_NOW);
-    const { league } = (await backend(clock)).repositories;
-    clock.set((await league.getLeague()).weekEndsAt);
-    const first = await league.getLeague();
-    clock.set(first.weekEndsAt);
-    const second = await league.getLeague();
-    expect(second.lastWeek).toEqual(expect.objectContaining({ from: 'leather', to: 'leather' }));
-    expect(second.name).toBe('leather');
+  it('shows the top ten, the readers around the User and friends, by rank', async () => {
+    const { league } = (await backend(createPinnedClock(DEMO_NOW))).repositories;
+    const view = await league.getLeague();
+    expect(view.size).toBe(30);
+    const ranks = view.rows.map((r) => r.rank);
+    expect(ranks.slice(0, 10)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+    expect(view.rows.find((r) => r.you)?.rank).toBe(7);
+    expect(ranks).not.toContain(20);
   });
 });
 

@@ -90,10 +90,12 @@ export const SOCIAL_CASES: ContractCaseTable = {
   },
 
   league: (ctx) => {
-    it('serves the standing and the league ranked by weekly XP (49.4)', async () => {
+    it('serves the standing and this week’s global ranking by weekly XP (49.4, UI review)', async () => {
       expect(await ctx.repo().getStanding()).toEqual(SEED.league);
       const league = await ctx.repo().getLeague();
-      expect(league.rows).toHaveLength(SEED.league.size);
+      expect(league.size).toBe(SEED.league.size);
+      // the top ten, the readers around the User and friends, by rank
+      expect(league.rows.slice(0, 10).map((r) => r.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
       const xp = league.rows.map((r) => r.xp);
       expect(xp).toEqual([...xp].sort((a, b) => b - a));
       expect(league.rows.find((r) => r.you)?.rank).toBe(SEED.league.rank);

@@ -4,7 +4,7 @@ import { defineCopy } from '../define';
 export const shared = defineCopy({
   // Tab_Bar labels (app.js:135 `TABS`); the Today tab is in nightWordings.ts as `tabs.today`
   'tabs.library': { day: 'Library' },
-  'tabs.races': { day: 'Races' },
+  'tabs.races': { day: 'Compete' },
   'tabs.club': { day: 'Club' },
   // the reader's own tab, Your card (UI review, 30 Nov)
   'tabs.reader': { day: 'You' },

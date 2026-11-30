@@ -23,18 +23,23 @@ import { currentStreak, friendStreak } from '@/engines/streak';
 import type { FriendRepo } from '../../repositories';
 import { settleChats } from '../chatSim';
 import { fail, found, mutate, type MockContext } from '../context';
-import { friendIds, isFriend, readerSummary } from '../derive';
+import { friendIds, isFriend, rankedLeague, readerSummary } from '../derive';
 import type { FriendRequestRecord, MockGraph } from '../graph';
 import { callOffIn } from './swap';
 const INVITE_CODE_LENGTH = 8;
 /**
  * A profile's stamps with the streak ones read from the days on the Mock_Clock, so a card agrees
- * with the Streak_Screen after a missed day; a streak stamp at 0 days is dropped.
+ * with the Streak_Screen after a missed day; a streak stamp at 0 days is dropped. The league stamp is
+ * the reader's place in this week's ranking.
  */
 function liveStamps(g: MockGraph, id: ReaderId, stamps: readonly ReaderStamp[], now: number): ReaderStamp[] {
   const days = g.readerDays[id] ?? { lit: [], frozen: [] };
   return stamps.flatMap((stamp): ReaderStamp[] => {
-    if (stamp.kind === 'league') return [stamp];
+    if (stamp.kind === 'league') {
+      // their place in this week's ranking, read live
+      const rank = rankedLeague(g).findIndex((r) => r.readerId === id) + 1;
+      return rank > 0 ? [{ kind: 'league', rank }] : [];
+    }
     const n =
       stamp.kind === 'streak'
         ? currentStreak(days.lit, days.frozen, toISODate(now))

@@ -18,6 +18,7 @@ import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
 import { BrassPlate, Ledge, Niche, Spine } from '@/components/shelf';
 import { Icon } from '@/components/vector';
+import { ordinal } from '@/engines/format';
 import { useCopy } from '@/copy';
 import { cropToSquare192, pickPhoto, saveKeptPhoto } from '@/device';
 import type { CatalogueBook, Library, MyProfile, Seal } from '@/domain';
@@ -127,7 +128,7 @@ const MeCard = memo(function MeCard({ profile }: { readonly profile: MyProfile }
         </View>
       </View>
       <View style={[styles.stamps, { right: s.meCardStampsRight, bottom: s.meCardStampsBottom, gap: s.meCardStampsGap }]}>
-        <Stamp text={t('races.leagueTitle', { league: t(`races.league.${profile.league.league}`) })} ink="blue" inRow />
+        <Stamp text={t('friend.stampLeague', { rank: ordinal(profile.league.rank) })} ink="blue" inRow />
         <Stamp text={t('friend.stampStreak', { d: profile.streak })} inRow />
       </View>
     </LibraryCard>

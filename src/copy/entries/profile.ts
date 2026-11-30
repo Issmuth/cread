@@ -71,11 +71,11 @@ export const profile = defineCopy({
   'settings.privacy': { day: 'Privacy' }, // index.html:1579
   'settings.showPage': { day: 'Show my page to friends' }, // index.html:1581
   'settings.friendsCheckpoints': { day: 'Friends can set checkpoints for me' }, // index.html:1582
-  'settings.league': { day: 'Appear in the weekly league' }, // index.html:1583
+  'settings.league': { day: 'Appear on the weekly leaderboard' }, // index.html:1583
   'settings.paperShelf': { day: 'Show my paper shelf' }, // index.html:1584
   'settings.showPageDetail': { day: 'Off: friends see you in races and clubs without your page' },
   'settings.friendsCheckpointsDetail': { day: "Off: questions friends set skip you; the book's own still apply" },
-  'settings.leagueDetail': { day: "Off: you are hidden from other readers' league lists" },
+  'settings.leagueDetail': { day: "Off: you are hidden from other readers' leaderboard" },
   'settings.paperShelfDetail': { day: 'To friends and club members, never to anyone else' }, // index.html:1584
   'settings.exchange': { day: 'Exchange' }, // index.html:1588
   'settings.places': { day: 'Meet-up places' }, // index.html:1590

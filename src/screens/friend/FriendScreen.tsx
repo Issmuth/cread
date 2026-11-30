@@ -17,6 +17,7 @@ import { BlockHead, Button, DoneButton, IconButton, ListRow, RowIcon, Stats } fr
 import { CreadScreen } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
+import { ordinal } from '@/engines/format';
 import { useCopy } from '@/copy';
 import type { FriendProfile, ReaderStamp, ReadingNowItem } from '@/domain';
 import { monthYear, readerNumber } from '@/engines/onboardingSetup';
@@ -68,7 +69,7 @@ function Friend({ profile }: { readonly profile: FriendProfile }) {
   const { reader } = profile;
   const stampText = (stamp: ReaderStamp) =>
     stamp.kind === 'league'
-      ? t('races.leagueTitle', { league: t(`races.league.${stamp.league}`) })
+      ? t('friend.stampLeague', { rank: ordinal(stamp.rank) })
       : stamp.kind === 'streak'
         ? t('friend.stampStreak', { d: stamp.days })
         : t('friend.stampWithYou', { d: stamp.days });

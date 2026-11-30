@@ -100,7 +100,7 @@ export const club = defineCopy({
   'find.searchLabel': { day: 'Search readers' }, // index.html:1097 aria-label
   'find.know': { day: 'Readers you may know' }, // index.html:1099
   'find.inClub': { day: 'In {club} with you · {xp} XP' }, // index.html:1101
-  'find.inLeague': { day: '{rank} in your league · {xp} XP' }, // index.html:1102
+  'find.inLeague': { day: '{rank} this week · {xp} XP' }, // index.html:1102
   'find.found': { day: 'Readers named "{q}"' }, // Requirement 53.2: the search results
   'find.noneFound': { day: 'No reader has that name.' }, // Requirement 53.2: no result
   'find.copyLink': { day: 'Copy my invite link' }, // index.html:1104
@@ -157,6 +157,7 @@ export const club = defineCopy({
   'friend.head': { day: 'CREAD LENDING LIBRARY' }, // index.html:1183
   'friend.readerNo': { day: 'Reader no. {no}' }, // index.html:1184
   'friend.since': { day: 'Member since {date}' }, // index.html:1184
+  'friend.stampLeague': { day: '{rank} this week' },
   'friend.stampStreak': { day: '{d}-day streak' }, // index.html:1185
   'friend.stampWithYou': { day: '{d} days with you' }, // app.js:735
   'friend.race': { day: 'Start a race' }, // index.html:1187

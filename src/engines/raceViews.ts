@@ -13,7 +13,7 @@
  * Pure: no React or React Native import.
  */
 import type { Passage } from '../domain/checkpoints';
-import { LEAGUE_LADDER, type LeagueName, type LeagueRow, type Race, type RaceReader } from '../domain/races';
+import { type LeagueRow, type Race, type RaceReader } from '../domain/races';
 import type { Instant, ISODate } from '../domain/time';
 
 // standings
@@ -142,59 +142,27 @@ export function pagesPerDay(pages: number, days: number): number {
   return Math.ceil(pages / days);
 }
 
-// the league
+// the league: this week's global ranking
 
-/** "Top 10 move up to {next league}" (49.7). */
-export const LEAGUE_MOVE_UP = 10;
-/** "Bottom 5 drop to {previous league}" (49.7). */
-export const LEAGUE_DROP = 5;
-/** Ranks 1 to 3 always show (49.6). */
-export const LEAGUE_PODIUM = 3;
+/** The ranks always shown at the top of the Leaderboard. */
+export const LEAGUE_TOP = 10;
 
-export type LeagueLine =
-  | { readonly kind: 'row'; readonly row: LeagueRow }
-  | { readonly kind: 'gap'; readonly after: number }
-  | { readonly kind: 'up'; readonly to: LeagueName }
-  | { readonly kind: 'down'; readonly to: LeagueName };
-
-/** The league above and below `name` on the ladder Paper › Cloth › Leather › Gilt, where there is one. */
-export function ladderNeighbours(name: LeagueName): { readonly up: LeagueName | null; readonly down: LeagueName | null } {
-  const at = LEAGUE_LADDER.indexOf(name);
-  return { up: LEAGUE_LADDER[at + 1] ?? null, down: at > 0 ? LEAGUE_LADDER[at - 1] : null };
-}
-
-/** The ranks the League_Screen shows (49.6): 1 to 3, the User and the ranks next to them, friends, 10, 11, 25 and 26. */
-export function shownRanks(rows: readonly LeagueRow[]): Set<number> {
-  const size = rows.length;
-  const dropAt = size - LEAGUE_DROP;
-  const shown = new Set<number>([LEAGUE_MOVE_UP, LEAGUE_MOVE_UP + 1, dropAt, dropAt + 1]);
-  for (let r = 1; r <= LEAGUE_PODIUM; r++) shown.add(r);
-  for (const row of rows) {
-    if (row.you) [row.rank - 1, row.rank, row.rank + 1].forEach((r) => shown.add(r));
-    if (row.friend) shown.add(row.rank);
-  }
-  return shown;
-}
+export type LeagueLine = { readonly kind: 'row'; readonly row: LeagueRow } | { readonly kind: 'gap'; readonly after: number };
 
 /**
- * The League_Screen's list (49.5 to 49.7): the shown rows by rank, a "···" row wherever ranks are
- * skipped, and the move-up line after rank 10 and the drop line after rank 25 (when the ladder has a
- * league above or below).
+ * The Leaderboard's list (49.5): the rows the server sends (the top ten, the readers around the User and
+ * friends) by rank, with a "···" row wherever ranks are skipped, and one at the end when readers rank below.
  */
-export function leagueLines(rows: readonly LeagueRow[], name: LeagueName): LeagueLine[] {
-  const shown = shownRanks(rows);
-  const { up, down } = ladderNeighbours(name);
-  const dropAt = rows.length - LEAGUE_DROP;
+export function leagueLines(rows: readonly LeagueRow[], size: number): LeagueLine[] {
   const out: LeagueLine[] = [];
   let last = 0;
   for (const row of [...rows].sort((a, b) => a.rank - b.rank)) {
-    if (!shown.has(row.rank)) continue;
+    if (row.rank <= last) continue;
     if (row.rank > last + 1) out.push({ kind: 'gap', after: last });
     out.push({ kind: 'row', row });
-    if (row.rank === LEAGUE_MOVE_UP && up !== null) out.push({ kind: 'up', to: up });
-    if (row.rank === dropAt && down !== null) out.push({ kind: 'down', to: down });
     last = row.rank;
   }
+  if (last > 0 && last < size) out.push({ kind: 'gap', after: last });
   return out;
 }
 

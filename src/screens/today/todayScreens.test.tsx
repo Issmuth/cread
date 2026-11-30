@@ -93,7 +93,7 @@ beforeEach(async () => {
 describe('Today_Screen (27)', () => {
   it('shows the top bar, the current book and the day so far', async () => {
     await open('/today');
-    expect(await screen.findByText('Cloth League', ALL)).toBeTruthy();
+    expect(await screen.findByText('Leaderboard', ALL)).toBeTruthy();
     expect(screen.getByText('7th of 30 this week', ALL)).toBeTruthy();
     expect(screen.getByLabelText('Inbox, 3 new')).toBeTruthy();
     expect(screen.getByLabelText('14 day streak')).toBeTruthy();
@@ -186,7 +186,7 @@ describe('Inbox_Screen (30)', () => {
     expect(screen.getByText('10 min ago', ALL)).toBeTruthy();
     expect(screen.getByText('4 weeks, even start · 3 h ago', ALL)).toBeTruthy();
     expect(screen.getByText('Your request place is free again · yesterday', ALL)).toBeTruthy();
-    expect(screen.getByLabelText('Open the league')).toBeTruthy();
+    expect(screen.getByLabelText('Open the leaderboard')).toBeTruthy();
     await settle();
     // Opening the Inbox reads nothing; the three unread rows carry their dot (UI review).
     expect(await repos.inbox.unreadCount()).toBe(3);

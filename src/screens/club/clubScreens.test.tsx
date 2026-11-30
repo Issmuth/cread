@@ -188,7 +188,7 @@ describe('Find_Screen and New_Club_Screen (53)', () => {
   it('suggests readers, searches by name and joins a club', async () => {
     await open('/find');
     expect(await screen.findByText('In Night Shift with you · 412 XP', ALL)).toBeTruthy();
-    expect(screen.getByText('1st in your league · 904 XP', ALL)).toBeTruthy();
+    expect(screen.getByText('1st this week · 904 XP', ALL)).toBeTruthy();
     expect(screen.getByText('12 readers · 10 pages a day', ALL)).toBeTruthy();
     await fireEvent.changeText(screen.getByTestId('find-search', ALL), 'THORN');
     await settle();
@@ -242,7 +242,7 @@ describe('Friend_Screen (55)', () => {
     await open('/friend?who=iris');
     expect(await screen.findByText('Reader no. 001982', ALL)).toBeTruthy();
     expect(screen.getByText('Member since January 2026', ALL)).toBeTruthy();
-    expect(screen.getByText('Cloth League', ALL)).toBeTruthy();
+    expect(screen.getByText('8th this week', ALL)).toBeTruthy();
     expect(screen.getByText('Races, you to Irisftw', ALL)).toBeTruthy();
     expect(screen.getByText('Page 158 · 46 ahead of you', ALL)).toBeTruthy();
     expect(screen.getByText('Chapter 8 · Night Shift club', ALL)).toBeTruthy();
