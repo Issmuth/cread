@@ -49,7 +49,7 @@ export function ShelfScreen() {
   const [view, setView] = useState<ShelfView>(featured ? 'covers' : 'spines');
   const [sort, setSort] = useState<ShelfSort>('newest');
   return (
-    <CreadScreen testID="screen-shelf" layout="tabs" spooky="shelf" bar={<RouteTabBar current="library" />}>
+    <CreadScreen refreshable testID="screen-shelf" layout="tabs" spooky="shelf" bar={<RouteTabBar current="library" />}>
       <Nav2
         screen="shelf"
         title={t(TITLE[shelf])}

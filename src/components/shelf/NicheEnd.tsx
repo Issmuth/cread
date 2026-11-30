@@ -23,11 +23,14 @@ export const NicheEnd = memo(function NicheEnd({ testID }: { readonly testID?: s
           styles.image,
           {
             width: SHELF_SKULL_WIDTH,
-            // Maintain aspect ratio; the image is 1008x1276, ratio ~0.79
+            // Maintain aspect ratio; the image is 300x380 (1008x1276 scaled down), ratio ~0.79
             height: SHELF_SKULL_WIDTH / 0.79,
           },
         ]}
         resizeMode="contain"
+        // already in place when the shelf shows: no Android fade-in (300 ms by default), and the file is
+        // kept at three times its drawn size (300 px) so it decodes at once (UI review, 30 Nov)
+        fadeDuration={0}
         testID="niche-shelf-skull"
       />
     </View>

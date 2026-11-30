@@ -126,7 +126,7 @@ export function InboxScreen() {
   const s = useTokens().size;
   const inbox = useInbox();
   return (
-    <CreadScreen testID="screen-inbox" spooky="inbox">
+    <CreadScreen refreshable testID="screen-inbox" spooky="inbox">
       <Nav2 screen="inbox" title={t('inbox.title')} />
       <QuerySection query={inbox} placeholderHeight={3 * s.rowMinHeight}>
         {(items) => <InboxList items={items} />}

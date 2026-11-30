@@ -73,11 +73,11 @@ export function openScreen(root: RootNavigation, screen: ScreenId, params: Scree
  * Opens `screen` with the Navigation_History cleared (16.12): back to the first entry, then that entry
  * is replaced, so no back press from `screen` reaches a screen shown before.
  */
-export function openWithClearedHistory(root: RootNavigation, screen: ScreenId, params: ScreenParams = {}): void {
-  const history = currentHistory(root);
-  // stop where nothing is left to go back to: on log out the signed-out guard may already have navigated
-  // (device review, 30 Nov: "The action 'GO_BACK' was not handled by any navigator")
-  for (let step = history.length - 1; step > 0 && router.canGoBack(); step--) router.back();
+export function openWithClearedHistory(_root: RootNavigation, screen: ScreenId, params: ScreenParams = {}): void {
+  // Pop the stack on show to its first screen, then put `screen` in that one's place. Stepping back
+  // entry by entry ran out of entries when another navigation had already moved (log out: the screen
+  // and the signed-out guard both clear), and the extra GO_BACK went unhandled (device review, 30 Nov).
+  if (router.canDismiss()) router.dismissAll();
   router.replace(hrefOf(screen, params));
 }
 

@@ -49,7 +49,7 @@ export function ExchangeScreen() {
   const [ownId, setOwnId] = useState<string | null>(null);
   const own = shelf.data?.find((b) => b.id === ownId) ?? null;
   return (
-    <CreadScreen testID="screen-exchange" layout="tabs" spooky="exchange" bar={<RouteTabBar current="library" />}>
+    <CreadScreen refreshable testID="screen-exchange" layout="tabs" spooky="exchange" bar={<RouteTabBar current="library" />}>
       <Nav2
         screen="exchange"
         title={t('exchange.title')}

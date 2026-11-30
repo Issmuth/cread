@@ -9,10 +9,10 @@
  * (`z-index: 6`) and lets touches through (`pointer-events: none`). The Prototype's fake clock and
  * battery are left out: the operating system draws the real status bar over the band.
  *
- * The screen is drawn edge to edge, so in the Spooky_Theme a band at rest would lie over the fog and
- * the vignette as a strip of flat paper. There the band shows only as far as the content has scrolled
- * under it (`scrolled`, the scroll offset), so the status bar stays readable over the content and the
- * room runs unbroken to the top edge while nothing is under it. By day the band is the paper itself.
+ * The screen is drawn edge to edge, so a band at rest would lie over the textured paper (and, after
+ * dark, the fog and the vignette) as a strip of flat colour. The band shows only as far as the content
+ * has scrolled under it (`scrolled`, the scroll offset), so the status bar stays readable over the
+ * content and the page runs unbroken to the top edge while nothing is under it.
  */
 import { memo } from 'react';
 import { StyleSheet } from 'react-native';
@@ -36,12 +36,12 @@ export interface StatusFadeProps {
 }
 
 export const StatusFade = memo(function StatusFade({ dark = false, scrolled }: StatusFadeProps) {
-  const { name, tokens } = useTheme();
+  const { tokens } = useTheme();
   const insets = useSafeAreaInsets();
   const height = statusFadeHeight(tokens.size, insets.top);
-  const spooky = name === 'spooky';
-  // fully drawn once the content has scrolled the band's height under it
-  const shown = useAnimatedStyle(() => ({ opacity: spooky ? Math.min(1, Math.max(0, scrolled.get() / height)) : 1 }));
+  // fully drawn once the content has scrolled the band's height under it, in both themes: by day a
+  // band at rest was a strip of flat paper with a soft edge over the textured page (UI review, 30 Nov)
+  const shown = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, scrolled.get() / height)) }));
   return (
     <Animated.View
       {...HIDDEN_FROM_SCREEN_READERS}

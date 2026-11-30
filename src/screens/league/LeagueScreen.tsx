@@ -29,7 +29,7 @@ export function LeagueScreen() {
   const league = useLeague();
   const title = league.data !== undefined ? t('races.leagueTitle', { league: t(`races.league.${league.data.name}`) }) : '';
   return (
-    <CreadScreen testID="screen-league" layout="tabs" spooky="league" bar={<RouteTabBar current="races" />}>
+    <CreadScreen refreshable testID="screen-league" layout="tabs" spooky="league" bar={<RouteTabBar current="races" />}>
       <Nav2 screen="league" title={title} />
       <QuerySection query={league} placeholderHeight={PLACEHOLDER_HEIGHT}>
         {(data) => <LeagueTable league={data} />}

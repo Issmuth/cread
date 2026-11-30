@@ -55,7 +55,7 @@ export function TodayScreen() {
   const goal = useOnboardingStore((state) => state.dailyGoal);
   const bookId = today?.currentBookId ?? null;
   return (
-    <CreadScreen testID="screen-today" layout="tabs" spooky="today" bar={<RouteTabBar current="today" />}>
+    <CreadScreen refreshable testID="screen-today" layout="tabs" spooky="today" bar={<RouteTabBar current="today" />}>
       <TodayTopBar />
       {today !== undefined && bookId !== null ? (
         <CurrentBookWell bookId={bookId} pagesRead={today.pagesRead} goal={goal} pace={today.readingPace} />

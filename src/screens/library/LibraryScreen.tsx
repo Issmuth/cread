@@ -36,7 +36,7 @@ export function LibraryScreen() {
     [t],
   );
   return (
-    <CreadScreen testID="screen-library" layout="tabs" spooky="library" bar={<RouteTabBar current="library" />}>
+    <CreadScreen refreshable testID="screen-library" layout="tabs" spooky="library" bar={<RouteTabBar current="library" />}>
       <ThemedText
         textStyle="title"
         accessibilityRole="header"

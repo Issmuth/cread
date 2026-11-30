@@ -43,7 +43,7 @@ export function ClubScreen() {
   // a new `club` param (from the inbox or a new club) starts the choice again
   const param = useLocalSearchParams<{ club?: string }>().club;
   return (
-    <CreadScreen testID="screen-club" layout="tabs" spooky="club" bar={<RouteTabBar current="club" />}>
+    <CreadScreen refreshable testID="screen-club" layout="tabs" spooky="club" bar={<RouteTabBar current="club" />}>
       <QuerySection query={clubs} placeholderHeight={PLACEHOLDER_HEIGHT}>
         {(list) => (list.length === 0 ? <NoClub /> : <Clubs key={param ?? ''} clubs={list} param={param} />)}
       </QuerySection>

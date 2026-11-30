@@ -49,7 +49,7 @@ export function FindScreen() {
   const q = query.trim();
   const invite = useCreateInviteLinkMutation();
   return (
-    <CreadScreen testID="screen-find" layout="tabs" spooky="find" bar={<RouteTabBar current="club" />}>
+    <CreadScreen refreshable testID="screen-find" layout="tabs" spooky="find" bar={<RouteTabBar current="club" />}>
       <Nav2
         screen="find"
         title={t('find.title')}

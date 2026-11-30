@@ -12,7 +12,7 @@ import { memo, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Avatar, CardText, LibraryCard, Stamp } from '@/components/cards';
-import { BlockHead, FieldHint, IconButton, ListRow, RowIcon, Stats } from '@/components/controls';
+import { BlockHead, FieldHint, IconButton, ListRow, RowIcon, Stats, ToggleRow } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { QuerySection } from '@/components/QuerySection';
 import { BrassPlate, Ledge, Niche, Spine } from '@/components/shelf';
@@ -24,6 +24,7 @@ import { monthYear, readerNumber } from '@/engines/onboardingSetup';
 import { useOpen } from '@/navigation';
 import { useBooks, useLibrary, useMyProfile, useSaveCardMutation, useSeals } from '@/query';
 import { useOnboardingStore } from '@/state/onboarding';
+import { useUiStore } from '@/state/ui';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { useContentVariant } from '../library/parts/covers';
@@ -46,7 +47,7 @@ export function profileSeals(seals: readonly Seal[]): Seal[] {
 export function ProfileScreen() {
   const profile = useMyProfile();
   return (
-    <CreadScreen testID="screen-profile" spooky="profile">
+    <CreadScreen refreshable testID="screen-profile" spooky="profile">
       <QuerySection query={profile} placeholderHeight={PLACEHOLDER_HEIGHT}>
         {(p) => <Profile profile={p} />}
       </QuerySection>
@@ -68,6 +69,7 @@ function Profile({ profile }: { readonly profile: MyProfile }) {
         trailing={<IconButton icon="gear-six" variant="pb" accessibilityLabel={t('profile.settings')} onPress={() => open('settings')} testID="profile-settings" />}
       />
       <MeCard profile={profile} />
+      <PhotoTone face={profile.card.face} />
       <Stats
         items={[
           { value: String(profile.booksFinished), label: t('profile.booksFinished') },
@@ -191,6 +193,28 @@ const PhotoButton = memo(function PhotoButton({ name, face }: { readonly name: s
     </View>
   );
 });
+
+/**
+ * Whether a photo face is toned after dark, as on the Card_Screen (`card-photo-tone`): the same switch
+ * here, where the photo is changed, so it can be untinted without going back to the card (UI review).
+ * It shows for a photo only and applies at once.
+ */
+function PhotoTone({ face }: { readonly face: MyProfile['card']['face'] }) {
+  const t = useCopy();
+  const s = useTokens().size;
+  const toned = useUiStore((st) => st.keptPhotoToned);
+  if (face.kind !== 'photo') return null;
+  return (
+    <ToggleRow
+      testID="profile-photo-tone"
+      label={t('card.photoTone')}
+      detail={t('card.photoToneDetail')}
+      value={toned}
+      onChange={(next) => useUiStore.getState().update({ keptPhotoToned: next })}
+      style={{ marginTop: s.twin2MarginTop, paddingHorizontal: 0 }}
+    />
+  );
+}
 
 /** "Finished": the finished Spines over the plate "{n} books" (61.3). */
 function Finished() {

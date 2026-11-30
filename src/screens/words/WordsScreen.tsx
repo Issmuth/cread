@@ -202,7 +202,7 @@ export function WordsScreen() {
   const today = useTodaySummary().data;
 
   return (
-    <CreadScreen testID="screen-words" spooky="words">
+    <CreadScreen refreshable testID="screen-words" spooky="words">
       <Nav2 screen="words" title={t('words.title')} />
       <QuerySection query={saved} placeholderHeight={s.flashHeight}>
         {(words) =>

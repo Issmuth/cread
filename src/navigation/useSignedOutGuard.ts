@@ -11,20 +11,28 @@ import { useEffect, useRef } from 'react';
 import { useOnboardingStore } from '@/state/onboarding';
 import { useSessionStore } from '@/state/session';
 
-import { useOpenWithClearedHistory } from './navigator';
+import { currentHistory, useOpenWithClearedHistory, useRootNavigation, type RootNavigation } from './navigator';
+
+/** The Welcome_Screen is the only screen in the history. */
+function onWelcomeAlone(root: RootNavigation): boolean {
+  const history = currentHistory(root);
+  return history.length === 1 && history[0]?.screen === 'welcome';
+}
 
 export function useSignedOutGuard(): void {
   const signedIn = useSessionStore((s) => s.signedIn);
   const openCleared = useOpenWithClearedHistory();
+  const root = useRootNavigation();
   const client = useQueryClient();
   const was = useRef(signedIn);
   useEffect(() => {
     if (was.current && !signedIn) {
-      openCleared('welcome');
+      // Log out has already opened it; a second clear is only needed after a 401
+      if (!onWelcomeAlone(root)) openCleared('welcome');
       useOnboardingStore.getState().reset();
       // after the screens that read it have gone
       setTimeout(() => client.clear(), 0);
     }
     was.current = signedIn;
-  }, [signedIn, openCleared, client]);
+  }, [signedIn, openCleared, client, root]);
 }

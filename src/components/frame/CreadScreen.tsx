@@ -53,6 +53,7 @@ import { StatusFade } from './StatusFade';
 import { ScreenFocusProvider } from './screenFocus';
 import { useArrival } from './useArrival';
 import { useFrameKeyboard } from './useFrameKeyboard';
+import { useFrameRefresh } from './useFrameRefresh';
 
 /** `.haunt { z-index: 9 }` in spooky.css. */
 export const HAUNT_Z = 9;
@@ -90,6 +91,8 @@ export interface CreadScreenProps {
   readonly contentStyle?: StyleProp<ViewStyle>;
   readonly scrollRef?: RefObject<ComponentRef<typeof ScrollView> | null>;
   readonly scrollProps?: FrameScrollProps;
+  /** Pull-to-refresh asks the server again for what the screen shows (lists of the reader's data). */
+  readonly refreshable?: boolean;
   readonly testID?: string;
   readonly children?: ReactNode;
 }
@@ -107,6 +110,7 @@ export const CreadScreen = memo(function CreadScreen({
   contentStyle,
   scrollRef,
   scrollProps,
+  refreshable = false,
   testID,
   children,
 }: CreadScreenProps) {
@@ -137,6 +141,7 @@ export const CreadScreen = memo(function CreadScreen({
 
   const area = { top: metrics.area.top, bottom: metrics.area.bottom };
   // the scroll area ends above the keyboard, and the chat's composer rises with it
+  const refreshControl = useFrameRefresh(refreshable && metrics.scrolls, metrics.padding.top);
   const keyboard = useFrameKeyboard(calm, insets.bottom, area.top, { ref: scrollRef, onLayout: scrollProps?.onLayout });
   const scrollArea = { top: area.top, bottom: area.bottom + keyboard.lift };
   const barLift = layout === 'chat' ? keyboard.lift : 0;
@@ -161,6 +166,7 @@ export const CreadScreen = memo(function CreadScreen({
               {metrics.scrolls ? (
                 <ScrollView
                   {...scrollProps}
+                  refreshControl={refreshControl}
                   {...liquid.scroll}
                   ref={keyboard.ref}
                   onLayout={keyboard.onLayout}

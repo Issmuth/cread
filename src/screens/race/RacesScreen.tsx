@@ -34,7 +34,7 @@ export function RacesScreen() {
   const open = useOpen();
   const races = useRaces();
   return (
-    <CreadScreen testID="screen-race" layout="tabs" spooky="race" bar={<RouteTabBar current="races" />}>
+    <CreadScreen refreshable testID="screen-race" layout="tabs" spooky="race" bar={<RouteTabBar current="races" />}>
       <View
         style={[
           styles.head,

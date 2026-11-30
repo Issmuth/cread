@@ -35,7 +35,7 @@ export function FriendsScreen() {
   const s = useTokens().size;
   const open = useOpen();
   return (
-    <CreadScreen testID="screen-friends" spooky="friends">
+    <CreadScreen refreshable testID="screen-friends" spooky="friends">
       <Nav2
         screen="friends"
         title={t('friends.title')}

@@ -76,6 +76,15 @@ export const READING_CASES: ContractCaseTable = {
       expect((await ctx.repo().getLibrary('day')).finished.map((f) => f.bookId)).toContain(SEED.books.notOnAnyShelf);
     });
 
+    it('takes a book off Up next when it is started (UI review, 30 Nov)', async () => {
+      await ctx.repo().addToUpNext(SEED.books.notOnAnyShelf);
+      expect((await ctx.repo().getLibrary('day')).upNext).toContain(SEED.books.notOnAnyShelf);
+      const started = await ctx.repo().addToReading(SEED.books.notOnAnyShelf);
+      expect(started.reading).toContain(SEED.books.notOnAnyShelf);
+      expect(started.upNext).not.toContain(SEED.books.notOnAnyShelf);
+      expect((await ctx.repo().getLibrary('night')).upNext).not.toContain(SEED.books.notOnAnyShelf);
+    });
+
     it('refuses an unknown book with not_found', async () => {
       await expectRepoError(ctx.repo().addToReading('no-such-book'), 'not_found');
     });
