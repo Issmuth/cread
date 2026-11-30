@@ -10,6 +10,7 @@ import { CreadScreen } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
 import { IndexCards } from '@/components/shelf';
+import { EmptyNote } from '@/components/states';
 import { useCopy } from '@/copy';
 import type { DrawerId, IndexCard } from '@/domain';
 import { useCatalogueSearch, useDrawer } from '@/query';
@@ -82,7 +83,7 @@ function Cards({ query, drawer }: { readonly query: ReturnType<typeof useDrawer>
       {(list: IndexCard[]) =>
         // a drawer with no cards says so rather than leaving the screen blank (UI review)
         list.length === 0 ? (
-          <Lead text={t('drawer.empty')} />
+          <EmptyNote icon="books" title={t('drawer.emptyTitle')} text={t('drawer.empty')} testID="drawer-empty" />
         ) : (
           <IndexCards testID="drawer-cards">
             {list.map((card) => (

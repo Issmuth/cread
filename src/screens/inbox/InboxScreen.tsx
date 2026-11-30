@@ -111,7 +111,7 @@ function InboxList({ items }: { readonly items: readonly InboxItem[] }) {
   const onRead = useCallback((id: InboxItem['id']) => mutate([id]), [mutate]);
   // newest first; `sort` is stable, so items made at the same moment keep the repository's order
   const rows = [...items].sort((a, b) => b.createdAt - a.createdAt);
-  if (rows.length === 0) return <EmptyNote icon="bell" text={t('empty.inbox')} testID="inbox-empty" />;
+  if (rows.length === 0) return <EmptyNote icon="bell" title={t('empty.inboxTitle')} text={t('empty.inbox')} testID="inbox-empty" />;
   return (
     <View testID="inbox-rows">
       {rows.map((item, i) => (

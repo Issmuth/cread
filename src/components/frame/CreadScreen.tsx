@@ -37,6 +37,7 @@ import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { createSheetLayerStore, SheetLayer, SheetLayerProvider } from '@/components/sheets/sheetPortal';
+import { OfflineStamp } from '@/components/states/OfflineStamp';
 import { SpookyTouchObserver, useSpookyLayer } from '@/components/spooky';
 import { IconStyleProvider } from '@/components/vector';
 import type { SpookyScreenId } from '@/engines/spookyScene';
@@ -193,6 +194,8 @@ export const CreadScreen = memo(function CreadScreen({
               </View>
             ) : null}
           </IconStyleProvider>
+          {/* no connection: what shows is the phone's kept copy (the reader stays clear for the page) */}
+          {layout !== 'reader' ? <OfflineStamp top={area.top + OFFLINE_STAMP_GAP} /> : null}
           {haunt !== undefined ? (
             <View testID="frame-haunt" pointerEvents="none" style={[styles.haunt, area]}>
               {haunt}
@@ -204,6 +207,9 @@ export const CreadScreen = memo(function CreadScreen({
     </ScreenFocusProvider>
   );
 });
+
+/** The offline stamp's gap under the status bar. */
+const OFFLINE_STAMP_GAP = 6;
 
 const styles = StyleSheet.create({
   // .phone { overflow: clip }

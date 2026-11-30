@@ -67,7 +67,7 @@ function RaceList({ races }: { readonly races: readonly Race[] }) {
   const gate = checkpointRace(running);
   // a reader in no race yet: the Start a race button above is the way in
   if (running.length + waiting.length + finished.length + invited.length === 0)
-    return <EmptyNote icon="flag-checkered" text={t('empty.races')} testID="races-empty" />;
+    return <EmptyNote icon="flag-checkered" title={t('empty.racesTitle')} text={t('empty.races')} testID="races-empty" />;
   return (
     <>
       <InvitedRows races={invited} books={books} />

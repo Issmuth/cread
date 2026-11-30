@@ -38,7 +38,7 @@ export const HuntWell = memo(function HuntWell({ hunt }: { readonly hunt: Weekly
     return (
       <Well block testID="quests-hunt">
         <Eyebrow text={t('quests.huntEyebrow')} />
-        <EmptyNote icon="puzzle-piece" text={t('empty.hunt')} colour="wellGrooveBackground" ink="wellColor" testID="quests-hunt-empty" />
+        <EmptyNote icon="puzzle-piece" title={t('empty.huntTitle')} text={t('empty.hunt')} colour="wellGrooveBackground" ink="wellColor" testID="quests-hunt-empty" />
       </Well>
     );
   return (

@@ -186,7 +186,7 @@ function FriendList({ friends }: { readonly friends: readonly FriendListItem[] }
         </Press>
       ) : (
         // the screen's Find readers button is the way in, so the note only says what will be here
-        <EmptyNote icon="users-three" text={t('empty.friends')} testID="friends-empty" />
+        <EmptyNote icon="users-three" title={t('empty.friendsTitle')} text={t('empty.friends')} testID="friends-empty" />
       )}
     </View>
   );

@@ -42,6 +42,7 @@ export const library = defineCopy({
   'drawer.searchTitle': { day: '“{q}”' }, // app.js:552
   'drawer.searchLead': { day: '{n} cards match. Shortest first.' }, // app.js:552
   'drawer.searchLeadOne': { day: '1 card matches.' },
+  'drawer.emptyTitle': { day: 'An empty drawer', spooky: 'An empty drawer' },
   'drawer.empty': { day: 'Nothing is filed in this drawer yet.' }, // UI review: an empty drawer or search
   'drawer.cardHead': { day: '{drawer} · {mm} MIN' }, // index.html:505 .lc-head
   'drawer.cardBy': { day: '{author} · {year}' }, // index.html:505

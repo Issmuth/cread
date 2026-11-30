@@ -1,10 +1,13 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
+import { FailedNote } from '@/components/states';
 import { setRepositoriesForTesting } from '@/data/registry';
+import { unreachableError } from '@/data/repositories/errors';
 import { RepoError, type Repositories } from '@/data/repositories';
 import { useStreak } from '@/query/hooks/progress';
 import { installTestRepositories, queryWrapper, seedRepositories, testQueryClient } from '@/query/testing';
 import { ThemedText } from '@/theme/ThemedText';
+import { ThemeProvider } from '@/theme/ThemeProvider';
 
 import { QuerySection } from './QuerySection';
 
@@ -59,23 +62,39 @@ describe('QuerySection', () => {
     client.clear();
   });
 
-  test('a failed query shows "This did not load." and "Try again" refetches it (74.9)', async () => {
+  test('a failed query shows "Something went wrong" and "Try again" refetches it (74.9)', async () => {
     const client = await draw(await failingStreak(1));
-    await waitFor(() => expect(screen.getByText('This did not load.')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Something went wrong')).toBeTruthy());
     expect(screen.queryByTestId('streak-days')).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
     await waitFor(() => expect(screen.getByTestId('streak-days')).toBeTruthy());
-    expect(screen.queryByText('This did not load.')).toBeNull();
+    expect(screen.queryByText('Something went wrong')).toBeNull();
     client.clear();
   });
 
   test('a retry that fails again shows the failure again', async () => {
     const client = await draw(await failingStreak(2));
-    await waitFor(() => expect(screen.getByText('This did not load.')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Something went wrong')).toBeTruthy());
     await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
-    await waitFor(() => expect(screen.getByText('This did not load.')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Something went wrong')).toBeTruthy());
     expect(screen.queryByTestId('streak-days')).toBeNull();
     client.clear();
+  });
+});
+
+describe('FailedNote', () => {
+  test('a call that never reached the server says the phone is offline', async () => {
+    const retry = jest.fn();
+    await render(<FailedNote error={unreachableError()} onRetry={retry} />, { wrapper: ThemeProvider });
+    expect(screen.getByText('You are offline')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(retry).toHaveBeenCalled();
+  });
+
+  test('something that is gone offers no retry', async () => {
+    await render(<FailedNote error={new RepoError('not_found')} onRetry={() => undefined} />, { wrapper: ThemeProvider });
+    expect(screen.getByText('Gone from the shelf')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
   });
 });

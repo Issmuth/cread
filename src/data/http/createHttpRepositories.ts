@@ -15,7 +15,7 @@
 import type { AuthProvider } from '../../domain';
 import type { Repositories, RepoName } from '../repositories';
 import { REPO_METHODS } from '../repositories/contract/methods';
-import { isRepoErrorCode, RepoError } from '../repositories/errors';
+import { isRepoErrorCode, RepoError, unreachableError } from '../repositories/errors';
 
 import { isRead } from './reads';
 import type { TokenStore } from './tokenStore';
@@ -118,7 +118,7 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
         body: JSON.stringify(body),
       });
     } catch {
-      throw new RepoError('unavailable', 'The Cread service cannot be reached');
+      throw unreachableError();
     }
     const serverNow = Number(res.headers.get(NOW_HEADER));
     if (Number.isSafeInteger(serverNow) && serverNow > 0) options.onServerNow?.(serverNow);
@@ -190,7 +190,7 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
           body: JSON.stringify({ token: code }),
         });
       } catch {
-        throw new RepoError('unavailable', 'The Cread service cannot be reached');
+        throw unreachableError();
       }
       const token = res.headers.get(TOKEN_HEADER);
       if (!res.ok || token === null) throw new RepoError('invalid_input', 'This sign-in link has expired');

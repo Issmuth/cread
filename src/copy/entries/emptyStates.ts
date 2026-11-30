@@ -34,5 +34,13 @@ export const emptyStates = defineCopy({
     day: "This week's hunt is still being gathered. Come back soon.",
     spooky: "This week's hunt is still hidden. Come back soon.",
   },
+  // the titles over the notes
+  'empty.inboxTitle': { day: 'All caught up', spooky: 'Quiet as a crypt' },
+  'empty.racesTitle': { day: 'No races yet', spooky: 'No chase yet' },
+  'empty.feedTitle': { day: 'Nothing new from friends', spooky: 'Not a sound' },
+  'empty.friendsTitle': { day: 'No friends yet', spooky: 'The register is empty' },
+  'empty.browseTitle': { day: 'No shelves to browse', spooky: 'Nothing to rummage' },
+  'empty.wordsTitle': { day: 'No words yet', spooky: 'No words yet' },
+  'empty.huntTitle': { day: 'Hunt on its way', spooky: 'Hunt still hidden' },
   'empty.openLibrary': { day: 'Open the library' },
 });

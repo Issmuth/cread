@@ -273,7 +273,7 @@ function Browse() {
         {(list) =>
           list.length === 0 ? (
             // shelves come from friends and club members; the head finds readers, this finds clubs
-            <EmptyNote icon="books" text={t('empty.browse')} testID="exchange-browse-empty">
+            <EmptyNote icon="books" title={t('empty.browseTitle')} text={t('empty.browse')} testID="exchange-browse-empty">
               <Button variant="ghost" icon="magnifying-glass" label={t('club.find')} onPress={() => open('find')} testID="exchange-browse-clubs" />
             </EmptyNote>
           ) : (

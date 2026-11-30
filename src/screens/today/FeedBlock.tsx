@@ -109,7 +109,7 @@ function FeedList({ items }: { readonly items: readonly FeedItem[] }) {
   // a reader with no friends yet: what will show here, and where to find them
   if (newest.length === 0)
     return (
-      <EmptyNote icon="hands-clapping" text={t('empty.feed')} testID="feed-empty">
+      <EmptyNote icon="hands-clapping" title={t('empty.feedTitle')} text={t('empty.feed')} testID="feed-empty">
         <Button variant="ghost" icon="magnifying-glass" label={t('find.title')} onPress={() => open('find')} testID="feed-empty-find" />
       </EmptyNote>
     );

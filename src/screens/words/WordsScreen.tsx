@@ -208,7 +208,7 @@ export function WordsScreen() {
         {(words) =>
           today === undefined ? null : words.length === 0 ? (
             // nothing saved yet: how words arrive, not an empty review
-            <EmptyNote icon="note-pencil" text={t('empty.words')} testID="words-empty">
+            <EmptyNote icon="note-pencil" title={t('empty.wordsTitle')} text={t('empty.words')} testID="words-empty">
               <Button variant="ghost" icon="books" label={t('empty.openLibrary')} onPress={() => open('library')} testID="words-empty-library" />
             </EmptyNote>
           ) : (
