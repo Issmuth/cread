@@ -50,7 +50,8 @@ export function openScreen(root: RootNavigation, screen: ScreenId, params: Scree
   const history = currentHistory(root);
   const at = findSameSubject(history, screen, params);
   if (at !== -1) {
-    for (let step = history.length - 1; step > at; step--) router.back();
+    // stop where nothing is left to go back to: another navigation (the signed-out guard) may have run first
+    for (let step = history.length - 1; step > at && router.canGoBack(); step--) router.back();
     const entry = history[at].params;
     if (positionChanged(screen, entry, params)) router.dismissTo(hrefOf(screen, { ...entry, ...params }));
     return;
@@ -74,7 +75,9 @@ export function openScreen(root: RootNavigation, screen: ScreenId, params: Scree
  */
 export function openWithClearedHistory(root: RootNavigation, screen: ScreenId, params: ScreenParams = {}): void {
   const history = currentHistory(root);
-  for (let step = history.length - 1; step > 0; step--) router.back();
+  // stop where nothing is left to go back to: on log out the signed-out guard may already have navigated
+  // (device review, 30 Nov: "The action 'GO_BACK' was not handled by any navigator")
+  for (let step = history.length - 1; step > 0 && router.canGoBack(); step--) router.back();
   router.replace(hrefOf(screen, params));
 }
 

@@ -176,7 +176,7 @@ export function trackShares(race: Race, pages: number): TrackShares {
     fill: me === undefined ? 0 : share(me.racePosition),
     pins: race.readers.map((r) => ({ reader: r.reader, at: share(r.racePosition), me: isUser(r.reader) })),
     // only the Checkpoints someone still has ahead, at most ten (UI review)
-    checkpoints: trackMarkers(race).map(share),
+    checkpoints: trackMarkers(race, { pages }).map(share),
   };
 }
 

@@ -53,7 +53,7 @@ export const LeagueBlock = memo(function LeagueBlock() {
             ) : null}
             <BlockHead
               title={t('races.leagueTitle', { league: t(`races.league.${data.name}`) })}
-              action={{ label: t('races.leagueSeeAll', { n: data.rows.length }), onPress: () => open('league') }}
+              action={{ label: data.rows.length === 1 ? t('races.leagueSeeOne') : t('races.leagueSeeAll', { n: data.rows.length }), onPress: () => open('league') }}
             />
             <LeagueList lines={lines} />
           </>

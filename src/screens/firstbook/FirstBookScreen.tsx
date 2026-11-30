@@ -84,7 +84,8 @@ export function FirstBookScreen() {
         useSessionStore.getState().update({ onboardingDone: true });
         return 'next';
       },
-      () => openCleared('library'),
+      // "the whole library" is Cread's catalogue, the Explore tab (UI review)
+      () => openCleared('library', { tab: 'explore' }),
     );
   const errorLine = (control: FirstBookControl) => {
     const text = errorUnder(control);

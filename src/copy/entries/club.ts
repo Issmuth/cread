@@ -35,7 +35,13 @@ export const club = defineCopy({
   'club.leaveNote': { day: 'Leave a note at page {p}' }, // index.html:1026
   'club.noNotes': { day: 'No notes yet' }, // app.js:818
   'club.noNotesLine': { day: 'Notes appear here as members write them, each locked to its page.' }, // app.js:818
+  'club.title': { day: 'Club' },
   'club.none': { day: 'You are not in a club yet' }, // Requirement 50.8
+  // under it in the empty slip, and the screen's title over it (UI review)
+  'club.noneLine': {
+    day: 'A club reads together: read-alongs, a shared shelf and a place to meet. Join one or start your own.',
+    spooky: 'A coven reads together in the dark. Join one or gather your own.',
+  },
   // Club_Sheet (#clubSheet)
   'club.sheet': { day: 'Your clubs' }, // index.html:1031
   'club.reading': { day: 'reading {title}' }, // app.js:813 (the second part of `CLUBS[*].sub`)

@@ -30,6 +30,8 @@ export function failureKind(error: unknown): FailureKind {
 export interface FailedNoteProps {
   readonly error: unknown;
   readonly onRetry: () => void;
+  /** A retry is under way: the button says "Trying…" and waits. */
+  readonly retrying?: boolean;
   /** The slip's colour token. */
   readonly colour?: ColourKey;
   /** The words' colour token. */
@@ -38,20 +40,29 @@ export interface FailedNoteProps {
   readonly testID?: string;
 }
 
-export const FailedNote = memo(function FailedNote({ error, onRetry, colour = 'paperHi', ink = 'ink2', compact = false, testID }: FailedNoteProps) {
+export const FailedNote = memo(function FailedNote({ error, onRetry, retrying = false, colour = 'paperHi', ink = 'ink2', compact = false, testID }: FailedNoteProps) {
   const t = useCopy();
   const kind = failureKind(error);
   // the dark wells set a light ink
   const dark = ink !== 'ink2' && ink !== 'ink';
+  const label = retrying ? t('error.trying') : t('error.tryAgain');
   const retry =
     kind === 'missing' ? undefined : compact ? (
-      <Button size="small" variant={dark ? 'cream' : 'coal'} label={t('error.tryAgain')} onPress={onRetry} testID={testID && `${testID}-retry`} />
+      <Button
+        size="small"
+        variant={dark ? 'cream' : 'coal'}
+        label={label}
+        onPress={onRetry}
+        unavailable={retrying}
+        testID={testID && `${testID}-retry`}
+      />
     ) : (
       <Button
         variant={dark ? 'cream' : 'coal'}
         icon="arrow-clockwise"
-        label={t('error.tryAgain')}
+        label={label}
         onPress={onRetry}
+        unavailable={retrying}
         testID={testID && `${testID}-retry`}
       />
     );

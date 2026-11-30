@@ -85,17 +85,17 @@ describe('Empty states of a new reader', () => {
   it('says what the inbox will hold, by day and after dark', async () => {
     repos.inbox.list = async () => [];
     await open('/inbox');
-    expect(await screen.findByText('No letters yet. Nudges, race invites and swap offers arrive here.', ALL)).toBeTruthy();
+    expect(await screen.findByText('Nudges, race invites and swap offers arrive here.', ALL)).toBeTruthy();
     useThemeStore.getState().update({ name: 'spooky' });
     await settle();
-    expect(screen.getByText('No letters yet. Whatever comes looking for you slips in here.', ALL)).toBeTruthy();
+    expect(screen.getByText('Whatever comes looking for you slips in here.', ALL)).toBeTruthy();
   });
 
   it('leaves the races tab to its Start a race button, with a line under it', async () => {
     repos.race.list = async () => [];
     await open('/race');
     expect(await screen.findByTestId('races-empty', ALL)).toBeTruthy();
-    expect(screen.getByText('No races yet. Race a friend through a book you both read.', ALL)).toBeTruthy();
+    expect(screen.getByText('Race a friend through a book you both read.', ALL)).toBeTruthy();
   });
 
   it('points the Today feed to readers to follow', async () => {

@@ -33,9 +33,16 @@ function Option({ book, divider }: { readonly book: CatalogueBook; readonly divi
       // the Well is a dark panel: the page's ink made the titles near invisible (device review)
       titleColour="wellColor"
       detail={t('today.pickDetail', { author: book.author, m: book.readMinutes })}
+      // and its detail line, dark grey on the dark panel (device review, 30 Nov)
+      detailColour="wellColor"
       endIcon="caret-right"
       divider={divider}
-      onPress={() => void add.mutateAsync(book.id).then(() => open('reader', { book: book.id }))}
+      // the book opens even when it could not be added (offline): the reader says what it can show, and a
+      // failed add is no longer an unhandled rejection with nothing on screen (device review, 30 Nov)
+      onPress={() => {
+        const read = () => open('reader', { book: book.id });
+        void add.mutateAsync(book.id).then(read, read);
+      }}
       testID={`today-pick-${book.id}`}
     />
   );

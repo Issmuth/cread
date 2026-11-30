@@ -16,6 +16,7 @@ import { Button, PickChip } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { RouteTabBar } from '@/components/navigation';
 import { QuerySection } from '@/components/QuerySection';
+import { EmptyNote } from '@/components/states';
 import { useCopy } from '@/copy';
 import type { Club, ClubDetail, ClubId, ReadAlongId } from '@/domain';
 import { useOpen } from '@/navigation';
@@ -180,10 +181,13 @@ function NoClub() {
   return (
     <View testID="club-none">
       <ThemedText textStyle="title" accessibilityRole="header" style={{ marginTop: s.titleMarginTop, marginBottom: s.titleMarginBottom }}>
-        {t('club.none')}
+        {t('club.title')}
       </ThemedText>
-      <Button variant="coal" icon="magnifying-glass" label={t('club.find')} onPress={() => open('find')} testID="club-none-find" />
-      <Button variant="ghost" icon="plus" label={t('club.start')} onPress={() => open('newclub')} style={{ marginTop: s.twin2MarginTop }} testID="club-none-start" />
+      {/* the empty club in the slip every empty state shares, with both ways in (UI review) */}
+      <EmptyNote icon="users-three" title={t('club.none')} text={t('club.noneLine')}>
+        <Button variant="coal" icon="magnifying-glass" label={t('club.find')} onPress={() => open('find')} testID="club-none-find" />
+        <Button variant="ghost" icon="plus" label={t('club.start')} onPress={() => open('newclub')} testID="club-none-start" />
+      </EmptyNote>
     </View>
   );
 }

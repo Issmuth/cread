@@ -1,5 +1,5 @@
 /**
- * `OfflineStamp`: while the phone cannot reach the server, an ink stamp at the top of the screen
+ * `OfflineStamp`: while the phone cannot reach the server, an ink stamp low on the screen, over the bar,
  * ("Offline · showing saved") says that what shows is the copy the phone kept (UI review). It is
  * the library card's `.stamp` (Courier, red ink, a 2 pt border, set a little crooked) on a slip of
  * paper, so it reads as a note on the page rather than a system banner. Taps pass through it.
@@ -20,7 +20,7 @@ const TILT = '-2deg';
 const BORDER = 2;
 const FADE_MS = 220;
 
-export const OfflineStamp = memo(function OfflineStamp({ top }: { readonly top: number }) {
+export const OfflineStamp = memo(function OfflineStamp({ bottom }: { readonly bottom: number }) {
   const offline = useOffline();
   const t = useCopy();
   const { colour: c, text } = useTokens();
@@ -31,7 +31,7 @@ export const OfflineStamp = memo(function OfflineStamp({ top }: { readonly top: 
       entering={calm ? undefined : FadeIn.duration(FADE_MS)}
       exiting={calm ? undefined : FadeOut.duration(FADE_MS)}
       pointerEvents="none"
-      style={[styles.place, { top }]}
+      style={[styles.place, { bottom }]}
       testID="offline-stamp"
     >
       <View

@@ -6,7 +6,7 @@
  * refetches, and stays when that refetch fails.
  */
 import type { UseQueryResult } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { FailedNote } from '@/components/states/FailedNote';
 import { LoadingTray } from '@/components/states/LoadingTray';
@@ -42,15 +42,24 @@ export function QuerySection<T>({
   children,
   testID,
 }: QuerySectionProps<T>) {
+  // the last error, kept while a retry runs (state adjusted during render, as React allows)
+  const [lastError, setLastError] = useState<Error | null>(null);
+  const kept = query.data !== undefined ? null : query.status === 'error' ? query.error : query.fetchStatus === 'fetching' ? lastError : null;
+  if (kept !== lastError) setLastError(kept);
+
   if (query.data !== undefined) return <>{frame(children(query.data))}</>;
 
-  if (query.status === 'error' && query.fetchStatus !== 'fetching') {
+  // A failed section stays failed while it tries again (the offline retries run often): a query with no
+  // data goes back to `pending` and drops its error when it refetches, so the section keeps the last one.
+  const failure = kept;
+  if (failure !== null) {
     return (
       <>
         {frame(
           <FailedNote
-            error={query.error}
+            error={failure}
             onRetry={() => void query.refetch()}
+            retrying={query.fetchStatus === 'fetching'}
             colour={placeholderColour}
             ink={textColour}
             // a section only a line or two tall gets the one-row slip

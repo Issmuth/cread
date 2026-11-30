@@ -125,7 +125,7 @@ export const MenuChrome = memo(function MenuChrome({ bookId, page, pages, zoom, 
         {race !== null ? (
           <Track
             fillPct={percent}
-            checkpoints={trackMarkers(race).map((page) => percentOf(page, pages))}
+            checkpoints={trackMarkers(race, { pages }).map((page) => percentOf(page, pages))}
             pins={pins}
             // no `.rm .track` top margin: it spaced the track from the page above it in the column,
             // and here the foot is anchored to the bottom under the zoomed-out pages

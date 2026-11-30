@@ -194,8 +194,9 @@ export const CreadScreen = memo(function CreadScreen({
               </View>
             ) : null}
           </IconStyleProvider>
-          {/* no connection: what shows is the phone's kept copy (the reader stays clear for the page) */}
-          {layout !== 'reader' ? <OfflineStamp top={area.top + OFFLINE_STAMP_GAP} /> : null}
+          {/* no connection: what shows is the phone's kept copy, stamped just above the bar where no title
+              sits (the reader stays clear for the page) */}
+          {layout !== 'reader' ? <OfflineStamp bottom={metrics.padding.bottom - OFFLINE_STAMP_GAP} /> : null}
           {haunt !== undefined ? (
             <View testID="frame-haunt" pointerEvents="none" style={[styles.haunt, area]}>
               {haunt}
@@ -208,8 +209,8 @@ export const CreadScreen = memo(function CreadScreen({
   );
 });
 
-/** The offline stamp's gap under the status bar. */
-const OFFLINE_STAMP_GAP = 6;
+/** How far the offline stamp sits into the content's bottom padding, toward the bar. */
+const OFFLINE_STAMP_GAP = 8;
 
 const styles = StyleSheet.create({
   // .phone { overflow: clip }

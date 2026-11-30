@@ -55,6 +55,8 @@ export const races = defineCopy({
   'races.finishedPlace': { day: 'You came {place} · ended {date}' }, // Requirement 47.4, a race the User did not win
   'races.leagueTitle': { day: '{league} League' }, // index.html:885, 964
   'races.leagueSeeAll': { day: 'See all {n} readers' }, // index.html:885
+  // a league of one: no "all 1 readers" (UI review)
+  'races.leagueSeeOne': { day: 'See the league' },
   'races.league.paper': { day: 'Paper' }, // index.html:965
   'races.league.cloth': { day: 'Cloth' }, // index.html:965
   'races.league.leather': { day: 'Leather' }, // index.html:965

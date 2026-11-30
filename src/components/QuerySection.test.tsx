@@ -83,6 +83,35 @@ describe('QuerySection', () => {
   });
 });
 
+describe('QuerySection retrying', () => {
+  test('a failed section stays failed while it tries again, with no loading tray', async () => {
+    const seed = await seedRepositories();
+    let release = () => {};
+    let calls = 0;
+    const repos: Repositories = {
+      ...seed,
+      streak: {
+        ...seed.streak,
+        getStreak: () => {
+          calls += 1;
+          if (calls === 1) return Promise.reject(new RepoError('unavailable'));
+          return new Promise((resolve) => {
+            release = () => resolve(seed.streak.getStreak());
+          });
+        },
+      },
+    };
+    const client = await draw(repos);
+    await waitFor(() => expect(screen.getByText('Something went wrong')).toBeTruthy());
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() => expect(screen.getByText('Trying…')).toBeTruthy());
+    expect(screen.queryByTestId('streak-loading')).toBeNull();
+    await act(async () => release());
+    await waitFor(() => expect(screen.getByTestId('streak-days')).toBeTruthy());
+    client.clear();
+  });
+});
+
 describe('FailedNote', () => {
   test('a call that never reached the server says the phone is offline', async () => {
     const retry = jest.fn();

@@ -20,7 +20,10 @@ import { isRepoErrorCode, RepoError, unreachableError } from '../repositories/er
 import { isRead } from './reads';
 import type { TokenStore } from './tokenStore';
 
-export type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body?: string }) => Promise<Response>;
+export type FetchLike = (
+  url: string,
+  init: { method: string; headers: Record<string, string>; body?: string; signal?: AbortSignal },
+) => Promise<Response>;
 
 export interface HttpRepositoriesOptions {
   /** The Cread_API's base URL, without a trailing slash. */
@@ -41,6 +44,8 @@ export interface HttpRepositoriesOptions {
   readonly providerToken?: (provider: AuthProvider) => Promise<string>;
   /** Waits between read retries; tests pass their own. */
   readonly sleep?: (ms: number) => Promise<void>;
+  /** How long one try may wait for the server before it counts as unreachable; 15 s by default. */
+  readonly timeoutMs?: number;
   /** Read retries after the first try, at 300 ms, 900 ms, 2.7 s. */
   readonly readRetries?: number;
   /** The reader's daily goal, sent as `X-Daily-Goal` so the server's quests and streak use it (backend decision I39). */
@@ -69,8 +74,19 @@ const TOKEN_HEADER = 'set-auth-token';
 /** The server's now on every RPC reply (backend dispatch). */
 const NOW_HEADER = 'x-cread-now';
 const RETRY_BASE_MS = 300;
+/** A try that hears nothing for this long counts as unreachable: a dropped connection never answers. */
+const TIMEOUT_MS = 15_000;
 /** Calls that end with the reader signed out of this phone. */
 const SIGNS_OUT = new Set(['auth.deleteAccount']);
+
+/** An unreachable try that waited out the timeout (not retried). */
+class TimedOut extends RepoError {
+  readonly offline = true;
+  constructor() {
+    super('unavailable', 'The Cread service did not answer in time');
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
+}
 
 const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -83,6 +99,7 @@ interface Envelope {
 export function createHttpRepositories(options: HttpRepositoriesOptions): HttpClient {
   const sleep = options.sleep ?? defaultSleep;
   const retries = options.readRetries ?? 3;
+  const timeoutMs = options.timeoutMs ?? TIMEOUT_MS;
 
   async function headers(extra: Record<string, string> = {}): Promise<Record<string, string>> {
     const token = await options.tokens.get();
@@ -111,14 +128,20 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
   /** One POST in the RPC envelope: resolves the value or throws a RepoError. */
   async function post(path: string, body: unknown, name: string, extra: Record<string, string> = {}): Promise<unknown> {
     let res: Response;
+    // a network that drops packets never answers: give up after the timeout, as when offline
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), timeoutMs);
     try {
       res = await options.fetch(`${options.baseUrl}${path}`, {
         method: 'POST',
         headers: await headers(extra),
         body: JSON.stringify(body),
+        signal: abort.signal,
       });
     } catch {
-      throw unreachableError();
+      throw abort.signal.aborted ? new TimedOut() : unreachableError();
+    } finally {
+      clearTimeout(timer);
     }
     const serverNow = Number(res.headers.get(NOW_HEADER));
     if (Number.isSafeInteger(serverNow) && serverNow > 0) options.onServerNow?.(serverNow);
@@ -155,7 +178,8 @@ export function createHttpRepositories(options: HttpRepositoriesOptions): HttpCl
       try {
         return await attempt(repo, method, args);
       } catch (error) {
-        const retry = read && tries < retries && error instanceof RepoError && error.code === 'unavailable';
+        // a try that timed out already waited long enough: it is not tried again
+        const retry = read && tries < retries && error instanceof RepoError && error.code === 'unavailable' && !(error instanceof TimedOut);
         if (!retry) throw error;
         await sleep(RETRY_BASE_MS * 3 ** tries);
       }

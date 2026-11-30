@@ -1,5 +1,5 @@
 import { REPO_METHODS, REPO_NAMES, missingMethods } from '../repositories/contract/methods';
-import { RepoError } from '../repositories/errors';
+import { isOfflineError, RepoError } from '../repositories/errors';
 
 import { createHttpRepositories, type FetchLike } from './createHttpRepositories';
 import { REPO_READS } from './reads';
@@ -234,5 +234,27 @@ describe("the server's clock (found on a device)", () => {
     await expect(http.repositories.profile.checkName('x')).rejects.toBeInstanceOf(RepoError);
     await http.repositories.catalogue.getBooks([]);
     expect(seen).toEqual([1807598460000, 1807598520000]);
+  });
+});
+
+describe('a server that never answers', () => {
+  it('gives up after the timeout, as offline, without retrying', async () => {
+    let calls = 0;
+    const hanging: FetchLike = (_url, init) => {
+      calls += 1;
+      return new Promise((_resolve, reject) => init.signal?.addEventListener('abort', () => reject(new Error('aborted'))));
+    };
+    const client = createHttpRepositories({
+      baseUrl: 'https://api.example',
+      fetch: hanging,
+      tokens: { get: async () => null, set: async () => undefined },
+      coreCommit: 'abc',
+      timeZone: () => 'UTC',
+      sleep: async () => undefined,
+      timeoutMs: 10,
+    });
+    const error = await client.repositories.streak.getStreak().catch((e: unknown) => e);
+    expect(isOfflineError(error)).toBe(true);
+    expect(calls).toBe(1);
   });
 });

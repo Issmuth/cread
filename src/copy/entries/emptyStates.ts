@@ -7,28 +7,28 @@ import { defineCopy } from '../define';
 
 export const emptyStates = defineCopy({
   'empty.inbox': {
-    day: 'No letters yet. Nudges, race invites and swap offers arrive here.',
-    spooky: 'No letters yet. Whatever comes looking for you slips in here.',
+    day: 'Nudges, race invites and swap offers arrive here.',
+    spooky: 'Whatever comes looking for you slips in here.',
   },
   'empty.races': {
-    day: 'No races yet. Race a friend through a book you both read.',
-    spooky: 'No races yet. Chase a friend through a book in the dark.',
+    day: 'Race a friend through a book you both read.',
+    spooky: 'Chase a friend through a book in the dark.',
   },
   'empty.feed': {
     day: 'When friends read, finish parts or keep streaks, it shows here.',
     spooky: 'When your fellow readers stir in the night, you will hear it here.',
   },
   'empty.friends': {
-    day: 'No friends yet. Their library cards are filed here once you add them.',
-    spooky: 'No friends yet. No one has signed the register.',
+    day: 'Their library cards are filed here once you add them.',
+    spooky: 'No one has signed it yet.',
   },
   'empty.browse': {
     day: 'Paper shelves of your friends and club members show here.',
-    spooky: 'No shelves to rummage through yet. Your friends keep theirs here.',
+    spooky: 'Your friends keep their shelves here.',
   },
   'empty.words': {
-    day: 'No words saved yet. Tap any word while reading to look it up and keep it.',
-    spooky: 'No words saved yet. Tap any word in the dark to keep it.',
+    day: 'Tap any word while reading to look it up and keep it.',
+    spooky: 'Tap any word in the dark to keep it.',
   },
   'empty.hunt': {
     day: "This week's hunt is still being gathered. Come back soon.",
@@ -42,5 +42,11 @@ export const emptyStates = defineCopy({
   'empty.browseTitle': { day: 'No shelves to browse', spooky: 'Nothing to rummage' },
   'empty.wordsTitle': { day: 'No words yet', spooky: 'No words yet' },
   'empty.huntTitle': { day: 'Hunt on its way', spooky: 'Hunt still hidden' },
+  'empty.shelfTitle': { day: 'Your shelf is empty', spooky: 'The shelf stands bare' },
+  'empty.shelf': {
+    day: 'Books you start, finish or save for later stand here. Find one to begin.',
+    spooky: 'Whatever you start, finish or save for later will gather dust here.',
+  },
+  'empty.explore': { day: 'Explore the library' },
   'empty.openLibrary': { day: 'Open the library' },
 });

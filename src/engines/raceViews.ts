@@ -84,6 +84,12 @@ export function passageSpan(passages: readonly Passage[]): Passage | null {
 
 /** The most Checkpoint markers a Track shows, so the groove stays readable at the design's size. */
 export const TRACK_MARKER_MAX = 10;
+/**
+ * The least distance between two shown markers, as a share of the book: a full-size diamond is about
+ * 13 pt across on a groove of about 340 pt, so 7 % leaves a clear gap (device review, 30 Nov: a
+ * checkpoint every 20 pages still packed ten diamonds edge to edge).
+ */
+export const TRACK_MARKER_GAP = 0.07;
 
 /** Whether a reader still has the Checkpoint on `page` ahead (or is held at it). */
 function stillAhead(r: Pick<RaceReader, 'racePosition' | 'heldAt' | 'finishedOn'>, page: number): boolean {
@@ -91,35 +97,42 @@ function stillAhead(r: Pick<RaceReader, 'racePosition' | 'heldAt' | 'finishedOn'
   return page > r.racePosition || r.heldAt === page;
 }
 
+export interface TrackMarkerOptions {
+  /** The book's pages; with it, shown markers keep `gap` of the book apart. */
+  readonly pages?: number;
+  readonly max?: number;
+  readonly gap?: number;
+  readonly you?: (r: RaceReader) => boolean;
+}
+
 /**
- * The Checkpoint pages a Track shows: only those some racer still has ahead, and at most `max` of
- * them. Every racer's next Checkpoint comes first (the User's before anyone's), then the ones a racer
- * is closest to; the rest are left off. Returned in page order, each page once.
+ * The Checkpoint pages a Track shows: only those some racer still has ahead, at most `max`, and (given
+ * the book's pages) none closer than `gap` of the book to another. Every racer's next Checkpoint comes
+ * first (the User's before anyone's) and is shown even when close to another; then the ones a racer is
+ * closest to, where there is room. Returned in page order, each page once.
  */
-export function trackMarkers(
-  race: Pick<Race, 'readers' | 'markers'>,
-  max: number = TRACK_MARKER_MAX,
-  you: (r: RaceReader) => boolean = isUser
-): number[] {
+export function trackMarkers(race: Pick<Race, 'readers' | 'markers'>, options: TrackMarkerOptions = {}): number[] {
+  const { pages, max = TRACK_MARKER_MAX, gap = TRACK_MARKER_GAP, you = isUser } = options;
   const racers = race.readers.filter((r) => r.finishedOn === undefined);
-  const pages = [...new Set(race.markers.map((m) => m.page))]
+  const ahead = [...new Set(race.markers.map((m) => m.page))]
     .filter((page) => racers.some((r) => stillAhead(r, page)))
     .sort((a, b) => a - b);
-  if (pages.length <= max) return pages;
-  const chosen = new Set<number>();
+  const room = pages !== undefined && pages > 0 ? gap * pages : 0;
+  const chosen: number[] = [];
+  const clear = (page: number) => chosen.every((c) => Math.abs(c - page) >= room);
   // each racer's next Checkpoint, the User's first
   for (const r of [...racers.filter(you), ...racers.filter((r) => !you(r))]) {
-    const next = pages.find((page) => stillAhead(r, page));
-    if (next !== undefined && chosen.size < max) chosen.add(next);
+    const next = ahead.find((page) => stillAhead(r, page));
+    if (next !== undefined && chosen.length < max && !chosen.includes(next)) chosen.push(next);
   }
-  // then the ones closest ahead of a racer: the ones being approached
+  // then the ones closest ahead of a racer, the ones being approached, where there is room
   const approach = (page: number) =>
     Math.min(...racers.filter((r) => stillAhead(r, page)).map((r) => page - r.racePosition));
-  for (const page of pages.filter((p) => !chosen.has(p)).sort((a, b) => approach(a) - approach(b) || a - b)) {
-    if (chosen.size >= max) break;
-    chosen.add(page);
+  for (const page of ahead.filter((p) => !chosen.includes(p)).sort((a, b) => approach(a) - approach(b) || a - b)) {
+    if (chosen.length >= max) break;
+    if (clear(page)) chosen.push(page);
   }
-  return [...chosen].sort((a, b) => a - b);
+  return chosen.sort((a, b) => a - b);
 }
 
 // lengths

@@ -82,8 +82,9 @@ export function SignUpScreen() {
         showLabel={t('start.showPassword')}
         hideLabel={t('start.hidePassword')}
         hint={hint}
-        hintTone={long ? 'ok' : 'bad'}
-        hintIcon={long ? 'check' : 'x'}
+        // an untouched field is not an error: the count shows plain until the first character (UI review)
+        hintTone={long ? 'ok' : n === 0 ? 'plain' : 'bad'}
+        hintIcon={long ? 'check' : n === 0 ? undefined : 'x'}
       />
       <Button
         testID="signup-create"

@@ -70,7 +70,7 @@ export const RaceWell = memo(function RaceWell({ race, book, line, final = false
           fillPct={trackShare(me === undefined ? 0 : racePages(me), distance)}
           pins={pins}
           // only the Checkpoints someone still has ahead, at most ten (UI review)
-          checkpoints={trackMarkers(race).map((page) => trackShare(page, pages))}
+          checkpoints={trackMarkers(race, { pages }).map((page) => trackShare(page, pages))}
           accessibilityLabel={t('races.trackLabel', {
             place: place === null ? '' : ordinal(place),
             n: race.readers.length,
