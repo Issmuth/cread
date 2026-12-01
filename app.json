@@ -23,7 +23,8 @@
       "permissions": [
         "android.permission.CAMERA"
       ],
-      "package": "com.issmuth.cread"
+      "package": "com.issmuth.cread",
+      "versionCode": 1
     },
     "web": {
       "output": "single",
@@ -36,7 +37,7 @@
         {
           "backgroundColor": "#d8c8b2",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 192
+          "imageWidth": 165
         }
       ],
       "expo-sqlite",
