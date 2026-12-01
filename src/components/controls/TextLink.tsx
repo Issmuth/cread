@@ -24,6 +24,8 @@ export interface TextLinkProps {
    * 21.12): drawn at saturation 0.5 and brightness 0.85 as an unavailable button (9.3), ignoring presses.
    */
   readonly unavailable?: boolean;
+  /** Called by a press while `unavailable` (still drawn and announced as unavailable), to say what is missing. */
+  readonly onUnavailablePress?: () => void;
   readonly accessibilityLabel?: string;
   readonly accessibilityRole?: 'link' | 'button';
   readonly style?: StyleProp<ViewStyle>;
@@ -37,6 +39,7 @@ export const TextLink = memo(function TextLink({
   colour = 'ink',
   disabled = false,
   unavailable = false,
+  onUnavailablePress,
   accessibilityLabel,
   accessibilityRole = 'button',
   style,
@@ -51,8 +54,9 @@ export const TextLink = memo(function TextLink({
       accessibilityRole={accessibilityRole}
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: inert }}
-      disabled={inert}
-      onPress={onPress}
+      // a press while unavailable reaches `onUnavailablePress`; `accessibilityState` still says unavailable
+      disabled={disabled || (unavailable && onUnavailablePress === undefined) ? true : undefined}
+      onPress={unavailable ? onUnavailablePress : onPress}
       style={[
         styles.link,
         { minHeight: tokens.size.textlinkMinHeight },

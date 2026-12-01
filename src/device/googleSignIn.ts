@@ -27,6 +27,9 @@ export async function googleIdToken(webClientId: string): Promise<string> {
     configuredFor = webClientId;
   }
   await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+  // Google hands back the last account it gave this app without asking again; forgetting it first
+  // shows the account chooser every time, so a reader whose pick failed can pick another
+  await GoogleSignin.signOut().catch(() => null);
   const result = await GoogleSignin.signIn();
   if (result.type !== 'success') throw new SignInCancelled();
   const token = result.data.idToken;

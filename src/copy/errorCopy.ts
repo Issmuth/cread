@@ -15,8 +15,9 @@ export type ErrorCopyKey = keyof typeof errors;
  * - `kudos`: a kudos change on a Feed_Item (27.13)
  * - `logIn`: the Log_In_Screen's "Log in" (21.8)
  * - `signUp`: the Sign_Up_Screen's "Create account" (21.14)
+ * - `provider`: "Continue with Google" / "Continue with Apple" on either screen
  */
-export type ErrorContext = 'action' | 'load' | 'kudos' | 'logIn' | 'signUp';
+export type ErrorContext = 'action' | 'load' | 'kudos' | 'logIn' | 'signUp' | 'provider';
 
 export function errorCopy(code: RepoErrorCode, context: ErrorContext): ErrorCopyKey {
   switch (context) {
@@ -28,6 +29,9 @@ export function errorCopy(code: RepoErrorCode, context: ErrorContext): ErrorCopy
       return code === 'invalid_input' ? 'error.logInRejected' : 'error.actionFailed';
     case 'signUp':
       return code === 'conflict' ? 'error.emailTaken' : 'error.actionFailed';
+    case 'provider':
+      if (code === 'not_found') return 'error.providerNoAccount';
+      return code === 'conflict' ? 'error.providerHasPassword' : 'error.actionFailed';
     case 'action':
       return 'error.actionFailed';
   }

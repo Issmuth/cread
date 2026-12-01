@@ -39,7 +39,7 @@ export function SignUpScreen() {
   const [password, setPassword] = useState('');
 
   const describe = useCallback(
-    (f: SubmitFailure<SignUpControl>) => t(errorCopy(f.code, f.where === 'create' ? 'signUp' : 'action')),
+    (f: SubmitFailure<SignUpControl>) => t(errorCopy(f.code, f.where === 'create' ? 'signUp' : 'provider')),
     [t],
   );
   const { submit, failure, clear } = useSessionSubmit<SignUpControl>(describe);

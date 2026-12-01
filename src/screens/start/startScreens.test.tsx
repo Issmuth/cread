@@ -227,7 +227,13 @@ describe('Log_In_Screen (21.6 to 21.12)', () => {
     await open('/login');
     expect(screen.getByTestId('login-reset', ALL)).toBeDisabled();
     expect(screen.getByTestId('login-link', ALL)).toBeDisabled();
+    // a tap before the email is typed says what is missing, under the control tapped
+    await press('login-link');
+    expect(screen.getAllByText('Type your email above first.')).toHaveLength(1);
+    await press('login-reset');
+    expect(screen.getAllByText('Type your email above first.')).toHaveLength(1);
     await type('login-email', 'corvid@mail.example');
+    expect(screen.queryByText('Type your email above first.')).toBeNull();
     await press('login-reset');
     expect(screen.getByText('Reset link sent. Check your email')).toBeTruthy();
     await press('login-link');

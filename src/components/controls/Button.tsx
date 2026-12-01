@@ -36,6 +36,8 @@ interface CommonProps {
   readonly disabled?: boolean;
   /** Not available yet (`aria-disabled`), e.g. "Stamp my card" while the name is taken. */
   readonly unavailable?: boolean;
+  /** Called by a press while `unavailable` (still drawn and announced as unavailable), to say what is missing. */
+  readonly onUnavailablePress?: () => void;
   readonly accessibilityLabel?: string;
   readonly style?: StyleProp<ViewStyle>;
   readonly testID?: string;
@@ -48,7 +50,7 @@ export type ButtonProps = CommonProps &
   );
 
 export const Button = memo(function Button(props: ButtonProps) {
-  const { label, onPress, disabled = false, unavailable = false, accessibilityLabel, style, testID } = props;
+  const { label, onPress, disabled = false, unavailable = false, onUnavailablePress, accessibilityLabel, style, testID } = props;
   const size = props.size ?? 'full';
   const twin = props.twin === true;
   const { name: theme, tokens } = useTheme();
@@ -124,8 +126,9 @@ export const Button = memo(function Button(props: ButtonProps) {
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: inert }}
-      disabled={inert}
-      onPress={onPress}
+      // a press while unavailable reaches `onUnavailablePress`; `accessibilityState` still says unavailable
+      disabled={disabled || (unavailable && onUnavailablePress === undefined) ? true : undefined}
+      onPress={unavailable ? onUnavailablePress : onPress}
       onPressIn={pressIn}
       onPressOut={onPressOut}
       style={[size === 'full' ? styles.full : styles.small, style]}
