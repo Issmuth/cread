@@ -99,7 +99,11 @@ export function bodyHeadings(headings: readonly Heading[]): Heading[] {
   return headings.filter((h, i) => {
     if (isListedHeading(h)) return false;
     const next = headings[i + 1];
-    return !(h.level === 'part' && next !== undefined && isListedHeading(next));
+    if (h.level === 'part' && next !== undefined && isListedHeading(next)) return false;
+    // the printed contents' last part line ("PART VI" over the epilogue) heads no list, but its title
+    // comes again in the text: a part named twice is the contents' line the first time (device review,
+    // 30 Nov: the hunt and the Book_Search named Part 1 "Part 2")
+    return !(h.level === 'part' && headings.slice(i + 1).some((later) => later.level === 'part' && later.title === h.title));
   });
 }
 
@@ -224,27 +228,48 @@ export interface ForwardTurn {
   /** The new Furthest_Page to record (37.9), or null when the turn reads no new page. */
   readonly newFurthest: number | null;
   readonly outcome: TurnOutcome;
-  /** Whether the reader moves on to a next Screen_Page (false only from the book's last page). */
+  /**
+   * Whether the reader moves on to a next Screen_Page: not from the book's last page, and not past an
+   * unpassed Checkpoint (the gate).
+   */
   readonly advance: boolean;
 }
 
 /**
- * What a forward turn does: the pages it reads past for the first time (37.9), the Checkpoint it
- * reaches for the first time (37.8), else the Chapter_Done_Screen at a chapter end (17.5) or the
- * Finished_Screen at the book's end (17.6), on every such turn.
+ * The Checkpoint reading stops at: the first unpassed one (device review, 30 Nov: "pages beyond an
+ * unpassed checkpoint shouldn't even load"). A miss leaves it unpassed, so the gate holds until the
+ * question is answered right.
+ */
+export function gateCheckpoint(checkpoints: readonly CheckpointMark[]): CheckpointMark | null {
+  return [...checkpoints].filter((c) => !c.passed).sort((a, b) => a.page - b.page)[0] ?? null;
+}
+
+/** The reading-text offset where the gate's Canonical_Page ends: no text at or past it is shown. */
+export function gateOffset(canonicalOffsets: readonly number[], checkpoints: readonly CheckpointMark[]): number | null {
+  const gate = gateCheckpoint(checkpoints);
+  if (gate === null) return null;
+  const pages = canonicalOffsets.length - 1;
+  if (pages < 1) return null;
+  return canonicalOffsets[Math.min(Math.max(1, gate.page), pages)];
+}
+
+/**
+ * What a forward turn does: the pages it reads past for the first time (37.9); at an unpassed
+ * Checkpoint the turn stops there and opens it, each time, until it is passed (37.8, the gate);
+ * else the Chapter_Done_Screen at a chapter end (17.5) or the Finished_Screen at the book's end
+ * (17.6). The reader shows a chapter's Chapter_Done_Screen only once (`useTurns`).
  */
 export function forwardTurn(input: ForwardTurnInput): ForwardTurn {
   const reached = pagesReadThrough(input.canonicalOffsets, input.readTo);
   const newFurthest = reached > input.furthest ? reached : null;
   const bookEnd = input.lastOfChapter && input.lastChapter;
-  const crossed = [...input.checkpoints]
-    .filter((c) => !c.passed && c.page > input.furthest && c.page <= reached)
-    .sort((a, b) => a.page - b.page)[0];
+  const gate = gateCheckpoint(input.checkpoints);
+  const crossed = gate !== null && gate.page <= reached ? gate : undefined;
   let outcome: TurnOutcome = { kind: 'page' };
   if (crossed !== undefined) outcome = { kind: 'checkpoint', id: crossed.id };
   else if (bookEnd) outcome = { kind: 'finished' };
   else if (input.lastOfChapter) outcome = { kind: 'chapterDone', chapter: input.chapter };
-  return { newFurthest, outcome, advance: !bookEnd };
+  return { newFurthest, outcome, advance: !bookEnd && crossed === undefined };
 }
 
 // ---------------------------------------------------------------------------

@@ -19,6 +19,20 @@ export const reading = defineCopy({
   'reader.footCheckpointOne': { day: 'Checkpoint in 1 page' },
   'reader.footCheckpointGo': { day: 'Go to the checkpoint' },
   'reader.percent': { day: '{p}%' }, // index.html:576
+  // the page on screen, beside the percentage (device review, 30 Nov: "there's no page number")
+  'reader.pageAndPercent': { day: 'p. {n} · {p}%' },
+  'reader.pageLabel': { day: 'Page {n} of {of}, {p} percent read' },
+  // the goal-met moment (GoalLit, device review 30 Nov); {days} is chapterDone.litDays
+  'reader.goalLitTitle': { day: 'Goal met', spooky: 'The candle burns' },
+  'reader.goalLitLine': { day: 'Your candle is lit. <b>{days}</b>', spooky: 'Your candle burns on. <b>{days}</b>' },
+  'reader.goalLitLabel': { day: 'Goal met. Your candle is lit, {s} day streak' },
+  // the gate's leaf: the page after an unpassed checkpoint (device review, 30 Nov)
+  'reader.gateTitle': { day: 'Checkpoint', spooky: 'The séance' },
+  'reader.gatePage': { day: 'Page {p}' },
+  'reader.gateLine': { day: 'Answer to read on.', spooky: 'Answer the author to read on.' },
+  // a quest finished while reading (QuestDone, device review 30 Nov)
+  'reader.questDone': { day: 'Quest complete', spooky: 'Quest fulfilled' },
+  'reader.questDoneLabel': { day: 'Quest complete: {quest}' },
   'reader.paceLabel': { day: 'You are at {p} percent. {ahead}, {behind}.' }, // index.html:577 aria-label
   'reader.paceAhead.0': { day: 'No reader is ahead' },
   'reader.paceAhead.1': { day: 'One reader is ahead' }, // index.html:577
@@ -42,8 +56,20 @@ export const reading = defineCopy({
   'reader.noteHead': { day: '{name} · on this line' }, // index.html:568
   'reader.hunt.eyebrow': { day: "This week's hunt" }, // index.html:574
   'reader.hunt.prompt': { day: '{clue} Tap the sentence.' }, // index.html:574
-  'reader.hunt.found': { day: 'Found. {n} of 5 lines this week.' }, // app.js:623, 629
   'reader.hunt.back': { day: 'Back to quests' }, // index.html:574
+  'reader.hunt.eyebrowIn': { day: "This week's hunt · {place}" }, // the line's chapter (user review, 30 Nov)
+  'reader.hunt.search': { day: 'Search' },
+  // after a find the hunt moves on to the week's next line (user review, 30 Nov)
+  'reader.hunt.foundOf': { day: 'Found! {n} of {total} lines this week.' },
+  'reader.hunt.foundLater': { day: 'Found! {n} of {total}. The next line is further on: read on, then find it on Quests.' },
+  'reader.hunt.foundAll': { day: "Found! That's all {total} lines this week.", spooky: 'Found! All {total} lines are unearthed this week.' },
+  'reader.hunt.next': { day: 'Next line' },
+  // the found-line moment (HuntFound, user review 30 Nov)
+  'reader.hunt.celebrate': { day: 'Line found!', spooky: 'Unearthed!' },
+  'reader.hunt.celebrateCount': { day: '{n} of {total} lines this week' },
+  'reader.hunt.celebrateAll': { day: 'Hunt complete!', spooky: 'The hunt is over!' },
+  'reader.hunt.celebrateAllLine': { day: 'All {total} lines found this week' },
+  'reader.hunt.searchLabel': { day: 'Search the book for the words of the line' },
   'reader.hunt.notSaved': { day: 'That find was not saved. Tap the sentence to try again.' }, // Copy_Table line (29.12)
 
   // Dictionary_Sheet (#dict)
@@ -69,6 +95,9 @@ export const reading = defineCopy({
   'readerMenu.notes': { day: 'Notes · {n}' }, // index.html:614
   'readerMenu.words': { day: 'Words · {n}' }, // index.html:615
   'readerMenu.hunt': { day: 'Hunt' }, // index.html:616
+  'readerMenu.goToLead': { day: 'Page {n} of {pages} · ' }, // opens the Go_To_Sheet (user review, 30 Nov)
+  'readerMenu.goTo': { day: 'Go to' },
+  'readerMenu.goToLabel': { day: 'Page {n} of {pages}. Go to a page or chapter' },
   'readerMenu.nextLead': { day: 'Checkpoint in ' }, // index.html:618
   'readerMenu.nextPages': { day: '{k} pages' }, // index.html:618
   'readerMenu.trackBoth': { day: 'Race positions: {ahead} ahead of you, {behind} behind' }, // index.html:608 aria-label
@@ -78,8 +107,30 @@ export const reading = defineCopy({
   'reading.list': { day: '{a}, {b}' },
 
   // Book_Search_Screen (#booksearch)
+  // Go_To_Sheet: skip to a page or chapter (user review, 30 Nov)
+  'goTo.title': { day: 'Go to' },
+  'goTo.open': { day: 'Go to a page or chapter' },
+  'goTo.allOpen': { day: 'You are on page {page} of {pages}.' },
+  'goTo.someOpen': { day: 'You are on page {page} of {pages}. Pages 1 to {limit} are the ones you have read.' },
+  'goTo.page': { day: 'Page' },
+  'goTo.chapter': { day: 'Chapter' },
+  'goTo.pageLabel': { day: 'Page, 1 to {limit}' },
+  'goTo.go': { day: 'Go' },
+  'goTo.goPage': { day: 'Go to page {n}' },
+  'goTo.pastEnd': { day: 'The book has {pages} pages.' },
+  'goTo.notRead': { day: 'You have not read page {n} yet. You can go up to page {limit}.', spooky: 'Page {n} is still in the dark. You can go up to page {limit}.' },
+  'goTo.wrong': { day: 'Type a page from 1 to {limit}.' },
+  'goTo.chapterN': { day: 'Chapter {n}' },
+  'goTo.chapterRow': { day: '{name}, page {page}' },
+  'goTo.pageShort': { day: 'p. {page}' },
+  'goTo.here': { day: 'Reading' },
+  'goTo.shut': { day: '{n} more chapters open as you read' },
+  'goTo.shutOne': { day: '1 more chapter opens as you read' },
   'bookSearch.title': { day: 'Search the book' }, // index.html:627
   'bookSearch.field': { day: 'Search in {title}' }, // index.html:628 aria-label
+  // opened for the weekly hunt (user review, 30 Nov)
+  'bookSearch.huntTitle': { day: 'Search for the line' },
+  'bookSearch.huntLead': { day: '“{clue}” Remember any of its words? Type them, then tap the line on its page.' },
   'bookSearch.lead': { day: '{n} places up to page {p}.' }, // index.html:629
   'bookSearch.lockedLine': { day: 'They appear as you reach them.' }, // index.html:636
   'bookSearch.partChapter': { day: 'Part {part}, chapter {chapter}' }, // index.html:631

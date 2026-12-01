@@ -13,6 +13,8 @@ import type { SearchHit } from '@/engines/bookSearch';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
+import { placeLabel } from '../reading/placeLabel';
+
 export interface SearchHitRowProps {
   readonly hit: SearchHit;
   readonly divider: boolean;
@@ -24,16 +26,7 @@ export const SearchHitRow = memo(function SearchHitRow({ hit, divider, onPress }
   const { size, colour, shadow } = useTokens();
   const { snippet, place } = hit;
   const ellipsis = t('bookSearch.ellipsis');
-  const part = place.partNo;
-  const chapter = place.chapterNo;
-  const where =
-    part !== null && chapter !== null
-      ? t('bookSearch.partChapter', { part, chapter })
-      : chapter !== null
-        ? t('bookSearch.chapter', { chapter })
-        : part !== null
-          ? t('bookSearch.part', { part })
-          : '';
+  const where = placeLabel(t, place);
   const before = (snippet.clippedStart ? ellipsis : '') + snippet.before;
   const after = snippet.after + (snippet.clippedEnd ? ellipsis : '');
   return (

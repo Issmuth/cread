@@ -25,15 +25,17 @@ export interface IconProps {
   readonly size?: number;
   /** Overrides the context colour. */
   readonly colour?: ColourKey;
+  /** A colour that is not a token (a seal's wax ink); wins over `colour`. */
+  readonly fill?: string;
   readonly style?: StyleProp<ViewStyle>;
   readonly testID?: string;
 }
 
-export const Icon = memo(function Icon({ name, size, colour, style, testID }: IconProps) {
+export const Icon = memo(function Icon({ name, size, colour, fill: raw, style, testID }: IconProps) {
   const context = useIconStyle();
   const tokens = useTokens();
   const side = size ?? context.size ?? DEFAULT_ICON_SIZE;
-  const fill = tokens.colour[colour ?? context.colour ?? DEFAULT_ICON_COLOUR];
+  const fill = raw ?? tokens.colour[colour ?? context.colour ?? DEFAULT_ICON_COLOUR];
   const { viewBox, paths } = ICONS[name];
   return (
     <Svg

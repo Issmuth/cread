@@ -24,6 +24,10 @@ export const profile = defineCopy({
   'profile.finishedPlate': { day: '{n} books' }, // index.html:1490
   'profile.finishedPlateOne': { day: '1 book' }, // Requirement 61.3, one book
   'profile.words': { day: 'Words to review' }, // index.html:1493
+  // a row to the Friends_Screen: the stat alone did not read as a way in (device review, 30 Nov)
+  'profile.yourFriends': { day: 'Your friends' },
+  'profile.friendsOne': { day: '1 friend' },
+  'profile.friendsMany': { day: '{n} friends' },
   'profile.find': { day: 'Find readers' }, // index.html:1494
   'profile.suggestions': { day: '{n} suggestions' }, // index.html:1494
   'profile.suggestionsOne': { day: '1 suggestion' }, // Requirement 61.3, one suggestion

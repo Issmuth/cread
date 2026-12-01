@@ -20,7 +20,6 @@ import { errorCopy, useCopy } from '@/copy';
 import { deleteKeptPhoto } from '@/device';
 import type { BlockedReader } from '@/domain';
 import { charCount, emailHintShown, MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH, passwordLongEnough } from '@/engines/authForm';
-import { useOpenWithClearedHistory } from '@/navigation';
 import {
   useAccountEmail,
   useBlockedReaders,
@@ -244,7 +243,6 @@ const DeleteSheet = memo(function DeleteSheet({ open, onClose }: { readonly open
   const summary = useDeletionSummary({ enabled: open });
   const remove = useDeleteAccountMutation();
   const client = useQueryClient();
-  const openCleared = useOpenWithClearedHistory();
   const [error, setError] = useState<string | null>(null);
 
   const deleteAll = async () => {
@@ -259,7 +257,7 @@ const DeleteSheet = memo(function DeleteSheet({ open, onClose }: { readonly open
     for (const store of [useSessionStore, useOnboardingStore, useUiStore, useAidsStore, useAccessStore, useThemeStore]) store.getState().reset();
     client.clear();
     onClose();
-    openCleared('welcome');
+    // the session store's reset ends the session: the signed-out guard opens the Welcome_Screen
   };
 
   const d = summary.data;

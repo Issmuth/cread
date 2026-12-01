@@ -7,13 +7,16 @@
  * - A forward turn records the pages read past for the first time, saves the position (not in
  *   Hunt_Mode) and opens the Checkpoint_Screen, the Chapter_Done_Screen or the Finished_Screen as
  *   `forwardTurn` decides. Each turn reports whether the page moved, so the page strip either
- *   settles on the new page or springs back.
+ *   settles on the new page or springs back; a turn into the gate reports `'gate'`, and the strip
+ *   stays on the checkpoint's leaf while the Checkpoint_Screen opens over it.
+ * - A chapter's Chapter_Done_Screen shows once (device review, 30 Nov): not when the reader turns back
+ *   and crosses the chapter's end again, nor for a chapter ended before the Furthest_Page.
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
 
 import type { BookId, DailyPart, ISODate, ReadAlongId } from '@/domain';
-import { forwardTurn, type CheckpointMark } from '@/engines/readerLayout';
+import { forwardTurn, pageAt, type CheckpointMark } from '@/engines/readerLayout';
 import { parseReaderParams, useOpen } from '@/navigation';
 import {
   useMarkEntryReadMutation,
@@ -23,6 +26,7 @@ import {
   useSavePositionMutation,
   useTodaySummary,
 } from '@/query';
+import { useUiStore } from '@/state/ui';
 
 import type { ReaderBook } from '../reading/useReaderBook';
 import type { ShownPage } from './pagination/pagerSet';
@@ -65,10 +69,12 @@ export interface OpenAtInput {
   /** The hunt sentence's start once known, `undefined` while the hunt is still loading. */
   readonly huntStart: number | null | undefined;
   readonly pages: ScreenPages;
+  /** Whether Hunt_Mode is on: when it ends the book goes back to the saved place it did not move. */
+  readonly hunting?: boolean;
 }
 
 /** Opens the book at its place, and moves it when a control names another place (17.9). */
-export function useOpenAt({ book, target, saved, huntStart, pages }: OpenAtInput): void {
+export function useOpenAt({ book, target, saved, huntStart, pages, hunting = false }: OpenAtInput): void {
   const opened = useRef<string | null>(null);
   const { show } = pages;
   const at = target?.at;
@@ -91,6 +97,15 @@ export function useOpenAt({ book, target, saved, huntStart, pages }: OpenAtInput
     show(Math.min(Math.max(0, offset), Math.max(0, book.text.length - 1)));
     if (named) router.setParams({ at: undefined, page: undefined, chapter: undefined, hunt: undefined });
   }, [book, saved, at, page, chapter, hunt, named, huntStart, show]);
+
+  // A hunt moves the page without saving it; once it ends, the reader is back where they were
+  // reading (device review, 30 Nov: the next turn would have saved the hunt's page as their place).
+  const wasHunting = useRef(hunting);
+  useEffect(() => {
+    const ended = wasHunting.current && !hunting;
+    wasHunting.current = hunting;
+    if (ended && book !== null && saved !== null) show(Math.min(Math.max(0, saved), Math.max(0, book.text.length - 1)));
+  }, [hunting, book, saved, show]);
 }
 
 export interface TurnsInput {
@@ -103,9 +118,14 @@ export interface TurnsInput {
   readonly part?: DailyPart | null;
   /** The read-along entry being read, when the reader was opened from one. */
   readonly entry?: EntryStop | null;
+  /** Told how many new Canonical_Pages a turn read (the goal-met moment, `useGoalLit`). */
+  readonly onRead?: (pages: number) => void;
 }
 
-export function useTurns({ book, pages, furthest, checkpoints, hunting, part = null, entry = null }: TurnsInput) {
+/** A turn's result: moved, did not move, or stopped at the gate with the Checkpoint opening. */
+export type TurnResult = boolean | 'gate';
+
+export function useTurns({ book, pages, furthest, checkpoints, hunting, part = null, entry = null, onRead }: TurnsInput) {
   const { mutate: markEntryRead } = useMarkEntryReadMutation();
   const entryDone = useRef<string | null>(null);
   const open = useOpen();
@@ -129,13 +149,14 @@ export function useTurns({ book, pages, furthest, checkpoints, hunting, part = n
     [book, pages, hunting, savePosition],
   );
 
-  /** Turns on; true when the next page is now shown. */
-  const forward = useCallback((): boolean => {
+  /** Turns on; true when the next page is now shown, `'gate'` when the turn opened the Checkpoint. */
+  const forward = useCallback((): TurnResult => {
     const shown = pages.shown;
     if (book === null || shown === null) return false;
     const next = pages.next;
     const lastChapter = shown.chapter === book.chapters.length - 1;
-    if (next === null && !(shown.lastOfChapter && lastChapter)) return false; // the new layout is not ready
+    // the new layout is not ready
+    if (next === null && !pages.gated && !(shown.lastOfChapter && lastChapter)) return false;
     const turn = forwardTurn({
       canonicalOffsets: book.canonicalOffsets,
       furthest: read.current,
@@ -149,6 +170,7 @@ export function useTurns({ book, pages, furthest, checkpoints, hunting, part = n
     if (turn.newFurthest !== null) {
       read.current = turn.newFurthest;
       recordTurn({ bookId: book.id, canonicalPage: turn.newFurthest });
+      onRead?.(turn.newFurthest - before);
     }
     // The first turn past the end of today's part is a soft stop (UI review): checkpoints and the
     // book's end come first; the part's end stands in for a chapter's.
@@ -157,22 +179,45 @@ export function useTurns({ book, pages, furthest, checkpoints, hunting, part = n
     const advanced = turn.advance && next !== null;
     if (advanced) moved(next);
     const { outcome } = turn;
-    if (outcome.kind === 'checkpoint') open('checkpoint', { book: book.id, checkpoint: outcome.id });
-    else if (entry !== null && entryDone.current !== entry.date && shown.end >= entry.end) {
+    if (outcome.kind === 'checkpoint') {
+      open('checkpoint', { book: book.id, checkpoint: outcome.id });
+      return 'gate';
+    }
+    if (entry !== null && entryDone.current !== entry.date && shown.end >= entry.end) {
       // The entry's last page: it counts as read, and the soft stop says when the next one opens.
       entryDone.current = entry.date;
       markEntryRead({ id: entry.readAlongId, date: entry.date });
-      open('done', { book: book.id, chapter: String(book.chapters[shown.chapter].number), readalong: entry.readAlongId, entry: entry.date });
-    } else if (partEnds) open('done', { book: book.id, chapter: String(book.chapters[shown.chapter].number), part: '1' });
-    else if (outcome.kind === 'chapterDone') open('done', { book: book.id, chapter: String(outcome.chapter) });
-    else if (outcome.kind === 'finished') {
+      open('done', {
+        book: book.id,
+        chapter: String(book.chapters[shown.chapter].number),
+        readalong: entry.readAlongId,
+        entry: entry.date,
+      });
+    } else if (partEnds)
+      open('done', {
+        book: book.id,
+        chapter: String(book.chapters[shown.chapter].number),
+        part: '1',
+      });
+    else if (outcome.kind === 'chapterDone') {
+      const ui = useUiStore.getState();
+      const done = ui.chaptersDone[book.id] ?? 0;
+      // the chapter's last page is not behind the Furthest_Page the turn started from
+      const fresh = pageAt(book.canonicalOffsets, Math.max(shown.start, shown.end - 1)) >= before;
+      if (outcome.chapter > done && fresh) {
+        ui.update({
+          chaptersDone: { ...ui.chaptersDone, [book.id]: outcome.chapter },
+        });
+        open('done', { book: book.id, chapter: String(outcome.chapter) });
+      }
+    } else if (outcome.kind === 'finished') {
       // Turning past the last page is what finishes the book (45.9); the Finished_Screen only shows it.
       const id = book.id;
       const show = () => open('finished', { book: id });
       void markFinished(id).then(show, show);
     }
     return advanced;
-  }, [book, pages, checkpoints, recordTurn, moved, open, markFinished, part, entry, markEntryRead]);
+  }, [book, pages, checkpoints, recordTurn, moved, open, markFinished, part, entry, markEntryRead, onRead]);
 
   /** Turns back; true when the previous page is now shown. */
   const backward = useCallback((): boolean => {

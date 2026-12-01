@@ -42,7 +42,7 @@ export interface PageLineProps {
   readonly onWord: (word: PressedWord) => void;
   /** A plain tap on the line, passed on to the page. */
   readonly onTap?: (e: GestureResponderEvent) => void;
-  readonly onHit: () => void;
+  readonly onHit: (at: { readonly x: number; readonly y: number } | null) => void;
   readonly onMiss: () => void;
   /** The screen-reader page turns; a preview line without them has no turn actions. */
   readonly onNext?: () => void;
@@ -98,7 +98,10 @@ export const PageLine = memo(function PageLine(props: PageLineProps) {
     const name = e.nativeEvent.actionName;
     if (name === 'next') props.onNext?.();
     else if (name === 'previous') props.onPrevious?.();
-    else if (name === 'activate') (pieces.some((p) => p.hunt) ? onHit : onMiss)();
+    else if (name === 'activate') {
+      if (pieces.some((p) => p.hunt)) onHit(null);
+      else onMiss();
+    }
     else {
       const w = words.find((x) => `word:${x.start}` === name);
       if (w !== undefined) onWord(w);
@@ -137,7 +140,7 @@ export const PageLine = memo(function PageLine(props: PageLineProps) {
       </Text>
     );
     return hunting && p.hunt ? (
-      <Pressable key={p.start} onPress={onHit}>
+      <Pressable key={p.start} onPress={(e) => onHit({ x: e.nativeEvent.pageX, y: e.nativeEvent.pageY })}>
         {run}
       </Pressable>
     ) : (

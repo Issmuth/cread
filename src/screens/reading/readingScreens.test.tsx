@@ -19,6 +19,7 @@ import type { Repositories } from '@/data/repositories';
 import { installTestRepositories, testQueryClient } from '@/query/testing';
 import { useAccessStore } from '@/state/access';
 import { useAidsStore } from '@/state/aids';
+import { useOnboardingStore, type DailyGoal } from '@/state/onboarding';
 import { useThemeStore } from '@/state/theme';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 
@@ -90,7 +91,8 @@ describe('Reader_Screen (37)', () => {
     // the foot, counted to the end of the screen page (Jest's zero-width text packs more of the book on it);
     // the menu's own count is hidden while reading
     expect(await screen.findByText(FOOT)).toBeTruthy();
-    expect(screen.getByText('26%', ALL)).toBeTruthy();
+    expect(screen.getByText(/^p\. \d+ · 26%$/, ALL)).toBeTruthy();
+    expect(screen.getByLabelText(/^Page \d+ of \d+, 26 percent read$/)).toBeTruthy();
     expect(screen.getByLabelText(/^You are at 26 percent\. One reader is ahead, two are behind\.$/)).toBeTruthy();
   });
 });
@@ -118,8 +120,27 @@ describe('the page strip and the zoomed-out menu (37.2, 39.1)', () => {
   it('turns on with a tap on the right of the page, as far as a checkpoint', async () => {
     const view = await open('/reader?book=crime&page=120');
     await settle(5);
+    // the checkpoint's page is read to its end first; the turn past it opens the checkpoint
+    for (let i = 0; i < 3 && view.getPathnameWithParams().startsWith('/reader'); i++) await tapAt(width * 0.9);
+    expect(view.getPathnameWithParams()).toMatch(/^\/checkpoint\?book=crime&checkpoint=cp-crime-120-iris/);
+  });
+
+  it('lights the candle over the page on the turn that meets the daily goal', async () => {
+    const today = await repos.reading.todaySummary();
+    // one page short of the goal
+    useOnboardingStore.setState({ dailyGoal: (today.pagesRead + 1) as DailyGoal });
+    // past the checkpoints, which a turn would stop at first
+    for (const mark of await repos.checkpoint.forBook('crime')) await repos.checkpoint.answer(mark.checkpoint.id, mark.checkpoint.rightIndex);
+    await open('/reader?book=crime&page=121');
+    await settle(5);
+    expect(screen.queryByTestId('reader-goal-lit', ALL)).toBeNull();
     await tapAt(width * 0.9);
-    expect(view.getPathnameWithParams()).toMatch(/^\/checkpoint\?book=crime&checkpoint=/);
+    expect(screen.getByTestId('reader-goal-lit', ALL)).toBeTruthy();
+    expect(screen.getByText('Goal met', ALL)).toBeTruthy();
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(6000);
+    });
+    expect(screen.queryByTestId('reader-goal-lit', ALL)).toBeNull();
   });
 
   it('opens zoomed out on the Reader_Menu_Screen route', async () => {
@@ -152,8 +173,17 @@ describe('turning on from the last page (17.5, 17.6, 37.8)', () => {
   it('opens the Checkpoint_Screen the first time a page with one is turned past', async () => {
     const view = await open('/reader?book=crime&page=120');
     await settle(5);
-    await nextPage();
-    expect(view.getPathnameWithParams()).toMatch(/^\/checkpoint\?book=crime&checkpoint=/);
+    for (let i = 0; i < 3 && view.getPathnameWithParams().startsWith('/reader'); i++) await nextPage();
+    expect(view.getPathnameWithParams()).toMatch(/^\/checkpoint\?book=crime&checkpoint=cp-crime-120-iris/);
+  });
+
+  it('never shows text past an unpassed checkpoint: a place past it opens at the gate, with its leaf next', async () => {
+    await open('/reader?book=crime&page=200');
+    await settle(5);
+    // page 120's checkpoint is unpassed: the reader stops there and the gate's leaf lies beyond
+    for (let i = 0; i < 3 && screen.queryByTestId('reader-gate-leaf', ALL) === null; i++) await nextPage().catch(() => undefined);
+    expect(screen.getByTestId('reader-gate-leaf', ALL)).toBeTruthy();
+    expect(screen.getByText('p. 120 · 28%', ALL)).toBeTruthy();
   });
 });
 

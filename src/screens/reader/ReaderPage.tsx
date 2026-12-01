@@ -41,7 +41,8 @@ export interface ReaderPageProps {
   /** A plain tap on a line, passed on to the page. */
   readonly onTap?: (e: GestureResponderEvent) => void;
   readonly onNote: (id: string) => void;
-  readonly onHit: () => void;
+  /** A tap on the hunt sentence, with the touch in screen points (null from a screen reader). */
+  readonly onHit: (at: { readonly x: number; readonly y: number } | null) => void;
   readonly onMiss: () => void;
   /** The screen-reader page turns on the lines (37.3); absent on the pages beside the shown one. */
   readonly onNext?: () => void;

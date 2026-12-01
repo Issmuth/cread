@@ -17,7 +17,7 @@ import { CreadScreen } from '@/components/frame';
 import { errorCopy, useCopy, type CopyKey } from '@/copy';
 import type { NotificationSettings, PrivacySettings } from '@/domain';
 import { speechAvailable } from '@/device/speech';
-import { useOpen, useOpenWithClearedHistory } from '@/navigation';
+import { useOpen } from '@/navigation';
 import { appSignOut, useAccountSettings, useSavedPlaces, useSetNotificationMutation, useSetPrivacyMutation } from '@/query';
 import { useAccessStore, type AccessState } from '@/state/access';
 import { useOnboardingStore } from '@/state/onboarding';
@@ -63,7 +63,6 @@ export function SettingsScreen() {
   const t = useCopy();
   const s = useTokens().size;
   const open = useOpen();
-  const openCleared = useOpenWithClearedHistory();
   const goal = useOnboardingStore((state) => state.dailyGoal);
   const reminder = useOnboardingStore((state) => state.reminder);
   const email = useSessionStore((state) => state.email);
@@ -74,8 +73,9 @@ export function SettingsScreen() {
   const logOut = () => {
     // the server forgets the session and the phone's push token (backend Requirement 6.5)
     void appSignOut();
+    // the signed-out guard opens the Welcome_Screen with the history cleared: opening it here too sent
+    // a second POP_TO_TOP to a stack already at its top, which no navigator handled (device, 30 Nov)
     useSessionStore.getState().reset();
-    openCleared('welcome');
   };
 
   return (

@@ -22,6 +22,9 @@ export const today = defineCopy({
   'today.partEyebrow': { day: "Today's part", spooky: "Tonight's part" },
   'today.partPages': { day: 'Pages {a} to {b}' },
   'today.readPart': { day: "Read today's part", spooky: "Read tonight's part" },
+  // the User's XP chip beside the streak (device review, 30 Nov)
+  'today.xpUnit': { day: 'XP' },
+  'today.xpLabel': { day: '{xp} XP. Open your streak, where XP buys freezes' },
   'today.leagueTitle': { day: 'Leaderboard' },
   'today.leagueRank': { day: '{rank} of {size} this week' },
   'today.profileLabel': { day: 'Leaderboard, {rank} of {size} this week' },
@@ -157,6 +160,23 @@ export const today = defineCopy({
   'quests.huntScrap': { day: '{clue} Find the sentence and tap it.' },
   'quests.linesFound': { day: '{n} of {total} lines found' },
   'quests.openHunt': { day: 'Open the book to hunt' },
+  // the hunt stays sealed until its chapter is read, so the clue never points ahead (user review, 30 Nov)
+  'quests.huntScrapIn': { day: '{clue} It is somewhere in {place}. Find the sentence and tap it.' },
+  'quests.huntLockedTitle': { day: 'Not read that far yet', spooky: 'Still sealed' },
+  'quests.huntLockedLine': {
+    day: "This week's line is in {place}. Read to page {p} and the clue opens.",
+    spooky: "This week's line lies in {place}. Read to page {p} and the seal breaks.",
+  },
+  'quests.huntLockedLineNoPlace': {
+    day: 'Read to page {p} and the clue opens.',
+    spooky: 'Read to page {p} and the seal breaks.',
+  },
+  'quests.huntKeepReading': { day: 'Keep reading' },
+  // every line of the week found (user review, 30 Nov)
+  'quests.huntDoneTitle': { day: 'Hunt complete', spooky: 'The hunt is over' },
+  'quests.huntDone': { day: 'You found all {total} lines this week. A new hunt starts on Monday.' },
+  // for a reader who remembers the words of the line (user review, 30 Nov)
+  'quests.searchHunt': { day: 'Search for the words' },
   'quests.monthSeal': { day: '{month} seal' },
   'quests.daysLeft': { day: '{d} days left' },
   'quests.dayLeft': { day: '1 day left' },

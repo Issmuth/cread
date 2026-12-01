@@ -100,6 +100,14 @@ function Profile({ profile }: { readonly profile: MyProfile }) {
         <ListRow
           divider
           leading={<RowIcon icon="users-three" />}
+          title={t('profile.yourFriends')}
+          detail={profile.friends === 1 ? t('profile.friendsOne') : t('profile.friendsMany', { n: profile.friends })}
+          onPress={() => open('friends')}
+          testID="profile-friends-row"
+        />
+        <ListRow
+          divider
+          leading={<RowIcon icon="magnifying-glass" />}
           title={t('profile.find')}
           detail={n === 1 ? t('profile.suggestionsOne') : t('profile.suggestions', { n })}
           onPress={() => open('find')}

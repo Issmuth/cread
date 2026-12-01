@@ -3,7 +3,9 @@
  * - `MenuActions`: the four actions with their 26 pt icons, each scaled to 0.94 while pressed;
  * - `MenuNext`: "Checkpoint in {k} pages". The zoomed-out pages leave the foot too little room for
  *   it under the actions, so it stands under the top row; it is drawn at its text's height and keeps
- *   the 36 pt of `a.rm-next { min-height }` as touch area beyond it.
+ *   the 36 pt of `a.rm-next { min-height }` as touch area beyond it;
+ * - `MenuGoTo`: "Page {n} of {pages} · Go to", under it in the same look, which opens the Go_To_Sheet
+ *   (user review, 30 Nov).
  */
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -74,6 +76,29 @@ export const MenuNext = memo(function MenuNext({ pages, onPress }: { readonly pa
         {t('readerMenu.nextLead')}
         <ThemedText textStyle="rmNextB" colour="rmNextBColor">
           {t('readerMenu.nextPages', { k: pages })}
+        </ThemedText>
+      </ThemedText>
+    </Pressable>
+  );
+});
+
+export const MenuGoTo = memo(function MenuGoTo(props: { readonly page: number; readonly pages: number; readonly onPress: () => void }) {
+  const t = useCopy();
+  const { size, text } = useTokens();
+  const slop = Math.max(0, (size.aRmNextMinHeight - text.rmNext.fontSize) / 2);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('readerMenu.goToLabel', { n: props.page, pages: props.pages })}
+      onPress={props.onPress}
+      hitSlop={{ top: slop, bottom: slop }}
+      style={[styles.next, { marginTop: size.rmNextMarginTop }]}
+      testID="menu-goto"
+    >
+      <ThemedText textStyle="rmNext" colour="rmNextColor">
+        {t('readerMenu.goToLead', { n: props.page, pages: props.pages })}
+        <ThemedText textStyle="rmNextB" colour="rmNextBColor">
+          {t('readerMenu.goTo')}
         </ThemedText>
       </ThemedText>
     </Pressable>

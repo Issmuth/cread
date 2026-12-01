@@ -1,13 +1,13 @@
 /**
  * The Reader_Screen's foot (37.6, 37.7): `.read-foot` with "Checkpoint in {k} pages" (a link to the
- * next Checkpoint) and the percentage read, over a fade into the paper, and, when the book is in a
- * race, the 4 pt `.pace` strip with the User's fill and one marker per other reader.
+ * next Checkpoint) and the page on screen with the percentage read, and, when the book is in a
+ * race, the 4 pt `.pace` strip with the User's fill and one marker per other reader. The page number
+ * opens the Go_To_Sheet (`onPage`, user review 30 Nov), in Hunt_Mode too.
  */
 import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useCopy } from '@/copy';
-import { footFade } from '@/theme/readingPaper';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -15,10 +15,14 @@ export interface ReadFootProps {
   /** Canonical_Pages to the next unpassed Checkpoint, or null when there is none. */
   readonly pagesTo: number | null;
   readonly percent: number;
-  readonly paper: string;
+  /** The Canonical_Page on screen and the book's count; 0 pages while the book loads. */
+  readonly page: number;
+  readonly pages: number;
   readonly bottomInset: number;
   readonly disabled: boolean;
   readonly onCheckpoint: () => void;
+  /** Opens the Go_To_Sheet; the page number is plain text without it. */
+  readonly onPage?: () => void;
   /** Other race readers' positions in percent of the book; null when the book is in no race. */
   readonly pace: readonly number[] | null;
 }
@@ -36,7 +40,7 @@ const COUNT_KEYS = [
 ] as const;
 
 export const ReadFoot = memo(function ReadFoot(props: ReadFootProps) {
-  const { pagesTo, percent, paper, bottomInset, disabled, onCheckpoint, pace } = props;
+  const { pagesTo, percent, page, pages, bottomInset, disabled, onCheckpoint, onPage, pace } = props;
   const footText = (k: number) =>
     k === 0 ? t('reader.footCheckpointHere') : k === 1 ? t('reader.footCheckpointOne') : t('reader.footCheckpoint', { k });
   const t = useCopy();
@@ -66,7 +70,6 @@ export const ReadFoot = memo(function ReadFoot(props: ReadFootProps) {
             paddingHorizontal: size.readFootPaddingHorizontal,
             // space-between leaves none once the two meet; the side padding keeps them apart
             columnGap: size.readFootPaddingHorizontal,
-            backgroundImage: footFade(paper),
           },
         ]}
       >
@@ -88,9 +91,20 @@ export const ReadFoot = memo(function ReadFoot(props: ReadFootProps) {
         ) : (
           <View />
         )}
-        <ThemedText textStyle="readFoot" colour="readFootColor" style={styles.percent}>
-          {t('reader.percent', { p: percent })}
-        </ThemedText>
+        <Pressable
+          accessibilityRole={onPage !== undefined ? 'button' : undefined}
+          accessibilityLabel={pages > 0 ? t('reader.pageLabel', { n: page, of: pages, p: percent }) : undefined}
+          accessibilityHint={onPage !== undefined ? t('goTo.open') : undefined}
+          disabled={onPage === undefined}
+          onPress={onPage}
+          hitSlop={{ bottom: size.paceHeight }}
+          style={[styles.percent, { minHeight: size.readFootAMinHeight - size.paceHeight, marginBottom: size.paceHeight }]}
+          testID="reader-page-number"
+        >
+          <ThemedText textStyle="readFoot" colour="readFootColor">
+            {pages > 0 ? t('reader.pageAndPercent', { n: page, p: percent }) : t('reader.percent', { p: percent })}
+          </ThemedText>
+        </Pressable>
       </View>
       {pace !== null ? (
         <View

@@ -11,8 +11,13 @@
  * dark only the one quiet corner web shows (the `reader` Spooky_Layer, 37.11), over the pages.
  *
  * The Reader_Menu_Screen's route opens this screen zoomed out (`startZoomed`).
+ *
+ * The page number at the foot and "Go to a page or chapter" on the Reader_Menu open the Go_To_Sheet
+ * (user review, 30 Nov); the hunt bar's "Search" opens the Book_Search for the line and keeps
+ * Hunt_Mode for the way back.
  */
-import { useEffect, useState } from 'react';
+import { router, useIsFocused } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -22,33 +27,45 @@ import { useShallow } from 'zustand/react/shallow';
 import { CreadScreen } from '@/components/frame';
 import { useCopy } from '@/copy';
 import type { NoteView } from '@/domain';
-import { nextCheckpoint, pageAt, pagesToCheckpoint, percentOf, sentenceAround } from '@/engines/readerLayout';
+import { gateCheckpoint, gateOffset, nextCheckpoint, pageAt, pagesToCheckpoint, percentOf, sentenceAround } from '@/engines/readerLayout';
 import { useOpen } from '@/navigation';
-import { useNotesForBook, useDailyPart } from '@/query';
+import { goToLimit } from '@/engines/hunt';
+import { useCheckpoint, useNotesForBook, useDailyPart } from '@/query';
 import { useAidsStore } from '@/state/aids';
 import { readerPaper } from '@/theme/readingPaper';
 import { useTokens } from '@/theme/ThemeProvider';
 
 import { MenuChrome } from '../menu/MenuChrome';
 import { FocusVeil } from '../reading/FocusVeil';
+import { placeLabel } from '../reading/placeLabel';
 import { useReaderBook } from '../reading/useReaderBook';
 import { isUserReader, useReadingBook } from '../reading/useReadingBook';
 import { DictionarySheet } from './DictionarySheet';
+import { GateLeaf } from './GateLeaf';
+import { GoToSheet } from './GoToSheet';
 import type { PressedWord } from './PageLine';
 import { HuntBar } from './HuntBar';
+import { HuntFound } from './HuntFound';
 import { PageCard } from './PageCard';
 import type { ShownPage } from './pagination/pagerSet';
 import { usePageFit } from './pagination/usePageFit';
 import { useScreenPages } from './pagination/useScreenPages';
 import { ReaderPage } from './ReaderPage';
 import { ReadFoot } from './ReadFoot';
+import { GoalLit } from './GoalLit';
 import { useFocusBand } from './useFocusBand';
+import { useGoalLit } from './useGoalLit';
+import { QuestDone } from './QuestDone';
+import { useQuestDone } from './useQuestDone';
 import { useHunt } from './useHunt';
 import { usePageStrip } from './usePageStrip';
 import { useReadAloud } from './useReadAloud';
 import { useOpenAt, useReadAlongEntry, useReaderTarget, useTurns } from './useReaderController';
 
 const ignore = () => undefined;
+
+/** Space between the hunt bar's foot and the first line of the page under it. */
+const HUNT_BAR_GAP = 16;
 
 export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: boolean }) {
   const t = useCopy();
@@ -61,22 +78,57 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   const reading = useReadingBook(bookId);
   const hunt = useHunt(bookId, target?.hunt === true);
   const aids = useAidsStore(useShallow((s) => ({ typeface: s.typeface, size: s.size, spacing: s.spacing, paper: s.paper, lineFocus: s.lineFocus })));
-  const top = hunt.active ? tokens.size.huntingPagePaddingTop : tokens.size.pagePaddingTop;
+  // in Hunt_Mode the text starts under the hunt bar as laid out (its clue wraps to any number of lines)
+  const [huntBarHeight, setHuntBarHeight] = useState(0);
+  const top = hunt.active
+    ? Math.max(tokens.size.huntingPagePaddingTop, Math.ceil(tokens.size.huntBarTop + huntBarHeight + HUNT_BAR_GAP))
+    : tokens.size.pagePaddingTop;
   const fit = usePageFit(aids, { top, bottom: tokens.size.pagePaddingBottom });
-  const pages = useScreenPages(book, fit);
-  const huntStart = !hunt.ready ? undefined : (hunt.line?.start ?? null);
-  useOpenAt({ book, target, saved: reading.state.data?.positionOffset ?? null, huntStart, pages });
+  // no page is laid out before the reading face has loaded: the stand-in widths set narrow lines
+  const laid = fit.ready ? book : null;
+  // the gate: no text past the first unpassed Checkpoint's page; unknown while they load (a failed
+  // load, such as offline with nothing kept, leaves the book open)
+  const cps = reading.checkpoints;
+  const gate = useMemo(
+    () =>
+      book === null ? null : cps.data !== undefined ? gateOffset(book.canonicalOffsets, reading.marks) : cps.isError ? null : undefined,
+    [book, cps.data, cps.isError, reading.marks],
+  );
+  const gateMark = gateCheckpoint(reading.marks);
+  // the gate's Checkpoint is read ahead, so its screen opens with the question already there
+  useCheckpoint(gateMark?.id ?? '', { enabled: gateMark !== null });
+  const pages = useScreenPages(laid, fit, gate);
+  const huntStart = !hunt.ready ? undefined : hunt.start;
+  useOpenAt({
+    book: laid,
+    target,
+    saved: reading.state.data?.positionOffset ?? null,
+    huntStart,
+    pages,
+    hunting: hunt.active,
+  });
 
   const furthest = reading.state.data?.furthestPage ?? null;
   const part = useDailyPart(bookId ?? '', { enabled: bookId !== null }).data ?? null;
   const readAlongEntry = useReadAlongEntry();
-  const turns = useTurns({ book, pages, furthest, checkpoints: reading.marks, hunting: hunt.active, part, entry: readAlongEntry });
+  const goalLit = useGoalLit();
+  const questDone = useQuestDone();
+  const turns = useTurns({
+    book,
+    pages,
+    furthest,
+    checkpoints: reading.marks,
+    hunting: hunt.active,
+    part,
+    entry: readAlongEntry,
+    onRead: goalLit.read,
+  });
   const band = useFocusBand(pages.shown?.lines ?? [], fit, aids.lineFocus);
   const strip = usePageStrip({
     forward: turns.forward,
     backward: turns.backward,
     canBack: pages.previous !== null,
-    canOn: pages.next !== null,
+    canOn: pages.next !== null || pages.gated,
     zoomable: !hunt.active,
     startZoomed,
     band: { enabled: aids.lineFocus, top: band.top, height: band.height, moveTo: band.moveTo },
@@ -87,12 +139,19 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   // the shared value alone: a worklet that read `strip` would copy the whole strip, gesture and all
   const zoom = strip.zoom;
   const footFade = useAnimatedStyle(() => ({ opacity: 1 - zoom.get() }));
+  // back from the Checkpoint_Screen: the strip leaves the gate's leaf for the page
+  const focused = useIsFocused();
+  const { release } = strip;
+  useEffect(() => {
+    if (focused) release();
+  }, [focused, release]);
 
   const notes = useNotesForBook(bookId ?? '', { enabled: bookId !== null });
   // the word long-pressed on the page, whose Word_Sheet is open (decision I84)
   const [word, setWord] = useState<PressedWord | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [noteId, setNoteId] = useState<string | null>(null);
+  const [goTo, setGoTo] = useState(false);
 
   const paper = readerPaper(tokens, aids.paper);
   const sheet = { colour: paper.background, texture: paper.texture };
@@ -108,6 +167,22 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   const race = reading.race;
   const pace = race === null ? null : race.readers.filter((r) => r.reader.avatar.kind !== 'self').map((r) => percentOf(r.furthestPage, pagesInBook));
   const shownNotes = notes.data?.shown ?? [];
+  const goLimit = goToLimit(pagesInBook, furthest ?? 0, page);
+  const openGoTo = () => {
+    setSheetOpen(false);
+    setNoteId(null);
+    if (strip.zoomed) strip.setZoom(false);
+    setGoTo(true);
+  };
+  // the route's position params move the page (`useOpenAt`), as a Contents row or a search result does
+  const goToPage = (n: number) => {
+    setGoTo(false);
+    router.setParams({ page: String(n) });
+  };
+  const goToChapter = (n: number) => {
+    setGoTo(false);
+    router.setParams({ chapter: String(n) });
+  };
 
   const closeAll = () => {
     setSheetOpen(false);
@@ -219,28 +294,64 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
                 </PageCard>
               ) : null}
               {pages.next !== null ? beside(pages.next, strip.index + 1) : null}
+              {pages.next === null && pages.gated && gateMark !== null ? (
+                <PageCard
+                  key={`gate-${gateMark.id}`}
+                  left={(strip.index + 1) * strip.pitch}
+                  width={window.width}
+                  height={window.height}
+                  paper={{ colour: backdrop, texture: false }}
+                  zoom={strip.zoom}
+                  scale={strip.scale}
+                  beside
+                >
+                  <GateLeaf page={gateMark.page} />
+                </PageCard>
+              ) : null}
             </Animated.View>
           </Animated.View>
           <FocusVeil visible={aids.lineFocus && shown !== null && !strip.zoomed} top={band.top} height={band.height} veil={paper.veil} />
         </Pressable>
       </GestureDetector>
       {hunt.active && hunt.line !== null ? (
-        <HuntBar clue={hunt.line.clue} message={hunt.message} onBack={() => open('quests')} />
+        <HuntBar
+          clue={hunt.line.clue}
+          place={hunt.place === null ? '' : placeLabel(t, hunt.place)}
+          message={hunt.message}
+          onBack={() => open('quests')}
+          onHeight={setHuntBarHeight}
+          next={hunt.next}
+          onNext={hunt.huntNext}
+          onSearch={() => {
+            if (bookId === null) return;
+            hunt.keep();
+            open('booksearch', { book: bookId, hunt: '1' });
+          }}
+        />
       ) : null}
       <Animated.View pointerEvents={strip.zoomed ? 'none' : 'box-none'} style={[StyleSheet.absoluteFill, footFade]}>
         <ReadFoot
           pagesTo={pagesTo}
           percent={percent}
-          paper={paper.background}
+          page={page}
+          pages={pagesInBook}
           bottomInset={insets.bottom}
           disabled={hunt.active}
+          onPage={book !== null ? openGoTo : undefined}
           onCheckpoint={() => {
             if (bookId !== null && next !== null) open('checkpoint', { book: bookId, checkpoint: next.mark.id });
           }}
           pace={race !== null && isUserReader(race) ? pace : null}
         />
       </Animated.View>
-      {bookId !== null ? <MenuChrome bookId={bookId} page={page} pages={pagesInBook} zoom={strip.zoom} open={strip.zoomed} /> : null}
+      {questDone.shown !== null && goalLit.days === null && focused && !strip.zoomed ? (
+        <QuestDone key={questDone.shown.key} quest={questDone.shown} topInset={insets.top} onDone={questDone.done} />
+      ) : null}
+      {hunt.celebration !== null ? (
+        <HuntFound key={hunt.celebration.key} celebration={hunt.celebration} bottomInset={insets.bottom} onDone={hunt.celebrated} />
+      ) : null}
+      {goalLit.days !== null && !strip.zoomed ? <GoalLit days={goalLit.days} bottomInset={insets.bottom} onDone={goalLit.done} /> : null}
+      {bookId !== null ? <MenuChrome bookId={bookId} page={page} pages={pagesInBook} zoom={strip.zoom} open={strip.zoomed} onGoTo={book !== null ? openGoTo : undefined} /> : null}
       {bookId !== null ? (
         <DictionarySheet
           word={word?.lookup ?? null}
@@ -250,6 +361,17 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
           bookId={bookId}
           page={book !== null && word !== null ? pageAt(book.canonicalOffsets, word.start) : 1}
           onClose={() => setSheetOpen(false)}
+        />
+      ) : null}
+      {book !== null ? (
+        <GoToSheet
+          open={goTo}
+          onClose={() => setGoTo(false)}
+          book={book}
+          page={Math.max(1, page)}
+          limit={goLimit}
+          onPage={goToPage}
+          onChapter={goToChapter}
         />
       ) : null}
     </CreadScreen>

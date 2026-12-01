@@ -8,24 +8,21 @@
  * the layout key changes when the real measurer arrives, so the page is laid out again at the same
  * first character (36.6).
  */
-import { useFont } from '@shopify/react-native-skia';
+import { Skia } from '@shopify/react-native-skia';
 import { useMemo } from 'react';
-import { Platform, useWindowDimensions } from 'react-native';
+import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { createLineMeasurer, type LineMeasurer } from '@/engines/lineMeasure';
 import type { PageFit } from '@/engines/pagination';
-import type { AidsState, AidTypeface } from '@/state/aids';
-import type { BundledFontName } from '@/theme/fontAssets';
-import { FONT_ASSETS } from '@/theme/fontAssets';
+import type { AidsState } from '@/state/aids';
 import { readingFace, SPACING } from '@/theme/readingPaper';
 import { useTokens } from '@/theme/ThemeProvider';
 
-const FACE_FILE: Readonly<Record<AidTypeface, BundledFontName>> = {
-  literata: 'Literata-400',
-  atkinson: 'AtkinsonHyperlegible-400',
-  lexend: 'Lexend-400',
-};
+import { preloadReadingFaces, useReadingFace } from './readingFaces';
+
+// the faces load once for the app, from the first time the reader's code loads
+preloadReadingFaces();
 
 /** Stand-in advance widths, in em, wide enough that no stand-in line overflows the real face. */
 const STAND_IN_CHAR = 0.62;
@@ -42,6 +39,8 @@ export interface ReaderFit extends PageFit {
   /** Top of the text area. */
   readonly top: number;
   readonly left: number;
+  /** False while the face is still loading: a page laid out now would be set with stand-in widths. */
+  readonly ready: boolean;
 }
 
 export interface FitOptions {
@@ -58,7 +57,9 @@ export function usePageFit(aids: Pick<AidsState, 'typeface' | 'size' | 'spacing'
   const window = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const size = aids.size;
-  const font = useFont(Platform.OS === 'web' ? null : FONT_ASSETS[FACE_FILE[aids.typeface]], size);
+  const face = useReadingFace(aids.typeface);
+  const typeface = face.typeface;
+  const font = useMemo(() => (typeface === null ? null : Skia.Font(typeface, size)), [typeface, size]);
   const area = options.area ?? window;
   const bottomInset = options.area === undefined ? insets.bottom : 0;
   const { top, bottom } = options;
@@ -89,7 +90,8 @@ export function usePageFit(aids: Pick<AidsState, 'typeface' | 'size' | 'spacing'
       wordSpacing,
       top,
       left: side,
+      ready: face.ready,
       layoutKey: [aids.typeface, size, aids.spacing, width, height, font !== null ? 'face' : 'stand-in'].join('|'),
     };
-  }, [aids.spacing, aids.typeface, size, font, tokens, area.width, area.height, top, bottom, bottomInset]);
+  }, [aids.spacing, aids.typeface, size, font, tokens, area.width, area.height, top, bottom, bottomInset, face.ready]);
 }
