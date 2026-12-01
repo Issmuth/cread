@@ -37,6 +37,9 @@ const PLACEHOLDER_HEIGHT = 320;
 const QUIET_MARGIN_TOP = 18;
 /** The gap between club chips (`.pick` gap). */
 const CHIP_GAP = 8;
+/** Room under the chips inside the scroll view, and the space from them to the club's head. */
+const CHIP_ROOM = 8;
+const CHIPS_BELOW = 10;
 
 export function ClubScreen() {
   const clubs = useMyClubs();
@@ -96,7 +99,7 @@ function ClubChips({ clubs, shown, onPick }: { readonly clubs: readonly Club[]; 
       ref={scroll}
       horizontal
       showsHorizontalScrollIndicator={false}
-      style={{ marginHorizontal: -gutter, flexGrow: 0 }}
+      style={{ marginHorizontal: -gutter, marginBottom: CHIPS_BELOW, flexGrow: 0 }}
       contentContainerStyle={[styles.chips, { gap: CHIP_GAP, paddingHorizontal: gutter }]}
       testID="club-chips"
     >
@@ -194,5 +197,7 @@ function NoClub() {
 
 const styles = StyleSheet.create({
   // the chips sit under the status bar, above the club's head, and scroll sideways when they overflow
-  chips: { flexDirection: 'row', paddingTop: 12 },
+  // a scroll view clips what overflows it: room above and below for the chip's 1 pt highlight and its
+  // grow on press (device review, 30 Nov: the pills were cut at the bottom)
+  chips: { flexDirection: 'row', paddingTop: 12, paddingBottom: CHIP_ROOM },
 });

@@ -18,6 +18,7 @@ import { Text } from 'react-native';
 
 import type { Repositories } from '@/data/repositories';
 import { dayAndMonth } from '@/engines/progressViews';
+import { useSignedOutGuard } from '@/navigation/useSignedOutGuard';
 import { installTestRepositories, testQueryClient } from '@/query/testing';
 import { useAccessStore } from '@/state/access';
 import { useSessionStore } from '@/state/session';
@@ -29,11 +30,18 @@ jest.setTimeout(90_000);
 let client = testQueryClient();
 let repos: Repositories;
 
+/** As `LaunchEffects` in the app: a session that ends opens the Welcome_Screen. */
+function SignedOutGuard() {
+  useSignedOutGuard();
+  return null;
+}
+
 function RootLayout() {
   return (
     <QueryClientProvider client={client}>
       <ThemeProvider>
         <Stack screenOptions={{ headerShown: false }} />
+        <SignedOutGuard />
       </ThemeProvider>
     </QueryClientProvider>
   );

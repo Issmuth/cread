@@ -6,9 +6,9 @@
  *   line 566, `#huntLine`), its clue (line 392 and the `#huntBar` text, line 574) and its miss hint
  *   (design/app.js line 631).
  *
- * PLACEHOLDERS: the Prototype names only the Current_Hunt_Line. Lines 1, 2, 4 and 5 are the
- * sentences around it on the same Reader_Screen page (the two before and the two after), and their
- * clues and miss hints are placeholder text to be replaced when the design gives them.
+ * The Prototype names only the Current_Hunt_Line. Lines 1, 2, 4 and 5 are the sentences around it
+ * on the same Reader_Screen page (the two before and the two after); their clues and miss hints were
+ * written for them (user review, 30 Nov: the placeholder clues showed once the hunt moved on).
  */
 import { loadBundledBook } from '@/books';
 import { PARAGRAPH_SEPARATOR, type HuntLine } from '@/domain';
@@ -25,10 +25,26 @@ const CURRENT = {
   missHint: 'Not this one. Look for a room that is likened to furniture.',
 };
 
-const placeholder = (n: number) => ({
-  clue: `Placeholder clue for hunt line ${n}.`,
-  missHint: `Not this one. Placeholder hint for hunt line ${n}.`,
-});
+/** The clues of lines 1 to 5, in reading order; the third is the Prototype's. */
+const WORDS = [
+  {
+    clue: 'On a sweltering summer evening, someone sets out hesitantly towards a bridge.',
+    missHint: 'Not this one. Look for the evening walk that begins the story.',
+  },
+  {
+    clue: 'Someone manages to slip past the person they owe, on the stairs.',
+    missHint: 'Not this one. Look for a meeting on the staircase that did not happen.',
+  },
+  CURRENT,
+  {
+    clue: 'She feeds and keeps him, and her door is never shut.',
+    missHint: 'Not this one. Look for the kitchen he has to walk past.',
+  },
+  {
+    clue: 'Every time he goes by, fear and shame show on his face.',
+    missHint: 'Not this one. Look for how passing her makes him feel.',
+  },
+] as const;
 
 export const HUNT_LINE_IDS = ['hunt-1', 'hunt-2', 'hunt-3', 'hunt-4', 'hunt-5'] as const;
 
@@ -42,7 +58,7 @@ export function seedHunt(): HuntRecord {
   if (i < 2 || i + 2 >= sentences.length) throw new Error('Seed_Data: no sentences around the Current_Hunt_Line');
   const lines: HuntLine[] = HUNT_LINE_IDS.map((id, n) => {
     const span = sentences[i - 2 + n];
-    const words = n === 2 ? CURRENT : placeholder(n + 1);
+    const words = WORDS[n];
     return { id, bookId: HUNT_BOOK, start: span.start, end: span.end, ...words, found: n < 2 };
   });
   return { lines, currentId: HUNT_LINE_IDS[2] };

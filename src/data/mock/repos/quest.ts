@@ -2,8 +2,9 @@
  * QuestRepo on the Mock_Backend (Requirement 29): the daily quests counted since the last local
  * midnight, the week's hunt and the month quest, all on the Mock_Clock.
  *
- * Finding a Hunt_Line keeps it the Current_Hunt_Line ("found or not", Glossary), so the
- * Reader_Screen keeps showing it found.
+ * Finding a Hunt_Line moves the Current_Hunt_Line on to the week's first line not found yet, as the
+ * Cread_API does (user review, 30 Nov: a found line stayed the hunt); once every line is found the
+ * last stays current.
  */
 import type { HuntLineId, QuestBoard, WeeklyHunt } from '@/domain';
 
@@ -32,6 +33,7 @@ export function createQuestRepo(ctx: MockContext): QuestRepo {
         const line = g.hunt.lines.find((l) => l.id === id);
         if (!line) fail('not_found', `Hunt line "${id}" is not in this week's hunt`);
         line.found = true;
+        g.hunt.currentId = (g.hunt.lines.find((l) => !l.found) ?? g.hunt.lines[g.hunt.lines.length - 1]).id;
         return g.hunt;
       });
     },

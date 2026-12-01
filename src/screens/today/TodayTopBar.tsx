@@ -1,7 +1,7 @@
 /**
  * The Today_Screen's `.topbar` (index.html:244-247, app.css:98-104, 355-360, Requirements 27.1, 27.2,
  * 27.10, 30.7): the profile link with the User's face, league and weekly rank; the Inbox button with
- * the unread `.dot` while any item is unread; and the streak chip.
+ * the unread `.dot` while any item is unread; and the streak chip with the User's XP.
  *
  *   .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
  *   .me{display:flex;align-items:center;gap:10px}   .topbar .right{display:flex;align-items:center;gap:6px}
@@ -27,11 +27,21 @@ import { useTokens } from '@/theme/ThemeProvider';
 import { useAvatarPicture } from './parts/readerPicture';
 
 
-function StreakChip({ days }: { readonly days: number }) {
+interface ChipProps {
+  readonly days: number;
+  readonly xp: number;
+  readonly onPress: () => void;
+}
+
+/**
+ * The `.streak` chip, holding the User's XP too (device review, 30 Nov): the fire and the streak, a
+ * thin rule, and the XP with its unit in the small type. Two separate chips beside the Inbox button
+ * left the top bar cramped.
+ */
+function StreakXpChip({ days, xp, onPress }: ChipProps) {
   const t = useCopy();
   const tokens = useTokens();
   const s = tokens.size;
-  const open = useOpen();
   const { progress, onPressIn, onPressOut } = usePressFeedback(true);
   const drop = s.aStreakActiveTranslateY;
   const press = useAnimatedStyle(() => ({ transform: [{ translateY: drop * progress.value }] }));
@@ -39,9 +49,9 @@ function StreakChip({ days }: { readonly days: number }) {
     <Pressable
       testID="today-streak"
       accessibilityRole="link"
-      accessibilityLabel={t('today.streakLabel', { s: days })}
+      accessibilityLabel={`${t('today.streakLabel', { s: days })}. ${t('today.xpLabel', { xp })}`}
       hitSlop={hitSlopFor({ height: s.streakHeight })}
-      onPress={() => open('streak')}
+      onPress={onPress}
       onPressIn={onPressIn}
       onPressOut={onPressOut}
     >
@@ -66,6 +76,20 @@ function StreakChip({ days }: { readonly days: number }) {
         <ThemedText textStyle="streak" colour="streakColor">
           {String(days)}
         </ThemedText>
+        <View
+          style={[
+            styles.rule,
+            { width: s.streakBorderWidth / 2, marginHorizontal: s.streakGap / 2, backgroundColor: tokens.colour.streakBorderColor },
+          ]}
+        />
+        <View style={styles.xp} testID="today-xp">
+          <ThemedText textStyle="streak" colour="streakColor">
+            {String(xp)}
+          </ThemedText>
+          <ThemedText textStyle="meSmall" colour="darkLeadColor" style={{ marginLeft: s.streakGap / 2 }}>
+            {t('today.xpUnit')}
+          </ThemedText>
+        </View>
       </AnimatedShadowView>
     </Pressable>
   );
@@ -134,7 +158,7 @@ export const TodayTopBar = memo(function TodayTopBar() {
             />
           ) : null}
         </View>
-        {streak !== undefined ? <StreakChip days={streak.current} /> : null}
+        {streak !== undefined ? <StreakXpChip days={streak.current} xp={streak.xpBalance} onPress={() => open('streak')} /> : null}
       </View>
     </View>
   );
@@ -147,4 +171,6 @@ const styles = StyleSheet.create({
   dot: { position: 'absolute' },
   // display: flex; align-items: center
   chip: { flexDirection: 'row', alignItems: 'center' },
+  rule: { alignSelf: 'stretch', marginVertical: 9 },
+  xp: { flexDirection: 'row', alignItems: 'baseline' },
 });

@@ -96,7 +96,7 @@ describe('Today_Screen (27)', () => {
     expect(await screen.findByText('Leaderboard', ALL)).toBeTruthy();
     expect(screen.getByText('7th of 30 this week', ALL)).toBeTruthy();
     expect(screen.getByLabelText('Inbox, 3 new')).toBeTruthy();
-    expect(screen.getByLabelText('14 day streak')).toBeTruthy();
+    expect(screen.getByLabelText(/^14 day streak\. /)).toBeTruthy();
     expect(screen.getByText('Crime and Punishment', ALL)).toBeTruthy();
     expect(screen.getByText('Page 112 of 430 · 9 min to checkpoint', ALL)).toBeTruthy();
     expect(screen.getByText('8/10', ALL)).toBeTruthy();

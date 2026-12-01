@@ -6,6 +6,7 @@ import {
     contentsTree,
     dictionaryMarks,
     forwardTurn,
+    gateOffset,
     linePieces,
     nextCheckpoint,
     noteAnchor,
@@ -84,19 +85,31 @@ describe('progress', () => {
     expect(nextCheckpoint([{ id: 'x', page: 100, passed: false }, cps[1]], 112)?.mark.id).toBe('b');
   });
 
-  it('opens a checkpoint the first time a turn reads past its page', () => {
+  it('stops at an unpassed checkpoint and opens it on every turn until it is passed', () => {
     const base = { canonicalOffsets: offsets, checkpoints: [{ id: 'cp', page: 2, passed: false }], chapter: 1, lastChapter: false };
     expect(forwardTurn({ ...base, furthest: 1, readTo: 25, lastOfChapter: false })).toEqual({
       newFurthest: 2,
       outcome: { kind: 'checkpoint', id: 'cp' },
-      advance: true,
+      advance: false,
     });
-    // already past the page: no checkpoint again, no new page
+    // a miss leaves it unpassed: turning back and on again meets the gate again
     expect(forwardTurn({ ...base, furthest: 2, readTo: 25, lastOfChapter: false })).toEqual({
+      newFurthest: null,
+      outcome: { kind: 'checkpoint', id: 'cp' },
+      advance: false,
+    });
+    // passed: the turn goes on
+    const passed = { ...base, checkpoints: [{ id: 'cp', page: 2, passed: true }] };
+    expect(forwardTurn({ ...passed, furthest: 2, readTo: 25, lastOfChapter: false })).toEqual({
       newFurthest: null,
       outcome: { kind: 'page' },
       advance: true,
     });
+  });
+
+  it('ends the text shown at the gate page', () => {
+    expect(gateOffset(offsets, [{ id: 'a', page: 1, passed: true }, { id: 'b', page: 2, passed: false }])).toBe(offsets[2]);
+    expect(gateOffset(offsets, [{ id: 'a', page: 1, passed: true }])).toBeNull();
   });
 
   it('opens Chapter_Done at a chapter end and Finished at the book end, on every such turn', () => {

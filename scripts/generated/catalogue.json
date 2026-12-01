@@ -1734,16 +1734,16 @@
    "bookId": "crime",
    "start": 5108,
    "end": 5282,
-   "clue": "Placeholder clue for hunt line 1.",
-   "missHint": "Not this one. Placeholder hint for hunt line 1."
+   "clue": "On a sweltering summer evening, someone sets out hesitantly towards a bridge.",
+   "missHint": "Not this one. Look for the evening walk that begins the story."
   },
   {
    "id": "hunt-2",
    "bookId": "crime",
    "start": 5283,
    "end": 5349,
-   "clue": "Placeholder clue for hunt line 2.",
-   "missHint": "Not this one. Placeholder hint for hunt line 2."
+   "clue": "Someone manages to slip past the person they owe, on the stairs.",
+   "missHint": "Not this one. Look for a meeting on the staircase that did not happen."
   },
   {
    "id": "hunt-3",
@@ -1758,16 +1758,16 @@
    "bookId": "crime",
    "start": 5452,
    "end": 5649,
-   "clue": "Placeholder clue for hunt line 4.",
-   "missHint": "Not this one. Placeholder hint for hunt line 4."
+   "clue": "She feeds and keeps him, and her door is never shut.",
+   "missHint": "Not this one. Look for the kitchen he has to walk past."
   },
   {
    "id": "hunt-5",
    "bookId": "crime",
    "start": 5650,
    "end": 5759,
-   "clue": "Placeholder clue for hunt line 5.",
-   "missHint": "Not this one. Placeholder hint for hunt line 5."
+   "clue": "Every time he goes by, fear and shame show on his face.",
+   "missHint": "Not this one. Look for how passing her makes him feel."
   }
  ],
  "dictionary": [

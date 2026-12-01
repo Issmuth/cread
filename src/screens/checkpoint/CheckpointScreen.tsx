@@ -112,6 +112,8 @@ function CheckpointBody({ checkpoint, book, strike, joltStyle }: BodyProps) {
   const [before, setBefore] = useState<Stakes | null>(null);
   const [error, setError] = useState<string | null>(null);
   const pending = useRef(false);
+  // the answer being checked, shown on it until the reply comes
+  const [waiting, setWaiting] = useState<AnswerIndex | null>(null);
 
   // "Read quiz questions aloud" (43.7): the question, once, when the screen opens.
   useEffect(() => {
@@ -123,6 +125,7 @@ function CheckpointBody({ checkpoint, book, strike, joltStyle }: BodyProps) {
   const onAnswer = async (index: AnswerIndex) => {
     if (pending.current || answerDisabled(phase, index)) return;
     pending.current = true;
+    setWaiting(index);
     setError(null);
     const was = stakes;
     try {
@@ -139,6 +142,7 @@ function CheckpointBody({ checkpoint, book, strike, joltStyle }: BodyProps) {
       setError(t(errorCopy(errorCodeOf(reason), 'action')));
     } finally {
       pending.current = false;
+      setWaiting(null);
     }
   };
 
@@ -209,7 +213,9 @@ function CheckpointBody({ checkpoint, book, strike, joltStyle }: BodyProps) {
           </ThemedText>
         </View>
       </View>
-      {stakes !== null ? <CheckpointStakes before={right && before !== null ? before : stakes} after={right && before !== null ? stakes : null} /> : null}
+      {stakes !== null ? (
+        <CheckpointStakes before={right && before !== null ? before : stakes} after={right && before !== null ? stakes : null} />
+      ) : null}
       <CheckpointStage
         portrait={portrait}
         author={book.author}
@@ -222,6 +228,7 @@ function CheckpointBody({ checkpoint, book, strike, joltStyle }: BodyProps) {
         answers={checkpoint.answers}
         markOf={(i) => answerMark(phase, i)}
         disabledOf={(i) => answerDisabled(phase, i)}
+        waiting={waiting}
         onAnswer={(i) => void onAnswer(i)}
       />
       {error !== null ? <FieldHint text={error} tone="bad" live testID="checkpoint-error" /> : null}

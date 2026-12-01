@@ -25,7 +25,7 @@ import { useTokens } from '@/theme/ThemeProvider';
 
 import { useReaderPicture, useSelfPicture } from '../reading/readerPicture';
 import { useReadingBook } from '../reading/useReadingBook';
-import { MenuActions, MenuNext } from './MenuActions';
+import { MenuActions, MenuGoTo, MenuNext } from './MenuActions';
 import { raceTrackLabel } from './raceTrackLabel';
 
 export interface MenuChromeProps {
@@ -37,9 +37,11 @@ export interface MenuChromeProps {
   readonly zoom: SharedValue<number>;
   /** Whether the menu is open; it takes no touches otherwise. */
   readonly open: boolean;
+  /** Opens the Go_To_Sheet (user review, 30 Nov); absent while the book's text loads. */
+  readonly onGoTo?: () => void;
 }
 
-export const MenuChrome = memo(function MenuChrome({ bookId, page, pages, zoom, open: shown }: MenuChromeProps) {
+export const MenuChrome = memo(function MenuChrome({ bookId, page, pages, zoom, open: shown, onGoTo }: MenuChromeProps) {
   const t = useCopy();
   const tokens = useTokens();
   const { size, text: type } = tokens;
@@ -120,6 +122,7 @@ export const MenuChrome = memo(function MenuChrome({ bookId, page, pages, zoom, 
           />
         </View>
         {next !== null ? <MenuNext pages={next.pagesTo} onPress={() => open('checkpoint', { book: bookId, checkpoint: next.mark.id })} /> : null}
+        {onGoTo !== undefined && pages > 0 ? <MenuGoTo page={page} pages={pages} onPress={onGoTo} /> : null}
       </View>
       <View pointerEvents="box-none">
         {race !== null ? (

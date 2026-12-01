@@ -25,10 +25,11 @@ import { sealNameKey, sealRuleKey, useCopy } from '@/copy';
 import { SEAL_FAMILIES, type Seal } from '@/domain';
 import { useSeals } from '@/query';
 import { ThemedText } from '@/theme/ThemedText';
-import { useTokens } from '@/theme/ThemeProvider';
+import { useTheme, useTokens } from '@/theme/ThemeProvider';
 
 import { Nav2 } from '../library/parts/Nav2';
 import { Press } from '../today/parts/Well';
+import { WaxBar } from './WaxBar';
 
 /** `.seals{grid-template-columns:repeat(4,1fr)}`. */
 const COLUMNS = 4;
@@ -82,7 +83,7 @@ function Seals({ seals, scrollY }: { readonly seals: readonly Seal[]; readonly s
 /** `.press.sealinfo`: "{a}/{z}" or "Pressed", the name, the rule and the bar (62.2). */
 const SealInfo = memo(function SealInfo({ seal, scrollY }: { readonly seal: Seal; readonly scrollY: ReturnType<typeof useSharedValue<number>> }) {
   const t = useCopy();
-  const tokens = useTokens();
+  const { name: theme, tokens } = useTheme();
   const s = tokens.size;
   const insets = useSafeAreaInsets();
   const stickAt = frameMetrics('screen', s, insets).padding.top + s.sealinfoTop;
@@ -121,9 +122,13 @@ const SealInfo = memo(function SealInfo({ seal, scrollY }: { readonly seal: Seal
         >
           {ruleKey === undefined ? '' : t(ruleKey)}
         </ThemedText>
-        <LiquidViewportProvider offset={still}>
-          <ProgressBar pct={Math.min(100, (seal.progress / Math.max(1, seal.target)) * 100)} size="sealinfo" testID="seals-info-bar" />
-        </LiquidViewportProvider>
+        {theme === 'spooky' ? (
+          <LiquidViewportProvider offset={still}>
+            <ProgressBar pct={Math.min(100, (seal.progress / Math.max(1, seal.target)) * 100)} size="sealinfo" testID="seals-info-bar" />
+          </LiquidViewportProvider>
+        ) : (
+          <WaxBar pct={(seal.progress / Math.max(1, seal.target)) * 100} tone={seal.tone} testID="seals-info-bar" />
+        )}
       </Press>
     </Animated.View>
   );

@@ -3,15 +3,22 @@
  * query the lead "{n} places up to page {p}." with every occurrence up to the Furthest_Page, and the
  * locked panel counting the rest without showing them. A result opens the Reader_Screen at its
  * occurrence. The search runs on the deferred query, so typing stays responsive.
+ *
+ * Opened for the weekly hunt (`hunt`, from the hunt bar or the Quests_Screen; user review, 30 Nov) it
+ * is "Search for the line" with the clue over the field, and a result opens the Reader_Screen in
+ * Hunt_Mode at the occurrence, so the reader who remembers the words can go to them and tap the line.
  */
+import { useLocalSearchParams } from 'expo-router';
 import { useDeferredValue, useMemo, useState } from 'react';
 
 import { SearchField } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { useCopy } from '@/copy';
 import { search } from '@/engines/bookSearch';
+import { nextHuntLine } from '@/engines/hunt';
 import { bodyHeadings } from '@/engines/readerLayout';
 import { readerParams, useBack, useOpen } from '@/navigation';
+import { useQuestBoard } from '@/query';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -30,6 +37,10 @@ export function BookSearchScreen() {
   const open = useOpen();
   const back = useBack('booksearch');
   const bookId = useBookParam();
+  const hunting = useLocalSearchParams<{ hunt?: string }>().hunt !== undefined;
+  const board = useQuestBoard({ enabled: hunting });
+  const huntLine = nextHuntLine(board.data?.hunt) ?? undefined;
+  const clue = hunting && huntLine !== undefined && huntLine.bookId === bookId ? huntLine.clue : null;
   const book = useReaderBook(bookId);
   const { book: catalogue, state } = useReadingBook(bookId);
   const [query, setQuery] = useState('');
@@ -48,7 +59,12 @@ export function BookSearchScreen() {
 
   return (
     <CreadScreen spooky="booksearch" testID="screen-booksearch" scrollProps={{ keyboardShouldPersistTaps: 'handled' }}>
-      <Nav2 title={t('bookSearch.title')} onBack={back} />
+      <Nav2 title={hunting ? t('bookSearch.huntTitle') : t('bookSearch.title')} onBack={back} />
+      {clue !== null ? (
+        <ThemedText textStyle="lead2" colour="lead2Color" style={{ marginBottom: size.lead2MarginBottom }} testID="booksearch-clue">
+          {t('bookSearch.huntLead', { clue })}
+        </ThemedText>
+      ) : null}
       <SearchField
         accessibilityLabel={t('bookSearch.field', { title: catalogue.data?.title ?? '' })}
         value={query}
@@ -69,7 +85,7 @@ export function BookSearchScreen() {
                   hit={hit}
                   divider={i > 0}
                   onPress={() => {
-                    if (bookId !== null) open('reader', readerParams({ book: bookId, at: hit.offset }));
+                    if (bookId !== null) open('reader', readerParams({ book: bookId, at: hit.offset, hunt: hunting }));
                   }}
                 />
               ))}

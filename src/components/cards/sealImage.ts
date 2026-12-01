@@ -68,3 +68,20 @@ export function sealImageKey(emblem: SealEmblem, tone: SealTone, variantIndex: n
 export function sealImageSource(key: string): number | undefined {
   return SEAL_IMAGES[key]?.();
 }
+
+/**
+ * Each wax as plain colours: its lit face, its shade and the emblem's pressed-in colour. Drawn where a
+ * seal's image cannot load (a debug build cut off from Metro left lit seals blank, device review 30
+ * Nov) and for the Seals_Screen's wax bar in the day theme.
+ */
+export const WAX_COLOURS: Readonly<Record<SealTone, { readonly light: string; readonly dark: string; readonly ink: string }>> = {
+  red: { light: '#c4503a', dark: '#7c2316', ink: '#5a170d' },
+  gold: { light: '#dcb04a', dark: '#94661a', ink: '#6b480f' },
+  moss: { light: '#7e9a52', dark: '#405a27', ink: '#2c3f1a' },
+  navy: { light: '#4f6aa8', dark: '#22345f', ink: '#172341' },
+  plum: { light: '#8c5a88', dark: '#4b2648', ink: '#341a32' },
+  teal: { light: '#4f978c', dark: '#22564f', ink: '#173c37' },
+  silver: { light: '#d3d0ca', dark: '#8a8782', ink: '#5e5b57' },
+  ebony: { light: '#5a524d', dark: '#221e1c', ink: '#120f0e' },
+  ivory: { light: '#f1e9d6', dark: '#c3b48e', ink: '#8a7a55' },
+};

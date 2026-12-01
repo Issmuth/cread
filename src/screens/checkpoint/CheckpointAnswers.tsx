@@ -12,12 +12,16 @@
  *   .ans.right{background:linear-gradient(#5d7a4b,#48603a)}.ans.right .i{opacity:1}
  *   .ans.wrong{background:linear-gradient(#7a4034,#5f3229);opacity:.8}.ans.wrong .i{opacity:1}   .ans.dim{opacity:.45}
  *
+ * While an answer is being checked (the Cread_API's reply) it holds pressed down with a turning
+ * mark where its tick or cross will show, and the others dim, so the tap reads as taken (device
+ * review, 30 Nov).
+ *
  * After dark a pressed answer glows and its letter lights (the `:hover` glow, shown while pressed on
  * a touch screen). The press moves the answer by transform and fades its shadow layers (71.6).
  */
-import { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import { memo, useEffect } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { backgroundStyle, usePressFeedback } from '@/components/controls';
 import { ShadowView } from '@/components/controls/InsetShadow';
@@ -39,17 +43,30 @@ interface AnswerProps {
   readonly text: string;
   readonly mark: AnswerMark;
   readonly disabled: boolean;
+  /** This answer is being checked; `dimmed` while another one is. */
+  readonly waiting: boolean;
+  readonly dimmed: boolean;
   readonly onPress: (index: AnswerIndex) => void;
 }
 
-const Answer = memo(function Answer({ index, text, mark, disabled, onPress }: AnswerProps) {
+/** `.ans.dim{opacity:.45}`, for the answers not picked while one is checked. */
+const WAIT_DIM = 0.45;
+
+const Answer = memo(function Answer({ index, text, mark, disabled, waiting, dimmed, onPress }: AnswerProps) {
   const t = useCopy();
   const { name: theme, tokens } = useTheme();
   const s = tokens.size;
   const spooky = theme === 'spooky';
-  const { progress, onPressIn, onPressOut } = usePressFeedback(!disabled);
+  const { progress, onPressIn, onPressOut } = usePressFeedback(!disabled && !waiting && !dimmed);
+  // held down while checked
+  const hold = useSharedValue(0);
+  useEffect(() => {
+    hold.set(withTiming(waiting ? 1 : 0, { duration: 120 }));
+  }, [waiting, hold]);
   const drop = s.ansActiveNotDisabledTranslateY;
-  const press = useAnimatedStyle(() => ({ transform: [{ translateY: drop * progress.value }] }));
+  const press = useAnimatedStyle(() => ({
+    transform: [{ translateY: drop * Math.max(progress.value, hold.value) }],
+  }));
   const lit = useAnimatedStyle(() => ({ opacity: progress.value }));
   const letter = t(`checkpoint.letter.${index}`);
   const face = mark === 'right' ? tokens.gradient.ansRight : mark === 'wrong' ? tokens.gradient.ansWrong : tokens.gradient.ans;
@@ -66,14 +83,22 @@ const Answer = memo(function Answer({ index, text, mark, disabled, onPress }: An
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t('checkpoint.answerLabel', { letter, answer: text })}
-      accessibilityState={{ disabled }}
-      disabled={disabled}
+      accessibilityState={{ disabled: disabled || dimmed, busy: waiting }}
+      disabled={disabled || waiting || dimmed}
       onPress={() => onPress(index)}
       onPressIn={onPressIn}
       onPressOut={onPressOut}
       testID={`checkpoint-answer-${index}`}
     >
-      <Animated.View style={[{ opacity: MARK_OPACITY[mark], borderRadius: radius }, press]}>
+      <Animated.View
+        style={[
+          {
+            opacity: dimmed ? WAIT_DIM : MARK_OPACITY[mark],
+            borderRadius: radius,
+          },
+          press,
+        ]}
+      >
         <CrossFade
           rest={{ boxShadow: [...tokens.shadow.ans] }}
           active={{ boxShadow: spooky ? ANSWER_GLOW.shadow : [...tokens.shadow.ansActiveNotDisabled] }}
@@ -115,12 +140,21 @@ const Answer = memo(function Answer({ index, text, mark, disabled, onPress }: An
           <ThemedText textStyle="ans" colour="phoneDarkColor" style={styles.text}>
             {text}
           </ThemedText>
-          <Icon
-            name={mark === 'right' ? 'check' : 'x'}
-            size={s.ansIconFontSize}
-            colour="phoneDarkColor"
-            style={{ opacity: mark === 'right' || mark === 'wrong' ? 1 : 0 }}
-          />
+          {waiting ? (
+            <ActivityIndicator
+              size="small"
+              color={tokens.colour.phoneDarkColor}
+              style={{ width: s.ansIconFontSize, height: s.ansIconFontSize }}
+              testID={`checkpoint-answer-${index}-waiting`}
+            />
+          ) : (
+            <Icon
+              name={mark === 'right' ? 'check' : 'x'}
+              size={s.ansIconFontSize}
+              colour="phoneDarkColor"
+              style={{ opacity: mark === 'right' || mark === 'wrong' ? 1 : 0 }}
+            />
+          )}
         </View>
       </Animated.View>
     </Pressable>
@@ -131,10 +165,18 @@ export interface CheckpointAnswersProps {
   readonly answers: readonly [string, string, string];
   readonly markOf: (index: AnswerIndex) => AnswerMark;
   readonly disabledOf: (index: AnswerIndex) => boolean;
+  /** The answer being checked, or null. */
+  readonly waiting?: AnswerIndex | null;
   readonly onAnswer: (index: AnswerIndex) => void;
 }
 
-export const CheckpointAnswers = memo(function CheckpointAnswers({ answers, markOf, disabledOf, onAnswer }: CheckpointAnswersProps) {
+export const CheckpointAnswers = memo(function CheckpointAnswers({
+  answers,
+  markOf,
+  disabledOf,
+  waiting = null,
+  onAnswer,
+}: CheckpointAnswersProps) {
   const t = useCopy();
   const s = useTheme().tokens.size;
   return (
@@ -145,7 +187,16 @@ export const CheckpointAnswers = memo(function CheckpointAnswers({ answers, mark
       testID="checkpoint-answers"
     >
       {ANSWER_INDEXES.map((i) => (
-        <Answer key={i} index={i} text={answers[i]} mark={markOf(i)} disabled={disabledOf(i)} onPress={onAnswer} />
+        <Answer
+          key={i}
+          index={i}
+          text={answers[i]}
+          mark={markOf(i)}
+          disabled={disabledOf(i)}
+          waiting={waiting === i}
+          dimmed={waiting !== null && waiting !== i}
+          onPress={onAnswer}
+        />
       ))}
     </View>
   );

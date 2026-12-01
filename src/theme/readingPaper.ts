@@ -77,7 +77,7 @@ export interface PaperLook {
   readonly veil: string;
 }
 
-function hexToRgba(hex: string, alpha: number): string {
+export function hexToRgba(hex: string, alpha: number): string {
   const h = hex.replace('#', '');
   const full = h.length === 3 ? h.replace(/(.)/g, '$1$1') : h.slice(0, 6);
   const n = parseInt(full, 16);
@@ -108,9 +108,4 @@ export function readerPaper(tokens: Tokens, paper: AidPaper): PaperLook {
   if (paper !== 'parchment') return previewPaper(tokens, paper);
   const c = tokens.colour;
   return { background: c.paper, texture: true, ink: c.pageColor, veil: hexToRgba(c.paper, PARCHMENT_VEIL_ALPHA) };
-}
-
-/** The fade under the footer (`.read-foot { background: linear-gradient(transparent, var(--paper) 45%) }`). */
-export function footFade(paperColour: string): string {
-  return `linear-gradient(180deg, ${hexToRgba(paperColour, 0)} 0%, ${paperColour} 45%)`;
 }

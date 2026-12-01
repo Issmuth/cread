@@ -6,6 +6,7 @@ import { ThemeTransitionOverlay } from '@/components/transition';
 import { initRepositories } from '@/data/registry';
 import { LaunchEffects } from '@/navigation/LaunchEffects';
 import { holdSplash, useSplashCap } from '@/navigation/splash';
+import { SplashOverlay } from '@/navigation/SplashOverlay';
 import { appQueryClient } from '@/query/client';
 import { startAppOfflineCache } from '@/query/startOffline';
 import { useStoresHydrated } from '@/state/hydration';
@@ -31,21 +32,27 @@ startAppOfflineCache();
 export default function RootLayout() {
   // Every Local_Store store loads (78.5) and every bundled font has loaded, failed or timed out
   // (6.7) before the first screen renders, under the splash screen; at the 5 s cap an unfinished
-  // load counts as failed (2.8). `LaunchEffects` then hides the splash screen (2.4, 2.9).
+  // load counts as failed (2.8). `LaunchEffects` then marks the app ready (2.4, 2.9). The animated
+  // splash draws over all of it from the first render and leaves once the app is ready.
   const hydrated = useStoresHydrated();
   const fontsReady = useFontsReady();
   const capReached = useSplashCap();
-  if (!(hydrated && fontsReady) && !capReached) return null;
+  const loaded = (hydrated && fontsReady) || capReached;
   return (
-    <QueryClientProvider client={appQueryClient}>
-      <ThemeProvider>
-        <View style={styles.root}>
-          <ThemedStack />
-          <LaunchEffects />
-          <ThemeTransitionOverlay />
-        </View>
-      </ThemeProvider>
-    </QueryClientProvider>
+    <View style={styles.root}>
+      {loaded ? (
+        <QueryClientProvider client={appQueryClient}>
+          <ThemeProvider>
+            <View style={styles.root}>
+              <ThemedStack />
+              <LaunchEffects />
+              <ThemeTransitionOverlay />
+            </View>
+          </ThemeProvider>
+        </QueryClientProvider>
+      ) : null}
+      <SplashOverlay />
+    </View>
   );
 }
 

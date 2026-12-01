@@ -9,7 +9,10 @@
  *   zoomed-out view, and in the zoomed-out view a tap anywhere on the pages closes it (3 : 4 : 3);
  * - a vertical flick up opens the zoomed-out view, down closes it: the strip shrinks and lifts in
  *   place (`zoomMetrics`), so the pages either side show at the edges;
- * - while Line focus is on, a vertical drag that starts on the band moves the band instead.
+ * - while Line focus is on, a vertical drag that starts on the band moves the band instead;
+ * - a turn into the gate (an unpassed Checkpoint's leaf) stays there while the Checkpoint_Screen
+ *   opens over it, so the page turn flows into the question; `release` puts the strip back on the
+ *   page once the reader is shown again.
  *
  * Each page sits at its own place in the strip (`index` ± 1 pages), and the strip moves by one
  * offset. A turn ends by moving the strip's place on by a page and dropping the pull in the same UI
@@ -43,8 +46,8 @@ export interface BandDrag {
 }
 
 export interface PageStripInput {
-  /** Turn on or back; each returns whether the page moved. */
-  readonly forward: () => boolean;
+  /** Turn on or back; each returns whether the page moved, or `'gate'` when it opened a Checkpoint. */
+  readonly forward: () => boolean | 'gate';
   readonly backward: () => boolean;
   /** Whether there is a page laid out on either side. */
   readonly canBack: boolean;
@@ -66,6 +69,8 @@ export function usePageStrip(input: PageStripInput) {
   /** The shown page's place in the strip, in pages; the pages either side are at ± 1. */
   const [index, setIndex] = useState(0);
   const placed = useRef(0);
+  /** The strip rests on the gate's leaf while the Checkpoint_Screen is over it. */
+  const held = useRef(false);
   const [zoomed, setZoomed] = useState(startZoomed);
 
   const zoom = useSharedValue(startZoomed ? 1 : 0);
@@ -94,6 +99,10 @@ export function usePageStrip(input: PageStripInput) {
   const settle = useCallback(
     (turn: -1 | 1) => {
       const turned = turn === 1 ? forward() : backward();
+      if (turned === 'gate') {
+        held.current = true;
+        return;
+      }
       if (!turned) {
         drag.set(calm ? 0 : withTiming(0, SETTLE));
         moving.set(false);
@@ -111,6 +120,14 @@ export function usePageStrip(input: PageStripInput) {
     },
     [forward, backward, calm, drag, moving, at],
   );
+
+  /** Back on the page from the gate's leaf, at once (the reader is covered when this runs). */
+  const release = useCallback(() => {
+    if (!held.current) return;
+    held.current = false;
+    drag.set(0);
+    moving.set(false);
+  }, [drag, moving]);
 
   /** On past the last page there is no page to slide in, but the turn still ends the book. */
   const onPastEnd = useCallback(() => {
@@ -218,5 +235,18 @@ export function usePageStrip(input: PageStripInput) {
   }));
   const stripStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -at.get() * pitch + drag.get() }] }));
 
-  return { index, pitch, scale, zoom, zoomed, setZoom, tap, turnBy, gesture, zoomStyle, stripStyle };
+  return {
+    index,
+    pitch,
+    scale,
+    zoom,
+    zoomed,
+    setZoom,
+    tap,
+    turnBy,
+    release,
+    gesture,
+    zoomStyle,
+    stripStyle,
+  };
 }

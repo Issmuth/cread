@@ -4,21 +4,36 @@
  * layout renders nothing until the fonts and stores are ready (or the cap passes); `useSplashRelease`
  * then hides the splash screen once the first screen is the focused route and no query is pending,
  * one frame after that screen has drawn in the persisted theme, or at the cap.
+ *
+ * The native splash itself goes earlier: `SplashOverlay` hides it as soon as it has drawn the logo's
+ * first frame in the same place, and plays the logo animation over the app while it loads. "Released"
+ * now means the app is ready; the overlay fades out once that and the animation are both done.
  */
 import { useQueryClient } from '@tanstack/react-query';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import { splashMayHide, splashTimeLeft } from './launch';
 
 let startedAt: number | null = null;
 let released = false;
+let nativeHidden = false;
+const listeners = new Set<() => void>();
 
 /** Keeps the native splash screen up and starts the cap. Idempotent. */
 export function holdSplash(now: number = Date.now()): void {
   if (startedAt !== null) return;
   startedAt = now;
   SplashScreen.preventAutoHideAsync().catch(() => undefined);
+  // the overlay's first frame matches the native icon; a short fade covers any sub-pixel difference
+  SplashScreen.setOptions({ duration: 200, fade: true });
+}
+
+/** Hides the native splash screen (once). `SplashOverlay` calls it when its first frame is on screen. */
+export function hideNativeSplash(): void {
+  if (nativeHidden) return;
+  nativeHidden = true;
+  SplashScreen.hide();
 }
 
 function capStart(): number {
@@ -29,7 +44,19 @@ function capStart(): number {
 function releaseSplash(): void {
   if (released) return;
   released = true;
-  SplashScreen.hide();
+  // if the overlay never drew (its image failed), the native splash still goes now
+  hideNativeSplash();
+  listeners.forEach((listener) => listener());
+}
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+};
+
+/** True once the app's first screen is ready to be seen (what used to hide the splash screen). */
+export function useAppReady(): boolean {
+  return useSyncExternalStore(subscribe, () => released);
 }
 
 /** True once the 5 s cap has passed since `holdSplash()`. */
