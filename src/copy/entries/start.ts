@@ -48,5 +48,7 @@ export const start = defineCopy({
   'logIn.submit': { day: 'Log in' }, // index.html:82
   'logIn.link': { day: 'Email me a sign-in link' }, // index.html:84
   'logIn.linkDone': { day: 'Link sent. Check your email' }, // index.html:84 data-done
+  // "Reset my password" or "Email me a sign-in link" tapped before a Valid_Email_Address is typed
+  'logIn.needEmail': { day: 'Type your email above first.' },
   'logIn.createCard': { day: 'Create a reader card' }, // index.html:85
 });

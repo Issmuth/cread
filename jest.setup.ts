@@ -6,6 +6,7 @@
  * - `expo-sqlite/kv-store` is replaced by an in-memory store, cleared before each test.
  * - `react-native-reanimated` is replaced by a stand-in (`jest/mocks/reanimated.ts`): its 4.7.1 module
  *   throws when imported under Jest.
+ * - Stores start in the Day_Theme (`src/state/defaultTheme.ts`); the app itself opens spooky.
  * - `Date` is pinned to the Demo_Date; timers stay real so async tests behave normally.
  */
 import { DEMO_DATE } from './jest/demoDate';
@@ -20,6 +21,8 @@ jest.mock('expo-image-picker', () =>
 jest.mock('expo-speech', () => require('./jest/mocks/deviceModules').createSpeechModule());
 jest.mock('expo-clipboard', () => require('./jest/mocks/deviceModules').createClipboardModule());
 jest.mock('expo-sqlite/kv-store', () => require('./jest/mocks/kvStore').createKvStoreModule());
+// The suite was written against the Day_Theme: it starts by day; the app opens spooky (`defaultTheme.test.ts`).
+jest.mock('./src/state/defaultTheme', () => ({ DEFAULT_THEME: 'day' }));
 jest.mock('react-native-reanimated', () => require('./jest/mocks/reanimated').createReanimatedModule());
 
 // Screen frames draw their contents and spooky layers in their first render (`useArrival` stages

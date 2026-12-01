@@ -13,6 +13,7 @@
  * account still has onboarding to do; a failure shows the error line under the pressed button.
  */
 import { useCallback, useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
 
 import { Button, DoneButton, FieldHint, OrDivider, PasswordField, TextLink, useDoneAction } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
@@ -57,7 +58,7 @@ export function LogInScreen() {
   const address = email.trim();
 
   const describe = useCallback(
-    (f: SubmitFailure<LogInControl>) => t(errorCopy(f.code, f.where === 'logIn' ? 'logIn' : 'action')),
+    (f: SubmitFailure<LogInControl>) => t(errorCopy(f.code, f.where === 'logIn' ? 'logIn' : 'provider')),
     [t],
   );
   const { submit, failure, clear } = useSessionSubmit<LogInControl>(describe);
@@ -66,9 +67,19 @@ export function LogInScreen() {
   const errorUnder = (where: LogInControl) =>
     failure !== null && failure.where === where && !rejected ? <FieldHint text={describe(failure)} tone="bad" /> : null;
 
+  // which email-only control was tapped before an email was typed: its line asks for one
+  const [needEmail, setNeedEmail] = useState<'reset' | 'link' | null>(null);
+  const askForEmail = (where: 'reset' | 'link') => () => {
+    setNeedEmail(where);
+    AccessibilityInfo.announceForAccessibility(t('logIn.needEmail'));
+  };
+  const needEmailLine = (where: 'reset' | 'link') =>
+    needEmail === where && !emailValid ? <FieldHint text={t('logIn.needEmail')} tone="bad" /> : null;
+
   const onEmail = useCallback(
     (text: string) => {
       setEmail(text);
+      setNeedEmail(null);
       if (rejected) clear();
     },
     [rejected, clear],
@@ -120,8 +131,10 @@ export function LogInScreen() {
         onPress={resetAction.onPress}
         disabled={resetAction.disabled}
         unavailable={!emailValid}
+        onUnavailablePress={askForEmail('reset')}
         style={{ marginTop: RESET_MARGIN_TOP }}
       />
+      {needEmailLine('reset')}
       {resetAction.error !== undefined ? <FieldHint text={resetAction.error} tone="bad" /> : null}
       <Button
         testID="login-submit"
@@ -163,8 +176,10 @@ export function LogInScreen() {
         doneLabel={t('logIn.linkDone')}
         run={() => link.mutateAsync(address)}
         unavailable={!emailValid}
+        onUnavailablePress={askForEmail('link')}
         style={{ marginTop: GHOST_MARGIN_TOP }}
       />
+      {needEmailLine('link')}
       <Foot>
         <TextLink testID="login-signup" label={t('logIn.createCard')} onPress={() => open('signup')} accessibilityRole="link" />
       </Foot>

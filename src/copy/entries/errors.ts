@@ -40,4 +40,8 @@ export const errors = defineCopy({
   'error.logInRejected': { day: 'Email or password is wrong.' },
   // Create account refused because the email has an account (21.14)
   'error.emailTaken': { day: 'This email already has an account.' },
+  // "Continue with Google" on Log in: the chosen account has no reader card
+  'error.providerNoAccount': { day: 'No reader card uses this Google account. Pick another one, or create a card.' },
+  // Google's email belongs to a reader card made with a password
+  'error.providerHasPassword': { day: 'This email has a reader card with a password. Log in with it.' },
 });

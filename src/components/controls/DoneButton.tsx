@@ -24,6 +24,8 @@ export type DoneButtonLook =
 interface DoneButtonExtras {
   /** Not available yet (`aria-disabled`). */
   readonly unavailable?: boolean;
+  /** Called by a press while `unavailable` (still drawn and announced as unavailable), to say what is missing. */
+  readonly onUnavailablePress?: () => void;
   readonly accessibilityLabel?: string;
   /** Applied to the box holding the button and its error line. */
   readonly style?: StyleProp<ViewStyle>;
@@ -40,6 +42,7 @@ export const DoneButton = memo(function DoneButton(props: DoneButtonProps) {
     onPress: action.onPress,
     disabled: action.disabled,
     unavailable: props.unavailable,
+    onUnavailablePress: props.onUnavailablePress,
     accessibilityLabel: props.accessibilityLabel,
     testID: props.testID,
   };

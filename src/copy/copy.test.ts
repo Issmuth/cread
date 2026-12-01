@@ -192,6 +192,9 @@ describe('errorCopy', () => {
     expect(errorCopy('unavailable', 'logIn')).toBe('error.actionFailed');
     expect(errorCopy('conflict', 'signUp')).toBe('error.emailTaken');
     expect(errorCopy('unavailable', 'signUp')).toBe('error.actionFailed');
+    expect(errorCopy('not_found', 'provider')).toBe('error.providerNoAccount');
+    expect(errorCopy('conflict', 'provider')).toBe('error.providerHasPassword');
+    expect(errorCopy('invalid_input', 'provider')).toBe('error.actionFailed');
   });
 
   it('gives a key the Copy_Table holds', () => {
