@@ -9,6 +9,7 @@ export const CLUB_SHORT_STORY_SUNDAYS = 'sundays';
 export const CLUB_WHITBY_WATCH = 'whitby';
 
 export const READ_ALONG_DRACULA = 'readalong-dracula';
+export const READ_ALONG_MUMMY = 'readalong-mummy';
 
 export const FRIEND_REQUEST_CLERVAL = 'fr-clerval';
 

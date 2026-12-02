@@ -167,11 +167,13 @@ export const SOCIAL_CASES: ContractCaseTable = {
       expect((await ctx.repo().listMine()).map((c) => c.id)).toContain(made.id);
     });
 
-    it('serves and joins the next read-along, joining its club (54.2)', async () => {
+    it('serves the joined read-along under way first, and joins another, joining its club (54.2)', async () => {
       const next = await ctx.repo().nextReadAlong();
-      expect(next?.id).toBe(SEED.readAlong);
+      expect(next).toMatchObject({ id: SEED.runningReadAlong, joined: true });
+      const upcoming = await ctx.repo().getReadAlong(SEED.readAlong);
+      expect(upcoming.joined).toBe(false);
       expect((await ctx.repo().joinReadAlong(SEED.readAlong)).joined).toBe(true);
-      expect((await ctx.repo().listMine()).map((c) => c.id)).toContain(next?.clubId);
+      expect((await ctx.repo().listMine()).map((c) => c.id)).toContain(upcoming.clubId);
       await expectRepoError(ctx.repo().getReadAlong('no-such-read-along'), 'not_found');
     });
   },

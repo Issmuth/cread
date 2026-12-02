@@ -20,6 +20,7 @@ import {
     CLUB_SLOW_RUSSIANS,
     CLUB_WHITBY_WATCH,
     READ_ALONG_DRACULA,
+    READ_ALONG_MUMMY,
 } from './ids';
 import { CORNER_CAFE } from './places';
 import { R, USER_ID } from './readers';
@@ -118,6 +119,26 @@ export function seedReadAlongs(time: SeedTime): ReadAlong[] {
         { date: time.shift('2027-05-05'), mark: '_5 May.', title: "Jonathan Harker's journal", place: 'The castle', minutes: 18 },
         { date: time.shift('2027-05-07'), mark: '_7 May.', title: "Jonathan Harker's journal", place: '', minutes: 11 },
         { date: time.shift('2027-05-09'), mark: '_9 May.', title: 'Letter, Mina Murray to Lucy Westenra', place: '', minutes: 3 },
+      ],
+    },
+    {
+      // A read-along under way, so the demo shows one running (user review, 2 Dec): a chapter of The
+      // Mummy opens each day. Read, missed, today's and the ones still locked, around the Demo_Date.
+      id: READ_ALONG_MUMMY,
+      bookId: 'mummy',
+      title: 'The Mummy, a chapter a day',
+      description: 'One chapter opens each morning. Read it that day, or catch up when you can.',
+      startsOn: time.shift('2027-04-09'),
+      joined: true,
+      clubJoined: 4,
+      entries: [
+        { date: time.shift('2027-04-09'), mark: 'CHAPTER XI. THE MANUSCRIPT', title: 'The Manuscript', place: 'Chapter XI', minutes: 22, read: true },
+        { date: time.shift('2027-04-10'), mark: 'CHAPTER XII. A DISCOVERY', title: 'A Discovery', place: 'Chapter XII', minutes: 20, read: true },
+        { date: time.shift('2027-04-11'), mark: 'CHAPTER XIII. MORE MYSTERY', title: 'More Mystery', place: 'Chapter XIII', minutes: 21 },
+        { date: time.shift('2027-04-12'), mark: 'CHAPTER XIV. THE UNEXPECTED HAPPENS', title: 'The Unexpected Happens', place: 'Chapter XIV', minutes: 20, read: true },
+        { date: time.shift('2027-04-13'), mark: 'CHAPTER XV. AN ACCUSATION', title: 'An Accusation', place: 'Chapter XV', minutes: 19 },
+        { date: time.shift('2027-04-14'), mark: 'CHAPTER XVI. THE MANUSCRIPT AGAIN', title: 'The Manuscript Again', place: 'Chapter XVI', minutes: 18 },
+        { date: time.shift('2027-04-15'), mark: 'CHAPTER XVII. CIRCUMSTANTIAL EVIDENCE', title: 'Circumstantial Evidence', place: 'Chapter XVII', minutes: 16 },
       ],
     },
   ];

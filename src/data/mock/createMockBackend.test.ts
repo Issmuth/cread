@@ -300,6 +300,9 @@ describe('ClubRepo read-along (UI review)', () => {
     await club.joinReadAlong('readalong-dracula');
     // 4 May: the read-along has started; the joined one is still Today's.
     clock.advance(21 * DAY);
+    // The Mummy's read-along, joined and under way since April, stays first until its entries are read.
+    expect((await club.nextReadAlong())?.id).toBe('readalong-mummy');
+    for (const e of (await club.getReadAlong('readalong-mummy')).entries) await club.markEntryRead('readalong-mummy', e.date);
     expect((await club.nextReadAlong())?.id).toBe('readalong-dracula');
     const read = await club.markEntryRead('readalong-dracula', first.date);
     expect(read.entries[0].read).toBe(true);

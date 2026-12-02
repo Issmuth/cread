@@ -110,8 +110,10 @@ describe('Today_Screen (27)', () => {
     expect(await screen.findByText('See all four readers', ALL)).toBeTruthy();
     expect(screen.getByText(/Irisftw is 46 pages ahead/, ALL)).toBeTruthy();
     expect(screen.getByText('34 pages today · 2 h ago', ALL)).toBeTruthy();
-    expect(screen.getByText('Read-along · starts 3 May', ALL)).toBeTruthy();
-    expect(screen.getByText('Dracula by the calendar', ALL)).toBeTruthy();
+    // the joined read-along under way: today's chapter of The Mummy
+    expect(screen.getByText("Read-along · today's entry", ALL)).toBeTruthy();
+    expect(screen.getByText('An Accusation', ALL)).toBeTruthy();
+    expect(screen.getByText('Chapter XV · 19 min', ALL)).toBeTruthy();
     expect(screen.getByText('4 open · 5 finished', ALL)).toBeTruthy();
   });
 

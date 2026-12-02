@@ -65,10 +65,13 @@ const DATED_HEADING = /^\W?[_\u200B]\d{1,2} [A-Z][a-z]+\./;
 /** A mark as written (`_3 May.`) and as the typeset text holds it. */
 const markForms = (mark: string): string[] => [mark, mark.replace(/_/g, '\u200B')];
 
-/** Each entry's place in the bundled text: from the paragraph its heading opens to the next dated heading. */
+/**
+ * Each entry's place in the bundled text: from the paragraph its heading opens to the next dated heading,
+ * or to the next chapter when that comes first (a chapter-a-day read-along has no dated headings).
+ */
 function placeEntries(bookId: string, entries: readonly ReadAlongEntry[]): ReadAlongEntry[] {
   if (!isBundledBookId(bookId)) return entries.map((e) => ({ ...e }));
-  const { paragraphs } = loadBundledBook(bookId);
+  const { paragraphs, headings } = loadBundledBook(bookId);
   const starts: number[] = [];
   let offset = 0;
   for (const p of paragraphs) {
@@ -81,8 +84,11 @@ function placeEntries(bookId: string, entries: readonly ReadAlongEntry[]): ReadA
     const forms = markForms(e.mark);
     const i = paragraphs.findIndex((p) => forms.some((m) => p.slice(0, m.length + 2).includes(m)));
     if (i < 0) return { ...e };
+    const at = starts[i] ?? 0;
     const next = paragraphs.findIndex((p, j) => j > i && DATED_HEADING.test(p));
-    return { ...e, at: starts.at(i), end: next < 0 ? textEnd : starts.at(next) };
+    const dated = next < 0 ? textEnd : (starts[next] ?? textEnd);
+    const chapter = headings.find((h) => h.level === 'chapter' && h.offset > at)?.offset ?? textEnd;
+    return { ...e, at, end: Math.min(dated, chapter) };
   });
 }
 

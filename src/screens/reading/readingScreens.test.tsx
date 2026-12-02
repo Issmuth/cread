@@ -16,6 +16,7 @@ import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-librar
 import { Dimensions, Text } from 'react-native';
 
 import type { Repositories } from '@/data/repositories';
+import { setRemoteBookLoader } from '@/books/remote';
 import { installTestRepositories, testQueryClient } from '@/query/testing';
 import { useAccessStore } from '@/state/access';
 import { useAidsStore } from '@/state/aids';
@@ -265,5 +266,24 @@ describe('Aids_Screen (42)', () => {
       await jest.advanceTimersByTimeAsync(60 * 300);
     });
     expect(useAidsStore.getState().readAloud).toBe(false);
+  });
+});
+
+describe("a book's text while it comes down (user review, 2 Dec)", () => {
+  afterEach(() => setRemoteBookLoader(null));
+
+  it('says the book is being fetched, then offers to try again when it cannot be', async () => {
+    let answer: (book: null) => void = () => undefined;
+    const loader = jest.fn(() => new Promise<null>((resolve) => (answer = resolve)));
+    setRemoteBookLoader(loader);
+    await open('/reader?book=annakarenina');
+    expect(await screen.findByText('Fetching the book', ALL)).toBeTruthy();
+    await act(async () => answer(null));
+    await settle();
+    expect(screen.getByText('This book did not open', ALL)).toBeTruthy();
+    fireEvent.press(screen.getByTestId('reader-text-retry', ALL));
+    await settle();
+    expect(loader).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('Fetching the book', ALL)).toBeTruthy();
   });
 });

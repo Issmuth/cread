@@ -13,6 +13,11 @@ import { defineCopy } from '../define';
 export const reading = defineCopy({
   // Reader_Screen (#reader)
   'reader.footCheckpoint': { day: 'Checkpoint in {k} pages' }, // index.html:576
+  // the book's text while it is downloaded (first open of a book the app does not carry), and when it cannot be
+  'reader.loadingTitle': { day: 'Fetching the book', spooky: 'Summoning the pages' },
+  'reader.loading': { day: 'The text comes down once, then stays on this phone.' },
+  'reader.unavailableTitle': { day: 'This book did not open', spooky: 'The pages will not come' },
+  'reader.unavailable': { day: 'Its text could not be fetched. Check your connection and try again.' },
   'reader.footCheckpointLabel': { day: 'Checkpoint in {k} pages. Go to the checkpoint' }, // index.html:576 aria-label
   // counted to the end of the page on screen, so a checkpoint on it is here, not "in 4 pages" (device review)
   'reader.footCheckpointHere': { day: 'Checkpoint on this page' },

@@ -5,7 +5,7 @@
  * The large JSON is required and joined after the screen's first frame (`whenIdle`), off
  * the render path, and cached for every reading screen.
  */
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { isBundledBookId, loadBundledBook } from '@/books';
 import { remoteBookLoader } from '@/books/remote';
@@ -62,22 +62,52 @@ function built(id: BookId, book: BundledBook): ReaderBook {
   return made;
 }
 
-/** The book once loaded; null while loading, without a book, or for a book with no bundled text. */
-export function useReaderBook(id: BookId | null): ReaderBook | null {
-  const [loaded, setLoaded] = useState<ReaderBook | null>(null);
+/**
+ * Where a book's text is: `loading` while it is read or downloaded, `ready` with the book, `unavailable`
+ * when there is none to show (not published yet, or offline with no copy kept on the phone).
+ */
+export type ReaderBookStatus = 'loading' | 'ready' | 'unavailable';
+
+export interface ReaderBookLoad {
+  readonly book: ReaderBook | null;
+  readonly status: ReaderBookStatus;
+  /** Tries an `unavailable` book again. */
+  readonly retry: () => void;
+}
+
+/** The book and whether it is still loading, so the reader can say so instead of showing a blank page. */
+export function useReaderBookLoad(id: BookId | null): ReaderBookLoad {
+  const [settled, setSettled] = useState<{ readonly id: BookId; readonly book: ReaderBook | null } | null>(null);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (id === null || cache.has(id)) return;
     let live = true;
     const cancel = whenIdle(() => {
-      void loadReaderBook(id).then((book) => {
-        if (live) setLoaded(book);
-      });
+      void loadReaderBook(id).then(
+        (book) => {
+          if (live) setSettled({ id, book });
+        },
+        () => {
+          if (live) setSettled({ id, book: null });
+        },
+      );
     });
     return () => {
       live = false;
       cancel();
     };
-  }, [id]);
-  if (id === null) return null;
-  return cache.get(id) ?? (loaded !== null && loaded.id === id ? loaded : null);
+  }, [id, attempt]);
+  const retry = useCallback(() => {
+    setSettled(null);
+    setAttempt((n) => n + 1);
+  }, []);
+  if (id === null) return { book: null, status: 'unavailable', retry };
+  const book = cache.get(id) ?? (settled !== null && settled.id === id ? settled.book : null);
+  if (book !== null) return { book, status: 'ready', retry };
+  return { book: null, status: settled !== null && settled.id === id ? 'unavailable' : 'loading', retry };
+}
+
+/** The book once loaded; null while loading, without a book, or for a book with no bundled text. */
+export function useReaderBook(id: BookId | null): ReaderBook | null {
+  return useReaderBookLoad(id).book;
 }

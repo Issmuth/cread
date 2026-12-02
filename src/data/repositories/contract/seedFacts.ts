@@ -26,6 +26,8 @@ export const SEED = {
   checkpoint: { setByIris: 'cp-crime-120-iris' },
   clubs: { mine: 'nightshift', open: 'russians' },
   readAlong: 'readalong-dracula',
+  /** The read-along under way that the User has joined (The Mummy, a chapter a day). */
+  runningReadAlong: 'readalong-mummy',
   friends: ['iris', 'pixel', 'marlow'],
   friendRequest: 'fr-clerval',
   /** A reader who is neither a friend nor shares a club. */

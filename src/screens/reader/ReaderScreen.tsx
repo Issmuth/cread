@@ -38,7 +38,7 @@ import { useTokens } from '@/theme/ThemeProvider';
 import { MenuChrome } from '../menu/MenuChrome';
 import { FocusVeil } from '../reading/FocusVeil';
 import { placeLabel } from '../reading/placeLabel';
-import { useReaderBook } from '../reading/useReaderBook';
+import { useReaderBookLoad } from '../reading/useReaderBook';
 import { isUserReader, useReadingBook } from '../reading/useReadingBook';
 import { DictionarySheet } from './DictionarySheet';
 import { GateLeaf } from './GateLeaf';
@@ -51,6 +51,7 @@ import type { ShownPage } from './pagination/pagerSet';
 import { usePageFit } from './pagination/usePageFit';
 import { useScreenPages } from './pagination/useScreenPages';
 import { ReaderPage } from './ReaderPage';
+import { ReaderTextState } from './ReaderTextState';
 import { ReadFoot } from './ReadFoot';
 import { GoalLit } from './GoalLit';
 import { useFocusBand } from './useFocusBand';
@@ -74,7 +75,8 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   const window = useWindowDimensions();
   const open = useOpen();
   const { bookId, target } = useReaderTarget();
-  const book = useReaderBook(bookId);
+  const load = useReaderBookLoad(bookId);
+  const book = load.book;
   const reading = useReadingBook(bookId);
   const hunt = useHunt(bookId, target?.hunt === true);
   const aids = useAidsStore(useShallow((s) => ({ typeface: s.typeface, size: s.size, spacing: s.spacing, paper: s.paper, lineFocus: s.lineFocus })));
@@ -373,6 +375,9 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
           onPage={goToPage}
           onChapter={goToChapter}
         />
+      ) : null}
+      {load.status === 'unavailable' || shown === null ? (
+        <ReaderTextState state={load.status === 'unavailable' ? 'unavailable' : 'loading'} width={window.width} onRetry={load.retry} />
       ) : null}
     </CreadScreen>
   );
