@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedStack } from '@/components/navigation';
 import { ThemeTransitionOverlay } from '@/components/transition';
 import { initRepositories } from '@/data/registry';
+import { GuideHost } from '@/guide';
 import { LaunchEffects } from '@/navigation/LaunchEffects';
 import { holdSplash, useSplashCap } from '@/navigation/splash';
 import { SplashOverlay } from '@/navigation/SplashOverlay';
@@ -46,6 +47,8 @@ export default function RootLayout() {
             <View style={styles.root}>
               <ThemedStack />
               <LaunchEffects />
+              {/* Folio's first-visit tips, over every screen (user, 4 Dec) */}
+              <GuideHost />
               <ThemeTransitionOverlay />
             </View>
           </ThemeProvider>

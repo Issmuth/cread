@@ -9,6 +9,7 @@ import { View } from 'react-native';
 import { QuerySection } from '@/components/QuerySection';
 import { BrassPlate, Ledge, Niche, Spine } from '@/components/shelf';
 import { useCopy } from '@/copy';
+import { GuideTarget } from '@/guide/GuideTarget';
 import { useOpen } from '@/navigation';
 import { useMyPaperShelf } from '@/query';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -26,7 +27,7 @@ export const PaperBookcase = memo(function PaperBookcase() {
     <View style={{ marginTop: PAPER_CASE_MARGIN_TOP, marginBottom: s.bookcaseMarginBottom }} testID="library-paper">
       <QuerySection query={shelf} placeholderHeight={s.nicheShortHeight + s.nicheNextLedgeHeight}>
         {(books) => (
-          <>
+          <GuideTarget id="paper">
             <Niche variant="short">
               {books.map((book) => (
                 <Spine
@@ -41,7 +42,7 @@ export const PaperBookcase = memo(function PaperBookcase() {
             <Ledge>
               <BrassPlate label={t('library.paperPlate', { n: books.length })} onPress={toExchange} testID="plate-paper" />
             </Ledge>
-          </>
+          </GuideTarget>
         )}
       </QuerySection>
     </View>

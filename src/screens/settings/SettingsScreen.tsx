@@ -12,7 +12,7 @@ import Constants from 'expo-constants';
 import { memo, useState } from 'react';
 import { View } from 'react-native';
 
-import { BlockHead, errorCodeOf, FieldHint, SettingRow, ToggleRow } from '@/components/controls';
+import { BlockHead, errorCodeOf, FieldHint, SettingDoneRow, SettingRow, ToggleRow } from '@/components/controls';
 import { CreadScreen } from '@/components/frame';
 import { errorCopy, useCopy, type CopyKey } from '@/copy';
 import type { NotificationSettings, PrivacySettings } from '@/domain';
@@ -20,6 +20,7 @@ import { speechAvailable } from '@/device/speech';
 import { useOpen } from '@/navigation';
 import { appSignOut, useAccountSettings, useSavedPlaces, useSetNotificationMutation, useSetPrivacyMutation } from '@/query';
 import { useAccessStore, type AccessState } from '@/state/access';
+import { useGuideStore } from '@/state/guide';
 import { useOnboardingStore } from '@/state/onboarding';
 import { useSessionStore } from '@/state/session';
 import { useThemeStore } from '@/state/theme';
@@ -85,6 +86,7 @@ export function SettingsScreen() {
         <BlockHead title={t('settings.appearance')} />
         <Press>
           <SpookyToggle />
+          <GuideRows />
         </Press>
       </View>
       <View style={block}>
@@ -193,6 +195,35 @@ const SpookyToggle = memo(function SpookyToggle() {
       }}
       testID="settings-spooky"
     />
+  );
+});
+
+/**
+ * The Guide (user, 4 Dec): Folio's first-visit tips can be turned off, and every tip shown again (each
+ * then shows the next time its screen opens).
+ */
+const GuideRows = memo(function GuideRows() {
+  const t = useCopy();
+  const off = useGuideStore((state) => state.off);
+  const update = useGuideStore((state) => state.update);
+  return (
+    <>
+      <ToggleRow
+        divider
+        label={t('settings.guide')}
+        detail={t('settings.guideDetail')}
+        value={!off}
+        onChange={(on) => update({ off: !on })}
+        testID="settings-guide"
+      />
+      <SettingDoneRow
+        divider
+        label={t('settings.guideAgain')}
+        doneLabel={t('settings.guideAgainDone')}
+        run={() => update({ seen: [], off: false })}
+        testID="settings-guide-again"
+      />
+    </>
   );
 });
 

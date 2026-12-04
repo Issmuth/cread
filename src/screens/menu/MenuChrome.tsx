@@ -15,6 +15,7 @@ import { Track } from '@/components/cards';
 import { IconButton } from '@/components/controls';
 import { frameMetrics } from '@/components/frame/frameLayout';
 import { useCopy } from '@/copy';
+import { GuideTarget } from '@/guide/GuideTarget';
 import type { BookId } from '@/domain';
 import { trackMarkers } from '@/engines/raceViews';
 import { nextCheckpoint, percentOf } from '@/engines/readerLayout';
@@ -88,7 +89,7 @@ export const MenuChrome = memo(function MenuChrome({ bookId, page, pages, zoom, 
       style={[styles.rm, padding, fade]}
     >
       <View>
-        <View style={[styles.top, { marginHorizontal: size.rmTopMarginHorizontal }]}>
+        <GuideTarget id="menuTop" style={[styles.top, { marginHorizontal: size.rmTopMarginHorizontal }]}>
           <IconButton
             icon="caret-left"
             accessibilityLabel={t('readerMenu.close')}
@@ -120,29 +121,35 @@ export const MenuChrome = memo(function MenuChrome({ bookId, page, pages, zoom, 
             iconSize={iconSize}
             onPress={withBook('book')}
           />
-        </View>
-        {next !== null ? <MenuNext pages={next.pagesTo} onPress={() => open('checkpoint', { book: bookId, checkpoint: next.mark.id })} /> : null}
-        {onGoTo !== undefined && pages > 0 ? <MenuGoTo page={page} pages={pages} onPress={onGoTo} /> : null}
+        </GuideTarget>
+        <GuideTarget id="menuLinks">
+          {next !== null ? <MenuNext pages={next.pagesTo} onPress={() => open('checkpoint', { book: bookId, checkpoint: next.mark.id })} /> : null}
+          {onGoTo !== undefined && pages > 0 ? <MenuGoTo page={page} pages={pages} onPress={onGoTo} /> : null}
+        </GuideTarget>
       </View>
       <View pointerEvents="box-none">
         {race !== null ? (
-          <Track
-            fillPct={percent}
-            checkpoints={trackMarkers(race, { pages }).map((page) => percentOf(page, pages))}
-            pins={pins}
-            // no `.rm .track` top margin: it spaced the track from the page above it in the column,
-            // and here the foot is anchored to the bottom under the zoomed-out pages
-            accessibilityLabel={raceTrackLabel(t, others, page)}
-          />
+          <GuideTarget id="menuTrack">
+            <Track
+              fillPct={percent}
+              checkpoints={trackMarkers(race, { pages }).map((page) => percentOf(page, pages))}
+              pins={pins}
+              // no `.rm .track` top margin: it spaced the track from the page above it in the column,
+              // and here the foot is anchored to the bottom under the zoomed-out pages
+              accessibilityLabel={raceTrackLabel(t, others, page)}
+            />
+          </GuideTarget>
         ) : null}
-        <MenuActions
-          notes={notes.data?.shown.length ?? 0}
-          words={words}
-          onContents={withBook('contents')}
-          onNotes={() => open('contents', { book: bookId, tab: 'notes' })}
-          onWords={() => open('words')}
-          onHunt={() => open('quests')}
-        />
+        <GuideTarget id="menuActions">
+          <MenuActions
+            notes={notes.data?.shown.length ?? 0}
+            words={words}
+            onContents={withBook('contents')}
+            onNotes={() => open('contents', { book: bookId, tab: 'notes' })}
+            onWords={() => open('words')}
+            onHunt={() => open('quests')}
+          />
+        </GuideTarget>
       </View>
     </Animated.View>
   );

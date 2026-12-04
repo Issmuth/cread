@@ -17,6 +17,7 @@ import { AnimatedShadowView } from '@/components/controls/InsetShadow';
 import { usePressFeedback } from '@/components/controls/usePressFeedback';
 import { Icon, IconStyleProvider, type IconName } from '@/components/vector';
 import { useCopy } from '@/copy';
+import { GuideTarget } from '@/guide/GuideTarget';
 import { useTokens } from '@/theme/ThemeProvider';
 import { ThemedText } from '@/theme/ThemedText';
 
@@ -61,6 +62,8 @@ export interface TabBarProps {
 export const TabBar = memo(function TabBar({ current, onSelect, accessibilityLabel, reader }: TabBarProps) {
   return (
     <FloatingBar kind="tabs" testID="tab-bar" accessibilityRole="tablist" accessibilityLabel={accessibilityLabel}>
+      {/* the whole pill, for the Guide's tip on the tabs (`today.tabs`) */}
+      <GuideTarget id="tabbar" style={StyleSheet.absoluteFill} />
       {TABS.map((tab) => (
         <Tab key={tab.id} spec={tab} on={tab.id === current} onSelect={onSelect} picture={tab.id === 'reader' ? reader : undefined} />
       ))}

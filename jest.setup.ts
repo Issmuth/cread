@@ -29,6 +29,9 @@ jest.mock('react-native-reanimated', () => require('./jest/mocks/reanimated').cr
 // them over frames in the app; `requestAnimationFrame` is real here, outside `act`).
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 require('./src/components/frame/arrivalStaging').setStagedArrival(false);
+// No Guide tour starts over a screen under test (`src/guide/guideRun.ts`); the Guide's own tests start them.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+require('./src/guide/guideRun').setGuideEnabled(false);
 // The mocked Skia has no fonts: the reader lays its pages out with the stand-in widths at once.
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 require('./src/screens/reader/pagination/readingFaces').setFaceWait(0);

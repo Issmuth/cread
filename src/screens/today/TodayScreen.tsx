@@ -13,6 +13,7 @@ import { QuerySection } from '@/components/QuerySection';
 import { useCopy } from '@/copy';
 import type { BookId } from '@/domain';
 import { runningRaceOn } from '@/engines/progressViews';
+import { GuideTarget } from '@/guide/GuideTarget';
 import { useOpen } from '@/navigation';
 import { useBook, useQuestBoard, useRaces, useTodaySummary } from '@/query';
 import { useOnboardingStore } from '@/state/onboarding';
@@ -32,7 +33,11 @@ const CurrentRace = memo(function CurrentRace({ bookId }: { readonly bookId: Boo
   const races = useRaces().data;
   const book = useBook(bookId).data;
   const race = races === undefined ? undefined : runningRaceOn(races, bookId);
-  return race === undefined || book === undefined ? null : <RaceBlock race={race} pages={book.pages} />;
+  return race === undefined || book === undefined ? null : (
+    <GuideTarget id="race">
+      <RaceBlock race={race} pages={book.pages} />
+    </GuideTarget>
+  );
 });
 
 const QuestsBlock = memo(function QuestsBlock() {
@@ -42,10 +47,12 @@ const QuestsBlock = memo(function QuestsBlock() {
   const board = useQuestBoard();
   return (
     <View style={{ marginTop: s.blockMarginTop }} testID="today-quests">
-      <BlockHead title={t('today.questsTitle')} action={{ label: t('today.seeAllQuests'), onPress: () => open('quests') }} />
-      <QuerySection query={board} placeholderHeight={3 * s.questIcHeight}>
-        {(b) => <QuestRows quests={b.daily} />}
-      </QuerySection>
+      <GuideTarget id="quests">
+        <BlockHead title={t('today.questsTitle')} action={{ label: t('today.seeAllQuests'), onPress: () => open('quests') }} />
+        <QuerySection query={board} placeholderHeight={3 * s.questIcHeight}>
+          {(b) => <QuestRows quests={b.daily} />}
+        </QuerySection>
+      </GuideTarget>
     </View>
   );
 });
@@ -55,10 +62,12 @@ export function TodayScreen() {
   const goal = useOnboardingStore((state) => state.dailyGoal);
   const bookId = today?.currentBookId ?? null;
   return (
-    <CreadScreen refreshable testID="screen-today" layout="tabs" spooky="today" bar={<RouteTabBar current="today" />}>
+    <CreadScreen refreshable testID="screen-today" layout="tabs" spooky="today" guide="today" bar={<RouteTabBar current="today" />}>
       <TodayTopBar />
       {today !== undefined && bookId !== null ? (
-        <CurrentBookWell bookId={bookId} pagesRead={today.pagesRead} goal={goal} pace={today.readingPace} />
+        <GuideTarget id="book">
+          <CurrentBookWell bookId={bookId} pagesRead={today.pagesRead} goal={goal} pace={today.readingPace} />
+        </GuideTarget>
       ) : today !== undefined ? (
         // nothing open: three short reads to start tonight (UI review)
         <PickBookWell />

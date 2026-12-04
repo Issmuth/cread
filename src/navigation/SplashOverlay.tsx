@@ -17,7 +17,7 @@ import { Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useFrameCallback, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { hideNativeSplash, useAppReady } from './splash';
+import { hideNativeSplash, markSplashGone, useAppReady } from './splash';
 
 const FLIP = require('../../assets/splash/logo-flip.webp');
 
@@ -113,6 +113,10 @@ export function SplashOverlay() {
       if (finished) scheduleOnRN(setGone, true);
     }));
   }, [leaving, opacity]);
+
+  useEffect(() => {
+    if (gone) markSplashGone();
+  }, [gone]);
 
   const fade = useAnimatedStyle(() => ({ opacity: opacity.value }));
   const fitted = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));

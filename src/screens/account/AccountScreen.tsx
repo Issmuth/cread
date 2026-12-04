@@ -31,6 +31,7 @@ import {
 } from '@/query';
 import { useAccessStore } from '@/state/access';
 import { useAidsStore } from '@/state/aids';
+import { useGuideStore } from '@/state/guide';
 import { useOnboardingStore } from '@/state/onboarding';
 import { useSessionStore } from '@/state/session';
 import { useThemeStore } from '@/state/theme';
@@ -254,7 +255,7 @@ const DeleteSheet = memo(function DeleteSheet({ open, onClose }: { readonly open
       return;
     }
     deleteKeptPhoto();
-    for (const store of [useSessionStore, useOnboardingStore, useUiStore, useAidsStore, useAccessStore, useThemeStore]) store.getState().reset();
+    for (const store of [useSessionStore, useOnboardingStore, useUiStore, useAidsStore, useAccessStore, useThemeStore, useGuideStore]) store.getState().reset();
     client.clear();
     onClose();
     // the session store's reset ends the session: the signed-out guard opens the Welcome_Screen

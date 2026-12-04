@@ -17,6 +17,7 @@ import { QuerySection } from '@/components/QuerySection';
 import { EmptyNote } from '@/components/states';
 import { AddSlot, BrassPlate, Ledge, Niche, Spine } from '@/components/shelf';
 import { useCopy } from '@/copy';
+import { GuideTarget } from '@/guide/GuideTarget';
 import type { PaperBook, PaperShelfOwner, SwapRequestView, SwapView } from '@/domain';
 import { daysLeft } from '@/engines/exchangeRules';
 import { weekdayOf } from '@/engines/raceViews';
@@ -49,7 +50,7 @@ export function ExchangeScreen() {
   const [ownId, setOwnId] = useState<string | null>(null);
   const own = shelf.data?.find((b) => b.id === ownId) ?? null;
   return (
-    <CreadScreen refreshable testID="screen-exchange" layout="tabs" spooky="exchange" bar={<RouteTabBar current="library" />}>
+    <CreadScreen refreshable testID="screen-exchange" layout="tabs" spooky="exchange" guide="exchange" bar={<RouteTabBar current="library" />}>
       <Nav2
         screen="exchange"
         title={t('exchange.title')}
@@ -91,23 +92,25 @@ function PaperShelf({ books, onBook }: { readonly books: readonly PaperBook[]; r
   );
   return (
     <View testID="exchange-shelf">
-      <BlockHead title={t('exchange.shelf')} note={t('exchange.openCount', { o: openCount })} noteLead={dot} />
-      <Niche variant="short" accessibilityLabel={t('exchange.shelfLabel')}>
-        <AddSlot accessibilityLabel={t('exchange.add')} onPress={() => open('addpaper')} testID="exchange-slot" />
-        {books.map((book) => (
-          <Spine
-            key={book.id}
-            book={book.spine}
-            open={book.openToSwap}
-            onPress={() => onBook(book)}
-            accessibilityRole="button"
-            testID={`exchange-own-${book.id}`}
-          />
-        ))}
-      </Niche>
-      <Ledge>
-        <BrassPlate label={t('library.paperPlate', { n: books.length })} testID="exchange-plate" />
-      </Ledge>
+      <GuideTarget id="shelf">
+        <BlockHead title={t('exchange.shelf')} note={t('exchange.openCount', { o: openCount })} noteLead={dot} />
+        <Niche variant="short" accessibilityLabel={t('exchange.shelfLabel')}>
+          <AddSlot accessibilityLabel={t('exchange.add')} onPress={() => open('addpaper')} testID="exchange-slot" />
+          {books.map((book) => (
+            <Spine
+              key={book.id}
+              book={book.spine}
+              open={book.openToSwap}
+              onPress={() => onBook(book)}
+              accessibilityRole="button"
+              testID={`exchange-own-${book.id}`}
+            />
+          ))}
+        </Niche>
+        <Ledge>
+          <BrassPlate label={t('library.paperPlate', { n: books.length })} testID="exchange-plate" />
+        </Ledge>
+      </GuideTarget>
     </View>
   );
 }

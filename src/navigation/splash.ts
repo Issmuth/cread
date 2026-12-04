@@ -54,6 +54,26 @@ const subscribe = (listener: () => void) => {
   return () => void listeners.delete(listener);
 };
 
+let overlayGone = false;
+const goneListeners = new Set<() => void>();
+
+/** `SplashOverlay` calls it once it has faded out and left the screen. */
+export function markSplashGone(): void {
+  if (overlayGone) return;
+  overlayGone = true;
+  goneListeners.forEach((listener) => listener());
+}
+
+/** True once the splash overlay has left: what is under it can be seen (the Guide waits for it). */
+export function splashGone(): boolean {
+  return overlayGone;
+}
+
+export function subscribeSplashGone(listener: () => void): () => void {
+  goneListeners.add(listener);
+  return () => void goneListeners.delete(listener);
+}
+
 /** True once the app's first screen is ready to be seen (what used to hide the splash screen). */
 export function useAppReady(): boolean {
   return useSyncExternalStore(subscribe, () => released);

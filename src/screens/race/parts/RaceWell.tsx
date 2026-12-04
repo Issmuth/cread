@@ -12,6 +12,7 @@ import { Track, type TrackPinSpec } from '@/components/cards';
 import { ShadowView } from '@/components/controls/InsetShadow';
 import { Icon } from '@/components/vector';
 import { useCopy } from '@/copy';
+import { GuideTarget } from '@/guide/GuideTarget';
 import type { CatalogueBook, Race, RaceReader } from '@/domain';
 import { ordinal } from '@/engines/format';
 import { isUser, placeOf, raceStandings, trackMarkers, trackShare } from '@/engines/raceViews';
@@ -33,9 +34,11 @@ export interface RaceWellProps {
   readonly accessibilityLabel: string;
   readonly style?: StyleProp<ViewStyle>;
   readonly testID?: string;
+  /** Marks the Track for the Guide's tip on it (`race.track`). */
+  readonly trackTarget?: boolean;
 }
 
-export const RaceWell = memo(function RaceWell({ race, book, line, final = false, accessibilityLabel, style, testID }: RaceWellProps) {
+export const RaceWell = memo(function RaceWell({ race, book, line, final = false, accessibilityLabel, style, testID, trackTarget = false }: RaceWellProps) {
   const t = useCopy();
   const tokens = useTokens();
   const s = tokens.size;
@@ -65,21 +68,22 @@ export const RaceWell = memo(function RaceWell({ race, book, line, final = false
     <Well accessibilityLabel={accessibilityLabel} style={style} testID={testID}>
       <RaceTop title={book?.title ?? ''} cover={book?.cover} line={line} place={place} />
       {!final ? (
-        <Track
-          setting="well"
-          fillPct={trackShare(me === undefined ? 0 : racePages(me), distance)}
-          pins={pins}
-          // only the Checkpoints someone still has ahead, at most ten (UI review)
-          checkpoints={trackMarkers(race, { pages }).map((page) => trackShare(page, pages))}
-          accessibilityLabel={t('races.trackLabel', {
-            place: place === null ? '' : ordinal(place),
-            n: race.readers.length,
-            page: me?.racePosition ?? 0,
-            pages,
-          })}
-          style={{ marginTop: s.raceCardTrackMarginTop }}
-          testID="race-track"
-        />
+        <GuideTarget id="track" active={trackTarget} style={{ marginTop: s.raceCardTrackMarginTop }}>
+          <Track
+            setting="well"
+            fillPct={trackShare(me === undefined ? 0 : racePages(me), distance)}
+            pins={pins}
+            // only the Checkpoints someone still has ahead, at most ten (UI review)
+            checkpoints={trackMarkers(race, { pages }).map((page) => trackShare(page, pages))}
+            accessibilityLabel={t('races.trackLabel', {
+              place: place === null ? '' : ordinal(place),
+              n: race.readers.length,
+              page: me?.racePosition ?? 0,
+              pages,
+            })}
+            testID="race-track"
+          />
+        </GuideTarget>
       ) : null}
       <Standings standings={standings} final={final} race={race} />
       {!final ? (

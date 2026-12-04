@@ -17,7 +17,7 @@
  * Hunt_Mode for the way back.
  */
 import { router, useIsFocused } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -28,6 +28,8 @@ import { CreadScreen } from '@/components/frame';
 import { useCopy } from '@/copy';
 import type { BookId, NoteView } from '@/domain';
 import { gateCheckpoint, gateOffset, nextCheckpoint, pageAt, pagesToCheckpoint, percentOf, sentenceAround } from '@/engines/readerLayout';
+import { GuideTarget } from '@/guide/GuideTarget';
+import { registerStage } from '@/guide/targets';
 import { useOpen } from '@/navigation';
 import { goToLimit } from '@/engines/hunt';
 import { useCheckpoint, useNotesForBook, useDailyPart, useSavePositionMutation } from '@/query';
@@ -213,6 +215,21 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   useEffect(() => {
     if (hunt.active && zoomed) setZoom(false);
   }, [hunt.active, zoomed, setZoom]);
+  // the Guide zooms out to show the Reader_Menu, and back in to show the page (user review, 4 Dec)
+  const zoomedNow = useRef(zoomed);
+  useEffect(() => {
+    zoomedNow.current = zoomed;
+  }, [zoomed]);
+  useEffect(() => {
+    if (!focused) return;
+    return registerStage('reader', (stage) => {
+      const out = stage === 'menu';
+      if (zoomedNow.current === out) return false;
+      zoomedNow.current = out;
+      setZoom(out);
+      return true;
+    });
+  }, [setZoom, focused]);
   const writerName = (note: NoteView) => (note.writer.avatar.kind === 'self' ? t('contents.you') : note.writer.name);
 
   /** A page beside the shown one: the same marks, no touches. */
@@ -244,6 +261,8 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
     <CreadScreen
       layout="reader"
       spooky="reader"
+      // Folio's tips on the page and its menu, while the page shows (not while hunting)
+      guide={hunt.active || book === null || shown === null ? undefined : 'reader'}
       websAbove
       paper={{ colour: backdrop, texture: false }}
       bars={{ statusHidden: !strip.zoomed, top: strip.zoomed ? backdrop : paper.background, bottom: strip.zoomed ? backdrop : paper.background }}
@@ -323,6 +342,8 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
           <FocusVeil visible={aids.lineFocus && shown !== null && !strip.zoomed} top={band.top} height={band.height} veil={paper.veil} />
         </Pressable>
       </GestureDetector>
+      {/* the page, for the Guide's tips on its tap zones and words */}
+      <GuideTarget id="pages" style={StyleSheet.absoluteFill} />
       {hunt.active && hunt.line !== null ? (
         <HuntBar
           clue={hunt.line.clue}

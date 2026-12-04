@@ -12,6 +12,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/cards';
 import { Icon } from '@/components/vector';
 import { useCopy } from '@/copy';
+import { GuideTarget } from '@/guide/GuideTarget';
 import type { ClubMember } from '@/domain';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -43,7 +44,11 @@ export const ClubHead = memo(function ClubHead({ name, line, memberCount, member
   const ring = { boxShadow: [{ offsetX: 0, offsetY: 0, blurRadius: 0, spreadDistance: 2, color: tokens.colour.paper }] };
   const av = { width: s.stackAvWidth, height: s.stackAvHeight, marginLeft: s.stackAvMarginLeft, borderRadius: s.stackAvWidth / 2 };
   return (
-    <View style={[styles.head, { marginTop: s.clubHeadMarginTop, marginBottom: s.clubHeadMarginBottom, marginHorizontal: s.clubHeadMarginHorizontal }]}>
+    // the Guide's tip on the club's name and faces (`club.pick`) lights the whole head
+    <GuideTarget
+      id="pick"
+      style={[styles.head, { marginTop: s.clubHeadMarginTop, marginBottom: s.clubHeadMarginBottom, marginHorizontal: s.clubHeadMarginHorizontal }]}
+    >
       <View style={styles.text}>
         <Pressable
           accessibilityRole="button"
@@ -82,7 +87,7 @@ export const ClubHead = memo(function ClubHead({ name, line, memberCount, member
           ) : null}
         </Pressable>
       ) : null}
-    </View>
+    </GuideTarget>
   );
 });
 

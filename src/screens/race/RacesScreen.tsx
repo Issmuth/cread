@@ -14,6 +14,7 @@ import { RouteTabBar } from "@/components/navigation";
 import { QuerySection } from "@/components/QuerySection";
 import { EmptyNote } from "@/components/states";
 import { useCopy } from "@/copy";
+import { GuideTarget } from "@/guide/GuideTarget";
 import type { Race } from "@/domain";
 import { isUser as isUserSummary } from "@/engines/progressViews";
 import { checkpointRace, isUser, weekdayOf } from "@/engines/raceViews";
@@ -64,6 +65,7 @@ export function RacesScreen({
       testID={testID}
       layout="tabs"
       spooky="race"
+      guide="race"
       bar={<RouteTabBar current="races" />}
     >
       <View
@@ -93,14 +95,15 @@ export function RacesScreen({
           />
         ) : null}
       </View>
-      <Segmented
-        options={tabs}
-        value={tab}
-        onChange={setTab}
-        accessibilityLabel={t("races.tabs")}
-        style={{ marginBottom: s.searchMarginBottom }}
-        testID="compete-tabs"
-      />
+      <GuideTarget id="compete" style={{ marginBottom: s.searchMarginBottom }}>
+        <Segmented
+          options={tabs}
+          value={tab}
+          onChange={setTab}
+          accessibilityLabel={t("races.tabs")}
+          testID="compete-tabs"
+        />
+      </GuideTarget>
       {tab === "races" ? (
         <QuerySection query={races} placeholderHeight={PLACEHOLDER_HEIGHT}>
           {(list) => <RaceList races={list} />}
@@ -161,6 +164,8 @@ function RaceList({ races }: { readonly races: readonly Race[] }) {
               title: book?.title ?? "",
             })}
             testID={`race-well-${race.id}`}
+            // the Guide's tip on the track points at the first race's
+            trackTarget={i === 0}
             // Each further race well stands a block apart from the one above.
             style={i > 0 ? { marginTop: s.blockMarginTop } : undefined}
           />

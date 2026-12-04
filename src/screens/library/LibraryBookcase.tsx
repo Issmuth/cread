@@ -13,6 +13,7 @@ import { QuerySection } from '@/components/QuerySection';
 import { EmptyNote } from '@/components/states';
 import { AddSlot, bookmarkPercent, BrassPlate, Faceout, Ledge, Niche, Spine } from '@/components/shelf';
 import { useCopy } from '@/copy';
+import { GuideTarget } from '@/guide/GuideTarget';
 import type { CatalogueBook, Library } from '@/domain';
 import { useOpen } from '@/navigation';
 import { useBooks, useLibrary, useReadingStates } from '@/query';
@@ -133,19 +134,21 @@ const Bookcase = memo(function Bookcase({ library, books }: BookcaseProps) {
           testID="plate-finished"
         />
       </Ledge>
-      <Niche variant="short" joined testID="library-upnext">
-        <AddSlot accessibilityLabel={t('library.addBook')} onPress={() => open('drawer', { drawer: ADD_DRAWER })} />
-        {upNext.map((book) => (
-          <Spine key={book.id} book={book.spine} onPress={openBook(book)} testID={`spine-${book.id}`} />
-        ))}
-      </Niche>
-      <Ledge>
-        <BrassPlate
-          label={t('library.upNextPlate', { n: upNext.length })}
-          onPress={() => open('shelf', { shelf: 'upNext' })}
-          testID="plate-upnext"
-        />
-      </Ledge>
+      <GuideTarget id="upnext">
+        <Niche variant="short" joined testID="library-upnext">
+          <AddSlot accessibilityLabel={t('library.addBook')} onPress={() => open('drawer', { drawer: ADD_DRAWER })} />
+          {upNext.map((book) => (
+            <Spine key={book.id} book={book.spine} onPress={openBook(book)} testID={`spine-${book.id}`} />
+          ))}
+        </Niche>
+        <Ledge>
+          <BrassPlate
+            label={t('library.upNextPlate', { n: upNext.length })}
+            onPress={() => open('shelf', { shelf: 'upNext' })}
+            testID="plate-upnext"
+          />
+        </Ledge>
+      </GuideTarget>
     </View>
   );
 });

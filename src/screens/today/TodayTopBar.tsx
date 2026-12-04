@@ -18,6 +18,7 @@ import { IconButton, hitSlopFor, usePressFeedback } from '@/components/controls'
 import { AnimatedShadowView } from '@/components/controls/InsetShadow';
 import { Icon } from '@/components/vector';
 import { useCopy } from '@/copy';
+import { GuideTarget } from '@/guide/GuideTarget';
 import { ordinal } from '@/engines/format';
 import { useOpen } from '@/navigation';
 import { useInboxUnreadCount, useLeagueStanding, useStreak } from '@/query';
@@ -111,25 +112,27 @@ export const TodayTopBar = memo(function TodayTopBar() {
 
   return (
     <View style={[styles.bar, { marginBottom: s.topbarMarginBottom }]} testID="today-topbar">
-      <Pressable
-        testID="today-profile"
-        accessibilityRole="link"
-        accessibilityLabel={place === null ? undefined : t('today.profileLabel', place)}
-        hitSlop={hitSlopFor({ height: s.avWidth })}
-        // the week's global ranking, under Compete (UI review)
-        onPress={() => open('league')}
-        style={[styles.me, { gap: s.meGap }]}
-      >
-        <Avatar picture={picture({ kind: 'self' })} />
-        {place !== null ? (
-          <View>
-            <ThemedText textStyle="meB">{t('today.leagueTitle')}</ThemedText>
-            <ThemedText textStyle="meSmall" colour="meSmallColor" style={{ marginTop: s.meSmallMarginTop }}>
-              {t('today.leagueRank', { rank: place.rank, size: place.size })}
-            </ThemedText>
-          </View>
-        ) : null}
-      </Pressable>
+      <GuideTarget id="rank" style={styles.rank}>
+        <Pressable
+          testID="today-profile"
+          accessibilityRole="link"
+          accessibilityLabel={place === null ? undefined : t('today.profileLabel', place)}
+          hitSlop={hitSlopFor({ height: s.avWidth })}
+          // the week's global ranking, under Compete (UI review)
+          onPress={() => open('league')}
+          style={[styles.me, { gap: s.meGap }]}
+        >
+          <Avatar picture={picture({ kind: 'self' })} />
+          {place !== null ? (
+            <View>
+              <ThemedText textStyle="meB">{t('today.leagueTitle')}</ThemedText>
+              <ThemedText textStyle="meSmall" colour="meSmallColor" style={{ marginTop: s.meSmallMarginTop }}>
+                {t('today.leagueRank', { rank: place.rank, size: place.size })}
+              </ThemedText>
+            </View>
+          ) : null}
+        </Pressable>
+      </GuideTarget>
       <View style={[styles.right, { gap: s.topbarRightGap }]}>
         <View>
           <IconButton
@@ -158,7 +161,11 @@ export const TodayTopBar = memo(function TodayTopBar() {
             />
           ) : null}
         </View>
-        {streak !== undefined ? <StreakXpChip days={streak.current} xp={streak.xpBalance} onPress={() => open('streak')} /> : null}
+        {streak !== undefined ? (
+          <GuideTarget id="streak">
+            <StreakXpChip days={streak.current} xp={streak.xpBalance} onPress={() => open('streak')} />
+          </GuideTarget>
+        ) : null}
       </View>
     </View>
   );
@@ -167,6 +174,8 @@ export const TodayTopBar = memo(function TodayTopBar() {
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   me: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
+  // the Guide's mark round the face and rank: it shrinks as the link inside it did
+  rank: { flexShrink: 1 },
   right: { flexDirection: 'row', alignItems: 'center' },
   dot: { position: 'absolute' },
   // display: flex; align-items: center

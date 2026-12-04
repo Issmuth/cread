@@ -8,6 +8,7 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useCopy } from '@/copy';
+import { GuideTarget } from '@/guide/GuideTarget';
 import { ThemedText } from '@/theme/ThemedText';
 import { useTokens } from '@/theme/ThemeProvider';
 
@@ -74,37 +75,41 @@ export const ReadFoot = memo(function ReadFoot(props: ReadFootProps) {
         ]}
       >
         {pagesTo !== null ? (
-          <Pressable
-            accessibilityRole="link"
-            accessibilityLabel={`${footText(pagesTo)}. ${t('reader.footCheckpointGo')}`}
-            accessibilityState={{ disabled }}
-            disabled={disabled}
-            onPress={onCheckpoint}
-            // the pace strip's 4 pt stays clear below a wrapped link; the 50 pt foot and 40 pt touch area are kept
-            hitSlop={{ bottom: size.paceHeight }}
-            style={[styles.link, { minHeight: size.readFootAMinHeight - size.paceHeight, marginBottom: size.paceHeight }]}
-          >
-            <ThemedText textStyle="readFoot" colour="readFootColor">
-              {footText(pagesTo)}
-            </ThemedText>
-          </Pressable>
+          <GuideTarget id="checkpoint" style={styles.link}>
+            <Pressable
+              accessibilityRole="link"
+              accessibilityLabel={`${footText(pagesTo)}. ${t('reader.footCheckpointGo')}`}
+              accessibilityState={{ disabled }}
+              disabled={disabled}
+              onPress={onCheckpoint}
+              // the pace strip's 4 pt stays clear below a wrapped link; the 50 pt foot and 40 pt touch area are kept
+              hitSlop={{ bottom: size.paceHeight }}
+              style={[styles.link, { minHeight: size.readFootAMinHeight - size.paceHeight, marginBottom: size.paceHeight }]}
+            >
+              <ThemedText textStyle="readFoot" colour="readFootColor">
+                {footText(pagesTo)}
+              </ThemedText>
+            </Pressable>
+          </GuideTarget>
         ) : (
           <View />
         )}
-        <Pressable
-          accessibilityRole={onPage !== undefined ? 'button' : undefined}
-          accessibilityLabel={pages > 0 ? t('reader.pageLabel', { n: page, of: pages, p: percent }) : undefined}
-          accessibilityHint={onPage !== undefined ? t('goTo.open') : undefined}
-          disabled={onPage === undefined}
-          onPress={onPage}
-          hitSlop={{ bottom: size.paceHeight }}
-          style={[styles.percent, { minHeight: size.readFootAMinHeight - size.paceHeight, marginBottom: size.paceHeight }]}
-          testID="reader-page-number"
-        >
-          <ThemedText textStyle="readFoot" colour="readFootColor">
-            {pages > 0 ? t('reader.pageAndPercent', { n: page, p: percent }) : t('reader.percent', { p: percent })}
-          </ThemedText>
-        </Pressable>
+        <GuideTarget id="goto" active={onPage !== undefined} style={styles.percent}>
+          <Pressable
+            accessibilityRole={onPage !== undefined ? 'button' : undefined}
+            accessibilityLabel={pages > 0 ? t('reader.pageLabel', { n: page, of: pages, p: percent }) : undefined}
+            accessibilityHint={onPage !== undefined ? t('goTo.open') : undefined}
+            disabled={onPage === undefined}
+            onPress={onPage}
+            hitSlop={{ bottom: size.paceHeight }}
+            style={[styles.percent, { minHeight: size.readFootAMinHeight - size.paceHeight, marginBottom: size.paceHeight }]}
+            testID="reader-page-number"
+          >
+            <ThemedText textStyle="readFoot" colour="readFootColor">
+              {pages > 0 ? t('reader.pageAndPercent', { n: page, p: percent }) : t('reader.percent', { p: percent })}
+            </ThemedText>
+          </Pressable>
+        </GuideTarget>
       </View>
       {pace !== null ? (
         <View

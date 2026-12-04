@@ -11,6 +11,7 @@ import { emptyStates } from './emptyStates';
 import { errors } from './errors';
 import { exchange } from './exchange';
 import { gallery } from './gallery';
+import { guide } from './guide';
 import { library } from './library';
 import { navigation } from './navigation';
 import { nightWordings } from './nightWordings';
@@ -42,4 +43,5 @@ export const COPY = mergeCopy({
   profile,
   gallery,
   emptyStates,
+  guide,
 });

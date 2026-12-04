@@ -7,6 +7,7 @@ import { useSyncExternalStore } from 'react';
 
 import { useAccessStore } from './access';
 import { useAidsStore } from './aids';
+import { useGuideStore } from './guide';
 import { useOnboardingStore } from './onboarding';
 import { useSessionStore } from './session';
 import { useThemeStore } from './theme';
@@ -28,6 +29,7 @@ export const PERSISTED_STORES: readonly HydratingStore[] = [
   useAidsStore,
   useAccessStore,
   useUiStore,
+  useGuideStore,
 ];
 
 export function storesHydrated(stores: readonly HydratingStore[] = PERSISTED_STORES): boolean {
