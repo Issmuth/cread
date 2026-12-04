@@ -9,7 +9,7 @@ This repository is the Android/iOS app (Expo + React Native). The server it talk
 
 ## Try it (Android)
 
-Cread runs on **Android only** for now. Pick either option. Both install the same build (1.0.0).
+Cread runs on **Android only** for now. Pick either option. Both install the same build.
 
 ### Option A: Play Store (closed testing)
 1. Join the Google Group **[Cread testers](https://groups.google.com/g/cread-testers)** with the Google account your phone uses (tap **Join group**).
@@ -17,7 +17,7 @@ Cread runs on **Android only** for now. Pick either option. Both install the sam
 3. Tap **download it on Google Play** and install Cread. If Play says the app isn't available, wait a few minutes after joining the group and try again.
 
 ### Option B: Download the APK
-1. On your phone, download **[cread-1.0.0.apk](https://github.com/Issmuth/cread/releases/download/judge-v1.0.0/cread-1.0.0.apk)** (146 MB, [release page](https://github.com/Issmuth/cread/releases/tag/judge-v1.0.0)).
+1. On your phone, open the **[latest release](https://github.com/Issmuth/cread/releases/latest)** and download the `.apk` file under **Assets** (about 146 MB).
 2. Open the downloaded file. If Android asks, allow installs from this source (your browser or Files app), then tap **Install**.
 3. If Google Play Protect warns about an unknown app, tap **More details → Install anyway**. This warning appears because the app was not installed through the Play Store.
 
