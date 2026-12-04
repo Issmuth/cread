@@ -14,7 +14,7 @@
         "EXPO_PUBLIC_BACKEND": "http",
         "EXPO_PUBLIC_API_URL": "https://cread-staging.onrender.com",
         "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "1034090667881-1feceuh27lraf6idajit1c2rb5agbfu4.apps.googleusercontent.com",
-        "EXPO_PUBLIC_CORE_COMMIT": "db0a0347bb23a1a9ec5b531d9b5fc022c9ce0021"
+        "EXPO_PUBLIC_CORE_COMMIT": "db5229c5f5040119db9c5b2464dbdbcbfc09af99"
       }
     },
     "preview": {
@@ -26,7 +26,7 @@
       "env": {
         "EXPO_PUBLIC_BACKEND": "http",
         "EXPO_PUBLIC_API_URL": "https://cread-staging.onrender.com",
-        "EXPO_PUBLIC_CORE_COMMIT": "db0a0347bb23a1a9ec5b531d9b5fc022c9ce0021",
+        "EXPO_PUBLIC_CORE_COMMIT": "db5229c5f5040119db9c5b2464dbdbcbfc09af99",
         "EXPO_PUBLIC_DEMO_EMAIL": "corvid@mail.example",
         "EXPO_PUBLIC_DEMO_PASSWORD": "ravenquill9",
         "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "1034090667881-1feceuh27lraf6idajit1c2rb5agbfu4.apps.googleusercontent.com"
@@ -39,7 +39,7 @@
         "EXPO_PUBLIC_BACKEND": "http",
         "EXPO_PUBLIC_API_URL": "https://cread-staging.onrender.com",
         "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "1034090667881-1feceuh27lraf6idajit1c2rb5agbfu4.apps.googleusercontent.com",
-        "EXPO_PUBLIC_CORE_COMMIT": "db0a0347bb23a1a9ec5b531d9b5fc022c9ce0021"
+        "EXPO_PUBLIC_CORE_COMMIT": "db5229c5f5040119db9c5b2464dbdbcbfc09af99"
       },
       "credentialsSource": "local"
     }
