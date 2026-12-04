@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cread",
     "slug": "cread",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "cread",
@@ -24,7 +24,7 @@
         "android.permission.CAMERA"
       ],
       "package": "com.issmuth.cread",
-      "versionCode": 3
+      "versionCode": 4
     },
     "web": {
       "output": "single",
