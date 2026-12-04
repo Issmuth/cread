@@ -68,6 +68,7 @@ export const keys = {
     drawer: (id: DrawerId, variant: ContentVariant) => ['catalogue', 'drawer', id, variant],
     search: (query: string) => ['catalogue', 'search', query],
     bestMatch: (query: string) => ['catalogue', 'bestMatch', query],
+    listAll: () => ['catalogue', 'listAll'],
   },
   shelf: {
     all: ['shelf'],

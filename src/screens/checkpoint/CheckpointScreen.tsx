@@ -9,7 +9,9 @@
  *   which returns to the page (43.2, 43.3). The stakes then show the pages that count again.
  * - A wrong answer is marked wrong and disabled; the dialog names the page holding the answer and
  *   the foot offers "Reread page {q}", which opens that page and resets the screen (43.4, 43.5).
- * - With "Read quiz questions aloud" on, the question is spoken when the screen opens (43.7).
+ * - The speaker button in the head reads the line on the stage aloud, and stops it when pressed again
+ *   (user, 4 Dec: nothing is read unasked). With "Read quiz questions aloud" on in Settings, the
+ *   question is also spoken when the screen opens (43.7).
  * - After dark the stage fog drifts, a pressed answer glows, and a miss strikes lightning and jolts
  *   the stage, none of it under the Motion_Policy (43.8).
  *
@@ -28,7 +30,7 @@ import { HIDDEN_FROM_SCREEN_READERS } from '@/components/vector/hidden';
 import { errorCopy, useCopy } from '@/copy';
 import { portraitOf } from '@/data/assets/portraits';
 import { useAppActive } from '@/device/appActive';
-import { speak, stopSpeaking } from '@/device/speech';
+import { speak, speechAvailable, stopSpeaking } from '@/device/speech';
 import type { AnswerIndex, CatalogueBook, Checkpoint, CheckpointId } from '@/domain';
 import { runningRaceOn } from '@/engines/progressViews';
 import {
@@ -115,12 +117,29 @@ function CheckpointBody({ checkpoint, book, strike, joltStyle }: BodyProps) {
   // the answer being checked, shown on it until the reply comes
   const [waiting, setWaiting] = useState<AnswerIndex | null>(null);
 
-  // "Read quiz questions aloud" (43.7): the question, once, when the screen opens.
+  // whether the speaker button's reading is going on; it ends when the speech ends or is stopped
+  const [speaking, setSpeaking] = useState(false);
+  const spoken = useRef(0);
+  const say = (text: string) => {
+    const run = ++spoken.current;
+    setSpeaking(true);
+    void speak(text).then(() => {
+      if (spoken.current === run) setSpeaking(false);
+    });
+  };
+  const hush = () => void stopSpeaking();
+
+  // "Read quiz questions aloud" (43.7), when turned on in Settings: the question, once, when the screen opens.
   useEffect(() => {
     if (!readAloud) return;
     void speak(checkpoint.question);
     return () => void stopSpeaking();
   }, [readAloud, checkpoint.question]);
+  // leaving the screen (or the app) ends any reading
+  useEffect(() => {
+    if (!focused || !foreground) void stopSpeaking();
+  }, [focused, foreground]);
+  useEffect(() => () => void stopSpeaking(), []);
 
   const onAnswer = async (index: AnswerIndex) => {
     if (pending.current || answerDisabled(phase, index)) return;
@@ -212,6 +231,17 @@ function CheckpointBody({ checkpoint, book, strike, joltStyle }: BodyProps) {
             {setter === null ? book.title : t('checkpoint.setBy', { title: book.title, name: setter })}
           </ThemedText>
         </View>
+        {speechAvailable() ? (
+          <IconButton
+            icon="speaker-high"
+            accessibilityLabel={speaking ? t('checkpoint.stopReading') : t('checkpoint.readAloud')}
+            colour="cpHeadIconBtnColor"
+            iconSize={tokens.text.cpHeadIconBtn.fontSize}
+            onPress={() => (speaking ? hush() : say(line))}
+            style={speaking ? undefined : styles.quiet}
+            testID="checkpoint-read-aloud"
+          />
+        ) : null}
       </View>
       {stakes !== null ? (
         <CheckpointStakes before={right && before !== null ? before : stakes} after={right && before !== null ? stakes : null} />
@@ -293,6 +323,8 @@ const styles = StyleSheet.create({
   // display: grid; grid-template-columns: 44px 1fr; align-items: center
   head: { flexDirection: 'row', alignItems: 'center' },
   headText: { flex: 1, minWidth: 0 },
+  // the speaker button is lit while it reads
+  quiet: { opacity: 0.7 },
   // display: flex; align-items: center; flex-wrap: wrap
   foot: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
   footLink: { justifyContent: 'center' },

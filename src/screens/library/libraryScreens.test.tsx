@@ -7,7 +7,7 @@
 // below mocks Reanimated again with `react-native-reanimated/mock`, which cannot load under Jest.
 import { BookScreen } from '@/screens/book/BookScreen';
 import { DrawerScreen } from '@/screens/drawer/DrawerScreen';
-import { ShelfScreen } from '@/screens/shelf/ShelfScreen';
+import { matchBooks, ShelfScreen } from '@/screens/shelf/ShelfScreen';
 
 import { LibraryScreen } from './LibraryScreen';
 
@@ -96,9 +96,9 @@ describe('Library_Screen (31)', () => {
     expect(screen.getByText(/^On paper · \d+$/, ALL)).toBeTruthy();
     expect(screen.getByLabelText('Crime and Punishment, 26 percent read')).toBeTruthy();
     // The catalogue is on the Explore tab, not beside the User's shelves.
-    expect(screen.queryByText('6 drawers', ALL)).toBeNull();
+    expect(screen.queryByText('All books', ALL)).toBeNull();
     await explore();
-    expect(screen.getByText('6 drawers', ALL)).toBeTruthy();
+    expect(screen.getByText('All books', ALL)).toBeTruthy();
     expect(screen.getByText('Short reads', ALL)).toBeTruthy();
     expect(screen.queryByTestId('library-bookcase', ALL)).toBeNull();
   });
@@ -171,6 +171,41 @@ describe('Shelf_Screen (32)', () => {
     await settle();
     expect(screen.getByText('5 books, by author, A to Z.', ALL)).toBeTruthy();
     expect(screen.getByLabelText('Sorted by author, A to Z. Change the order')).toBeTruthy();
+  });
+});
+
+describe('All books (user, 4 Dec)', () => {
+  it('opens the whole catalogue from Explore, searches it and sorts it', async () => {
+    await open('/library');
+    await explore();
+    await fireEvent.press(screen.getByText('All books', ALL));
+    await settle();
+    expect(await screen.findByTestId('screen-shelf', ALL)).toBeTruthy();
+    const all = (await repos.catalogue.listAll()).length;
+    expect(await screen.findByText(`${all} books, the newest first.`, ALL)).toBeTruthy();
+    // no add button: the catalogue is Cread's
+    expect(screen.queryByTestId('shelf-add', ALL)).toBeNull();
+    await fireEvent.changeText(screen.getByTestId('shelf-search', ALL), 'dracula');
+    await settle();
+    expect(screen.getByText('1 book.', ALL)).toBeTruthy();
+    await fireEvent.changeText(screen.getByTestId('shelf-search', ALL), 'zzzz qqqq');
+    await settle();
+    expect(screen.getByTestId('shelf-none', ALL)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('shelf-search-clear', ALL));
+    await settle();
+    await fireEvent.press(screen.getByLabelText('Sorted the newest first. Change the order'));
+    await settle();
+    expect(screen.getByText(`${all} books, by author, A to Z.`, ALL)).toBeTruthy();
+  });
+
+  it('matches every word against the title or author, without accents', () => {
+    const books = [
+      { title: 'Jane Eyre', author: 'Charlotte Brontë' },
+      { title: 'Dracula', author: 'Bram Stoker' },
+    ] as unknown as Parameters<typeof matchBooks>[0];
+    expect(matchBooks(books, 'bronte jane').map((b) => b.title)).toEqual(['Jane Eyre']);
+    expect(matchBooks(books, '  ')).toHaveLength(2);
+    expect(matchBooks(books, 'stoker eyre')).toHaveLength(0);
   });
 });
 

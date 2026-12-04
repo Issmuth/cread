@@ -15,6 +15,9 @@ export const today = defineCopy({
   // Today with no current book (UI review)
   'today.pickEyebrow': { day: "Pick today's book", spooky: "Pick tonight's book" },
   'today.pickDetail': { day: '{author} · {m} min' },
+  // where each pick comes from: the reader's Up next shelf, or Cread's featured shelf (user, 4 Dec)
+  'today.pickUpNext': { day: '{author} · Up next' },
+  'today.pickFeatured': { day: '{author} · Featured', spooky: '{author} · Unearthed' },
   // The read-along well once a joined read-along has started (UI review)
   'today.readAlongToday': { day: "Read-along · today's entry" },
   'today.readAlongNext': { day: 'Read-along · next entry {day} {month}' },

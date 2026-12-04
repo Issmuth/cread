@@ -38,6 +38,12 @@ export const library = defineCopy({
   'shelf.noteOne': { day: '1 book.' }, // a shelf of one has no order to name (device review, 30 Nov)
   'shelf.coverLabel': { day: '{title}, {author}' }, // app.js:389 img.alt
   'shelf.featuredLead': { day: 'Picked by the Cread librarians.' }, // where the featured books come from
+  // the whole catalogue as one shelf, from the Explore tab (user, 4 Dec)
+  'library.allBooks': { day: 'All books', spooky: 'Every tome' },
+  'shelf.catalogueLead': { day: 'Every book in the Cread catalogue.', spooky: 'Every tome in the Cread crypt.' },
+  'shelf.catalogueSearch': { day: 'Search by title or author' },
+  'shelf.catalogueNone': { day: 'No book in the catalogue matches “{q}”.' },
+  'shelf.clearSearch': { day: 'Clear the search' },
 
   // Drawer_Screen (#drawer)
   'drawer.searchTitle': { day: '“{q}”' }, // app.js:552

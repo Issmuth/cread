@@ -14,6 +14,11 @@ export interface CatalogueRepo {
   featured(variant: ContentVariant): Promise<FeaturedShelf>;
   /** A drawer's index cards in the Content_Variant, shortest first (33.1, 33.5, 5.6). */
   drawer(id: DrawerId, variant: ContentVariant): Promise<IndexCard[]>;
+  /**
+   * Every Catalogue_Book, oldest published first (the Explore tab's "All books" shelf, user 4 Dec): its
+   * Newest order is the list reversed, and it searches and sorts the list on the phone.
+   */
+  listAll(): Promise<CatalogueBook[]>;
   /** Index cards of the Catalogue_Books matching a non-empty query, shortest first (31.8). */
   search(query: string): Promise<IndexCard[]>;
   /** The best Catalogue_Book match for a title, author or ISBN, or null when none matches (57.2). */

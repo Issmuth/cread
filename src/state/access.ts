@@ -1,4 +1,8 @@
-/** `access` v1: Reduce motion, Larger buttons, Read quiz questions aloud (78.1, 71.1, 73.1, 43.7). */
+/**
+ * `access` v2: Reduce motion, Larger buttons, Read quiz questions aloud (78.1, 71.1, 73.1, 43.7).
+ * v2 (user, 4 Dec): a Checkpoint is no longer read aloud unasked; its speaker button reads it, and the
+ * setting is off until the reader turns it on.
+ */
 import { appKeyValueStore } from '@/data/sqliteKeyValueStore';
 
 import type { StoreSchema } from './envelope';
@@ -13,9 +17,11 @@ export interface AccessState {
 
 export const accessSchema: StoreSchema<AccessState> = {
   key: 'cread.access',
-  version: 1,
-  defaults: { reduceMotion: false, largerButtons: false, readQuizAloud: true },
-  migrations: {},
+  version: 2,
+  defaults: { reduceMotion: false, largerButtons: false, readQuizAloud: false },
+  migrations: {
+    1: (state) => ({ ...(isRecord(state) ? state : {}), readQuizAloud: false }),
+  },
   isValid: (state): state is AccessState =>
     isRecord(state) &&
     isBoolean(state.reduceMotion) &&

@@ -71,10 +71,15 @@ export interface OpenAtInput {
   readonly pages: ScreenPages;
   /** Whether Hunt_Mode is on: when it ends the book goes back to the saved place it did not move. */
   readonly hunting?: boolean;
+  /**
+   * Told once when a book first opens on this screen, with its saved place (not a hunt): opening a book
+   * makes it tonight's book at once, before any page counts (user, 4 Dec).
+   */
+  readonly onOpen?: (bookId: BookId, saved: number) => void;
 }
 
 /** Opens the book at its place, and moves it when a control names another place (17.9). */
-export function useOpenAt({ book, target, saved, huntStart, pages, hunting = false }: OpenAtInput): void {
+export function useOpenAt({ book, target, saved, huntStart, pages, hunting = false, onOpen }: OpenAtInput): void {
   const opened = useRef<string | null>(null);
   const { show } = pages;
   const at = target?.at;
@@ -93,10 +98,12 @@ export function useOpenAt({ book, target, saved, huntStart, pages, hunting = fal
     else if (chapter !== undefined) {
       offset = (book.chapters.find((c) => c.number >= chapter) ?? book.chapters[book.chapters.length - 1]).start;
     } else if (hunt && huntStart !== null && huntStart !== undefined) offset = huntStart;
+    const first = opened.current !== book.id;
     opened.current = book.id;
+    if (first && !hunt) onOpen?.(book.id, saved);
     show(Math.min(Math.max(0, offset), Math.max(0, book.text.length - 1)));
     if (named) router.setParams({ at: undefined, page: undefined, chapter: undefined, hunt: undefined });
-  }, [book, saved, at, page, chapter, hunt, named, huntStart, show]);
+  }, [book, saved, at, page, chapter, hunt, named, huntStart, show, onOpen]);
 
   // A hunt moves the page without saving it; once it ends, the reader is back where they were
   // reading (device review, 30 Nov: the next turn would have saved the hunt's page as their place).

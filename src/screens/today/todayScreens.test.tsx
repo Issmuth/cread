@@ -124,6 +124,22 @@ describe('Today_Screen (27)', () => {
     expect(screen.getByText('Keep reading', ALL)).toBeTruthy();
   });
 
+  it('offers Up next and an unread featured book, never a finished one, once nothing is open (user, 4 Dec)', async () => {
+    const library = await repos.shelf.getLibrary('day');
+    for (const id of library.reading) await repos.shelf.markFinished(id);
+    const after = await repos.shelf.getLibrary('day');
+    const finished = new Set(after.finished.map((f) => f.bookId));
+    await open('/today');
+    expect(await screen.findByTestId('today-pick', ALL)).toBeTruthy();
+    const rows = screen.getAllByTestId(/^today-pick-(?!inset$)/, ALL).map((r) => String(r.props.testID).slice('today-pick-'.length));
+    expect(rows.filter((id) => finished.has(id))).toEqual([]);
+    expect(rows.slice(0, 3)).toEqual(after.upNext.filter((id) => !finished.has(id)).slice(0, 3));
+    expect(rows).toHaveLength(4);
+    expect(after.upNext).not.toContain(rows[3]);
+    expect(screen.getAllByText(/ · Up next$/, ALL)).toHaveLength(3);
+    expect(screen.getAllByText(/ · Featured$/, ALL)).toHaveLength(1);
+  });
+
   it('opens the reader at the current book', async () => {
     const view = await open('/today');
     await fireEvent.press(await screen.findByText('Read the next 2 pages', ALL));

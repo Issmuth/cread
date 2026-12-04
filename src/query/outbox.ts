@@ -14,7 +14,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import type { NewOutboxRow, ReadingOutboxDb } from '@/data/readingOutbox';
 import type { Repositories } from '@/data/repositories';
 import { isOfflineError } from '@/data/repositories/errors';
-import type { BookId, FinishedBook, Instant, ReadingState, StreakInfo, TodaySummary } from '@/domain';
+import type { BookId, FinishedBook, Instant, Library, ReadingState, StreakInfo, TodaySummary } from '@/domain';
 import { toISODate } from '@/engines/calendarDay';
 import { computeStreak, recordPagesRead } from '@/engines/streak';
 
@@ -154,12 +154,22 @@ export function createReadingOutbox(client: QueryClient, deps: OutboxDeps): Read
         () => keptTurn(bookId, canonicalPage, at),
       );
     },
-    savePosition: (bookId, positionOffset) =>
-      sendOrKeep(
-        { kind: 'position', bookId, value: positionOffset, at: deps.now() },
+    savePosition: (bookId, positionOffset) => {
+      const at = deps.now();
+      // the book read (or just opened) is today's book on the Today_Screen at once, online or not; only a
+      // book on the Reading shelf can be (a finished book reread is not), as the server decides
+      const shelves = client.getQueriesData<Library>({ queryKey: keys.shelf.all });
+      const onReading = shelves.every(([, lib]) => lib === undefined || !Array.isArray(lib.reading) || lib.reading.includes(bookId));
+      if (onReading)
+        client.setQueryData<TodaySummary>(keys.reading.today(), (t) =>
+          t === undefined || t.currentBookId === bookId ? t : { ...t, currentBookId: bookId },
+        );
+      return sendOrKeep(
+        { kind: 'position', bookId, value: positionOffset, at },
         (r) => r.reading.savePosition(bookId, positionOffset),
-        () => patchState(bookId, (s) => ({ ...s, positionOffset })),
-      ),
+        () => patchState(bookId, (s) => ({ ...s, positionOffset, lastTurnAt: at })),
+      );
+    },
     markFinished: (bookId) => {
       const at = deps.now();
       return sendOrKeep(

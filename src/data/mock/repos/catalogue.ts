@@ -100,6 +100,10 @@ export function createCatalogueRepo(ctx: MockContext): CatalogueRepo {
       return shortestFirst(ctx.store.get().catalogue.filter((b) => matches(b, q)).map(indexCard));
     },
 
+    async listAll(): Promise<CatalogueBook[]> {
+      return [...ctx.store.get().catalogue].sort((p, q) => p.year - q.year || p.title.localeCompare(q.title) || p.id.localeCompare(q.id));
+    },
+
     async bestMatch(query: string): Promise<CatalogueBook | null> {
       const q = fold(query);
       if (q === '') return null;

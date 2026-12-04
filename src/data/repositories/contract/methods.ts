@@ -30,6 +30,7 @@ export const REPO_METHODS: { readonly [K in RepoName]: MethodTable<Repositories[
     drawer: true,
     search: true,
     bestMatch: true,
+    listAll: true,
   },
   shelf: { getLibrary: true, addToReading: true, addToUpNext: true, removeFromUpNext: true, markFinished: true },
   reading: {

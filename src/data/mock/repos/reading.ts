@@ -139,6 +139,11 @@ export function createReadingRepo(ctx: MockContext): ReadingRepo {
       return mutate(ctx, (g) => {
         const state = stateIn(g, bookId);
         state.positionOffset = positionOffset;
+        // opening or moving in a book makes it the current book (user, 4 Dec), as a turn does
+        state.lastTurnAt = ctx.clock.now();
+        if (g.library.reading.includes(bookId)) {
+          g.library.reading = [bookId, ...g.library.reading.filter((id) => id !== bookId)];
+        }
         return { ...state };
       });
     },

@@ -36,6 +36,13 @@ export const READING_CASES: ContractCaseTable = {
       expectShortestFirst(all);
     });
 
+    it('lists every book, oldest published first', async () => {
+      const all = await ctx.repo().listAll();
+      expect(all.length).toBeGreaterThan(SEED.library.reading.length);
+      expect(all.some((b) => b.id === 'dracula')).toBe(true);
+      expect(all.map((b) => b.year)).toEqual([...all.map((b) => b.year)].sort((p, q) => p - q));
+    });
+
     it('finds the best match, or null (57.2)', async () => {
       expect((await ctx.repo().bestMatch('dracula'))?.id).toBe('dracula');
       expect(await ctx.repo().bestMatch('zzzz qqqq xxxx')).toBeNull();
@@ -117,6 +124,16 @@ export const READING_CASES: ContractCaseTable = {
     it('saves the position and keeps it (37.10)', async () => {
       await ctx.repo().savePosition(SEED.books.bundled, 1234);
       expect((await ctx.repo().getState(SEED.books.bundled)).positionOffset).toBe(1234);
+    });
+
+    it('makes a book on Reading the current book when its position is saved, before any page counts (user, 4 Dec)', async () => {
+      const other = SEED.library.reading.find((id) => id !== SEED.books.bundled) ?? SEED.books.bundled;
+      const before = await ctx.repo().todaySummary();
+      expect(before.currentBookId).not.toBe(other);
+      await ctx.repo().savePosition(other, 0);
+      const after = await ctx.repo().todaySummary();
+      expect(after.currentBookId).toBe(other);
+      expect(after.pagesRead).toBe(before.pagesRead);
     });
 
     it('turns Daily parts on and serves today’s part (UI review)', async () => {

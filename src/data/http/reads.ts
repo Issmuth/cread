@@ -8,7 +8,7 @@ import type { Repositories, RepoName } from '../repositories';
 export const REPO_READS: { readonly [K in RepoName]: readonly (keyof Repositories[K])[] } = {
   auth: ['accountEmail', 'deletionSummary'],
   profile: ['checkName', 'getCard', 'getMyProfile'],
-  catalogue: ['getBook', 'getBooks', 'getBookDetail', 'firstBookOptions', 'featured', 'drawer', 'search', 'bestMatch'],
+  catalogue: ['getBook', 'getBooks', 'getBookDetail', 'firstBookOptions', 'featured', 'drawer', 'search', 'bestMatch', 'listAll'],
   shelf: ['getLibrary'],
   reading: ['getState', 'listStates', 'todaySummary', 'friendsInBook', 'chapterDone', 'finishedSummary', 'dailyPart'],
   streak: ['getStreak', 'friendStreak'],

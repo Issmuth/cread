@@ -17,7 +17,7 @@
  * Hunt_Mode for the way back.
  */
 import { router, useIsFocused } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -26,11 +26,11 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { CreadScreen } from '@/components/frame';
 import { useCopy } from '@/copy';
-import type { NoteView } from '@/domain';
+import type { BookId, NoteView } from '@/domain';
 import { gateCheckpoint, gateOffset, nextCheckpoint, pageAt, pagesToCheckpoint, percentOf, sentenceAround } from '@/engines/readerLayout';
 import { useOpen } from '@/navigation';
 import { goToLimit } from '@/engines/hunt';
-import { useCheckpoint, useNotesForBook, useDailyPart } from '@/query';
+import { useCheckpoint, useNotesForBook, useDailyPart, useSavePositionMutation } from '@/query';
 import { useAidsStore } from '@/state/aids';
 import { readerPaper } from '@/theme/readingPaper';
 import { useTokens } from '@/theme/ThemeProvider';
@@ -100,6 +100,13 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
   // the gate's Checkpoint is read ahead, so its screen opens with the question already there
   useCheckpoint(gateMark?.id ?? '', { enabled: gateMark !== null });
   const pages = useScreenPages(laid, fit, gate);
+  // opening a book saves its place as it stands, which makes it today's book on the Today_Screen at once
+  // instead of after the first counted page (user, 4 Dec)
+  const { mutate: savePosition } = useSavePositionMutation();
+  const openedBook = useCallback(
+    (id: BookId, saved: number) => savePosition({ bookId: id, positionOffset: saved }),
+    [savePosition],
+  );
   const huntStart = !hunt.ready ? undefined : hunt.start;
   useOpenAt({
     book: laid,
@@ -108,6 +115,7 @@ export function ReaderScreen({ startZoomed = false }: { readonly startZoomed?: b
     huntStart,
     pages,
     hunting: hunt.active,
+    onOpen: openedBook,
   });
 
   const furthest = reading.state.data?.furthestPage ?? null;

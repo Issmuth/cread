@@ -14,6 +14,8 @@ export const progress = defineCopy({
   // Checkpoint_Screen (#checkpoint)
   'checkpoint.backToPage': { day: 'Back to the page' }, // index.html:730 aria-label
   'checkpoint.title': { day: 'Checkpoint at page {p}' }, // index.html:731
+  'checkpoint.readAloud': { day: 'Read the question aloud' },
+  'checkpoint.stopReading': { day: 'Stop reading aloud' },
   'checkpoint.setBy': { day: '{title} · set by {name}' }, // index.html:731
   'checkpoint.stakeAhead': {
     day: '<b>{name} is {d} pages ahead.</b> Answer right and the pages you read past this gate count in the race.',

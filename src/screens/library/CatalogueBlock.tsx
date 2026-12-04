@@ -1,8 +1,9 @@
 /**
  * The Library_Screen's Explore tab (index.html:439, 463-473, Requirements 31.3, 31.8, 31.9): every
  * book Cread has. The search of the whole catalogue, Cread's featured shelf, then the "Catalogue"
- * heading with "6 drawers" and the cabinet of the six drawers, named by day or after dark. A non-empty search opens the
- * Drawer_Screen on what was typed; a drawer opens its Drawer_Screen.
+ * heading with "All books" (the whole catalogue on the Shelf_Screen, user 4 Dec) and the cabinet of the six
+ * drawers, named by day or after dark. A non-empty search opens the Drawer_Screen on what was typed; a
+ * drawer opens its Drawer_Screen.
  */
 import { memo, useState } from 'react';
 import { View } from 'react-native';
@@ -39,8 +40,9 @@ export const CatalogueBlock = memo(function CatalogueBlock() {
       <FeaturedBookcase />
       <BlockHead
         title={t('library.catalogue')}
-        note={t('library.drawerCount', { n: DRAWER_IDS.length })}
+        action={{ label: t('library.allBooks'), onPress: () => open('shelf', { shelf: 'catalogue' }) }}
         style={{ marginTop: s.blockMarginTop }}
+        testID="library-all-books"
       />
       <Cabinet>
         {DRAWER_IDS.map((id) => (

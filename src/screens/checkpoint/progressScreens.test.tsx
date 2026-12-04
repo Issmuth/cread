@@ -99,6 +99,20 @@ describe('Checkpoint_Screen (43)', () => {
     expect(screen.getByText('A miss costs no XP. It opens the page that holds the answer.', ALL)).toBeTruthy();
   });
 
+  it('reads the question aloud only when its speaker button is pressed (user, 4 Dec)', async () => {
+    const Speech = jest.requireMock<typeof import('expo-speech')>('expo-speech');
+    (Speech.speak as jest.Mock).mockClear();
+    await open(url);
+    expect(await screen.findByText('Checkpoint at page 120', ALL)).toBeTruthy();
+    expect(Speech.speak).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByLabelText('Read the question aloud'));
+    await settle();
+    expect((Speech.speak as jest.Mock).mock.calls[0][0]).toBe(
+      'The things are hidden under the stone. Whose room does Raskolnikov climb to next?',
+    );
+    expect(screen.getByLabelText('Stop reading aloud')).toBeTruthy();
+  });
+
   it('names the page with the answer after a miss, and rereads it', async () => {
     const view = await open(url);
     await fireEvent.press(await screen.findByLabelText("A Sonia's"));

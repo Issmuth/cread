@@ -56,6 +56,11 @@ export function useCatalogueSearch(query: string, options?: Opts<IndexCard[]>) {
   return useRepoQuery(keys.catalogue.search(query), (r) => r.catalogue.search(query), options);
 }
 
+/** Every Catalogue_Book, oldest published first (the "All books" shelf). */
+export function useAllBooks(options?: Opts<CatalogueBook[]>) {
+  return useRepoQuery(keys.catalogue.listAll(), (r) => r.catalogue.listAll(), options);
+}
+
 export function useBestMatch(query: string, options?: Opts<CatalogueBook | null>) {
   return useRepoQuery(keys.catalogue.bestMatch(query), (r) => r.catalogue.bestMatch(query), options);
 }
