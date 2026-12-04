@@ -96,9 +96,11 @@ describe('Library_Screen (31)', () => {
     expect(screen.getByText(/^On paper · \d+$/, ALL)).toBeTruthy();
     expect(screen.getByLabelText('Crime and Punishment, 26 percent read')).toBeTruthy();
     // The catalogue is on the Explore tab, not beside the User's shelves.
-    expect(screen.queryByText('All books', ALL)).toBeNull();
+    expect(screen.queryByText('6 drawers', ALL)).toBeNull();
+    expect(screen.queryByTestId('library-all-books', ALL)).toBeNull();
     await explore();
-    expect(screen.getByText('All books', ALL)).toBeTruthy();
+    expect(screen.getByText('6 drawers', ALL)).toBeTruthy();
+    expect(screen.getByTestId('library-all-books', ALL)).toBeTruthy();
     expect(screen.getByText('Short reads', ALL)).toBeTruthy();
     expect(screen.queryByTestId('library-bookcase', ALL)).toBeNull();
   });
@@ -178,9 +180,11 @@ describe('All books (user, 4 Dec)', () => {
   it('opens the whole catalogue from Explore, searches it and sorts it', async () => {
     await open('/library');
     await explore();
-    await fireEvent.press(screen.getByText('All books', ALL));
+    await fireEvent.press(screen.getByText('Browse all books', ALL));
     await settle();
     expect(await screen.findByTestId('screen-shelf', ALL)).toBeTruthy();
+    // Cread's shelf opens on covers
+    expect(screen.getByRole('button', { name: 'Covers', selected: true })).toBeTruthy();
     const all = (await repos.catalogue.listAll()).length;
     expect(await screen.findByText(`${all} books, the newest first.`, ALL)).toBeTruthy();
     // no add button: the catalogue is Cread's

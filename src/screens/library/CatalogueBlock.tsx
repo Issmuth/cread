@@ -1,14 +1,14 @@
 /**
  * The Library_Screen's Explore tab (index.html:439, 463-473, Requirements 31.3, 31.8, 31.9): every
- * book Cread has. The search of the whole catalogue, Cread's featured shelf, then the "Catalogue"
- * heading with "All books" (the whole catalogue on the Shelf_Screen, user 4 Dec) and the cabinet of the six
- * drawers, named by day or after dark. A non-empty search opens the Drawer_Screen on what was typed; a
+ * book Cread has. The search of the whole catalogue, the "All books" button (the whole catalogue on the
+ * Shelf_Screen, in covers; user 4 Dec: prominent, under the search), Cread's featured shelf, then the
+ * "Catalogue" heading with "6 drawers" and the cabinet of the six drawers, named by day or after dark. A non-empty search opens the Drawer_Screen on what was typed; a
  * drawer opens its Drawer_Screen.
  */
 import { memo, useState } from 'react';
 import { View } from 'react-native';
 
-import { BlockHead, SearchField } from '@/components/controls';
+import { BlockHead, Button, SearchField } from '@/components/controls';
 import { Cabinet, Drawer } from '@/components/shelf';
 import { useCopy } from '@/copy';
 import { DRAWER_IDS } from '@/domain';
@@ -37,12 +37,19 @@ export const CatalogueBlock = memo(function CatalogueBlock() {
         accessibilityLabel={t('library.searchLabel')}
         testID="library-search"
       />
+      <Button
+        variant="coal"
+        icon="books"
+        label={t('library.allBooks')}
+        onPress={() => open('shelf', { shelf: 'catalogue' })}
+        style={{ marginBottom: s.blockMarginTop }}
+        testID="library-all-books"
+      />
       <FeaturedBookcase />
       <BlockHead
         title={t('library.catalogue')}
-        action={{ label: t('library.allBooks'), onPress: () => open('shelf', { shelf: 'catalogue' }) }}
+        note={t('library.drawerCount', { n: DRAWER_IDS.length })}
         style={{ marginTop: s.blockMarginTop }}
-        testID="library-all-books"
       />
       <Cabinet>
         {DRAWER_IDS.map((id) => (

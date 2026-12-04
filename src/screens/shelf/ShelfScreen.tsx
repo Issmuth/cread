@@ -74,8 +74,9 @@ export function ShelfScreen() {
   const library = useLibrary(variant, { enabled: !cread });
   const picks = useFeatured(variant, { enabled: featured });
   const everything = useAllBooks({ enabled: catalogue });
-  // Featured faces out on the Explore tab, so its whole shelf opens on covers; the User's shelves on spines.
-  const [view, setView] = useState<ShelfView>(featured ? 'covers' : 'spines');
+  // Cread's shelves (Featured, which faces out on the Explore tab, and All books, user 4 Dec) open on
+  // covers; the User's shelves on spines.
+  const [view, setView] = useState<ShelfView>(cread ? 'covers' : 'spines');
   const [sort, setSort] = useState<ShelfSort>('newest');
   const [query, setQuery] = useState('');
   return (
